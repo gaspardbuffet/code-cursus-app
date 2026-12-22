@@ -54,7 +54,8 @@ function renderHome() {
   for (const m of MODULES) {
     const done = moduleDone(m.id);
     const p = getModuleProgress(m.id);
-    const label = done ? "Terminé ✓" : (p.bestScore !== null ? `Quiz : ${p.bestScore}/${p.total}` : "Nouveau");
+    const label = done ? "[DONE]" : (p.bestScore !== null ? `[${p.bestScore}/${p.total}]` : "[NEW]");
+    const cls = done ? "done" : (p.bestScore !== null ? "partial" : "new");
     html += `
       <button class="module-card${done ? " done" : ""}" data-module="${m.id}">
         <span class="module-num">${m.id}</span>
@@ -62,7 +63,7 @@ function renderHome() {
           <h3>${escapeHtml(m.title)}</h3>
           <p>${escapeHtml(m.tagline)}</p>
         </span>
-        <span class="module-progress">${label}</span>
+        <span class="module-progress ${cls}">${label}</span>
       </button>`;
   }
   html += "</div>";
