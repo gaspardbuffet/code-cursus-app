@@ -117,6 +117,7 @@ body::before {
 }
 
 .module-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -124,6 +125,7 @@ body::before {
   border: 1px solid rgba(74, 246, 38, 0.25);
   border-radius: var(--radius);
   padding: 14px 16px;
+  padding-right: 76px;
   cursor: pointer;
   text-align: left;
   width: 100%;
@@ -163,13 +165,16 @@ body::before {
 .module-info p { font-size: 0.78rem; color: var(--muted); }
 
 .module-progress {
-  flex: 0 0 auto;
-  font-size: 0.75rem;
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 1px;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 3px;
   border: 1px solid transparent;
+  background: var(--surface);
 }
 .module-progress.new {
   color: var(--amber);
