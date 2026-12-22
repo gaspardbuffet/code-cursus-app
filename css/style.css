@@ -165,9 +165,20 @@ body::before {
 .module-progress {
   flex: 0 0 auto;
   font-size: 0.75rem;
-  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
 }
-.module-card.done .module-progress { color: var(--ok); }
+.module-progress.new {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(255, 184, 108, 0.08);
+  animation: blink 1.4s steps(1) infinite;
+}
+.module-progress.partial { color: var(--amber); border-color: rgba(255, 184, 108, 0.4); }
+.module-progress.done { color: var(--ok); border-color: rgba(74, 246, 38, 0.4); }
 
 .lesson h2 { font-size: 1.2rem; margin-bottom: 4px; color: var(--accent-2); }
 .lesson .tagline { color: var(--muted); margin-bottom: 18px; font-size: 0.9rem; }
