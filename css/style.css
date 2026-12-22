@@ -2,11 +2,11 @@
   --bg: #0a0f0a;
   --surface: #0e140e;
   --surface-2: #121c12;
-  --text: #c8f5c8;
-  --muted: #7cc47f;
+  --text: #4af626;
+  --muted: #2e8b3a;
   --accent: #4af626;
-  --accent-2: #d6ffd6;
-  --danger: #ff7b7b;
+  --accent-2: #9dff9d;
+  --danger: #ff5555;
   --ok: #4af626;
   --amber: #ffb86c;
   --radius: 4px;
@@ -21,9 +21,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--mono);
-  line-height: 1.55;
+  line-height: 1.75;
   min-height: 100vh;
-  text-shadow: 0 0 4px rgba(74, 246, 38, 0.18);
+  text-shadow: 0 0 6px rgba(74, 246, 38, 0.35);
 }
 
 /* effet scanlines CRT subtil */
@@ -49,7 +49,7 @@ body::before {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 18px 18px;
   background: var(--bg);
   border-bottom: 1px solid rgba(74, 246, 38, 0.25);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
@@ -86,14 +86,14 @@ body::before {
 .app-main {
   max-width: 720px;
   margin: 0 auto;
-  padding: 18px 16px 60px;
+  padding: 26px 18px 80px;
 }
 
 .hero {
   border: 1px solid rgba(74, 246, 38, 0.4);
   border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 28px 26px;
+  margin-bottom: 28px;
   background: var(--surface);
   box-shadow: inset 0 0 24px rgba(74, 246, 38, 0.06);
 }
@@ -106,14 +106,14 @@ body::before {
   text-transform: uppercase;
   letter-spacing: 2px;
   color: var(--muted);
-  margin: 22px 4px 10px;
+  margin: 30px 4px 14px;
 }
 .section-title::before { content: "$ "; color: var(--accent); }
 
 .module-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 16px;
 }
 
 .module-card {
@@ -124,8 +124,8 @@ body::before {
   background: var(--surface);
   border: 1px solid rgba(74, 246, 38, 0.25);
   border-radius: var(--radius);
-  padding: 14px 16px;
-  padding-right: 76px;
+  padding: 18px 18px;
+  padding-right: 84px;
   cursor: pointer;
   text-align: left;
   width: 100%;
@@ -185,26 +185,26 @@ body::before {
 .module-progress.partial { color: var(--amber); border-color: rgba(255, 184, 108, 0.4); }
 .module-progress.done { color: var(--ok); border-color: rgba(74, 246, 38, 0.4); }
 
-.lesson h2 { font-size: 1.2rem; margin-bottom: 4px; color: var(--accent-2); }
-.lesson .tagline { color: var(--muted); margin-bottom: 18px; font-size: 0.9rem; }
+.lesson h2 { font-size: 1.2rem; margin-bottom: 8px; color: var(--accent-2); }
+.lesson .tagline { color: var(--muted); margin-bottom: 26px; font-size: 0.9rem; }
 
 .lesson-section {
   background: var(--surface);
   border: 1px solid rgba(74, 246, 38, 0.2);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);
-  padding: 16px 18px;
-  margin-bottom: 14px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
 }
 
 .lesson-section h3 {
   font-size: 0.95rem;
   color: var(--amber);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 .lesson-section h3::before { content: "## "; color: var(--muted); }
 
-.lesson-section p { margin-bottom: 8px; font-size: 0.9rem; }
+.lesson-section p { margin-bottom: 12px; font-size: 0.9rem; }
 .lesson-section p:last-child { margin-bottom: 0; }
 
 .lesson-section code, .quiz-question code, .quiz-option code {
@@ -233,7 +233,7 @@ body::before {
   font-family: var(--mono);
   letter-spacing: 1px;
   cursor: pointer;
-  margin-top: 18px;
+  margin-top: 24px;
   text-shadow: 0 0 6px rgba(74, 246, 38, 0.4);
   transition: background 0.12s ease;
 }
@@ -249,19 +249,19 @@ body::before {
   background: var(--surface);
   border: 1px solid rgba(74, 246, 38, 0.3);
   border-radius: var(--radius);
-  padding: 18px;
-  margin-bottom: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
   font-size: 1rem;
 }
 .quiz-question::before { content: "? "; color: var(--amber); }
 
-.quiz-options { display: grid; gap: 10px; }
+.quiz-options { display: grid; gap: 14px; }
 
 .quiz-option {
   background: var(--surface);
   border: 1px solid rgba(74, 246, 38, 0.2);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: 16px 18px;
   color: var(--text);
   font: inherit;
   font-size: 0.9rem;
