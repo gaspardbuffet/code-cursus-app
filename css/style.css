@@ -2,11 +2,11 @@
   --bg: #0a0f0a;
   --surface: #0e140e;
   --surface-2: #121c12;
-  --text: #4af626;
-  --muted: #2e8b3a;
+  --text: #c8f5c8;
+  --muted: #7cc47f;
   --accent: #4af626;
-  --accent-2: #9dff9d;
-  --danger: #ff5555;
+  --accent-2: #d6ffd6;
+  --danger: #ff7b7b;
   --ok: #4af626;
   --amber: #ffb86c;
   --radius: 4px;
@@ -23,7 +23,7 @@ body {
   font-family: var(--mono);
   line-height: 1.55;
   min-height: 100vh;
-  text-shadow: 0 0 6px rgba(74, 246, 38, 0.35);
+  text-shadow: 0 0 4px rgba(74, 246, 38, 0.18);
 }
 
 /* effet scanlines CRT subtil */
