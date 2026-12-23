@@ -52,7 +52,7 @@ Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (m
 
 Les sources (`src`) s'écrivent « Libellé — https://… » et s'affichent en liens cliquables.
 
-Chaque module affiche sous son titre une barre de progression (cours lu + meilleur score du quiz). Les barres de progression (accueil, modules, quiz) utilisent un dégradé animé lumineux. Les quiz ont un habillage visuel renforcé (boutons en relief, animations de bonne/mauvaise réponse, couleurs vives) : indicateur de série 🔥 dès 2 bonnes réponses d'affilée, rangs 🌱 Débutant / 🥈 Apprenti / 🥇 Expert / 🏆 Sans faute, badge « Nouveau record » et bouton « Refaire le quiz ».
+Chaque module affiche sous son titre une barre de progression (cours lu + meilleur score du quiz). Les barres de progression (accueil, modules) utilisent un dégradé animé lumineux. Les quiz ont un habillage visuel renforcé (boutons en relief, animations de bonne/mauvaise réponse, couleurs vives), une **progression fine qui souligne le header**, des rangs 🌱 Débutant / 🥈 Apprenti / 🥇 Expert / 🏆 Sans faute, un badge « Nouveau record » et un bouton « Refaire le quiz ».
 
 **Workflow de choix du mode de représentation d'un exemple :**
 

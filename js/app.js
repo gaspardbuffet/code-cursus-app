@@ -51,8 +51,25 @@ function setHeader(title, showBack) {
   document.getElementById("app-logo").style.display = showBack ? "none" : "";
 }
 
+function setHeaderProgress(pct) {
+  const line = document.getElementById("header-progress");
+  if (pct === null) {
+    if (line) line.remove();
+    return;
+  }
+  let el = line;
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "header-progress";
+    el.innerHTML = '<div class="fill"></div>';
+    document.querySelector(".app-header").appendChild(el);
+  }
+  el.querySelector(".fill").style.width = pct + "%";
+}
+
 function renderHome() {
   setHeader("Code Cursus", false);
+  setHeaderProgress(null);
   const progress = loadProgress();
   const doneCount = MODULES.filter(m => moduleDone(m.id)).length;
   const pct = Math.round((doneCount / MODULES.length) * 100);
@@ -94,6 +111,7 @@ function renderModule(id) {
   const m = MODULES.find(x => x.id === id);
   if (!m) { location.hash = "#/"; return; }
   setHeader("Module " + m.id, true);
+  setHeaderProgress(null);
   const p = getModuleProgress(id);
   if (!p.lessonRead) {
     p.lessonRead = true;
@@ -168,20 +186,15 @@ function renderQuiz(id) {
   setHeader("Quiz — Module " + m.id, true);
   let index = 0;
   let score = 0;
-  let streak = 0;
   let answered = false;
 
   function drawQuestion() {
     answered = false;
     const q = m.quiz[index];
-    const pct = Math.round((index / m.quiz.length) * 100);
+    setHeaderProgress(Math.round((index / m.quiz.length) * 100));
     app.innerHTML = `
       <div class="quiz-hud">
-        <div class="quiz-hud-row">
-          <span class="quiz-counter">Question ${index + 1} / ${m.quiz.length}</span>
-          <span class="quiz-streak" id="streak" ${streak >= 2 ? "" : "hidden"}>🔥 série ×<span id="streak-n">${streak}</span></span>
-        </div>
-        <div class="bar"><div class="fill" id="quiz-bar" style="width:${pct}%"></div></div>
+        <span class="quiz-counter">Question ${index + 1} / ${m.quiz.length}</span>
       </div>
       <div class="quiz-question">${q.q}</div>
       <div class="quiz-options">
@@ -201,18 +214,14 @@ function renderQuiz(id) {
         });
         if (i === q.a) {
           score++;
-          streak++;
           fb.className = "quiz-feedback show ok";
-          fb.innerHTML = `<strong>Bravo !</strong>${streak >= 2 ? ` 🔥 série ×${streak}` : ""}<br>` + q.why;
+          fb.innerHTML = "<strong>Bravo !</strong><br>" + q.why;
         } else {
-          streak = 0;
           btn.classList.add("wrong");
           fb.className = "quiz-feedback show ko";
           fb.innerHTML = "<strong>Raté.</strong> " + q.why;
         }
-        document.getElementById("streak").hidden = streak < 2;
-        document.getElementById("streak-n").textContent = streak;
-        document.getElementById("quiz-bar").style.width = Math.round(((index + 1) / m.quiz.length) * 100) + "%";
+        setHeaderProgress(Math.round(((index + 1) / m.quiz.length) * 100));
         document.getElementById("next-btn").style.display = "block";
       });
     });
@@ -228,6 +237,7 @@ function renderQuiz(id) {
     const best = Math.max(prev.bestScore ?? -1, score);
     all[id] = { lessonRead: true, bestScore: best, total: m.quiz.length };
     saveProgress(all);
+    setHeaderProgress(100);
     const perfect = score === m.quiz.length;
     const rank = rankFor(score, m.quiz.length);
     const isRecord = score > (prev.bestScore ?? -1);
@@ -245,7 +255,7 @@ function renderQuiz(id) {
         <button class="btn secondary" id="back-module">Retour au module</button>
         <button class="btn secondary" id="back-home">Voir tous les modules</button>
       </div>`;
-    document.getElementById("replay-quiz").addEventListener("click", () => { index = 0; score = 0; streak = 0; drawQuestion(); });
+    document.getElementById("replay-quiz").addEventListener("click", () => { index = 0; score = 0; drawQuestion(); });
     document.getElementById("back-module").addEventListener("click", () => { location.hash = "#/module/" + id; });
     document.getElementById("back-home").addEventListener("click", () => { location.hash = "#/"; });
   }

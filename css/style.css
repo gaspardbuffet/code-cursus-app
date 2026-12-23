@@ -419,16 +419,11 @@ body {
 
 /* gamification du quiz : série, rangs, animations */
 .quiz-hud { margin-bottom: 16px; }
-.quiz-hud-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
 .quiz-hud .quiz-counter { margin-bottom: 0; }
-.quiz-streak {
-  margin-left: auto;
-  color: var(--amber-vivid);
-  font-weight: 800;
-  font-size: 0.95rem;
-  text-shadow: 0 0 14px rgba(255, 184, 77, 0.55);
-  animation: streak-pop 0.25s ease;
-}
+
+/* progression fine qui souligne le header pendant le quiz */
+#header-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--border); }
+#header-progress .fill { height: 100%; background: var(--fill-grad); transition: width 0.3s ease; }
 .result-rank {
   font-size: 4rem;
   line-height: 1;
@@ -447,11 +442,6 @@ body {
 @keyframes feedback-in {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
-}
-@keyframes streak-pop {
-  0% { transform: scale(0.6); }
-  60% { transform: scale(1.15); }
-  100% { transform: scale(1); }
 }
 
 @media (prefers-color-scheme: light) {
