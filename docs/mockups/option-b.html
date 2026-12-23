@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option B — Blueprint</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #0a1930;
+    background-image:
+      linear-gradient(rgba(77, 216, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77, 216, 255, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #d7f4ff;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    padding: 22px 18px;
+    line-height: 1.5;
+  }
+  .mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+  .hud { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .counter { color: #4dd8ff; font-size: 0.8rem; letter-spacing: 0.08em; }
+  .streak { margin-left: auto; color: #ff4dd8; font-size: 0.8rem; font-weight: 700; }
+  .progress { display: flex; gap: 4px; margin-bottom: 22px; }
+  .progress span { flex: 1; height: 6px; border: 1px solid #4dd8ff; }
+  .progress span.done { background: #4dd8ff; }
+  .progress span.current { background: #ff4dd8; border-color: #ff4dd8; }
+  .chip { color: #4dd8ff; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .question {
+    border: 1px solid #4dd8ff;
+    padding: 20px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 10px 0 18px;
+    background: rgba(77, 216, 255, 0.04);
+    position: relative;
+  }
+  .question::before, .question::after {
+    content: "";
+    position: absolute;
+    width: 10px; height: 10px;
+    border: 2px solid #4dd8ff;
+  }
+  .question::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+  .question::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(77, 216, 255, 0.45);
+    background: rgba(77, 216, 255, 0.03);
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+  }
+  .letter {
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #4dd8ff;
+    color: #4dd8ff;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .option.correct { border-color: #3dffa8; background: rgba(61, 255, 168, 0.08); color: #3dffa8; }
+  .option.correct .letter { border-color: #3dffa8; color: #3dffa8; }
+  .option.wrong { border-color: #ff4d6d; background: rgba(255, 77, 109, 0.07); color: #ff4d6d; }
+  .option.wrong .letter { border-color: #ff4d6d; color: #ff4d6d; }
+  .feedback {
+    border: 1px solid #3dffa8;
+    border-left-width: 4px;
+    background: rgba(61, 255, 168, 0.06);
+    color: #d7f4ff;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    margin: 16px 0 4px;
+  }
+  .feedback strong { color: #3dffa8; }
+  .btn {
+    display: block; width: 100%;
+    background: transparent;
+    color: #4dd8ff;
+    border: 1px solid #4dd8ff;
+    padding: 14px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 18px;
+  }
+</style>
+</head>
+<body>
+  <div class="hud mono">
+    <span class="counter"> QUESTION 03/10</span>
+    <span class="streak">🔥 x2</span>
+  </div>
+  <div class="progress">
+    <span class="done"></span><span class="done"></span><span class="current"></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <span class="chip mono">// binaire</span>
+  <div class="question">Que vaut 1011₂ en décimal ?</div>
+  <div class="option"><span class="letter mono">A</span> 8</div>
+  <div class="option correct"><span class="letter mono">B</span> 11</div>
+  <div class="option"><span class="letter mono">C</span> 13</div>
+  <div class="option"><span class="letter mono">D</span> 15</div>
+  <div class="feedback mono"><strong>OK.</strong> 1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11.</div>
+  <button class="btn mono">Question suivante →</button>
+</body>
+</html>

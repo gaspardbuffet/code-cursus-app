@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option C — Canvas vif</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #141419;
+    color: #f2f2f5;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    padding: 22px 18px;
+    line-height: 1.5;
+    position: relative;
+    min-height: 100vh;
+  }
+  #bg { position: fixed; inset: 0; z-index: 0; }
+  main { position: relative; z-index: 1; }
+  .band {
+    display: flex; align-items: center; gap: 10px;
+    background: #ffd23f;
+    color: #141419;
+    padding: 10px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .counter { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .streak { margin-left: auto; font-size: 0.8rem; font-weight: 800; }
+  .progress { display: flex; gap: 4px; margin-bottom: 20px; }
+  .progress span { flex: 1; height: 12px; background: #2a2a33; border-radius: 2px; }
+  .progress span.done { background: #4d7cff; }
+  .progress span.current { background: #ff5aa5; }
+  .question {
+    background: #1e1e26;
+    border: 2px solid #3a3a46;
+    border-left: 6px solid #4d7cff;
+    border-radius: 2px;
+    padding: 20px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1e1e26;
+    border: 2px solid #3a3a46;
+    border-radius: 2px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+  .letter {
+    flex: 0 0 auto;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    color: #141419;
+    font-weight: 800; font-size: 0.85rem;
+    border-radius: 2px;
+  }
+  .a .letter { background: #4d7cff; }
+  .b .letter { background: #ff5aa5; }
+  .c .letter { background: #3ddc97; }
+  .d .letter { background: #ffd23f; }
+  .option.correct { border-color: #3ddc97; background: rgba(61, 220, 151, 0.12); }
+  .option.wrong { border-color: #ff5a5f; background: rgba(255, 90, 95, 0.10); }
+  .feedback {
+    background: #1e1e26;
+    border: 2px solid #3a3a46;
+    border-left: 6px solid #3ddc97;
+    border-radius: 2px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    margin: 16px 0 4px;
+  }
+  .feedback strong { color: #3ddc97; }
+  .btn {
+    display: block; width: 100%;
+    background: #ff5aa5; color: #141419;
+    border: none; border-radius: 2px;
+    padding: 14px;
+    font-size: 0.95rem; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-top: 18px;
+  }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main>
+  <div class="band">
+    <span class="counter">Question 3 / 10</span>
+    <span class="streak">🔥 série ×2</span>
+  </div>
+  <div class="progress">
+    <span class="done"></span><span class="done"></span><span class="current"></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="question">Que vaut 1011₂ en décimal ?</div>
+  <div class="option a"><span class="letter">A</span> 8</div>
+  <div class="option b correct"><span class="letter">B</span> 11</div>
+  <div class="option c"><span class="letter">C</span> 13</div>
+  <div class="option d"><span class="letter">D</span> 15</div>
+  <div class="feedback"><strong>Bravo !</strong> 1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11.</div>
+  <button class="btn">Question suivante →</button>
+</main>
+<script>
+  const canvas = document.getElementById("bg");
+  const ctx = canvas.getContext("2d");
+  const colors = ["#4d7cff", "#ff5aa5", "#3ddc97", "#ffd23f"];
+  let W, H;
+  function resize() {
+    W = canvas.width = window.innerWidth * 2;
+    H = canvas.height = window.innerHeight * 2;
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  const shapes = [
+    { x: 0.12, y: 0.18, r: 60, c: 0, type: "circle", vx: 0.15, vy: 0.1 },
+    { x: 0.85, y: 0.12, r: 45, c: 1, type: "square", vx: -0.12, vy: 0.14 },
+    { x: 0.78, y: 0.85, r: 70, c: 2, type: "triangle", vx: -0.1, vy: -0.12 },
+    { x: 0.15, y: 0.9, r: 40, c: 3, type: "circle", vx: 0.12, vy: -0.1 }
+  ];
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 0.05;
+    ctx.fillStyle = "#8f8fa8";
+    for (let x = 20; x < W; x += 48) {
+      for (let y = 20; y < H; y += 48) {
+        ctx.fillRect(x, y, 3, 3);
+      }
+    }
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 3;
+    for (const s of shapes) {
+      s.x += s.vx / W; s.y += s.vy / H;
+      if (s.x < 0 || s.x > 1) s.vx *= -1;
+      if (s.y < 0 || s.y > 1) s.vy *= -1;
+      const px = s.x * W, py = s.y * H;
+      ctx.strokeStyle = colors[s.c];
+      ctx.beginPath();
+      if (s.type === "circle") ctx.arc(px, py, s.r, 0, Math.PI * 2);
+      if (s.type === "square") ctx.rect(px - s.r / 2, py - s.r / 2, s.r, s.r);
+      if (s.type === "triangle") {
+        ctx.moveTo(px, py - s.r / 2);
+        ctx.lineTo(px + s.r / 2, py + s.r / 2);
+        ctx.lineTo(px - s.r / 2, py + s.r / 2);
+        ctx.closePath();
+      }
+      ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
+  else draw();
+</script>
+</body>
+</html>
