@@ -33,6 +33,7 @@ const backBtn = document.getElementById("back-btn");
 function setHeader(title, showBack) {
   appTitle.textContent = title;
   backBtn.hidden = !showBack;
+  document.getElementById("app-logo").style.display = showBack ? "none" : "";
 }
 
 function renderHome() {
