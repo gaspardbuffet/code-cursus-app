@@ -91,7 +91,8 @@ function renderModule(id) {
     } else if (item.h) {
       html += `<h3 class="lh">${escapeHtml(item.h)}</h3>`;
     } else if (item.note) {
-      html += `<div class="callout">${escapeHtml(item.note)}</div>`;
+      const n = typeof item.note === "string" ? { t: "", text: item.note } : item.note;
+      html += `<div class="callout">${n.t ? `<strong class="callout-title">${escapeHtml(n.t)}</strong> ` : ""}${escapeHtml(n.text)}</div>`;
     } else if (item.story) {
       html += `<div class="story">${escapeHtml(item.story)}</div>`;
     } else if (item.ex) {

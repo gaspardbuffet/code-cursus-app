@@ -26,7 +26,7 @@ const MODULES = [
       "Le texte est encodé par des tables de correspondance : chaque caractère (lettre, accent, emoji) reçoit un numéro unique, traduit en binaire. ASCII (1963) ne codait que 128 caractères — assez pour l'anglais, pas pour le reste du monde. UTF-8, généralisé dans les années 2000, représente plus d'un million de caractères : alphabets, accents et 150 000 emojis. Un emoji comme 😀 occupe 4 octets.",
       "Une image est une grille de pixels ; chaque pixel a une couleur codée en rouge, vert, bleu (RVB), chaque composante entre 0 et 255 — soit 256³ = 16,7 millions de couleurs. Une photo de 12 mégapixels non compressée pèse ~36 Mo : d'où la compression (JPEG), qui exploite le fait que l'œil distingue mal certaines différences de couleur.",
       "Pour le son : une valeur est relevée 44 100 fois par seconde (CD). Le théorème de Nyquist dit qu'il faut échantillonner au moins deux fois plus vite que la fréquence maximale à restituer — d'où 2 × 20 000 Hz ≈ 44 100 Hz, la limite de l'audition humaine.",
-      { note: "un ordinateur ne « comprend » que deux états électriques. Texte, image, son, nombres négatifs ne sont que des conventions d'encodage en 0 et 1. Idée reçue : « l'ordinateur réfléchit en binaire » — non, il applique mécaniquement des conventions humaines ; c'est nous qui avons décidé que 01000001 signifie « A »." },
+      { note: { t: "Deux états, et tout le reste est convention", text: "un ordinateur ne « comprend » que deux états électriques. Texte, image, son, nombres négatifs ne sont que des conventions d'encodage en 0 et 1. Idée reçue : « l'ordinateur réfléchit en binaire » — non, il applique mécaniquement des conventions humaines ; c'est nous qui avons décidé que 01000001 signifie « A »." } },
       "Tu as maintenant toutes les clés du module : place au quiz, 8 questions pour vérifier que chaque notion est bien en place !"
     ],
     quiz: [
@@ -62,7 +62,7 @@ const MODULES = [
       { h: "Le stockage" },
       "Le disque dur (HDD) stocke sur des plateaux magnétiques tournant à 5 400-7 200 tours/minute. Le SSD (mémoire flash, sans pièce mobile) est bien plus rapide et résistant aux chocs. Tous deux conservent fichiers et programmes machine éteinte.",
       "Quand tu ouvres un fichier, il est copié du stockage vers la RAM pour être traité vite, puis renvoyé vers le stockage pour être sauvegardé. Un document « ouvert » mais non enregistré disparaît donc après une panne de courant.",
-      { note: "le CPU exécute, la RAM stocke temporairement, le disque conserve définitivement — du cache (nanoseconde) au disque (milliseconde), un facteur un million." },
+      { note: { t: "Qui fait quoi, à quelle vitesse", text: "le CPU exécute, la RAM stocke temporairement, le disque conserve définitivement — du cache (nanoseconde) au disque (milliseconde), un facteur un million." } },
       "Place au quiz : 8 questions pour vérifier que ces trois rôles et leurs vitesses sont bien clairs !"
     ],
     quiz: [
@@ -94,7 +94,7 @@ const MODULES = [
       "Un compilateur traduit tout le programme en langage machine d'un coup, avant l'exécution : le résultat est un fichier rapide (C, C++, Rust, Go). Un interpréteur exécute le code instruction par instruction, à la volée (Python, JavaScript) : plus souple pour tester, souvent un peu plus lent.",
       "En pratique la frontière s'est estompée : Java compile en bytecode exécuté par une machine virtuelle (JVM) ; Python compile d'abord en bytecode (.pyc) ; les navigateurs compilent JavaScript « à la volée » (JIT) pour le rendre très rapide.",
       { ex: { code: "# Python (interprété)\nprint(2 + 2)   # affiche 4 à l'exécution\n\n// C (compilé)\n#include <stdio.h>\nint main() { printf(\"%d\", 2+2); }", cap: "Le même calcul dans un langage interprété (Python) et compilé (C).", logic: "Rappel logique : la même opération (afficher 2+2) s'écrit différemment selon le langage, mais la machine ne comprend que son binaire." } },
-      { note: "compilé = traduit d'avance, rapide à l'exécution. Interprété = traduit à la volée, souple pour apprendre. Aujourd'hui, la plupart des langages mélangent les deux mondes." },
+      { note: { t: "Compilé ou interprété", text: "compilé = traduit d'avance, rapide à l'exécution. Interprété = traduit à la volée, souple pour apprendre. Aujourd'hui, la plupart des langages mélangent les deux mondes." } },
       { h: "Pourquoi Python pour débuter ?" },
       "Syntaxe courte et lisible : on se concentre sur la logique, pas la ponctuation. Langage interprété idéal pour expérimenter — une ligne écrite, un résultat immédiat. C'est aussi le langage dominant en data science et en IA (modules 11 et 12).",
       { story: "Python est né pendant les vacances de Noël 1989 dans la tête de Guido van Rossum, chercheur néerlandais : un langage aussi puissant que C, aussi lisible que l'anglais, publié en 1991. Le nom vient des Monty Python's Flying Circus, pas du serpent. Van Rossum a dirigé le projet comme « dictateur bienveillant » (BDFL) jusqu'en 2018." },
@@ -125,7 +125,7 @@ const MODULES = [
       "Deux rôles s'opposent : le client (ton téléphone, ton navigateur) demande une ressource ; le serveur (un ordinateur dans un datacenter) la fournit. Un même appareil peut être client pour une requête et serveur pour une autre — ton téléphone quand il partage sa connexion, par exemple.",
       { h: "Adresses IP et ports" },
       "Chaque machine connectée a une adresse IP. IPv4 (1981) la code sur 32 bits : ~4,3 milliards d'adresses, épuisées dans les années 2010 — d'où IPv6 (128 bits, 340 undécillions d'adresses). Le port désigne le service : 80 (HTTP), 443 (HTTPS), 22 (SSH), 25 (mail).",
-      { note: "IP = adresse de la machine ; port = service sur cette machine. Les deux ensemble désignent une ressource précise." },
+      { note: { t: "Adresse + port = ressource", text: "IP = adresse de la machine ; port = service sur cette machine. Les deux ensemble désignent une ressource précise." } },
       { h: "DNS, HTTP et TCP/IP" },
       "Le DNS (1983) est l'annuaire d'Internet : il traduit wikipedia.org en adresse IP via une hiérarchie de serveurs (racine, .org, wikipedia.org). Sans lui, tu retiendrais des nombres comme 172.217.16.142.",
       "TCP découpe en paquets, numérote, vérifie la livraison et remet dans l'ordre (poignée de main SYN / SYN-ACK / ACK). UDP, plus léger, envoie sans vérifier — idéal pour la visio ou le jeu en ligne. HTTP (1991) transporte les pages web ; HTTPS les chiffre via TLS (le cadenas). HTTP/2 (2015) multiplexe sur une connexion ; HTTP/3 (2022) passe par QUIC/UDP.",
@@ -163,7 +163,7 @@ const MODULES = [
       "Vulgarisation avec le jeu « devine mon nombre » : entre 1 et 1 000 000, une bonne stratégie (couper l'intervalle en deux à chaque question) trouve en ~20 questions, car 2²⁰ ≈ 1 000 000. C'est la recherche dichotomique, en O(log n). Parcourir toutes les possibilités une par une serait en O(n) : ~500 000 essais en moyenne. La différence entre « couper en deux » et « tout parcourir » est énorme.",
       { ex: { code: "Tri à bulles : comparer chaque élément à son voisin et les échanger\n→ O(n²) : 1 000 éléments = ~1 000 000 opérations\n\nTri fusion : couper la liste en deux, trier chaque moitié, fusionner\n→ O(n log n) : 1 000 éléments = ~10 000 opérations", cap: "Deux algorithmes de tri : sur de grandes listes, le tri fusion bat largement le tri à bulles.", logic: "Rappel logique : O(n²) = le temps est proportionnel au carré du nombre d'éléments — doubler les données quadruple le temps." } },
       { story: "Ada Lovelace, en 1843, écrivit pour la « machine analytique » de Babbage un algorithme avec une boucle : elle est considérée comme la première programmeuse de l'histoire — un siècle avant les premiers ordinateurs électroniques." },
-      { note: "O(n) traite 1000 données 10 fois plus lentement que 100 ; O(n²), 100 fois plus lentement. Bien choisir son algorithme change tout — et vérifier les débordements numériques sauve des fusées." },
+      { note: { t: "La bonne recette, vite", text: "O(n) traite 1000 données 10 fois plus lentement que 100 ; O(n²), 100 fois plus lentement. Bien choisir son algorithme change tout — et vérifier les débordements numériques sauve des fusées." } },
       "Place au quiz : 8 questions pour vérifier que séquence, condition, boucle et complexité sont bien accrochées !"
     ],
     quiz: [
@@ -198,7 +198,7 @@ const MODULES = [
       { ex: { code: "def dire_bonjour(prenom):\n    return \"Bonjour \" + prenom\n\nprint(dire_bonjour(\"Léa\"))   # affiche : Bonjour Léa\n\nfor i in range(3):\n    print(i)               # affiche 0, puis 1, puis 2", cap: "Définir une fonction avec def, l'appeler, et répéter avec for + range.", logic: "Rappel logique : def ouvre un bloc de fonction (indentation obligatoire) ; return renvoie la valeur produite ; l'appel se fait par le nom de la fonction avec des parenthèses ; range(3) produit 0, 1, 2." } },
       { h: "Les pièges du débutant" },
       "Trois erreurs classiques : oublier les « : » après if, for ou def (SyntaxError) ; confondre = (affectation : x = 3) et == (comparaison : x == 3) ; oublier que range(5) commence à 0. Python signale ces erreurs clairement — apprends à lire ses messages, c'est une compétence en soi.",
-      { note: "une variable stocke, une condition choisit, une boucle répète, une fonction réutilise. En Python, l'indentation fait partie de la syntaxe." },
+      { note: { t: "Stocker, choisir, répéter, réutiliser", text: "une variable stocke, une condition choisit, une boucle répète, une fonction réutilise. En Python, l'indentation fait partie de la syntaxe." } },
       "Le tour de Python est fait : place au quiz, 8 questions pour valider tout ça !"
     ],
     quiz: [
@@ -231,7 +231,7 @@ const MODULES = [
       { h: "Tuples, ensembles et compréhensions" },
       "Tuple (parenthèses) : immuable, utile pour des données figées (coordonnées GPS) et comme clé de dictionnaire. Set (ensemble) : valeurs uniques, idéal pour supprimer les doublons et tester l'appartenance. Les compréhensions de liste construisent une liste en une ligne à partir d'une autre.",
       { ex: { code: "doublons = [\"pomme\", \"banane\", \"pomme\", \"pomme\"]\nprint(set(doublons))              # {'pomme', 'banane'}\n\ncoords = (45.76, 4.83)            # tuple : immuable\ncarres = [x * x for x in range(5)]  # → [0, 1, 4, 9, 16]\npairs = [x for x in range(10) if x % 2 == 0]  # → [0, 2, 4, 6, 8]", cap: "Set, tuple et compréhensions de liste.", logic: "Rappel logique : set(liste) ne garde qu'une occurrence de chaque valeur ; (a, b) crée un tuple immuable ; [expr for x in liste if cond] applique expr à chaque x qui passe le filtre." } },
-      { note: "liste = ordonnée, accès par position. Dictionnaire = clé → valeur, accès instantané. Tuple = immuable. Set = unicité et test rapide." },
+      { note: { t: "La bonne structure au bon endroit", text: "liste = ordonnée, accès par position. Dictionnaire = clé → valeur, accès instantané. Tuple = immuable. Set = unicité et test rapide." } },
       "Les structures sont en place : place au quiz, 8 questions pour vérifier que tu sais choisir la bonne !"
     ],
     quiz: [
@@ -265,7 +265,7 @@ const MODULES = [
       "JavaScript réagit aux clics, modifie le contenu, valide des formulaires, calcule en direct, appelle des serveurs. C'est lui qui fait tourner les quiz de cette application.",
       { ex: { code: "// En JavaScript, dans la console du navigateur :\ndocument.querySelector(\"h1\").textContent = \"Nouveau titre !\";\n// Le titre de la page change instantanément.", cap: "JavaScript accède au DOM et modifie la page en direct.", logic: "Rappel logique : document.querySelector(\"h1\") sélectionne la balise h1 dans le DOM ; assigner .textContent modifie le texte affiché immédiatement." } },
       { story: "HTML est inventé en 1991 par Tim Berners-Lee au CERN ; le CSS naît en 1994 (Håkon Wium Lie) ; JavaScript en 1995 (Brendan Eich, dix jours). HTML5, finalisé en 2014 par le W3C, standardise le web moderne (vidéo, canvas, stockage local) : un bon site s'écrit une fois et fonctionne partout." },
-      { note: "HTML = squelette, CSS = vêtements, JavaScript = mouvements. Le navigateur assemble les trois en une page vivante via le DOM." },
+      { note: { t: "Squelette, vêtements, mouvements", text: "HTML = squelette, CSS = vêtements, JavaScript = mouvements. Le navigateur assemble les trois en une page vivante via le DOM." } },
       "Les trois langages du web n'ont plus de secrets : place au quiz, 8 questions pour le vérifier !"
     ],
     quiz: [
@@ -298,7 +298,7 @@ const MODULES = [
       { ex: { code: "SELECT nom, email\nFROM utilisateurs\nWHERE age >= 18\nORDER BY nom;\n\nSELECT u.nom, c.montant\nFROM utilisateurs u\nJOIN commandes c ON c.user_id = u.id\nWHERE c.montant > 100;", cap: "Deux requêtes : filtrer/trier des utilisateurs ; joindre utilisateurs et commandes.", logic: "Rappel logique : SELECT… FROM… WHERE… lit des lignes filtrées ; JOIN… ON croise deux tables quand la clé étrangère de l'une (c.user_id) égale la clé primaire de l'autre (u.id)." } },
       { h: "Index et bases NoSQL" },
       "Un index accélère la recherche sur une colonne (souvent un arbre) — au prix d'un peu d'espace. Sans index, chaque recherche parcourt toutes les lignes (O(n)). Depuis les années 2010, les bases NoSQL répondent à d'autres besoins : documents JSON (MongoDB), clé-valeur ultra-rapide (Redis, cache), colonnes (Cassandra, volume massif), graphes (Neo4j, réseaux sociaux). Relations fortes et transactions → SQL ; volume extrême et schémas flexibles → NoSQL.",
-      { note: "SELECT… FROM… WHERE… est la requête de base. Pense au WHERE à chaque lecture, et pose un index sur les colonnes souvent filtrées." },
+      { note: { t: "La requête de base", text: "SELECT… FROM… WHERE… est la requête de base. Pense au WHERE à chaque lecture, et pose un index sur les colonnes souvent filtrées." } },
       "Le classeur est bien en ordre : place au quiz, 8 questions pour vérifier que SQL n'a plus de secrets !"
     ],
     quiz: [
@@ -330,7 +330,7 @@ const MODULES = [
       { h: "Git : le versionnement" },
       "Git enregistre l'historique complet d'un projet : chaque sauvegarde est un commit — une photo du projet à un instant T, avec un message. On peut revenir en arrière, comparer, travailler à plusieurs sur des branches, puis fusionner. Commandes de base : git clone, git status, git add, git commit -m \"message\", git push (envoyer vers GitHub), git pull (récupérer). Le fichier .gitignore dit à Git quoi ne pas suivre (mots de passe, fichiers temporaires).",
       { story: "Git naît en avril 2005 d'une crise : le noyau Linux utilisait BitKeeper, un logiciel propriétaire gratuit, jusqu'à ce qu'un développeur en analyse le protocole — la gratuité fut révoquée. Furieux, Linus Torvalds développa Git en quelques semaines (première version en ~10 jours), avec une exigence : gérer 30 000 fichiers en quelques secondes. Aujourd'hui, plus de 100 millions de développeurs l'utilisent, et GitHub (2008) héberge la majorité des projets open source." },
-      { note: "un commit = une photo du projet avec un message ; push envoie ces commits sur un serveur partagé. Versionne dès le premier jour, même un petit projet." },
+      { note: { t: "Une photo par commit", text: "un commit = une photo du projet avec un message ; push envoie ces commits sur un serveur partagé. Versionne dès le premier jour, même un petit projet." } },
       "Le terminal et Git sont apprivoisés : place au quiz, 8 questions pour vérifier !"
     ],
     quiz: [
@@ -364,7 +364,7 @@ const MODULES = [
       { h: "Machine learning : apprendre des exemples" },
       "On fournit au modèle de nombreux exemples étiquetés, et il en déduit une règle pour prédire sur de nouvelles données : classification (spam ou non ?), régression (quel prix ?), recommandation (quel film ?). On sépare toujours les données en jeu d'entraînement et jeu de test : évaluer un modèle sur les données qui lui ont servi à apprendre, c'est comme un élève qui récite par cœur sans comprendre — on appelle ça le surapprentissage (overfitting).",
       { ex: { code: "from sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nmodele = RandomForestClassifier()\nmodele.fit(X_train, y_train)          # apprentissage\nprint(modele.score(X_test, y_test))   # évaluation sur données inconnues", cap: "Le rituel du ML : séparer train/test, entraîner (fit), évaluer (score).", logic: "Rappel logique : train_test_split réserve 20 % des données (test_size=0.2) ; fit() apprend sur l'entraînement ; score() évalue sur le test, jamais vu pendant l'apprentissage." } },
-      { note: "le cycle data science = collecter, nettoyer, explorer, modéliser, évaluer, communiquer. Et « corrélation n'est pas causalité » : glaces vendues et noyades montent ensemble en été… toutes deux causées par la chaleur !" },
+      { note: { t: "Le cycle de la data", text: "le cycle data science = collecter, nettoyer, explorer, modéliser, évaluer, communiquer. Et « corrélation n'est pas causalité » : glaces vendues et noyades montent ensemble en été… toutes deux causées par la chaleur !" } },
       "Le cycle est bouclé : place au quiz, 8 questions pour vérifier !"
     ],
     quiz: [
@@ -397,7 +397,7 @@ const MODULES = [
       "Déployer un LLM = le rendre appelable via une API. En local, Ollama simplifie l'installation ; vLLM optimise l'inférence sur GPU. En ligne, les fournisseurs cloud facturent à l'usage. L'hébergement se choisit selon les besoins : cloud GPU (élastique), on-premise (les données ne sortent pas), edge (proche des utilisateurs, moins de latence). La RAG (génération augmentée de retrieval) fait lire au modèle tes propres documents au moment de la réponse, en allant chercher les passages pertinents dans une base vectorielle : réponses à jour et sourcées, sans réentraîner.",
       { h: "Performances et limites" },
       "On optimise par le cache des prompts, la quantification (modèle compressé, plus rapide) et la distillation (un petit modèle imite un grand). Limites connues : les hallucinations (le modèle prédit du texte vraisemblable, pas forcément vrai), les biais des données d'entraînement, la fenêtre de contexte finie. D'où évaluation systématique et supervision humaine.",
-      { note: "déployer = rendre le modèle appelable par API ; héberger = choisir où tournent les calculs ; coût = tokens × tarif ; RAG = brancher le modèle sur tes documents." },
+      { note: { t: "Déployer, héberger, facturer", text: "déployer = rendre le modèle appelable par API ; héberger = choisir où tournent les calculs ; coût = tokens × tarif ; RAG = brancher le modèle sur tes documents." } },
       "Le tour des LLM est fait : place au quiz, 8 questions pour vérifier !"
     ],
     quiz: [
@@ -427,7 +427,7 @@ const MODULES = [
       "Le moindre privilège : chaque compte et programme ne reçoit que les droits strictement nécessaires — un logiciel compromis ne peut alors pas tout endommager. Travaille au quotidien avec un compte non administrateur. Contre les rançongiciels et les pannes, la règle 3-2-1 : 3 copies des données importantes, sur 2 supports différents, dont 1 hors site (cloud ou disque externe débranché).",
       { h: "Sécurité des LLM et données personnelles" },
       "Ne colle jamais de données sensibles (mots de passe, données médicales, clés API, documents confidentiels) dans un chatbot : les entrées peuvent être conservées ou servir à réentraîner des modèles. L'injection de prompt consiste à glisser dans un texte (page web, email, document) des instructions malveillantes capables de détourner le modèle qui le lira. En Europe, le RGPD (2018) encadre les données personnelles : minimise ce que tu partages, exerce ton droit à l'effacement.",
-      { note: "mots de passe uniques + gestionnaire + 2FA, chiffrement partout, mises à jour automatiques, moindre privilège, sauvegardes 3-2-1 — et jamais de données sensibles dans un LLM." },
+      { note: { t: "Les réflexes de base", text: "mots de passe uniques + gestionnaire + 2FA, chiffrement partout, mises à jour automatiques, moindre privilège, sauvegardes 3-2-1 — et jamais de données sensibles dans un LLM." } },
       "Les réflexes de sécurité sont en place : place au quiz, 8 questions pour les ancrer !"
     ],
     quiz: [
@@ -458,7 +458,7 @@ const MODULES = [
       { ex: { code: "git init\ngit add .\ngit commit -m \"première version du site\"\ngit push", cap: "Versionner son projet dès le départ : init, add, commit avec un message clair, push vers GitHub.", logic: "Rappel logique : git init crée le dépôt local ; git add . prépare tous les fichiers ; commit -m enregistre la photo avec un message ; push envoie sur le serveur distant." } },
       { h: "Publier et partager" },
       "Publie ton projet gratuitement (GitHub Pages héberge un site statique en un clic), demande des retours, lis le code des autres sur GitHub — des millions de projets open source sont lisibles. La meilleure façon d'apprendre à coder, c'est de coder de vrais projets, même imparfaits, et de les montrer.",
-      { note: "un petit projet terminé vaut mieux qu'un grand projet jamais commencé. Choisis un besoin concret, code la plus petite version qui marche, versionne avec Git, publie, itère. Commence aujourd'hui, même avec 10 lignes." },
+      { note: { t: "Petit et terminé", text: "un petit projet terminé vaut mieux qu'un grand projet jamais commencé. Choisis un besoin concret, code la plus petite version qui marche, versionne avec Git, publie, itère. Commence aujourd'hui, même avec 10 lignes." } },
       "Dernier module, dernière ligne droite : place au quiz, 8 questions pour valider tout le cursus !"
     ],
     quiz: [
