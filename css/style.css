@@ -69,7 +69,8 @@ main.large { padding-top: env(safe-area-inset-top); padding-bottom: calc(env(saf
 @keyframes trace { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
 .repere { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; }
 .repere i, .liste i, .reponses button > i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--encre); background: var(--fond); color: var(--encre); font: 600 14px/1 var(--titre); }
-a.repere:hover i, .liste a:hover i { background: var(--teinte); }
+/* Seuls les repères clairs réagissent au survol : l'orange et le bleu plein gardent leur couleur. */
+a.repere:not(.ici, .validee):hover i, .liste a:not(.ici, .validee):hover i { background: var(--teinte); }
 .repere.lire i, .liste .lire i { border-color: var(--doux); color: var(--doux); }
 .repere.validee i, .liste .validee i { background: var(--encre); color: var(--sur-encre); }
 .repere.ici i, .liste .ici i { background: var(--repere) border-box; border-color: transparent; color: #fff; }
