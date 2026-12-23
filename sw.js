@@ -1,4 +1,4 @@
-const CACHE = "code-cursus-v17";
+const CACHE = "code-cursus-v18";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const ASSETS = [
   "./js/data.js",
   "./js/app.js",
   "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon-light.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
