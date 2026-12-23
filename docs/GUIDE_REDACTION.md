@@ -11,13 +11,16 @@ PWA mobile d'initiation à l'informatique, lue sur téléphone par des **débuta
 1. **Titre descriptif** + tagline (ce que le module permet de faire).
 2. **Accroche-problème** : une question ou un problème concret, pas une annonce de programme (« Comment une machine qui ne connaît que 0 et 1 stocke-t-elle une photo ? »).
 3. **Histoire** (encart `story`) — recette au §4.
-4. **Vulgarisation** : l'idée intuitive avant le vocabulaire.
-5. **Notions** — phrases courtes, une idée par phrase (§5).
-6. **Exemples** (`ex`) — doctrine au §6.
-7. **« À retenir »** (`note`) : la synthèse actionnable du module (§7).
-8. **Conclusion** : une transition réelle, **sans** annonce systématique du quiz (le bouton suffit).
-9. **Sources** (`src`) : liens cliquables (§9).
-10. **Quiz de 10 questions** (§8).
+4. **Cycles pédagogiques itératifs** : pour **chaque notion** du module, on enchaîne **vulgarisation → notion → exemple**, puis on passe à la notion suivante :
+   - **Vulgarisation** : l'idée intuitive avant le vocabulaire ;
+   - **Notion** : l'explication précise, en phrases courtes (§5) ;
+   - **Exemple** (`ex`) : le cas résolu et visible qui incarne la notion (§6).
+5. **« À retenir »** (`note`) : la synthèse actionnable du module (§7).
+6. **Conclusion** : une transition réelle, **sans** annonce systématique du quiz (le bouton suffit).
+7. **Sources** (`src`) : liens cliquables (§9).
+8. **Quiz de 10 questions** (§8).
+
+Ce découpage en cycles suit le principe de **segmentation** (Mayer) : une seule notion traitée à la fois, au lieu de trois blocs monolithiques (vulgarisation de tout, puis toutes les notions, puis tous les exemples). Dans `data.js`, le cycle s'exprime dans la liste `lesson` existante, sans changement de moteur : titre de sous-section (`h`) → paragraphe de vulgarisation → paragraphes de notion → bloc `ex`, puis cycle suivant.
 
 ## 3. Ton et style
 

@@ -43,7 +43,7 @@ Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (m
 
 **Le référent est [`docs/GUIDE_REDACTION.md`](docs/GUIDE_REDACTION.md).** En résumé :
 
-- Trame : titre → accroche-problème → histoire → vulgarisation → notions → exemples → « À retenir » → conclusion → sources → quiz.
+- Trame : titre → accroche-problème → histoire → **cycles itératifs « vulgarisation → notion → exemple », répétés pour chaque notion** → « À retenir » → conclusion → sources → quiz.
 - Ton **impersonnel** (ni tutoiement ni vouvoiement) ; phrases courtes pour les notions, plus fluides pour les histoires.
 - Histoires : recette « **fait + morale liée** », 2 max par module dont au moins une qui incarne une notion, précisions au minimum vital.
 - Exemples : « **une notion incarnée dans un cas résolu et visible** » (situation → étapes → résultat), couleur = signal, **légende unique centrée en italique** sous le bloc. Cible validée : le champ `logic` sera fondu dans la légende ou le cours lors de la restructuration (il est encore présent dans les contenus actuels).
