@@ -1,58 +1,67 @@
-# Code Cursus — Apprendre l'informatique
+# Code Cursus
 
-Une petite application web (PWA) pour apprendre le code et l'informatique depuis son téléphone : 14 modules, du binaire jusqu'aux LLM et à la sécurité, chacun avec un cours et un quiz interactif.
+Comprendre le code et l'informatique en 30 sujets courts, du binaire aux agents IA. L'application s'installe sur téléphone et fonctionne hors connexion.
 
-## Utilisation
+L'accueil est un poste de travail dessiné au trait : six pièces, une par partie. Une pièce se colore quand sa partie est validée. L'orange marque l'endroit en cours.
 
-Ouvrir `index.html` dans un navigateur, ou servir le dossier avec un petit serveur :
+## Lancer
 
 ```bash
 python3 -m http.server 8000
-# puis ouvrir http://localhost:8000 sur le téléphone (même réseau)
 ```
 
-Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (manifest + service worker, fonctionne ensuite hors-ligne). La progression est sauvegardée localement (localStorage).
+Puis ouvrir http://localhost:8000. Il n'y a ni installation ni compilation.
 
-## Les 14 modules
+## Le parcours
 
-1. Le binaire et la représentation des données
-2. Le matériel (processeur, RAM, stockage)
-3. Les niveaux de code et les langages
-4. Le réseau et Internet (TCP/IP, DNS, HTTP, client-serveur)
-5. Les algorithmes et la logique
-6. Python en pratique
-7. Les structures de données
-8. Le web côté client (HTML/CSS/JavaScript)
-9. Bases de données et SQL
-10. Systèmes, ligne de commande et Git
-11. Data science
-12. LLM et IA en production (agents, harnais/MCP, déploiement, hébergement, RAG, coûts)
-13. Sécurité informatique
-14. Projets pratiques
+1. **Accueil** : les parties, la progression, et le bouton pour reprendre.
+2. **Partie** : le plan de ses sous-parties et leur état (À lire, En cours, Quiz à faire, Validée).
+3. **Sous-partie** : une seule page à faire défiler. La position est gardée : au retour, le passage est surligné un instant.
+4. **Quiz** : une question manquée revient à la fin, puis le résultat colore la pièce.
 
-## Structure
+## La structure d'un sujet
 
-- `index.html` — page unique
-- `css/style.css` — styles (thème sombre, responsive mobile)
-- `js/data.js` — contenu des 14 modules (cours + quiz)
-- `js/app.js` — routeur, rendu, quiz, progression
-- `manifest.webmanifest`, `sw.js`, `icons/` — support PWA
+1. **L'accroche** : un élément surprenant et vrai.
+2. **La question** : ce que le sujet permet de comprendre.
+3. **La boucle**, une à trois fois :
+   - **L'idée** : une image simple, sans mot technique.
+   - **La notion** : le vrai mot et sa définition.
+   - **L'exemple** : une petite scène où la notion agit.
+   - **La pratique** : un essai sans aide.
+4. **À retenir** : la réponse à la question.
+5. **Le quiz** : 3 ou 4 questions sur des cas nouveaux. Une question manquée revient à la fin.
 
-## Conventions de contenu (`js/data.js`)
+## Écrire un contenu
 
-Chaque leçon suit la trame : titre descriptif → résumé (3e personne, sans tutoiement) → anecdote (`story` avec titre) → vulgarisation (haut niveau : on explique ce que c'est et à quoi ça sert, exemple seulement si besoin) → contenu avec exemples → « À retenir » (`note` avec titre) → conclusion → sources (`src`).
+- Ton neutre : ni « tu », ni « vous », ni « on ».
+- Une seule idée par boucle, et la longueur suit le contenu.
+- Une accroche est vraie, sourcée et liée à la question.
+- Des données inventées sont signalées dans l'exemple.
+- La bonne réponse d'une question s'écrit en premier. L'application mélange l'ordre.
+- Les mauvaises réponses sont crédibles et de longueur comparable.
 
-Un exemple (`ex`) affiche son contenu (`code`, `rows` ou `items` selon le mode), une légende (`cap`) et les notions à maîtriser (`logic`, en italique sous l'exemple). Les champs `goal`/`why`/`ctx` servaient d'aide à la rédaction et ne sont plus affichés.
+## Les moules
 
-Les sources (`src`) s'écrivent « Libellé — https://… » et s'affichent en liens cliquables.
+Un moule est un mécanisme réutilisable, dans `js/moules.js`. Le contenu apporte l'histoire.
 
-Chaque module affiche sous son titre une barre de progression (cours lu + meilleur score du quiz). Les quiz sont gamifiés : 10 XP par bonne réponse (seul le meilleur score compte dans le total ⚡ affiché sur l'accueil), indicateur de série 🔥 dès 2 bonnes réponses d'affilée, et rangs 🌱 Débutant / 🥈 Apprenti / 🥇 Expert / 🏆 Sans faute.
+| Moule | Ce qu'il permet |
+|---|---|
+| `interrupteurs`, `lampes` | changer une valeur et voir le résultat |
+| `pas` | avancer étape par étape |
+| `comparaison` | passer d'une version à l'autre |
+| `enquete`, `indices` | filtrer ou repérer |
+| `pari`, `devine` | choisir, puis découvrir |
+| `panne` | agir et observer la conséquence |
+| `code`, `table` | montrer simplement |
 
-**Workflow de choix du mode de représentation d'un exemple :**
+## Les fichiers
 
-1. Le contenu se comprend mieux en voyant du code s'exécuter ? → mode `code` (défaut, bloc `<pre>`).
-2. S'agit-il d'une comparaison point par point (composants, algorithmes, structures) ? → mode `table` (`rows` : 1re ligne = en-têtes).
-3. S'agit-il d'un déroulement séquentiel (protocole réseau, boucle d'agent, méthode projet, évaluation ML) ? → mode `steps` (`items` : liste ordonnée).
-4. S'agit-il d'un flux ou d'une architecture enchaînée ? → mode `schema` (`items` : boîtes reliées par des flèches).
+- `js/contenu/` : les textes, un fichier par partie
+- `js/dessins.js` : le poste de travail, les plans des parties, et leurs repères
+- `js/moules.js` : les exemples interactifs et les exercices
+- `js/app.js` : les écrans, la position de lecture, la progression, le thème
+- `js/outils.js` : les fonctions partagées
+- `css/style.css` : l'apparence, thèmes clair et sombre
+- `sw.js` : le mode hors connexion. Ajouter tout nouveau fichier à sa liste.
 
-Règle : tout changement de `js/data.js`, `js/app.js`, `css/style.css`, `index.html` ou des icônes doit embarquer un bump de la version `CACHE` dans `sw.js` (le service worker est cache-first).
+Ajouter un sujet demande aussi sa pièce dans `PLANS`, à la même place.
