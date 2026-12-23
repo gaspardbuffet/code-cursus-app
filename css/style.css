@@ -218,6 +218,7 @@ body {
 }
 .example pre code { color: var(--text); }
 .ex-cap { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
+.ex-logic { font-style: italic; margin-top: 6px; }
 
 .btn {
   display: block;

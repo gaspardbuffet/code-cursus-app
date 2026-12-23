@@ -96,7 +96,8 @@ function renderModule(id) {
       html += `<div class="story">${escapeHtml(item.story)}</div>`;
     } else if (item.ex) {
       html += `<div class="example"><pre><code>${escapeHtml(item.ex.code)}</code></pre>` +
-        (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") + `</div>`;
+        (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") +
+        (item.ex.logic ? `<p class="ex-cap ex-logic">${escapeHtml(item.ex.logic)}</p>` : "") + `</div>`;
     }
   }
   html += `<button class="btn" id="start-quiz">Commencer le quiz (${m.quiz.length} questions)</button>`;
