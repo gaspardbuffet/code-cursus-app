@@ -222,6 +222,10 @@ body {
 .ex-cap { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
 .ex-logic { font-style: italic; margin-top: 6px; }
 
+/* liste de sources en fin de module */
+.lesson .src-list { margin: 0 0 14px 20px; color: var(--muted); font-size: 0.85rem; }
+.lesson .src-list li { margin-bottom: 4px; overflow-wrap: anywhere; }
+
 .btn {
   display: block;
   width: 100%;

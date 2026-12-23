@@ -23,11 +23,13 @@ const MODULES = [
       "Les nombres négatifs se représentent en complément à deux : on inverse tous les bits du nombre positif et on ajoute 1. Ainsi, sur un octet, -1 s'écrit 11111111. Ce système permet de faire des soustractions avec le même circuit que les additions.",
       "Les nombres à virgule (comme 3,14) suivent la norme IEEE 754 : signe, exposant et mantisse, un peu comme l'écriture scientifique. C'est pourquoi 0,1 + 0,2 n'est pas exactement 0,3 en machine : certaines décimales n'ont pas de représentation binaire finie, comme 1/3 en décimal.",
       { h: "Texte, images et sons" },
-      "Le texte est encodé par des tables de correspondance : chaque caractère (lettre, accent, emoji) reçoit un numéro unique, traduit en binaire. ASCII (1963) ne codait que 128 caractères — assez pour l'anglais, pas pour le reste du monde. UTF-8, généralisé dans les années 2000, représente plus d'un million de caractères : alphabets, accents et 150 000 emojis. Un emoji comme 😀 occupe 4 octets.",
+      "Le texte est encodé par des tables de correspondance : chaque caractère (lettre, accent, emoji) reçoit un numéro unique, traduit en binaire. ASCII (1963) ne codait que 128 caractères — assez pour l'anglais, pas pour le reste du monde. UTF-8, généralisé dans les années 2000, peut représenter plus d'un million de caractères : tous les alphabets, les accents, près de 150 000 caractères au total, dont plusieurs milliers d'emojis. Un emoji comme 😀 occupe 4 octets.",
       "Une image est une grille de pixels ; chaque pixel a une couleur codée en rouge, vert, bleu (RVB), chaque composante entre 0 et 255 — soit 256³ = 16,7 millions de couleurs. Une photo de 12 mégapixels non compressée pèse ~36 Mo : d'où la compression (JPEG), qui exploite le fait que l'œil distingue mal certaines différences de couleur.",
       "Pour le son : une valeur est relevée 44 100 fois par seconde (CD). Le théorème de Nyquist dit qu'il faut échantillonner au moins deux fois plus vite que la fréquence maximale à restituer — d'où 2 × 20 000 Hz ≈ 44 100 Hz, la limite de l'audition humaine.",
       { note: { t: "Deux états, et tout le reste est convention", text: "un ordinateur ne « comprend » que deux états électriques. Texte, image, son, nombres négatifs ne sont que des conventions d'encodage en 0 et 1. Idée reçue : « l'ordinateur réfléchit en binaire » — non, il applique mécaniquement des conventions humaines ; c'est nous qui avons décidé que 01000001 signifie « A »." } },
-      "Tu as maintenant toutes les clés du module : place au quiz, 8 questions pour vérifier que chaque notion est bien en place !"
+      "Tu as maintenant toutes les clés du module : place au quiz, 8 questions pour vérifier que chaque notion est bien en place !",
+      { h: "Sources" },
+      { src: ["Système binaire — https://fr.wikipedia.org/wiki/Système_binaire","UTF-8 — https://fr.wikipedia.org/wiki/UTF-8","Norme IEEE 754 — https://fr.wikipedia.org/wiki/IEEE_754","Théorème de Nyquist-Shannon — https://fr.wikipedia.org/wiki/Théorème_de_Nyquist-Shannon","Thèse de Claude Shannon (1937) — https://en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits"] },
     ],
     quiz: [
       { q: "Que vaut 1010₂ en décimal ?", options: ["8", "10", "12", "14"], a: 1, why: "1010₂ = 1×8 + 0×4 + 1×2 + 0×1 = 10₁₀." },
@@ -63,7 +65,9 @@ const MODULES = [
       "Le disque dur (HDD) stocke sur des plateaux magnétiques tournant à 5 400-7 200 tours/minute. Le SSD (mémoire flash, sans pièce mobile) est bien plus rapide et résistant aux chocs. Tous deux conservent fichiers et programmes machine éteinte.",
       "Quand tu ouvres un fichier, il est copié du stockage vers la RAM pour être traité vite, puis renvoyé vers le stockage pour être sauvegardé. Un document « ouvert » mais non enregistré disparaît donc après une panne de courant.",
       { note: { t: "Qui fait quoi, à quelle vitesse", text: "le CPU exécute, la RAM stocke temporairement, le disque conserve définitivement — du cache (nanoseconde) au disque (milliseconde), un facteur un million." } },
-      "Place au quiz : 8 questions pour vérifier que ces trois rôles et leurs vitesses sont bien clairs !"
+      "Place au quiz : 8 questions pour vérifier que ces trois rôles et leurs vitesses sont bien clairs !",
+      { h: "Sources" },
+      { src: ["ENIAC — https://fr.wikipedia.org/wiki/ENIAC","Transistor — https://fr.wikipedia.org/wiki/Transistor","Loi de Moore — https://fr.wikipedia.org/wiki/Loi_de_Moore","IBM RAMAC 305 (1956, 5 Mo) — https://fr.wikipedia.org/wiki/IBM_RAMAC_305","Mémoire vive — https://fr.wikipedia.org/wiki/Mémoire_vive"] },
     ],
     quiz: [
       { q: "Quel composant exécute les instructions des programmes ?", options: ["La mémoire vive", "Le processeur (CPU)", "Le disque dur", "La carte graphique"], a: 1, why: "Le CPU est le cerveau qui exécute les instructions, cadencé par son horloge." },
@@ -98,7 +102,9 @@ const MODULES = [
       { h: "Pourquoi Python pour débuter ?" },
       "Syntaxe courte et lisible : on se concentre sur la logique, pas la ponctuation. Langage interprété idéal pour expérimenter — une ligne écrite, un résultat immédiat. C'est aussi le langage dominant en data science et en IA (modules 11 et 12).",
       { story: { t: "Pourquoi « Python » ?", text: "Python est né pendant les vacances de Noël 1989 dans la tête de Guido van Rossum, chercheur néerlandais : un langage aussi puissant que C, aussi lisible que l'anglais, publié en 1991. Le nom vient des Monty Python's Flying Circus, pas du serpent. Van Rossum a dirigé le projet comme « dictateur bienveillant » (BDFL) jusqu'en 2018." } },
-      "Le module est bouclé : place au quiz, 8 questions pour vérifier tout ça !"
+      "Le module est bouclé : place au quiz, 8 questions pour vérifier tout ça !",
+      { h: "Sources" },
+      { src: ["Python (langage) — https://fr.wikipedia.org/wiki/Python_(langage)","Pourquoi « Python » (FAQ officielle) — https://docs.python.org/3/faq/general.html#why-is-it-called-python","JavaScript — https://fr.wikipedia.org/wiki/JavaScript","Compilateur — https://fr.wikipedia.org/wiki/Compilateur_(informatique)","Assembleur — https://fr.wikipedia.org/wiki/Assembleur_(informatique)"] },
     ],
     quiz: [
       { q: "Quel langage est directement exécutable par le processeur ?", options: ["Python", "Le langage machine", "HTML", "JavaScript"], a: 1, why: "Seul le langage machine (binaire) est compris nativement par le CPU." },
@@ -124,14 +130,16 @@ const MODULES = [
       { h: "Le modèle client-serveur" },
       "Deux rôles s'opposent : le client (ton téléphone, ton navigateur) demande une ressource ; le serveur (un ordinateur dans un datacenter) la fournit. Un même appareil peut être client pour une requête et serveur pour une autre — ton téléphone quand il partage sa connexion, par exemple.",
       { h: "Adresses IP et ports" },
-      "Chaque machine connectée a une adresse IP. IPv4 (1981) la code sur 32 bits : ~4,3 milliards d'adresses, épuisées dans les années 2010 — d'où IPv6 (128 bits, 340 undécillions d'adresses). Le port désigne le service : 80 (HTTP), 443 (HTTPS), 22 (SSH), 25 (mail).",
+      "Chaque machine connectée a une adresse IP. IPv4 (1981) la code sur 32 bits : ~4,3 milliards d'adresses, épuisées dans les années 2010 — d'où IPv6 (128 bits, soit 3,4 × 10³⁸ adresses — 340 sextillions en échelle longue). Le port désigne le service : 80 (HTTP), 443 (HTTPS), 22 (SSH), 25 (mail).",
       { note: { t: "Adresse + port = ressource", text: "IP = adresse de la machine ; port = service sur cette machine. Les deux ensemble désignent une ressource précise." } },
       { h: "DNS, HTTP et TCP/IP" },
       "Le DNS (1983) est l'annuaire d'Internet : il traduit wikipedia.org en adresse IP via une hiérarchie de serveurs (racine, .org, wikipedia.org). Sans lui, tu retiendrais des nombres comme 172.217.16.142.",
       "TCP découpe en paquets, numérote, vérifie la livraison et remet dans l'ordre (poignée de main SYN / SYN-ACK / ACK). UDP, plus léger, envoie sans vérifier — idéal pour la visio ou le jeu en ligne. HTTP (1991) transporte les pages web ; HTTPS les chiffre via TLS (le cadenas). HTTP/2 (2015) multiplexe sur une connexion ; HTTP/3 (2022) passe par QUIC/UDP.",
       { ex: { code: "Tu tapes :  https://exemple.fr\n1. DNS   → trouve l'IP du serveur\n2. TCP   → ouvre une connexion fiable (handshake)\n3. TLS   → chiffre la communication (le cadenas)\n4. HTTPS → échange de la page, fragmentée en paquets\n5. Le navigateur affiche la page", cap: "Les étapes d'une simple visite de site web, du nom de domaine à l'affichage.", logic: "Rappel logique : une page web peut nécessiter des dizaines de requêtes — DNS d'abord, puis connexion TCP, chiffrement TLS, puis échange HTTP." } },
       { story: { t: "Le web naît au CERN", text: "Le web naît au CERN en 1989 : Tim Berners-Lee propose un système d'hypertexte pour les chercheurs. Son chef Mike Sendall juge le projet « vague mais excitant » (« vague but exciting ») et l'autorise. En 1991, premier site (info.cern.ch) et invention de HTML, HTTP, URL. En 1993, le navigateur Mosaic affiche pour la première fois des images dans les pages — le web devient visuel, et tout le monde veut y aller." } },
-      "Place au quiz : 8 questions pour vérifier que le voyage d'une page web jusqu'à ton écran est clair !"
+      "Place au quiz : 8 questions pour vérifier que le voyage d'une page web jusqu'à ton écran est clair !",
+      { h: "Sources" },
+      { src: ["ARPANET — https://fr.wikipedia.org/wiki/ARPANET","Protocole TCP/IP — https://fr.wikipedia.org/wiki/Internet_Protocol","DNS — https://fr.wikipedia.org/wiki/Domain_Name_System","HTTP — https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol","World Wide Web — https://fr.wikipedia.org/wiki/World_Wide_Web"] },
     ],
     quiz: [
       { q: "Dans le modèle client-serveur, qui fournit la ressource demandée ?", options: ["Le client", "Le serveur", "Le DNS", "Le FAI"], a: 1, why: "Le client demande, le serveur répond." },
@@ -156,7 +164,7 @@ const MODULES = [
       "Une recette liste des étapes précises dans l'ordre (« couper les oignons, puis les faire revenir… ») qui mènent à un résultat. Un algorithme, c'est pareil, pour une machine : une suite finie d'instructions ordonnées qui résolvent un problème. Peu importe le langage de programmation ensuite — l'algorithme décrit la méthode.",
       "Le mot vient du savant persan Al-Khwarizmi (Bagdad, IXe siècle) ; « Algoritmi » signifiait « le calcul » en latin médiéval. Le plus ancien algorithme connu est celui d'Euclide pour le PGCD, vers 300 av. J.-C. — encore utilisé en cryptographie aujourd'hui.",
       { h: "Les trois briques de base" },
-      "La séquence enchaîne les instructions. La condition (si / if) exécute un bloc seulement si quelque chose est vrai. La boucle (tant que, pour) répète un bloc. Avec seulement ces trois briques, on peut exprimer n'importe quel calcul — prouvé par Turing en 1936.",
+      "La séquence enchaîne les instructions. La condition (si / if) exécute un bloc seulement si quelque chose est vrai. La boucle (tant que, pour) répète un bloc. Avec seulement ces trois briques, on peut exprimer n'importe quel algorithme — c'est le théorème de Böhm-Jacopini, démontré en 1966.",
       { ex: { code: "pour chaque élève de la classe :\n    si note >= 10 :\n        afficher \"reçu\"\n    sinon :\n        afficher \"à revoir\"", cap: "Un algorithme simple : une boucle et une condition.", logic: "Rappel logique : une boucle parcourt chaque élément un par un ; à l'intérieur, une condition décide quoi faire de chaque élément." } },
       { h: "La complexité : la vitesse face aux grandes données" },
       "Un bon algorithme donne le bon résultat, mais aussi rapidement. La complexité mesure comment le temps d'exécution grandit avec la quantité de données : O(1), O(n), O(log n), O(n²)…",
@@ -164,7 +172,9 @@ const MODULES = [
       { ex: { code: "Tri à bulles : comparer chaque élément à son voisin et les échanger\n→ O(n²) : 1 000 éléments = ~1 000 000 opérations\n\nTri fusion : couper la liste en deux, trier chaque moitié, fusionner\n→ O(n log n) : 1 000 éléments = ~10 000 opérations", cap: "Deux algorithmes de tri : sur de grandes listes, le tri fusion bat largement le tri à bulles.", logic: "Rappel logique : O(n²) = le temps est proportionnel au carré du nombre d'éléments — doubler les données quadruple le temps." } },
       { story: { t: "Ada Lovelace, première programmeuse", text: "Ada Lovelace, en 1843, écrivit pour la « machine analytique » de Babbage un algorithme avec une boucle : elle est considérée comme la première programmeuse de l'histoire — un siècle avant les premiers ordinateurs électroniques." } },
       { note: { t: "La bonne recette, vite", text: "O(n) traite 1000 données 10 fois plus lentement que 100 ; O(n²), 100 fois plus lentement. Bien choisir son algorithme change tout — et vérifier les débordements numériques sauve des fusées." } },
-      "Place au quiz : 8 questions pour vérifier que séquence, condition, boucle et complexité sont bien accrochées !"
+      "Place au quiz : 8 questions pour vérifier que séquence, condition, boucle et complexité sont bien accrochées !",
+      { h: "Sources" },
+      { src: ["Algorithme — https://fr.wikipedia.org/wiki/Algorithme","Algorithme d'Euclide — https://fr.wikipedia.org/wiki/Algorithme_d%27Euclide","Complexité (notation O) — https://fr.wikipedia.org/wiki/Notation_de_Landau","Vol 501 d'Ariane 5 — https://fr.wikipedia.org/wiki/Vol_501_d%27Ariane_5","Théorème de Böhm-Jacopini — https://fr.wikipedia.org/wiki/Corrado_Böhm"] },
     ],
     quiz: [
       { q: "Laquelle de ces définitions décrit un algorithme ?", options: ["Un composant électronique", "Une suite finie d'instructions précises résolvant un problème", "Un type de câble réseau", "Un langage de programmation"], a: 1, why: "Un algorithme = recette = étapes ordonnées vers un résultat, indépendant du langage." },
@@ -199,7 +209,9 @@ const MODULES = [
       { h: "Les pièges du débutant" },
       "Trois erreurs classiques : oublier les « : » après if, for ou def (SyntaxError) ; confondre = (affectation : x = 3) et == (comparaison : x == 3) ; oublier que range(5) commence à 0. Python signale ces erreurs clairement — apprends à lire ses messages, c'est une compétence en soi.",
       { note: { t: "Stocker, choisir, répéter, réutiliser", text: "une variable stocke, une condition choisit, une boucle répète, une fonction réutilise. En Python, l'indentation fait partie de la syntaxe." } },
-      "Le tour de Python est fait : place au quiz, 8 questions pour valider tout ça !"
+      "Le tour de Python est fait : place au quiz, 8 questions pour valider tout ça !",
+      { h: "Sources" },
+      { src: ["Tutoriel Python officiel — https://docs.python.org/3/tutorial/","Le Zen de Python (PEP 20) — https://peps.python.org/pep-0020/","Python (langage) — https://fr.wikipedia.org/wiki/Python_(langage)"] },
     ],
     quiz: [
       { q: "Que vaut x après : x = 3; x = x + 2 ?", options: ["3", "2", "5", "x + 2"], a: 2, why: "x vaut 3, on lui ajoute 2 : x = 5. Le = est une affectation, pas une équation." },
@@ -232,7 +244,9 @@ const MODULES = [
       "Tuple (parenthèses) : immuable, utile pour des données figées (coordonnées GPS) et comme clé de dictionnaire. Set (ensemble) : valeurs uniques, idéal pour supprimer les doublons et tester l'appartenance. Les compréhensions de liste construisent une liste en une ligne à partir d'une autre.",
       { ex: { code: "doublons = [\"pomme\", \"banane\", \"pomme\", \"pomme\"]\nprint(set(doublons))              # {'pomme', 'banane'}\n\ncoords = (45.76, 4.83)            # tuple : immuable\ncarres = [x * x for x in range(5)]  # → [0, 1, 4, 9, 16]\npairs = [x for x in range(10) if x % 2 == 0]  # → [0, 2, 4, 6, 8]", cap: "Set, tuple et compréhensions de liste.", logic: "Rappel logique : set(liste) ne garde qu'une occurrence de chaque valeur ; (a, b) crée un tuple immuable ; [expr for x in liste if cond] applique expr à chaque x qui passe le filtre." } },
       { note: { t: "La bonne structure au bon endroit", text: "liste = ordonnée, accès par position. Dictionnaire = clé → valeur, accès instantané. Tuple = immuable. Set = unicité et test rapide." } },
-      "Les structures sont en place : place au quiz, 8 questions pour vérifier que tu sais choisir la bonne !"
+      "Les structures sont en place : place au quiz, 8 questions pour vérifier que tu sais choisir la bonne !",
+      { h: "Sources" },
+      { src: ["Structures de données — https://fr.wikipedia.org/wiki/Structure_de_données","Table de hachage — https://fr.wikipedia.org/wiki/Table_de_hachage","Liste chaînée — https://fr.wikipedia.org/wiki/Liste_chaînée","Structures de données en Python (doc officielle) — https://docs.python.org/3/tutorial/datastructures.html"] },
     ],
     quiz: [
       { q: "Que vaut fruits[0] si fruits = [\"pomme\", \"banane\"] ?", options: ["\"banane\"", "\"pomme\"", "0", "Une erreur"], a: 1, why: "Les index commencent à 0 : fruits[0] = \"pomme\" (et fruits[-1] = le dernier)." },
@@ -266,7 +280,9 @@ const MODULES = [
       { ex: { code: "// En JavaScript, dans la console du navigateur :\ndocument.querySelector(\"h1\").textContent = \"Nouveau titre !\";\n// Le titre de la page change instantanément.", cap: "JavaScript accède au DOM et modifie la page en direct.", logic: "Rappel logique : document.querySelector(\"h1\") sélectionne la balise h1 dans le DOM ; assigner .textContent modifie le texte affiché immédiatement." } },
       { story: { t: "1991-2014 : HTML, CSS, JavaScript, HTML5", text: "HTML est inventé en 1991 par Tim Berners-Lee au CERN ; le CSS naît en 1994 (Håkon Wium Lie) ; JavaScript en 1995 (Brendan Eich, dix jours). HTML5, finalisé en 2014 par le W3C, standardise le web moderne (vidéo, canvas, stockage local) : un bon site s'écrit une fois et fonctionne partout." } },
       { note: { t: "Squelette, vêtements, mouvements", text: "HTML = squelette, CSS = vêtements, JavaScript = mouvements. Le navigateur assemble les trois en une page vivante via le DOM." } },
-      "Les trois langages du web n'ont plus de secrets : place au quiz, 8 questions pour le vérifier !"
+      "Les trois langages du web n'ont plus de secrets : place au quiz, 8 questions pour le vérifier !",
+      { h: "Sources" },
+      { src: ["HTML — https://fr.wikipedia.org/wiki/HTML","CSS — https://fr.wikipedia.org/wiki/Cascading_Style_Sheets","Document Object Model — https://fr.wikipedia.org/wiki/Document_Object_Model","HTML5 — https://fr.wikipedia.org/wiki/HTML5","Guerre des navigateurs — https://fr.wikipedia.org/wiki/Guerre_des_navigateurs"] },
     ],
     quiz: [
       { q: "Quel langage définit la structure d'une page web ?", options: ["CSS", "HTML", "JavaScript", "SQL"], a: 1, why: "HTML = balises et contenu sémantique." },
@@ -299,7 +315,9 @@ const MODULES = [
       { h: "Index et bases NoSQL" },
       "Un index accélère la recherche sur une colonne (souvent un arbre) — au prix d'un peu d'espace. Sans index, chaque recherche parcourt toutes les lignes (O(n)). Depuis les années 2010, les bases NoSQL répondent à d'autres besoins : documents JSON (MongoDB), clé-valeur ultra-rapide (Redis, cache), colonnes (Cassandra, volume massif), graphes (Neo4j, réseaux sociaux). Relations fortes et transactions → SQL ; volume extrême et schémas flexibles → NoSQL.",
       { note: { t: "La requête de base", text: "SELECT… FROM… WHERE… est la requête de base. Pense au WHERE à chaque lecture, et pose un index sur les colonnes souvent filtrées." } },
-      "Le classeur est bien en ordre : place au quiz, 8 questions pour vérifier que SQL n'a plus de secrets !"
+      "Le classeur est bien en ordre : place au quiz, 8 questions pour vérifier que SQL n'a plus de secrets !",
+      { h: "Sources" },
+      { src: ["Base de données relationnelle — https://fr.wikipedia.org/wiki/Base_de_données_relationnelle","SQL — https://fr.wikipedia.org/wiki/SQL","Edgar F. Codd — https://fr.wikipedia.org/wiki/Edgar_F._Codd","Propriétés ACID — https://fr.wikipedia.org/wiki/ACID_(informatique)","NoSQL — https://fr.wikipedia.org/wiki/NoSQL"] },
     ],
     quiz: [
       { q: "Quelle est la différence entre une base de données et la RAM ?", options: ["Aucune", "La base de données conserve les données durablement", "La RAM est plus sûre", "La base de données ne sert qu'aux images"], a: 1, why: "La base = stockage permanent et organisé ; la RAM = temporaire et volatile." },
@@ -331,7 +349,9 @@ const MODULES = [
       "Git enregistre l'historique complet d'un projet : chaque sauvegarde est un commit — une photo du projet à un instant T, avec un message. On peut revenir en arrière, comparer, travailler à plusieurs sur des branches, puis fusionner. Commandes de base : git clone, git status, git add, git commit -m \"message\", git push (envoyer vers GitHub), git pull (récupérer). Le fichier .gitignore dit à Git quoi ne pas suivre (mots de passe, fichiers temporaires).",
       { story: { t: "Git naît d'une crise", text: "Git naît en avril 2005 d'une crise : le noyau Linux utilisait BitKeeper, un logiciel propriétaire gratuit, jusqu'à ce qu'un développeur en analyse le protocole — la gratuité fut révoquée. Furieux, Linus Torvalds développa Git en quelques semaines (première version en ~10 jours), avec une exigence : gérer 30 000 fichiers en quelques secondes. Aujourd'hui, plus de 100 millions de développeurs l'utilisent, et GitHub (2008) héberge la majorité des projets open source." } },
       { note: { t: "Une photo par commit", text: "un commit = une photo du projet avec un message ; push envoie ces commits sur un serveur partagé. Versionne dès le premier jour, même un petit projet." } },
-      "Le terminal et Git sont apprivoisés : place au quiz, 8 questions pour vérifier !"
+      "Le terminal et Git sont apprivoisés : place au quiz, 8 questions pour vérifier !",
+      { h: "Sources" },
+      { src: ["Unix — https://fr.wikipedia.org/wiki/Unix","Projet GNU — https://fr.wikipedia.org/wiki/GNU","Linux — https://fr.wikipedia.org/wiki/Linux","Git — https://fr.wikipedia.org/wiki/Git","Ligne de commande — https://fr.wikipedia.org/wiki/Interface_en_ligne_de_commande"] },
     ],
     quiz: [
       { q: "Quel est le rôle d'un système d'exploitation ?", options: ["Uniquement afficher des images", "Faire le lien entre le matériel et les applications (fichiers, mémoire, périphériques, comptes)", "Remplacer Internet", "Compiler Python"], a: 1, why: "L'OS est le logiciel de base : il fait tourner les applications et gère la machine." },
@@ -351,7 +371,7 @@ const MODULES = [
     lesson: [
       { h: "Donner du sens aux grandes quantités de données" },
       "Ce module décrit le cycle de la data science — collecter, nettoyer, explorer, modéliser, évaluer — avec les statistiques de base, pandas, la visualisation et une introduction au machine learning. Quiz de 8 questions à la fin.",
-      { story: { t: "Hiver de l'IA, renaissance de 2012", text: "En 1973, le rapport Lighthill, commandé par le gouvernement britannique, déclare que l'IA n'a produit « aucune découverte majeure » et recommande d'arrêter les financements : c'est le début d'un « hiver de l'IA » de quinze ans. Le renouveau viendra en 2012 avec AlexNet, un réseau de neurones profond qui écrase la compétition de reconnaissance d'images grâce aux GPU." } },
+      { story: { t: "Hiver de l'IA, renaissance de 2012", text: "En 1973, le rapport Lighthill, commandé par le gouvernement britannique, déclare que l'IA n'a produit « aucune découverte majeure » et recommande d'arrêter les financements : c'est le début d'un « hiver de l'IA » de plusieurs années au Royaume-Uni. Le renouveau viendra en 2012 avec AlexNet, un réseau de neurones profond qui écrase la compétition de reconnaissance d'images grâce aux GPU." } },
       { h: "Vulgarisation : résumer une classe avec trois chiffres" },
       "Imagine les notes d'une classe de 30 élèves. La moyenne, c'est le partage équitable : on additionne tout et on divise par 30. La médiane, c'est la note du milieu quand on classe tout le monde (robuste aux notes extrêmes). L'écart-type mesure la dispersion : classe serrée ou notes très éparpillées. Ces trois chiffres racontent déjà beaucoup — avant même le moindre graphique.",
       { h: "Qu'est-ce que la data science ?" },
@@ -365,14 +385,16 @@ const MODULES = [
       "On fournit au modèle de nombreux exemples étiquetés, et il en déduit une règle pour prédire sur de nouvelles données : classification (spam ou non ?), régression (quel prix ?), recommandation (quel film ?). On sépare toujours les données en jeu d'entraînement et jeu de test : évaluer un modèle sur les données qui lui ont servi à apprendre, c'est comme un élève qui récite par cœur sans comprendre — on appelle ça le surapprentissage (overfitting).",
       { ex: { code: "from sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nmodele = RandomForestClassifier()\nmodele.fit(X_train, y_train)          # apprentissage\nprint(modele.score(X_test, y_test))   # évaluation sur données inconnues", cap: "Le rituel du ML : séparer train/test, entraîner (fit), évaluer (score).", logic: "Rappel logique : train_test_split réserve 20 % des données (test_size=0.2) ; fit() apprend sur l'entraînement ; score() évalue sur le test, jamais vu pendant l'apprentissage." } },
       { note: { t: "Le cycle de la data", text: "le cycle data science = collecter, nettoyer, explorer, modéliser, évaluer, communiquer. Et « corrélation n'est pas causalité » : glaces vendues et noyades montent ensemble en été… toutes deux causées par la chaleur !" } },
-      "Le cycle est bouclé : place au quiz, 8 questions pour vérifier !"
+      "Le cycle est bouclé : place au quiz, 8 questions pour vérifier !",
+      { h: "Sources" },
+      { src: ["Science des données — https://fr.wikipedia.org/wiki/Science_des_données","pandas — https://fr.wikipedia.org/wiki/Pandas","Apprentissage automatique — https://fr.wikipedia.org/wiki/Apprentissage_automatique","Hiver de l'IA — https://fr.wikipedia.org/wiki/Hiver_de_l%27IA","AlexNet — https://fr.wikipedia.org/wiki/AlexNet"] },
     ],
     quiz: [
       { q: "Quel outil Python sert à manipuler des données en tableaux (DataFrame) ?", options: ["pandas", "Git", "HTML", "CSS"], a: 0, why: "pandas fournit le DataFrame : filtrer, trier, grouper, statistiques (mean, median…)." },
       { q: "Que signifie « entraîner un modèle » en machine learning ?", options: ["Lui apprendre des exemples pour qu'il prédise ensuite", "Lui expliquer la météo", "Effacer ses données", "Le connecter à Internet obligatoirement"], a: 0, why: "On fournit des exemples étiquetés (fit) ; le modèle en déduit une règle de prédiction évaluée sur un jeu de test." },
       { q: "Quel indicateur simple décrit le « centre » d'un jeu de données ?", options: ["La moyenne (ou la médiane)", "La couleur du graphique", "Le nombre de bits", "L'adresse IP"], a: 0, why: "Moyenne et médiane résument la tendance centrale ; l'écart-type mesure la dispersion." },
       { q: "Pourquoi sépare-t-on les données en jeu d'entraînement et jeu de test ?", options: ["Pour économiser de la mémoire", "Pour évaluer le modèle sur des données qu'il n'a jamais vues (éviter le surapprentissage)", "Parce que c'est la loi", "Pour accélérer Internet"], a: 1, why: "Évaluer sur les données d'apprentissage truque le score : l'overfitting, c'est réciter par cœur sans comprendre." },
-      { q: "Que s'est-il passé en 1973 au Royaume-Uni pour la recherche en IA ?", options: ["L'invention du deep learning", "Le rapport Lighthill coupe les financements et déclenche un « hiver de l'IA » de 15 ans", "La création d'Internet", "L'invention du transistor"], a: 1, why: "Le rapport Lighthill juge l'IA décevante et coupe les crédits britanniques — l'« hiver de l'IA » jusqu'aux années 1980-90, avant le renouveau du deep learning (AlexNet, 2012)." },
+      { q: "Que s'est-il passé en 1973 au Royaume-Uni pour la recherche en IA ?", options: ["L'invention du deep learning", "Le rapport Lighthill coupe les financements et déclenche un « hiver de l'IA » de plusieurs années", "La création d'Internet", "L'invention du transistor"], a: 1, why: "Le rapport Lighthill juge l'IA décevante et coupe les crédits britanniques — l'« hiver de l'IA » britannique jusqu'aux années 1980, avant le renouveau du deep learning (AlexNet, 2012)." },
       { q: "Que signifie « corrélation n'est pas causalité » ?", options: ["Deux phénomènes peuvent évoluer ensemble sans que l'un cause l'autre (ex. glaces et noyades, toutes deux causées par la chaleur)", "La statistique est interdite", "Il faut toujours tout mesurer", "C'est la même chose"], a: 0, why: "Glaces vendues et noyades montent ensemble en été : la cause commune est la chaleur, pas une relation directe." },
       { q: "Quel événement de 2012 a relancé le deep learning ?", options: ["La sortie de Python 3", "AlexNet, un réseau de neurones profond, écrase la compétition ImageNet grâce aux GPU", "L'invention du web", "L'arrêt de la loi de Moore"], a: 1, why: "AlexNet (2012) prouve la puissance des réseaux profonds sur GPU : le deep learning décolle." },
       { q: "En data science, quelle étape occupe souvent 80 % du temps d'un projet ?", options: ["La présentation PowerPoint", "Le nettoyage des données (valeurs manquantes, doublons, erreurs)", "L'achat du serveur", "Uniquement l'écriture du rapport final"], a: 1, why: "Les vraies données sont sales : nettoyer et préparer prend la majeure partie du temps avant toute analyse." }
@@ -398,7 +420,9 @@ const MODULES = [
       { h: "Performances et limites" },
       "On optimise par le cache des prompts, la quantification (modèle compressé, plus rapide) et la distillation (un petit modèle imite un grand). Limites connues : les hallucinations (le modèle prédit du texte vraisemblable, pas forcément vrai), les biais des données d'entraînement, la fenêtre de contexte finie. D'où évaluation systématique et supervision humaine.",
       { note: { t: "Déployer, héberger, facturer", text: "déployer = rendre le modèle appelable par API ; héberger = choisir où tournent les calculs ; coût = tokens × tarif ; RAG = brancher le modèle sur tes documents." } },
-      "Le tour des LLM est fait : place au quiz, 8 questions pour vérifier !"
+      "Le tour des LLM est fait : place au quiz, 8 questions pour vérifier !",
+      { h: "Sources" },
+      { src: ["« Attention Is All You Need » (Vaswani et al., 2017) — https://arxiv.org/abs/1706.03762","Grand modèle de langage — https://fr.wikipedia.org/wiki/Grand_modèle_de_langage","Test de Turing — https://fr.wikipedia.org/wiki/Test_de_Turing","ELIZA — https://fr.wikipedia.org/wiki/ELIZA","Model Context Protocol — https://modelcontextprotocol.io"] },
     ],
     quiz: [
       { q: "Sur quoi un LLM est-il fondamentalement entraîné ?", options: ["À prédire le mot suivant dans un texte", "À reconnaître des images uniquement", "À calculer des impôts", "À dessiner"], a: 0, why: "La prédiction du prochain token est la tâche de base ; tout le reste en découle." },
@@ -428,7 +452,9 @@ const MODULES = [
       { h: "Sécurité des LLM et données personnelles" },
       "Ne colle jamais de données sensibles (mots de passe, données médicales, clés API, documents confidentiels) dans un chatbot : les entrées peuvent être conservées ou servir à réentraîner des modèles. L'injection de prompt consiste à glisser dans un texte (page web, email, document) des instructions malveillantes capables de détourner le modèle qui le lira. En Europe, le RGPD (2018) encadre les données personnelles : minimise ce que tu partages, exerce ton droit à l'effacement.",
       { note: { t: "Les réflexes de base", text: "mots de passe uniques + gestionnaire + 2FA, chiffrement partout, mises à jour automatiques, moindre privilège, sauvegardes 3-2-1 — et jamais de données sensibles dans un LLM." } },
-      "Les réflexes de sécurité sont en place : place au quiz, 8 questions pour les ancrer !"
+      "Les réflexes de sécurité sont en place : place au quiz, 8 questions pour les ancrer !",
+      { h: "Sources" },
+      { src: ["Ver Morris (1988) — https://fr.wikipedia.org/wiki/Morris_(ver_informatique)","Hameçonnage — https://fr.wikipedia.org/wiki/Hameçonnage","Chiffrement — https://fr.wikipedia.org/wiki/Chiffrement","Machine Enigma — https://fr.wikipedia.org/wiki/Enigma_(machine)","RGPD — https://fr.wikipedia.org/wiki/Règlement_général_sur_la_protection_des_données","WannaCry — https://fr.wikipedia.org/wiki/WannaCry"] },
     ],
     quiz: [
       { q: "Quelle pratique est essentielle pour protéger ses comptes ?", options: ["Un mot de passe unique par compte + gestionnaire de mots de passe + 2FA", "Le même mot de passe partout pour s'en souvenir", "Noter ses mots de passe sur un post-it", "Désactiver les mises à jour"], a: 0, why: "Unicité + gestionnaire + 2FA : la base de la sécurité des comptes." },
@@ -459,7 +485,9 @@ const MODULES = [
       { h: "Publier et partager" },
       "Publie ton projet gratuitement (GitHub Pages héberge un site statique en un clic), demande des retours, lis le code des autres sur GitHub — des millions de projets open source sont lisibles. La meilleure façon d'apprendre à coder, c'est de coder de vrais projets, même imparfaits, et de les montrer.",
       { note: { t: "Petit et terminé", text: "un petit projet terminé vaut mieux qu'un grand projet jamais commencé. Choisis un besoin concret, code la plus petite version qui marche, versionne avec Git, publie, itère. Commence aujourd'hui, même avec 10 lignes." } },
-      "Dernier module, dernière ligne droite : place au quiz, 8 questions pour valider tout le cursus !"
+      "Dernier module, dernière ligne droite : place au quiz, 8 questions pour valider tout le cursus !",
+      { h: "Sources" },
+      { src: ["Colossal Cave Adventure — https://fr.wikipedia.org/wiki/Colossal_Cave_Adventure","Tetris — https://fr.wikipedia.org/wiki/Tetris","GitHub Pages — https://fr.wikipedia.org/wiki/GitHub_Pages","Minimum viable product — https://fr.wikipedia.org/wiki/Minimum_viable_product"] },
     ],
     quiz: [
       { q: "Quelle est la première étape d'un bon projet de programmation ?", options: ["Écrire 1000 lignes d'un coup", "Choisir un besoin concret et petit, puis le découper en petites étapes", "Acheter un nouvel ordinateur", "Apprendre toutes les commandes Git d'abord"], a: 1, why: "Un besoin concret, découpé, puis une petite version qui marche (MVP)." },

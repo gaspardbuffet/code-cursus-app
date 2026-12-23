@@ -100,6 +100,8 @@ function renderModule(id) {
       html += `<div class="example"><pre><code>${escapeHtml(item.ex.code)}</code></pre>` +
         (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") +
         (item.ex.logic ? `<p class="ex-cap ex-logic">${escapeHtml(item.ex.logic)}</p>` : "") + `</div>`;
+    } else if (item.src) {
+      html += `<ul class="src-list">` + item.src.map(s => `<li>${escapeHtml(s)}</li>`).join("") + `</ul>`;
     }
   }
   html += `<button class="btn" id="start-quiz">Commencer le quiz (${m.quiz.length} questions)</button>`;
