@@ -42,8 +42,8 @@ function renderHome() {
   const pct = Math.round((doneCount / MODULES.length) * 100);
   let html = `
     <div class="hero">
-      <h2>Apprends l'informatique, module par module</h2>
-      <p>${MODULES.length} modules du binaire aux LLM, chacun avec un cours et un quiz.</p>
+      <h2>Comprendre l'informatique, du bit aux agents IA</h2>
+      <p>De la machine d'Anticythère aux LLM : ${MODULES.length} modules qui racontent 2 000 ans d'informatique — chaque notion expliquée, illustrée d'anecdotes et validée par un quiz.</p>
     </div>
     <div class="overall-progress">
       <strong>Progression globale : ${doneCount}/${MODULES.length} modules terminés (${pct}%)</strong>
