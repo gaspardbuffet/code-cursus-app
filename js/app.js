@@ -98,9 +98,30 @@ function renderModule(id) {
       const s = typeof item.story === "string" ? { t: "", text: item.story } : item.story;
       html += `<div class="story">${s.t ? `<strong class="story-title">${escapeHtml(s.t)}</strong> ` : ""}${escapeHtml(s.text)}</div>`;
     } else if (item.ex) {
-      html += `<div class="example"><pre><code>${escapeHtml(item.ex.code)}</code></pre>` +
-        (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") +
-        (item.ex.logic ? `<p class="ex-cap ex-logic">${escapeHtml(item.ex.logic)}</p>` : "") + `</div>`;
+      const e = item.ex;
+      const mode = e.mode || "code";
+      let inner = "";
+      if (e.goal || e.why || e.ctx) {
+        inner += `<div class="ex-intro">` +
+          (e.goal ? `<p class="ex-meta ex-goal"><strong>Objectif :</strong> ${escapeHtml(e.goal)}</p>` : "") +
+          (e.why ? `<p class="ex-meta ex-why"><strong>Pourquoi :</strong> ${escapeHtml(e.why)}</p>` : "") +
+          (e.ctx ? `<p class="ex-meta ex-ctx"><strong>Contexte :</strong> ${escapeHtml(e.ctx)}</p>` : "") +
+          `</div>`;
+      }
+      if (mode === "table") {
+        inner += `<table class="ex-table"><thead><tr>${e.rows[0].map(c => `<th>${escapeHtml(String(c))}</th>`).join("")}</tr></thead><tbody>` +
+          e.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${escapeHtml(String(c))}</td>`).join("")}</tr>`).join("") +
+          `</tbody></table>`;
+      } else if (mode === "steps") {
+        inner += `<ol class="ex-steps">${e.items.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`;
+      } else if (mode === "schema") {
+        inner += `<div class="ex-schema">${e.items.map((s, i) => (i ? `<div class="ex-arrow">↓</div>` : "") + `<div class="ex-box">${escapeHtml(s)}</div>`).join("")}</div>`;
+      } else {
+        inner += `<pre><code>${escapeHtml(e.code)}</code></pre>`;
+      }
+      inner += (e.cap ? `<p class="ex-cap">${escapeHtml(e.cap)}</p>` : "") +
+        (e.logic ? `<p class="ex-cap ex-logic">${escapeHtml(e.logic)}</p>` : "");
+      html += `<div class="example" data-mode="${mode}">${inner}</div>`;
     } else if (item.src) {
       html += `<ul class="src-list">` + item.src.map(s => `<li>${escapeHtml(s)}</li>`).join("") + `</ul>`;
     }
