@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option H — Néon ciblé</title>
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  .quiz-question{background:transparent;border:none;box-shadow:none;padding:8px 0 22px;font-size:1.5rem;font-weight:300;}
+  .quiz-option{background:transparent;border:1px solid var(--border);border-bottom-width:1px;box-shadow:none;border-radius:10px;}
+  .quiz-option:hover:not(:disabled){transform:none;box-shadow:0 0 14px rgba(91,124,250,.25);border-color:var(--accent);}
+  .letter{background:transparent;color:var(--muted);font-family:Menlo,monospace;font-size:.8rem;width:22px;}
+  .quiz-option.correct{border-color:#3ddc97;color:#3ddc97;background:rgba(61,220,151,.06);box-shadow:0 0 22px rgba(61,220,151,.35);animation:neon-pulse 1.1s ease 2;}
+  .quiz-option.correct .letter{color:#3ddc97;}
+  @keyframes neon-pulse{50%{box-shadow:0 0 36px rgba(61,220,151,.65);}}
+  .quiz-option.wrong{border-color:#ff5b5b;color:#ff5b5b;box-shadow:0 0 18px rgba(255,91,91,.3);animation:none;}
+  .quiz-feedback{background:transparent;border:1px solid rgba(61,220,151,.4);box-shadow:none;}
+  .btn{background:transparent;border:1px solid var(--accent);color:var(--accent-2);box-shadow:none;}
+  .btn:hover{filter:none;background:rgba(91,124,250,.12);}
+  #header-progress .fill{box-shadow:0 0 12px rgba(165,91,255,.8);}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <button class="back-btn" aria-label="Retour">&#8592;</button>
+  <h1>Quiz — Module 1</h1>
+  <div id="header-progress"><div class="fill" style="width:30%"></div></div>
+</header>
+<main class="app-main">
+  <div class="quiz-hud"><span class="quiz-counter">Question 3 / 10</span></div>
+  <div class="quiz-question">Que vaut 1011₂ en décimal ?</div>
+  <div class="quiz-options"><button class="quiz-option"><span class="letter">A</span>8</button>
+    <button class="quiz-option correct"><span class="letter">B</span>11</button>
+    <button class="quiz-option"><span class="letter">C</span>13</button>
+    <button class="quiz-option"><span class="letter">D</span>15</button></div>
+  <div class="quiz-feedback show ok"><strong>Bravo !</strong><br>1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11.</div>
+  <button class="btn">Question suivante</button>
+</main>
+</body>
+</html>

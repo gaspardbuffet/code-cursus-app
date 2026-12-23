@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option G — Éditorial</title>
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  body{background:#faf9f6;color:#1f2430;}
+  .app-header{background:#faf9f6;border-bottom:1px solid #e5e0d8;box-shadow:none;}
+  .app-header h1{color:#1f2430;}
+  .back-btn{background:#efece4;color:#1f2430;}
+  #header-progress{background:#e5e0d8;}
+  #header-progress .fill{background:#e4572e;}
+  .quiz-counter{color:#8a8378;}
+  .quiz-question{background:transparent;border:none;box-shadow:none;border-radius:0;padding:6px 0 20px;font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;font-weight:500;line-height:1.35;}
+  .quiz-options{display:block;}
+  .quiz-option{background:transparent;border:none;border-bottom:1px solid #e5e0d8;border-radius:0;box-shadow:none;padding:15px 4px;font-family:Georgia,serif;font-size:1.05rem;font-weight:400;display:flex;gap:14px;align-items:baseline;}
+  .quiz-option:hover:not(:disabled){transform:none;box-shadow:none;border-bottom-color:#e4572e;}
+  .letter{background:none;color:#e4572e;font-family:-apple-system,sans-serif;font-size:.75rem;font-weight:800;letter-spacing:.1em;width:18px;}
+  .quiz-option.correct{background:transparent;border-bottom:1px solid #e4572e;color:#e4572e;box-shadow:none;animation:none;}
+  .quiz-option.correct::after{content:"✓";margin-left:auto;font-family:sans-serif;}
+  .quiz-feedback{background:transparent;border:none;border-left:3px solid #e4572e;border-radius:0;box-shadow:none;color:#5a5348;font-size:.92rem;}
+  .quiz-feedback strong{color:#e4572e;}
+  .btn{background:#1f2430;border-radius:0;box-shadow:none;font-family:Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0;}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <button class="back-btn" aria-label="Retour">&#8592;</button>
+  <h1>Quiz — Module 1</h1>
+  <div id="header-progress"><div class="fill" style="width:30%"></div></div>
+</header>
+<main class="app-main">
+  <div class="quiz-hud"><span class="quiz-counter">Question 3 / 10</span></div>
+  <div class="quiz-question">Que vaut 1011₂ en décimal ?</div>
+  <div class="quiz-options"><button class="quiz-option"><span class="letter">A</span>8</button>
+    <button class="quiz-option correct"><span class="letter">B</span>11</button>
+    <button class="quiz-option"><span class="letter">C</span>13</button>
+    <button class="quiz-option"><span class="letter">D</span>15</button></div>
+  <div class="quiz-feedback show ok"><strong>Bravo !</strong><br>1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11.</div>
+  <button class="btn">Question suivante</button>
+</main>
+</body>
+</html>
