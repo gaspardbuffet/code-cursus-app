@@ -152,25 +152,15 @@ body {
 .lesson h2 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text); }
 .lesson .tagline { color: var(--muted); margin-bottom: 26px; font-size: 0.95rem; }
 
-.lesson-section {
-  background: var(--surface);
-  border: 1px solid #2a2e36;
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-  margin-bottom: 20px;
+/* paragraphes et titres classiques : texte simple sur le fond de page */
+.lesson .lh {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin: 26px 0 10px;
 }
+.lesson p.lp { margin-bottom: 14px; font-size: 0.95rem; }
 
-.lesson-section h3 {
-  font-size: 1rem;
-  color: var(--accent-2);
-  margin-bottom: 12px;
-}
-
-.lesson-section p { margin-bottom: 12px; font-size: 0.95rem; }
-.lesson-section p:last-child { margin-bottom: 0; }
-
-.lesson-section code, .quiz-question code, .quiz-option code {
+.lesson p.lp code, .quiz-question code, .quiz-option code {
   background: var(--surface-2);
   border-radius: 6px;
   padding: 1px 6px;
@@ -179,8 +169,35 @@ body {
   color: var(--accent-2);
 }
 
-.lesson-section ul { margin: 6px 0 8px 20px; font-size: 0.95rem; }
-.lesson-section li { margin-bottom: 4px; }
+/* mise en exergue : look carte, comme les cartes de modules */
+.callout {
+  background: var(--surface);
+  border: 1px solid #2a2e36;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 18px 0;
+  font-size: 0.93rem;
+}
+.callout::before { content: "À retenir — "; font-weight: 700; color: var(--accent-2); }
+
+/* exemple : bloc de code sobre sur fond plus sombre */
+.example {
+  background: #0d0f13;
+  border: 1px solid #2a2e36;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+.example pre {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+.example pre code { color: var(--text); }
+.ex-cap { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
 
 .btn {
   display: block;
