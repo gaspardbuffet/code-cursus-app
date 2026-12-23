@@ -2,29 +2,37 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#121417">
-  <title>Code Cursus — Apprendre l'informatique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Comprendre le code et l'informatique en 30 sujets courts, du binaire aux agents IA.">
+  <title>Code Cursus</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/svg+xml" href="icons/icon-light.svg" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Semi+Condensed:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Le thème est posé avant l'affichage, pour éviter un éclair blanc.
+    try { var t = localStorage.getItem("code-cursus-theme"); } catch (e) {}
+    document.documentElement.className = (t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  </script>
 </head>
 <body>
-  <header class="app-header">
-    <button id="back-btn" class="back-btn" hidden aria-label="Retour">&#8592;</button>
-    <picture class="app-logo" id="app-logo">
-      <source srcset="icons/icon-light.svg" media="(prefers-color-scheme: light)">
-      <img src="icons/icon.svg" alt="Logo Code Cursus" width="28" height="28">
-    </picture>
-    <h1 id="app-title">Code Cursus</h1>
-  </header>
-  <main id="app" class="app-main"></main>
-  <script src="js/data.js"></script>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="piece" cx=".22" cy=".12" r="1.05"><stop offset="0" style="stop-color:var(--p1)"/><stop offset=".55" style="stop-color:var(--p2)"/><stop offset="1" style="stop-color:var(--p3)"/></radialGradient></defs></svg>
+  <div id="app"></div>
+  <noscript>Code Cursus a besoin de JavaScript pour fonctionner.</noscript>
+  <script src="js/outils.js"></script>
+  <script src="js/dessins.js"></script>
+  <script src="js/moules.js"></script>
+  <script src="js/contenu/1-machine.js"></script>
+  <script src="js/contenu/2-code.js"></script>
+  <script src="js/contenu/3-donnees.js"></script>
+  <script src="js/contenu/4-web.js"></script>
+  <script src="js/contenu/5-logiciel.js"></script>
+  <script src="js/contenu/6-ia.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

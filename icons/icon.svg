@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6d8bff"/>
-      <stop offset="1" stop-color="#3b54c4"/>
-    </linearGradient>
-  </defs>
-  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#g)"/>
-  <g stroke="#ffffff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <polyline points="198,194 134,256 198,318"/>
-    <polyline points="314,194 378,256 314,318"/>
-    <line x1="284" y1="172" x2="228" y2="340"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><radialGradient id="a" cx=".2" cy=".08" r="1.1"><stop offset="0" stop-color="#4b83f7"/><stop offset=".5" stop-color="#2a4bdb"/><stop offset="1" stop-color="#2b2fae"/></radialGradient><radialGradient id="b" cx=".2" cy=".12" r=".9"><stop offset="0" stop-color="#ffa25f"/><stop offset="1" stop-color="#f2641f"/></radialGradient></defs><rect width="512" height="512" fill="url(#a)"/><g fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"><path d="M112 152H400V332H112ZM224 332V384M288 332V384M184 388H328"/><path d="M160 204H232M184 242H304M160 280H256"/></g><circle cx="394" cy="152" r="42" fill="url(#b)"/></svg>
