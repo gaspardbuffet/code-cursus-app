@@ -43,7 +43,7 @@ function renderHome() {
   let html = `
     <div class="hero">
       <h2>Apprends l'informatique, module par module</h2>
-      <p>13 modules du binaire aux LLM, chacun avec un cours et un quiz.</p>
+      <p>${MODULES.length} modules du binaire aux LLM, chacun avec un cours et un quiz.</p>
     </div>
     <div class="overall-progress">
       <strong>Progression globale : ${doneCount}/${MODULES.length} modules terminés (${pct}%)</strong>
