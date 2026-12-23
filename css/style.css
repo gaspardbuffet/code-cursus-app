@@ -124,8 +124,7 @@ body::before {
   background: var(--surface);
   border: 1px solid rgba(74, 246, 38, 0.25);
   border-radius: var(--radius);
-  padding: 18px 18px;
-  padding-right: 84px;
+  padding: 18px;
   cursor: pointer;
   text-align: left;
   width: 100%;
@@ -177,9 +176,15 @@ body::before {
   background: var(--surface);
 }
 .module-progress.new {
-  color: var(--amber);
-  border-color: var(--amber);
-  background: rgba(255, 184, 108, 0.08);
+  top: 12px;
+  right: 12px;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(255, 184, 108, 0.8);
   animation: blink 1.4s steps(1) infinite;
 }
 .module-progress.partial { color: var(--amber); border-color: rgba(255, 184, 108, 0.4); }

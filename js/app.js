@@ -54,7 +54,7 @@ function renderHome() {
   for (const m of MODULES) {
     const done = moduleDone(m.id);
     const p = getModuleProgress(m.id);
-    const label = done ? "[DONE]" : (p.bestScore !== null ? `[${p.bestScore}/${p.total}]` : "[NEW]");
+    const label = done ? "[DONE]" : (p.bestScore !== null ? `[${p.bestScore}/${p.total}]` : "");
     const cls = done ? "done" : (p.bestScore !== null ? "partial" : "new");
     html += `
       <button class="module-card${done ? " done" : ""}" data-module="${m.id}">
