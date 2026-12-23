@@ -161,7 +161,7 @@ body {
 .module-progress.done { color: var(--ok); border-color: var(--ok-border); background: var(--ok-bg); }
 
 .lesson h2 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text); }
-.lesson .tagline { color: var(--muted); margin-bottom: 26px; font-size: 0.95rem; }
+.lesson .tagline { color: var(--muted); margin-bottom: 14px; font-size: 0.95rem; }
 
 /* paragraphes et titres classiques : texte simple sur le fond de page */
 .lesson .lh {
@@ -225,15 +225,11 @@ body {
 .ex-cap { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
 .ex-logic { font-style: italic; margin-top: 6px; }
 
-/* liste de sources en fin de module */
+/* liste de sources en fin de module : liens cliquables */
 .lesson .src-list { margin: 0 0 14px 20px; color: var(--muted); font-size: 0.85rem; }
 .lesson .src-list li { margin-bottom: 4px; overflow-wrap: anywhere; }
-
-/* méta d'un exemple : objectif / pourquoi / contexte */
-.ex-intro { margin-bottom: 12px; }
-.ex-meta { font-size: 0.88rem; margin-bottom: 4px; color: var(--muted); }
-.ex-meta strong { color: var(--text); }
-.ex-goal strong { color: var(--accent-2); }
+.lesson .src-list a { color: var(--accent-2); text-decoration: none; }
+.lesson .src-list a:hover { text-decoration: underline; }
 
 /* exemple en tableau comparatif */
 .ex-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
@@ -326,18 +322,56 @@ body {
   margin-bottom: 6px;
   font-size: 0.9rem;
 }
-.overall-progress .bar {
+.bar {
   height: 10px;
   background: var(--surface-2);
   border-radius: 999px;
   overflow: hidden;
   margin-top: 10px;
 }
-.overall-progress .fill {
+.fill {
   height: 100%;
   background: var(--accent);
   border-radius: 999px;
   transition: width 0.3s ease;
+}
+
+/* barre de progression sous l'en-tête d'un module */
+.module-meter {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+.module-meter-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* gamification du quiz : XP, série, rangs */
+.quiz-hud { margin-bottom: 16px; }
+.quiz-hud-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.quiz-hud .quiz-counter { margin-bottom: 0; }
+.quiz-xp { margin-left: auto; font-weight: 700; color: var(--accent-2); font-size: 0.9rem; }
+.quiz-streak { color: var(--amber); font-weight: 700; font-size: 0.9rem; animation: streak-pop 0.25s ease; }
+.result-rank { font-size: 3rem; line-height: 1; margin-bottom: 6px; }
+.quiz-result p.result-xp { color: var(--accent-2); font-weight: 600; }
+.quiz-result p.result-record { color: var(--amber); font-weight: 700; }
+.result-bar { max-width: 320px; margin: 14px auto 6px; }
+.quiz-feedback.show { animation: feedback-in 0.18s ease; }
+@keyframes feedback-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes streak-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
 }
 
 @media (prefers-color-scheme: light) {

@@ -42,7 +42,11 @@ Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (m
 
 Chaque leçon suit la trame : titre descriptif → résumé (3e personne, sans tutoiement) → anecdote (`story` avec titre) → vulgarisation (haut niveau : on explique ce que c'est et à quoi ça sert, exemple seulement si besoin) → contenu avec exemples → « À retenir » (`note` avec titre) → conclusion → sources (`src`).
 
-Un exemple (`ex`) répond toujours à quatre questions : `goal` (que cherche-t-on à démontrer), `why` (pourquoi cet exemple), `ctx` (contexte), `logic` (notions à maîtriser, en légende italique sous l'exemple).
+Un exemple (`ex`) affiche son contenu (`code`, `rows` ou `items` selon le mode), une légende (`cap`) et les notions à maîtriser (`logic`, en italique sous l'exemple). Les champs `goal`/`why`/`ctx` servaient d'aide à la rédaction et ne sont plus affichés.
+
+Les sources (`src`) s'écrivent « Libellé — https://… » et s'affichent en liens cliquables.
+
+Chaque module affiche sous son titre une barre de progression (cours lu + meilleur score du quiz). Les quiz sont gamifiés : 10 XP par bonne réponse (seul le meilleur score compte dans le total ⚡ affiché sur l'accueil), indicateur de série 🔥 dès 2 bonnes réponses d'affilée, et rangs 🌱 Débutant / 🥈 Apprenti / 🥇 Expert / 🏆 Sans faute.
 
 **Workflow de choix du mode de représentation d'un exemple :**
 
