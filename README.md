@@ -37,12 +37,18 @@ Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (m
 - `js/data.js` — contenu des 14 modules (cours + quiz)
 - `js/app.js` — routeur, rendu, quiz, progression
 - `manifest.webmanifest`, `sw.js`, `icons/` — support PWA
+- `docs/GUIDE_REDACTION.md` — guide complet de rédaction (trame, ton, histoires, exemples, quiz, sources)
 
 ## Conventions de contenu (`js/data.js`)
 
-Chaque leçon suit la trame : titre descriptif → résumé (3e personne, sans tutoiement) → anecdote (`story` avec titre) → vulgarisation (haut niveau : on explique ce que c'est et à quoi ça sert, exemple seulement si besoin) → contenu avec exemples → « À retenir » (`note` avec titre) → conclusion → sources (`src`).
+**Le référent est [`docs/GUIDE_REDACTION.md`](docs/GUIDE_REDACTION.md).** En résumé :
 
-Un exemple (`ex`) affiche son contenu (`code`, `rows` ou `items` selon le mode), une légende (`cap`) et les notions à maîtriser (`logic`, en italique sous l'exemple). Les champs `goal`/`why`/`ctx` servaient d'aide à la rédaction et ne sont plus affichés.
+- Trame : titre → accroche-problème → histoire → vulgarisation → notions → exemples → « À retenir » → conclusion → sources → quiz.
+- Ton **impersonnel** (ni tutoiement ni vouvoiement) ; phrases courtes pour les notions, plus fluides pour les histoires.
+- Histoires : recette « **fait + morale liée** », 2 max par module dont au moins une qui incarne une notion, précisions au minimum vital.
+- Exemples : « **une notion incarnée dans un cas résolu et visible** » (situation → étapes → résultat), couleur = signal, **légende unique centrée en italique** sous le bloc. Cible validée : le champ `logic` sera fondu dans la légende ou le cours lors de la restructuration (il est encore présent dans les contenus actuels).
+- Quiz : cible validée de **10 questions** (QCM, vrai/faux, « que affiche ce code ? »), 1 question = 1 notion enseignée, 1 question culture max. Les contenus actuels sont encore à 8 questions QCM.
+- Fiabilité : uniquement des faits vérifiés et sourcés ; en cas de doute, on retire la précision.
 
 Les sources (`src`) s'écrivent « Libellé — https://… » et s'affichent en liens cliquables.
 
