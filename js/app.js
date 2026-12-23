@@ -91,12 +91,14 @@ function renderModule(id) {
     } else if (item.h) {
       html += `<h3 class="lh">${escapeHtml(item.h)}</h3>`;
     } else if (item.note) {
-      html += `<div class="callout">${escapeHtml(item.note)}</div>`;
+      const n = typeof item.note === "string" ? { t: "", text: item.note } : item.note;
+      html += `<div class="callout">${n.t ? `<strong class="callout-title">${escapeHtml(n.t)}</strong> ` : ""}${escapeHtml(n.text)}</div>`;
     } else if (item.story) {
       html += `<div class="story">${escapeHtml(item.story)}</div>`;
     } else if (item.ex) {
       html += `<div class="example"><pre><code>${escapeHtml(item.ex.code)}</code></pre>` +
-        (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") + `</div>`;
+        (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") +
+        (item.ex.logic ? `<p class="ex-cap ex-logic">${escapeHtml(item.ex.logic)}</p>` : "") + `</div>`;
     }
   }
   html += `<button class="btn" id="start-quiz">Commencer le quiz (${m.quiz.length} questions)</button>`;
