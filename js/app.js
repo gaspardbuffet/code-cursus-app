@@ -94,7 +94,8 @@ function renderModule(id) {
       const n = typeof item.note === "string" ? { t: "", text: item.note } : item.note;
       html += `<div class="callout">${n.t ? `<strong class="callout-title">${escapeHtml(n.t)}</strong> ` : ""}${escapeHtml(n.text)}</div>`;
     } else if (item.story) {
-      html += `<div class="story">${escapeHtml(item.story)}</div>`;
+      const s = typeof item.story === "string" ? { t: "", text: item.story } : item.story;
+      html += `<div class="story">${s.t ? `<strong class="story-title">${escapeHtml(s.t)}</strong> ` : ""}${escapeHtml(s.text)}</div>`;
     } else if (item.ex) {
       html += `<div class="example"><pre><code>${escapeHtml(item.ex.code)}</code></pre>` +
         (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") +

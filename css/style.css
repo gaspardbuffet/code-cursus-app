@@ -200,7 +200,8 @@ body {
   margin: 18px 0;
   font-size: 0.93rem;
 }
-.story::before { content: "📖 Histoire — "; font-weight: 700; color: var(--amber); }
+.story::before { content: "Histoire"; display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; }
+.story-title { color: var(--text); }
 
 /* exemple : bloc de code sobre sur fond plus sombre */
 .example {
