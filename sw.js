@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 const CACHE = "code-cursus-v11";
+=======
+const CACHE = "code-cursus-v11";
+>>>>>>> origin/main
 const ASSETS = [
   "./",
   "./index.html",
