@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option D — Confetti discret</title>
+<link rel="stylesheet" href="../../css/style.css">
+<style>#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;}</style>
+</head>
+<body>
+<header class="app-header">
+  <button class="back-btn" aria-label="Retour">&#8592;</button>
+  <picture class="app-logo"><img src="../../icons/icon.svg" alt="" width="28" height="28"></picture>
+  <h1>Quiz — Module 1</h1>
+</header>
+<main class="app-main">
+  <div class="quiz-hud">
+    <div class="quiz-hud-row">
+      <span class="quiz-counter">Question 3 / 10</span>
+      
+      <span class="quiz-streak">🔥 série ×2</span>
+    </div>
+    <div class="bar"><div class="fill" style="width:30%"></div></div>
+  </div>
+  <div class="quiz-question">Que vaut 1011₂ en décimal ?</div>
+  <div class="quiz-options">
+    <button class="quiz-option">8</button>
+    <button class="quiz-option correct">11</button>
+    <button class="quiz-option">13</button>
+    <button class="quiz-option">15</button>
+  </div>
+  <div class="quiz-feedback show ok"><strong>Bravo !</strong> 🔥 série ×2<br>1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11.</div>
+  <button class="btn">Question suivante</button>
+</main>
+<canvas id="confetti"></canvas>
+<script>
+const c = document.getElementById('confetti'), x = c.getContext('2d');
+function resize(){ c.width = innerWidth*2; c.height = innerHeight*2; c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px'; }
+resize(); addEventListener('resize', resize);
+const colors = ['#5b7cfa','#a55bff','#ff5b8a','#ffd23f','#2fce8f'];
+const parts = [];
+function burst(){
+  const r = document.querySelector('.quiz-option.correct').getBoundingClientRect();
+  const ox = (r.left + r.width/2)*2, oy = (r.top + r.height/2)*2;
+  for (let i=0;i<70;i++){
+    const a = Math.random()*Math.PI*2, sp = (2+Math.random()*5)*2;
+    parts.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-8,life:0,max:70+Math.random()*40,
+      w:(4+Math.random()*6)*2,h:(3+Math.random()*4)*2,color:colors[i%colors.length],
+      rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.3});
+  }
+  requestAnimationFrame(tick);
+}
+function tick(){
+  x.clearRect(0,0,c.width,c.height);
+  let alive = false;
+  for (const p of parts){
+    if (p.life > p.max) continue;
+    alive = true; p.life++; p.vy += 0.36; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    x.save(); x.translate(p.x,p.y); x.rotate(p.rot);
+    x.globalAlpha = Math.max(0, 1 - p.life/p.max);
+    x.fillStyle = p.color; x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore();
+  }
+  if (alive) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(burst, 300);
+</script>
+</body>
+</html>

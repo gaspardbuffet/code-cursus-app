@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Planche — touches fun en continuité avec l'app</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0e0e12; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; padding: 20px; }
+  h1 { color: #e8eaf0; font-size: 20px; margin-bottom: 4px; }
+  .sub { color: #9aa1af; font-size: 13px; margin-bottom: 18px; }
+  .row { display: flex; gap: 18px; }
+  .panel { width: 390px; }
+  .panel h2 { color: #e8eaf0; font-size: 16px; margin-bottom: 4px; text-align: center; }
+  .panel p { color: #9aa1af; font-size: 12px; margin-bottom: 10px; text-align: center; min-height: 32px; }
+  iframe { width: 390px; height: 844px; border: 1px solid #2a2a33; border-radius: 10px; background: #121417; }
+</style>
+</head>
+<body>
+  <h1>Quiz : trois touches fun, en continuité avec le style de l'app</h1>
+  <div class="sub">Base identique dans les trois cas (mêmes cartes, rayons, couleurs) — seule la touche spéciale change.</div>
+  <div class="row">
+    <div class="panel">
+      <h2>D — Confetti discret</h2>
+      <p>Gerbe de particules brève sur la bonne réponse, canvas maison, aux couleurs de l'app.</p>
+      <iframe src="option-d.html" scrolling="no"></iframe>
+    </div>
+    <div class="panel">
+      <h2>E — Spotlight doux</h2>
+      <p>Halo lumineux derrière la question + progression segmentée en 10, même dégradé que l'app.</p>
+      <iframe src="option-e.html" scrolling="no"></iframe>
+    </div>
+    <div class="panel">
+      <h2>F — Compagnon réactif</h2>
+      <p>Un petit compagnon qui réagit aux réponses (😄 / 😅) avec un micro-rebond. Rien d'autre ne change.</p>
+      <iframe src="option-f.html" scrolling="no"></iframe>
+    </div>
+  </div>
+</body>
+</html>
