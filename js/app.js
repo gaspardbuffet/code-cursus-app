@@ -85,10 +85,17 @@ function renderModule(id) {
     saveProgress(all);
   }
   let html = `<div class="lesson"><h2>${escapeHtml(m.title)}</h2><p class="tagline">${escapeHtml(m.tagline)}</p>`;
-  for (const s of m.lesson) {
-    html += `<div class="lesson-section"><h3>${escapeHtml(s.h)}</h3>`;
-    for (const para of s.p) html += `<p>${para}</p>`;
-    html += `</div>`;
+  for (const item of m.lesson) {
+    if (typeof item === "string") {
+      html += `<p class="lp">${item}</p>`;
+    } else if (item.h) {
+      html += `<h3 class="lh">${escapeHtml(item.h)}</h3>`;
+    } else if (item.note) {
+      html += `<div class="callout">${escapeHtml(item.note)}</div>`;
+    } else if (item.ex) {
+      html += `<div class="example"><pre><code>${escapeHtml(item.ex.code)}</code></pre>` +
+        (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") + `</div>`;
+    }
   }
   html += `<button class="btn" id="start-quiz">Commencer le quiz (${m.quiz.length} questions)</button>`;
   if (p.bestScore !== null) {
