@@ -10,6 +10,14 @@
   --ok: #4caf7d;
   --amber: #e0a050;
   --radius: 12px;
+  --border: var(--border);
+  --code-bg: #0d0f13;
+  --shadow: var(--shadow);
+  --ok-bg: #1b2f27;
+  --ok-border: #24473a;
+  --err-bg: #33201f;
+  --warn-bg: #33291d;
+  --warn-border: #4a3a28;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,8 +41,8 @@ body {
   gap: 12px;
   padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 16px;
   background: var(--surface);
-  border-bottom: 1px solid #2a2e36;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px var(--shadow);
 }
 
 .app-header h1 {
@@ -91,7 +99,7 @@ body {
   align-items: center;
   gap: 14px;
   background: var(--surface);
-  border: 1px solid #2a2e36;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
   cursor: pointer;
@@ -103,7 +111,7 @@ body {
 }
 
 .module-card:active { background: var(--surface-2); }
-.module-card:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+.module-card:hover { box-shadow: 0 4px 14px var(--shadow); }
 
 .module-num {
   flex: 0 0 auto;
@@ -146,8 +154,8 @@ body {
   background: var(--amber);
   box-shadow: none;
 }
-.module-progress.partial { color: var(--amber); border-color: #4a3a28; background: #33291d; }
-.module-progress.done { color: var(--ok); border-color: #24473a; background: #1b2f27; }
+.module-progress.partial { color: var(--amber); border-color: var(--warn-border); background: var(--warn-bg); }
+.module-progress.done { color: var(--ok); border-color: var(--ok-border); background: var(--ok-bg); }
 
 .lesson h2 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text); }
 .lesson .tagline { color: var(--muted); margin-bottom: 26px; font-size: 0.95rem; }
@@ -172,7 +180,7 @@ body {
 /* mise en exergue : look carte, comme les cartes de modules */
 .callout {
   background: var(--surface);
-  border: 1px solid #2a2e36;
+  border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
   border-radius: var(--radius);
   padding: 16px 20px;
@@ -183,8 +191,8 @@ body {
 
 /* exemple : bloc de code sobre sur fond plus sombre */
 .example {
-  background: #0d0f13;
-  border: 1px solid #2a2e36;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px 18px;
   margin: 18px 0;
@@ -220,7 +228,7 @@ body {
 
 .quiz-question {
   background: var(--surface);
-  border: 1px solid #2a2e36;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 22px;
   margin-bottom: 18px;
@@ -232,7 +240,7 @@ body {
 
 .quiz-option {
   background: var(--surface);
-  border: 2px solid #2a2e36;
+  border: 2px solid var(--border);
   border-radius: var(--radius);
   padding: 16px 18px;
   color: var(--text);
@@ -244,8 +252,8 @@ body {
   transition: border-color 0.12s ease, background 0.12s ease;
 }
 .quiz-option:disabled { cursor: default; }
-.quiz-option.correct { border-color: var(--ok); background: #1b2f27; }
-.quiz-option.wrong { border-color: var(--danger); background: #33201f; }
+.quiz-option.correct { border-color: var(--ok); background: var(--ok-bg); }
+.quiz-option.wrong { border-color: var(--danger); background: var(--err-bg); }
 
 .quiz-feedback {
   border-radius: var(--radius);
@@ -255,8 +263,8 @@ body {
   display: none;
 }
 .quiz-feedback.show { display: block; }
-.quiz-feedback.ok { background: #1b2f27; border: 1px solid var(--ok); }
-.quiz-feedback.ko { background: #33201f; border: 1px solid var(--danger); }
+.quiz-feedback.ok { background: var(--ok-bg); border: 1px solid var(--ok); }
+.quiz-feedback.ko { background: var(--err-bg); border: 1px solid var(--danger); }
 
 .quiz-result { text-align: center; padding: 30px 10px; }
 .quiz-result h2 { margin-bottom: 8px; }
@@ -270,7 +278,7 @@ body {
 
 .overall-progress {
   background: var(--surface);
-  border: 1px solid #2a2e36;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px 18px;
   margin-bottom: 6px;
@@ -288,4 +296,30 @@ body {
   background: var(--accent);
   border-radius: 999px;
   transition: width 0.3s ease;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f6;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --accent: #4f6df5;
+    --accent-2: #3b54c4;
+    --danger: #dc4c4c;
+    --ok: #1f9d55;
+    --amber: #d97706;
+    --border: #e5e7ef;
+    --code-bg: #eef1f8;
+    --shadow: rgba(20, 24, 40, 0.08);
+    --ok-bg: #e9f7ef;
+    --ok-border: #c4e5d2;
+    --err-bg: #fdecec;
+    --warn-bg: #fdf3e3;
+    --warn-border: #f3d9b0;
+  }
+  .example pre code { color: var(--text); }
+  .hero { color: #fff; }
+  .hero p { color: rgba(255, 255, 255, 0.85); }
 }

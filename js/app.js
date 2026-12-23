@@ -201,3 +201,11 @@ route();
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const colorScheme = window.matchMedia("(prefers-color-scheme: light)");
+function syncThemeColor() {
+  themeMeta.setAttribute("content", colorScheme.matches ? "#f5f6fa" : "#121417");
+}
+colorScheme.addEventListener("change", syncThemeColor);
+syncThemeColor();
