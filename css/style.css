@@ -200,7 +200,8 @@ body {
   margin: 18px 0;
   font-size: 0.93rem;
 }
-.story::before { content: "📖 Histoire — "; font-weight: 700; color: var(--amber); }
+.story::before { content: "Histoire"; display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; }
+.story-title { color: var(--text); }
 
 /* exemple : bloc de code sobre sur fond plus sombre */
 .example {
@@ -220,6 +221,10 @@ body {
 .example pre code { color: var(--text); }
 .ex-cap { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
 .ex-logic { font-style: italic; margin-top: 6px; }
+
+/* liste de sources en fin de module */
+.lesson .src-list { margin: 0 0 14px 20px; color: var(--muted); font-size: 0.85rem; }
+.lesson .src-list li { margin-bottom: 4px; overflow-wrap: anywhere; }
 
 .btn {
   display: block;
