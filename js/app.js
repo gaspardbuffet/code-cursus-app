@@ -92,6 +92,8 @@ function renderModule(id) {
       html += `<h3 class="lh">${escapeHtml(item.h)}</h3>`;
     } else if (item.note) {
       html += `<div class="callout">${escapeHtml(item.note)}</div>`;
+    } else if (item.story) {
+      html += `<div class="story">${escapeHtml(item.story)}</div>`;
     } else if (item.ex) {
       html += `<div class="example"><pre><code>${escapeHtml(item.ex.code)}</code></pre>` +
         (item.ex.cap ? `<p class="ex-cap">${escapeHtml(item.ex.cap)}</p>` : "") + `</div>`;
