@@ -229,6 +229,26 @@ body {
 .lesson .src-list { margin: 0 0 14px 20px; color: var(--muted); font-size: 0.85rem; }
 .lesson .src-list li { margin-bottom: 4px; overflow-wrap: anywhere; }
 
+/* méta d'un exemple : objectif / pourquoi / contexte */
+.ex-intro { margin-bottom: 12px; }
+.ex-meta { font-size: 0.88rem; margin-bottom: 4px; color: var(--muted); }
+.ex-meta strong { color: var(--text); }
+.ex-goal strong { color: var(--accent-2); }
+
+/* exemple en tableau comparatif */
+.ex-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.ex-table th, .ex-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.ex-table th { background: var(--surface-2); color: var(--accent-2); }
+
+/* exemple en étapes numérotées */
+.ex-steps { margin: 0 0 4px 20px; font-size: 0.9rem; }
+.ex-steps li { margin-bottom: 6px; }
+
+/* exemple en schéma (boîtes reliées par des flèches) */
+.ex-schema { display: flex; flex-direction: column; align-items: stretch; }
+.ex-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.88rem; text-align: center; }
+.ex-arrow { text-align: center; color: var(--accent-2); line-height: 1.2; }
+
 .btn {
   display: block;
   width: 100%;

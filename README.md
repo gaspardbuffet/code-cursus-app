@@ -37,3 +37,18 @@ Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (m
 - `js/data.js` — contenu des 14 modules (cours + quiz)
 - `js/app.js` — routeur, rendu, quiz, progression
 - `manifest.webmanifest`, `sw.js`, `icons/` — support PWA
+
+## Conventions de contenu (`js/data.js`)
+
+Chaque leçon suit la trame : titre descriptif → résumé (3e personne, sans tutoiement) → anecdote (`story` avec titre) → vulgarisation (haut niveau : on explique ce que c'est et à quoi ça sert, exemple seulement si besoin) → contenu avec exemples → « À retenir » (`note` avec titre) → conclusion → sources (`src`).
+
+Un exemple (`ex`) répond toujours à quatre questions : `goal` (que cherche-t-on à démontrer), `why` (pourquoi cet exemple), `ctx` (contexte), `logic` (notions à maîtriser, en légende italique sous l'exemple).
+
+**Workflow de choix du mode de représentation d'un exemple :**
+
+1. Le contenu se comprend mieux en voyant du code s'exécuter ? → mode `code` (défaut, bloc `<pre>`).
+2. S'agit-il d'une comparaison point par point (composants, algorithmes, structures) ? → mode `table` (`rows` : 1re ligne = en-têtes).
+3. S'agit-il d'un déroulement séquentiel (protocole réseau, boucle d'agent, méthode projet, évaluation ML) ? → mode `steps` (`items` : liste ordonnée).
+4. S'agit-il d'un flux ou d'une architecture enchaînée ? → mode `schema` (`items` : boîtes reliées par des flèches).
+
+Règle : tout changement de `js/data.js`, `js/app.js`, `css/style.css`, `index.html` ou des icônes doit embarquer un bump de la version `CACHE` dans `sw.js` (le service worker est cache-first).
