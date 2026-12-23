@@ -241,27 +241,57 @@ const MODULES = [
   },
   {
     id: 12,
-    title: "LLM et IA",
-    tagline: "Tokens, entraînement, transformers, prompts et limites des grands modèles de langage.",
+    title: "LLM et IA en production",
+    tagline: "Tokens, transformers, agents, harnais, déploiement, hébergement et limites des LLM.",
     lesson: [
       { h: "Qu'est-ce qu'un LLM ?", p: [
-        "Un LLM (Large Language Model) est un modèle entraîné sur d'énormes quantités de textes pour prédire le mot suivant dans une phrase. De cette capacité émergent la compréhension et la génération de texte."
+        "Un LLM (Large Language Model) est un modèle entraîné sur d'énormes quantités de textes pour prédire le mot suivant. L'architecture transformer utilise l'attention pour relier les mots d'une phrase. Les modèles récents ajoutent le raisonnement pas à pas (chain-of-thought) et la génération de texte découpé en tokens."
       ]},
-      { h: "Tokens, entraînement, transformers", p: [
-        "Le texte est découpé en tokens (morceaux de mots). L'entraînement ajuste des milliards de paramètres pour minimiser les erreurs de prédiction. L'architecture transformer utilise l'attention pour relier les mots d'une phrase, même éloignés."
+      { h: "De l'IA générative aux agents", p: [
+        "Au-delà du chatbot, les systèmes agentiques enchaînent des appels au modèle : planification, outils (recherche web, code, fichiers), mémoire, puis vérification. Le protocole MCP (Model Context Protocol) standardise la connexion entre modèles et outils. Un harnais d'agent (agent harness) est la boucle qui entoure le LLM : prompts système, outils disponibles, garde-fous et journal des actions."
       ]},
-      { h: "Prompts et limites", p: [
-        "Le prompt est l'instruction donnée au modèle : plus il est clair et précis, meilleur est le résultat. Mais un LLM peut inventer des faits (hallucinations), refléter les biais de ses données, et ne raisonne pas comme un humain."
+      { h: "Mise en production : déploiement et hébergement", p: [
+        "Déployer un LLM, c'est le rendre disponible via une API : en local avec Ollama ou vLLM (qui optimise l'inférence sur GPU), ou via des API cloud (hébergement géré, facturé à l'usage). L'hébergement se choisit entre cloud GPU, serveurs dédiés (on-premise) ou edge (proche de l'utilisateur, plus privé et moins de latence). La RAG (retrieval-augmented generation) fait lire au modèle tes propres documents pour des réponses à jour et sourcées."
+      ]},
+      { h: "Coûts, performances et limites", p: [
+        "Un token consommé = un coût : on optimise par la mise en cache des prompts, des modèles plus petits (distillation, quantification) et l'inférence sur GPU. Côté limites : hallucinations (le modèle peut inventer des faits), biais des données d'entraînement, et fenêtres de contexte finies. D'où l'importance d'évaluer et de garder un humain dans la boucle."
       ]}
     ],
     quiz: [
       { q: "Sur quoi un LLM est-il fondamentalement entraîné ?", options: ["À prédire le mot suivant dans un texte", "À reconnaître des images uniquement", "À calculer des impôts", "À dessiner"], a: 0, why: "La prédiction du prochain token est la tâche de base des LLM." },
-      { q: "Qu'est-ce qu'un token ?", options: ["Un mot entier obligatoirement", "Un morceau de texte utilisé comme unité par le modèle", "Un pixel", "Un octet de mémoire vive"], a: 1, why: "Les LLM découpent le texte en tokens (mots ou morceaux de mots)." },
-      { q: "Quelle est une limite connue des LLM ?", options: ["Ils ne peuvent jamais se tromper", "Ils peuvent inventer des faits (hallucinations)", "Ils ne fonctionnent pas en français", "Ils effacent les données de l'ordinateur"], a: 1, why: "Les hallucinations : le modèle peut affirmer des choses fausses avec assurance." }
+      { q: "Qu'est-ce qu'un agent IA ?", options: ["Un LLM qui répond une seule fois", "Un système qui enchaîne plusieurs appels au modèle avec des outils (recherche, code, mémoire)", "Un robot physique", "Un antivirus"], a: 1, why: "L'agent boucle : planification, action via outils, observation, jusqu'à la tâche terminée." },
+      { q: "Que signifient RAG et MCP dans l'écosystème LLM ?", options: ["Deux marques de GPU", "RAG = faire lire au modèle tes documents ; MCP = protocole standard pour connecter modèles et outils", "Deux langages de programmation", "Des formats d'image"], a: 1, why: "RAG = réponses sourcées sur tes données ; MCP = standard d'interconnexion modèle ↔ outils." },
+      { q: "Quelle est une limite connue des LLM ?", options: ["Ils ne peuvent jamais se tromper", "Ils peuvent inventer des faits (hallucinations)", "Ils ne fonctionnent pas en français", "Ils effacent les données de l'ordinateur"], a: 1, why: "Les hallucinations : le modèle peut affirmer des choses fausses avec assurance." },
+      { q: "Quels outils servent à déployer un LLM en local ?", options: ["Ollama et vLLM", "Photoshop et Figma", "Git et GitHub uniquement", "Un câble HDMI"], a: 0, why: "Ollama simplifie le local ; vLLM optimise l'inférence sur GPU. Le cloud se fait via API." }
     ]
   },
   {
     id: 13,
+    title: "Sécurité informatique",
+    tagline: "Mots de passe, hameçonnage, chiffrement, moindre privilège et sécurité des LLM.",
+    lesson: [
+      { h: "Les bases : comptes et mots de passe", p: [
+        "Un mot de passe unique et long par compte, géré par un gestionnaire de mots de passe, plus la double authentification (2FA) : c'est la base. Le hameçonnage (phishing) imite un site officiel pour voler tes identifiants : vérifie toujours l'adresse exacte du site."
+      ]},
+      { h: "Chiffrement et mises à jour", p: [
+        "Le chiffrement protège les données même volées : HTTPS sur le web, disque chiffré sur l'ordinateur, messagerie chiffrée de bout en bout. Les mises à jour corrigent des failles connues : active-les partout (OS, navigateur, apps)."
+      ]},
+      { h: "Moindre privilège et sauvegardes", p: [
+        "Le principe du moindre privilège : chaque compte et programme n'a que les droits strictement nécessaires. Et la règle des 3-2-1 pour les sauvegardes : 3 copies, 2 supports, 1 hors site — contre rançongiciels et pannes."
+      ]},
+      { h: "Sécurité des LLM et données personnelles", p: [
+        "Ne colle jamais de données sensibles (mots de passe, données médicales, clés API) dans un chatbot. Attention à l'injection de prompt (un texte malveillant peut détourner le modèle). En Europe, le RGPD encadre la protection des données personnelles."
+      ]}
+    ],
+    quiz: [
+      { q: "Quelle pratique est essentielle pour protéger ses comptes ?", options: ["Un mot de passe unique par compte + gestionnaire de mots de passe + 2FA", "Le même mot de passe partout pour s'en souvenir", "Noter ses mots de passe sur un post-it", "Désactiver les mises à jour"], a: 0, why: "Unicité + gestionnaire + 2FA : la base de la sécurité des comptes." },
+      { q: "Qu'est-ce que le hameçonnage (phishing) ?", options: ["Un type de poisson", "Un faux site/email qui imite un service officiel pour voler des identifiants", "Une mise à jour de sécurité", "Un antivirus"], a: 1, why: "Vérifie toujours l'adresse exacte avant de saisir tes identifiants." },
+      { q: "Pourquoi chiffrer ses données ?", options: ["Pour qu'elles soient illisibles même en cas de vol ou de perte de l'appareil", "Pour aller plus vite sur Internet", "Pour économiser de la batterie", "Ça ne sert à rien"], a: 0, why: "HTTPS, disque chiffré, messagerie chiffrée : le chiffrement protège au repos et en transit." },
+      { q: "Que dois-tu faire avant de copier des données sensibles dans un chatbot LLM ?", options: ["Rien, c'est sans risque", "Ne jamais y coller de données sensibles (mots de passe, données perso, clés)", "Les crypter d'abord dans le prompt", "Partager le prompt publiquement"], a: 1, why: "Les entrées envoyées à un LLM peuvent être conservées : principe de précaution." }
+    ]
+  },
+  {
+    id: 14,
     title: "Projets pratiques",
     tagline: "Appliquer l'ensemble : un petit site, un script, une analyse de données.",
     lesson: [

@@ -1,6 +1,6 @@
 # Code Cursus — Apprendre l'informatique
 
-Une petite application web (PWA) pour apprendre le code et l'informatique depuis son téléphone : 13 modules, du binaire jusqu'aux LLM, chacun avec un cours et un quiz interactif.
+Une petite application web (PWA) pour apprendre le code et l'informatique depuis son téléphone : 14 modules, du binaire jusqu'aux LLM et à la sécurité, chacun avec un cours et un quiz interactif.
 
 ## Utilisation
 
@@ -13,7 +13,7 @@ python3 -m http.server 8000
 
 Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (manifest + service worker, fonctionne ensuite hors-ligne). La progression est sauvegardée localement (localStorage).
 
-## Les 13 modules
+## Les 14 modules
 
 1. Le binaire et la représentation des données
 2. Le matériel (processeur, RAM, stockage)
@@ -26,13 +26,14 @@ Sur mobile, utiliser « Ajouter à l'écran d'accueil » pour installer l'app (m
 9. Bases de données et SQL
 10. Systèmes, ligne de commande et Git
 11. Data science
-12. LLM et IA
-13. Projets pratiques
+12. LLM et IA en production (agents, harnais/MCP, déploiement, hébergement, RAG, coûts)
+13. Sécurité informatique
+14. Projets pratiques
 
 ## Structure
 
 - `index.html` — page unique
 - `css/style.css` — styles (thème sombre, responsive mobile)
-- `js/data.js` — contenu des 13 modules (cours + quiz)
+- `js/data.js` — contenu des 14 modules (cours + quiz)
 - `js/app.js` — routeur, rendu, quiz, progression
 - `manifest.webmanifest`, `sw.js`, `icons/` — support PWA
