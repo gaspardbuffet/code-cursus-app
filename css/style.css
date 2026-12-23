@@ -179,9 +179,9 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .lampes i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--fond); border: 1.5px solid var(--encre); }
 .lampes small { display: block; margin-top: 6px; font-size: 1rem; }
 .lampes [aria-pressed="true"] i { background: var(--repere) border-box; border-color: transparent; }
-.facade { grid-template-columns: repeat(var(--n), minmax(0, 48px)); gap: 7px; }
-.facade i { border-radius: 0; }
-.facade [aria-pressed="true"] i { background: var(--bouton) border-box; }
+.mosaique { grid-template-columns: repeat(var(--n), minmax(0, 48px)); gap: 7px; }
+.mosaique i { border-radius: 0; }
+.mosaique [aria-pressed="true"] i { background: var(--bouton) border-box; }
 .intervalle { position: relative; height: 10px; background: var(--trait); margin-top: 16px; }
 .intervalle i { position: absolute; inset-block: 0; background: var(--encre); transition: 0.25s; }
 .document { background: var(--fond); border: 1px solid var(--trait); padding: 6px; }

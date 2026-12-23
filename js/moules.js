@@ -41,11 +41,11 @@ const MOULES = {
     montrer();
   },
 
-  // Variante des interrupteurs : des lampes ou une façade à allumer.
+  // Variante des interrupteurs : des lampes ou une mosaïque à modifier.
   lampes(el, s) {
     const etat = s.etat.map((l) => [...l]);
-    el.innerHTML = `<div class="lampes ${s.facade ? "facade" : ""}" style="--n:${etat[0].length}">${etat.map((l, y) => l.map((v, x) =>
-      `<button type="button" data-y="${y}" data-x="${x}" aria-pressed="${!!v}" aria-label="${s.valeurs ? "Lampe de valeur " + s.valeurs[x] : `Fenêtre ${x + 1}, rangée ${y + 1}`}"><i></i>${s.valeurs ? `<small>${s.valeurs[x]}</small>` : ""}</button>`).join("")).join("")}</div><div class="vue" aria-live="polite"></div>`;
+    el.innerHTML = `<div class="lampes ${s.mosaique ? "mosaique" : ""}" style="--n:${etat[0].length}">${etat.map((l, y) => l.map((v, x) =>
+      `<button type="button" data-y="${y}" data-x="${x}" aria-pressed="${!!v}" aria-label="${s.valeurs ? "Lampe de valeur " + s.valeurs[x] : `Carreau ${x + 1}, rangée ${y + 1}`}"><i></i>${s.valeurs ? `<small>${s.valeurs[x]}</small>` : ""}</button>`).join("")).join("")}</div><div class="vue" aria-live="polite"></div>`;
     const vue = el.querySelector(".vue");
     el.querySelector(".lampes").addEventListener("click", (e) => {
       const b = e.target.closest("button");
