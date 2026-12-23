@@ -46,7 +46,7 @@ Un exemple (`ex`) affiche son contenu (`code`, `rows` ou `items` selon le mode),
 
 Les sources (`src`) s'écrivent « Libellé — https://… » et s'affichent en liens cliquables.
 
-Chaque module affiche sous son titre une barre de progression (cours lu + meilleur score du quiz). Les quiz sont gamifiés : 10 XP par bonne réponse (seul le meilleur score compte dans le total ⚡ affiché sur l'accueil), indicateur de série 🔥 dès 2 bonnes réponses d'affilée, et rangs 🌱 Débutant / 🥈 Apprenti / 🥇 Expert / 🏆 Sans faute.
+Chaque module affiche sous son titre une barre de progression (cours lu + meilleur score du quiz). Les barres de progression (accueil, modules, quiz) utilisent un dégradé animé lumineux. Les quiz ont un habillage visuel renforcé (boutons en relief, animations de bonne/mauvaise réponse, couleurs vives) : indicateur de série 🔥 dès 2 bonnes réponses d'affilée, rangs 🌱 Débutant / 🥈 Apprenti / 🥇 Expert / 🏆 Sans faute, badge « Nouveau record » et bouton « Refaire le quiz ».
 
 **Workflow de choix du mode de représentation d'un exemple :**
 

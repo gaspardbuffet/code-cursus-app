@@ -22,11 +22,6 @@ function moduleDone(id) {
   return p.lessonRead && p.bestScore === p.total;
 }
 
-function totalXP() {
-  const p = loadProgress();
-  return MODULES.reduce((sum, m) => sum + ((p[m.id] && p[m.id].bestScore) || 0) * 10, 0);
-}
-
 function rankFor(score, total) {
   if (score === null || score === undefined || !total) return null;
   const r = score / total;
@@ -67,7 +62,7 @@ function renderHome() {
       <p>De la machine d'Anticythère aux LLM : ${MODULES.length} modules qui racontent 2 000 ans d'informatique — chaque notion expliquée, illustrée d'anecdotes et validée par un quiz.</p>
     </div>
     <div class="overall-progress">
-      <strong>Progression globale : ${doneCount}/${MODULES.length} modules terminés (${pct}%) · ⚡ ${totalXP()} XP</strong>
+      <strong>Progression globale : ${doneCount}/${MODULES.length} modules terminés (${pct}%)</strong>
       <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
     </div>
     <div class="section-title">Modules</div>
@@ -171,7 +166,6 @@ function renderQuiz(id) {
   const m = MODULES.find(x => x.id === id);
   if (!m) { location.hash = "#/"; return; }
   setHeader("Quiz — Module " + m.id, true);
-  const XP_PER_GOOD = 10;
   let index = 0;
   let score = 0;
   let streak = 0;
@@ -185,8 +179,7 @@ function renderQuiz(id) {
       <div class="quiz-hud">
         <div class="quiz-hud-row">
           <span class="quiz-counter">Question ${index + 1} / ${m.quiz.length}</span>
-          <span class="quiz-xp">⚡ ${score * XP_PER_GOOD} XP</span>
-          <span class="quiz-streak" id="streak" ${streak >= 2 ? "" : "hidden"}>🔥 ×<span id="streak-n">${streak}</span></span>
+          <span class="quiz-streak" id="streak" ${streak >= 2 ? "" : "hidden"}>🔥 série ×<span id="streak-n">${streak}</span></span>
         </div>
         <div class="bar"><div class="fill" id="quiz-bar" style="width:${pct}%"></div></div>
       </div>
@@ -210,14 +203,13 @@ function renderQuiz(id) {
           score++;
           streak++;
           fb.className = "quiz-feedback show ok";
-          fb.innerHTML = `<strong>Bravo ! +${XP_PER_GOOD} XP</strong>${streak >= 2 ? ` 🔥 série ×${streak}` : ""}<br>` + q.why;
+          fb.innerHTML = `<strong>Bravo !</strong>${streak >= 2 ? ` 🔥 série ×${streak}` : ""}<br>` + q.why;
         } else {
           streak = 0;
           btn.classList.add("wrong");
           fb.className = "quiz-feedback show ko";
           fb.innerHTML = "<strong>Raté.</strong> " + q.why;
         }
-        app.querySelector(".quiz-xp").textContent = `⚡ ${score * XP_PER_GOOD} XP`;
         document.getElementById("streak").hidden = streak < 2;
         document.getElementById("streak-n").textContent = streak;
         document.getElementById("quiz-bar").style.width = Math.round(((index + 1) / m.quiz.length) * 100) + "%";
@@ -246,7 +238,6 @@ function renderQuiz(id) {
         <h2>${perfect ? "Score parfait ! 🎉" : rank.label}</h2>
         <div class="score">${score}/${m.quiz.length}</div>
         ${isRecord ? `<p class="result-record">🎉 Nouveau record !</p>` : ""}
-        <p class="result-xp">⚡ ${totalXP()} XP au total (10 XP par bonne réponse, seul ton meilleur score compte)</p>
         <div class="bar result-bar"><div class="fill" style="width:${bestPct}%"></div></div>
         <p>Meilleur score : ${best}/${m.quiz.length}</p>
         <p>${perfect ? "Tu maîtrises ce module." : score >= m.quiz.length / 2 ? "Pas mal ! Relis le cours et retente pour viser le sans-faute." : "Ce module est à revoir : relis le cours puis retente le quiz."}</p>
