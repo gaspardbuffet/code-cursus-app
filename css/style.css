@@ -51,6 +51,9 @@ body {
   letter-spacing: 0.2px;
 }
 
+.app-logo { display: flex; align-items: center; }
+.app-logo img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+
 .back-btn {
   background: var(--surface-2);
   color: var(--text);
@@ -201,7 +204,7 @@ body {
   font-size: 0.93rem;
 }
 .story::before { content: "Histoire"; display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; }
-.story-title { color: var(--text); }
+.story-title { display: block; color: var(--text); margin-bottom: 4px; }
 
 /* exemple : bloc de code sobre sur fond plus sombre */
 .example {
