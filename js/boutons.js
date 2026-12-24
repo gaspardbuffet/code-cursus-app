@@ -1,4 +1,4 @@
-// Le bouton principal : des gros pixels qui s'écartent sous le curseur et se referment derrière lui.
+// Le bouton principal, en bas de l'écran : des gros pixels qui s'écartent sous le curseur et se referment derrière lui.
 // À l'appui, une teinte foncée part du point touché. Au clavier, l'effet se place du côté de la flèche.
 const FLECHE = pixels("suite", 2);
 // Le texte est écrit deux fois. La copie prend l'autre teinte et n'apparaît que dans les vides, pour rester lisible.
@@ -106,8 +106,9 @@ function monterBouton(b) {
   };
   const reveiller = () => { if (!image) image = requestAnimationFrame(dessiner); };
 
+  const fleche = () => (mot.offsetLeft + mot.offsetWidth) / kx + 15;
   // Sans animation, l'effet garde une seule place, près de la flèche.
-  const viser = (x, y, force = 1) => { souris = calme.matches ? { x: W - 14, y: H / 2, force } : { x, y, force }; reveiller(); };
+  const viser = (x, y, force = 1) => { souris = calme.matches ? { x: fleche(), y: H / 2, force } : { x, y, force }; reveiller(); };
   const appuyer = (x, y) => {
     const loin = Math.max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([a, z]) => Math.hypot(a - x, z - y)));
     ondes = [...ondes.slice(-2), { x, y, debut: performance.now(), fin: 0, vitesse: loin / ONDE }];
@@ -122,9 +123,9 @@ function monterBouton(b) {
   sur("pointerup", lacher);
   // Au doigt, l'effet reste visible un instant après le contact.
   sur("pointerleave pointercancel", (e) => { lacher(); clearTimeout(oubli); oubli = setTimeout(() => { souris = null; reveiller(); }, e.pointerType === "touch" && e.type === "pointerleave" ? 420 : 0); });
-  sur("focus", () => { if (b.matches(":focus-visible")) viser(W - 14, H / 2, 0.5); });
+  sur("focus", () => { if (b.matches(":focus-visible")) viser(fleche(), H / 2, 0.5); });
   sur("blur", () => { souris = null; lacher(); });
-  sur("keydown", (e) => { if ((e.key === "Enter" || (e.key === " " && b.tagName === "BUTTON")) && !e.repeat) appuyer(W - 14, H / 2); });
+  sur("keydown", (e) => { if ((e.key === "Enter" || (e.key === " " && b.tagName === "BUTTON")) && !e.repeat) appuyer(fleche(), H / 2); });
   sur("keyup", (e) => { if (e.key === " " || e.key === "Enter") lacher(); });
   mesurer();
   const taille = new ResizeObserver(() => { mesurer(); reveiller(); });
