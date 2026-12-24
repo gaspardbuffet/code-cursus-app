@@ -106,7 +106,8 @@ a:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
 .texte h2 { margin: 52px 0 12px; }
 .passage { margin: 0 -14px 6px; padding: 5px 14px; border-radius: var(--r); transition: background-color 1.2s; }
 .passage.marque { background-color: var(--marque); transition: none; }
-.question { font-size: 1.3rem; line-height: 1.32; letter-spacing: -0.01em; margin-top: 16px; text-wrap: balance; }
+/* La question qui ouvre l'étape, en exergue entre deux filets. */
+.question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
 .exemple { margin: 24px 0; padding: 20px 16px; background-color: var(--bloc); }
 .exemple.marque { background-color: var(--marque); }
 .consigne { line-height: 1.45; margin: 4px 0 18px; }
@@ -273,7 +274,7 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   .texte { padding-top: 40px; line-height: 1.6; }
   .texte h1 { font-size: 5.6rem; margin: 0 0 20px -4px; }
   .texte h2 { font-size: 1.9rem; margin-top: 64px; }
-  .question { font-size: 1.75rem; }
+  .question { margin-block: 52px; padding-block: 36px 40px; font-size: 2.4rem; }
   .retenir .passage { font-size: 1.6rem; }
   .exemple { padding: 26px 28px; margin-inline: -14px; }
   .quiz main { padding-top: 40px; }

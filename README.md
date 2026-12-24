@@ -24,7 +24,7 @@ L'action principale est toujours en bas de l'écran, sur toute la largeur. Penda
 ## La structure d'une étape
 
 1. **L'introduction** : deux paragraphes qui racontent une situation, en phrases complètes, et montrent ce qu'elle a d'étonnant. Les faits sont vrais et sourcés, ou annoncés comme imaginaires.
-2. **La question** : elle découle de l'introduction. C'est une phrase mise en exergue, et non un titre.
+2. **La question** : elle découle de l'introduction. C'est une phrase mise en exergue entre deux filets, et non un titre.
 3. **Le récit** : un texte continu, avec ses exemples et ses pratiques.
 4. **À retenir** : la réponse complète à la question. Elle se comprend sans avoir lu la page.
 5. **Le quiz** : 5 ou 6 questions, une par notion importante. Une question manquée revient à la fin.
