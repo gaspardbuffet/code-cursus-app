@@ -52,8 +52,10 @@ function afficher(titre, html) {
   document.title = titre ? `${titre} · Code Cursus` : "Code Cursus";
   app.innerHTML = html;
   monterObjets();
-  monterBoutons();
 }
+// Le bouton principal, en bas de l'écran.
+const etiquette = (texte) => `<span>${h(texte)}</span>${pixels("suite", 2)}`;
+const bouton = (texte, href) => `<a class="bouton" href="${href}">${etiquette(texte)}</a>`;
 // L'étape à ouvrir ensuite, avec le bouton pour y aller.
 function prochaine(p, s, precision = "") {
   const e = etat(p, s), arret = p.lu[s.id]?.titre;
@@ -165,8 +167,7 @@ function quiz(s) {
       if (!juste) file.push({ q, n, reprise: true });
       colorer(acquis());
       const zone = app.querySelector(".suite-quiz");
-      zone.innerHTML = `<button type="button" class="bouton">${dansBouton(file.length ? "Question suivante" : "Voir le résultat")}</button>`;
-      monterBoutons();
+      zone.innerHTML = `<button type="button" class="bouton">${etiquette(file.length ? "Question suivante" : "Voir le résultat")}</button>`;
       zone.firstChild.addEventListener("click", () => { file.length ? poser() : resultat(s, notes); window.scrollTo(0, 0); });
       app.querySelector(".retour").scrollIntoView({ block: "nearest", behavior: calme.matches ? "auto" : "smooth" });
     });
@@ -210,3 +211,4 @@ window.addEventListener("hashchange", router);
 router();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");
+document.addEventListener("touchstart", () => {}, { passive: true }); // Safari sur iPhone montre alors l'appui sur le bouton
