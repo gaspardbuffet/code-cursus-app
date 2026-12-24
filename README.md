@@ -19,40 +19,64 @@ Puis ouvrir http://localhost:8000. Il n'y a ni installation ni compilation.
 3. **Étape** : une seule page à faire défiler. La lecture affine l'objet, puis lui donne ses couleurs. La position est gardée : au retour, le passage est surligné un instant.
 4. **Quiz** : chaque bonne réponse ajoute des détails à l'objet, jusqu'au dessin fini. Une question manquée revient à la fin.
 
+L'action principale est toujours en bas de l'écran, sur toute la largeur. Pendant la lecture, elle attend à la fin du texte.
+
 ## La structure d'une étape
 
-1. **L'accroche** : un élément surprenant et vrai.
-2. **La question** : ce que l'étape permet de comprendre.
-3. **La boucle**, une à trois fois :
-   - **L'idée** : une image simple, sans mot technique.
-   - **La notion** : le vrai mot et sa définition.
-   - **L'exemple** : une petite scène où la notion agit.
-   - **La pratique** : un essai sans aide.
-4. **À retenir** : la réponse à la question.
-5. **Le quiz** : 3 ou 4 questions sur des cas nouveaux. Une question manquée revient à la fin.
+1. **L'introduction** : deux paragraphes qui racontent une situation, en phrases complètes, et montrent ce qu'elle a d'étonnant. Les faits sont vrais et sourcés, ou annoncés comme imaginaires.
+2. **La question** : elle découle de l'introduction. C'est une phrase mise en exergue, et non un titre.
+3. **Le récit** : un texte continu, avec ses exemples et ses pratiques.
+4. **À retenir** : la réponse complète à la question. Elle se comprend sans avoir lu la page.
+5. **Le quiz** : 5 ou 6 questions, une par notion importante. Une question manquée revient à la fin.
+
+Dans le code, `recit` est une liste où se suivent des paragraphes, `{ titre }`, `{ exemple }` et `{ pratique }`.
 
 ## Écrire un contenu
 
+**Le fil**
+- Un seul cas traverse le sujet du début à la fin quand c'est possible : le document perdu, le distributeur, la boutique.
+- La première section répond à la question.
+- Un titre annonce ce qui va être expliqué : « Le cache réduit encore l'attente ». Il ne pose pas de question.
+- Chaque section part de ce que la précédente laisse en suspens.
+- Un mot technique est expliqué avant d'être utilisé.
+- L'explication passe avant l'image. Une comparaison ne sert que si elle éclaire, et tient en une phrase.
+
+**Les exemples**
+- Le texte annonce l'exemple, puis le commente.
+- Un exemple explique, sans mode d'emploi : pas de « Avancer », « Choisir » ou « Observer ». La consigne ne donne qu'un fait nécessaire.
+- Un déroulé ou une comparaison se voit d'un coup. Pas de Suivant / Précédent, ni de bouton qui cache un texte.
+- Un curseur ne se justifie que si bouger la valeur apprend quelque chose.
+- Un exemple se regarde avant de se lire. S'il n'est pas déjà visuel (couleur, courbe, page web), un dessin au trait montre le mécanisme. Le code et les tableaux de données restent tels quels quand ils sont le sujet.
+- Des données inventées sont signalées.
+
+**« À retenir »**
+- Trois courts paragraphes, en phrases complètes. Le premier répond à la question.
+- Chaque mot technique y est expliqué de nouveau, avec un exemple concret.
+- Rien n'y renvoie au reste de la page.
+
+**Le ton et les questions**
 - Ton neutre : ni « tu », ni « vous », ni « on ».
-- Une seule idée par boucle, et la longueur suit le contenu.
-- Une accroche est vraie, sourcée et liée à la question.
-- Des données inventées sont signalées dans l'exemple.
+- Une consigne est une vraie question : « Dans quel ordre procède-t-il ? », et non « Remettre dans l'ordre ».
 - La bonne réponse d'une question s'écrit en premier. L'application mélange l'ordre.
 - Les mauvaises réponses sont crédibles et de longueur comparable.
+- Une pratique pose un cas nouveau, sans redemander ce que le texte vient de dire.
 
 ## Les moules
 
-Un moule est un mécanisme réutilisable, dans `js/moules.js`. Le contenu apporte l'histoire.
+Un moule est une forme d'exemple réutilisable, dans `js/moules.js`. Le contenu apporte l'histoire.
 
 | Moule | Ce qu'il permet |
 |---|---|
-| `interrupteurs`, `lampes` | changer une valeur et voir le résultat |
-| `pas` | avancer étape par étape |
-| `comparaison` | passer d'une version à l'autre |
-| `enquete`, `indices` | filtrer ou repérer |
-| `pari`, `devine` | choisir, puis découvrir |
-| `panne` | agir et observer la conséquence |
-| `code`, `table` | montrer simplement |
+| `figure` | un dessin, du code ou un tableau, avec des explications numérotées |
+| `cas` | plusieurs cas montrés ensemble, chacun avec son nom |
+| `pas` | toutes les étapes d'un déroulé, expliquées une à une |
+| `table` | un tableau simple |
+| `curseurs`, `lampes` | changer une valeur et voir le résultat |
+| `page` | du code web et son rendu réel |
+
+## Les dessins des exemples
+
+`js/dessins.js` fournit les outils : `dessin`, `boite`, `fleche`, `mot`, `trace`, `numero`, `croix`. Le cadre fait 360 de large. Un dessin montre une seule idée, avec le moins d'éléments possible : ce que le texte dit déjà n'y est pas répété. Le rouge marque ce qu'il faut suivre, les pointillés ce qui est absent ou arrêté. Le dessin d'une étape s'écrit en haut de son fichier de contenu, et sa description sert aux lecteurs d'écran.
 
 ## Les fichiers
 
@@ -60,8 +84,9 @@ Un moule est un mécanisme réutilisable, dans `js/moules.js`. Le contenu apport
 - `objets/` : les objets en volume, leur moteur de rendu, et le programme qui les dessine
 - `js/objets.js` : le résultat, généré. Ne pas le modifier à la main
 - `js/images.js` : affiche les objets, leur niveau de précision et leur mouvement
-- `js/boutons.js` : le bouton principal, dont les pixels suivent le curseur
-- `js/moules.js` : les exemples interactifs et les exercices
+- `js/boutons.js` : le bouton principal, en bas de l'écran, dont les pixels suivent le curseur
+- `js/moules.js` : les formes d'exemples et les exercices
+- `js/dessins.js` : les outils de dessin des exemples
 - `js/app.js` : les écrans, la position de lecture, la progression, le thème
 - `js/outils.js` : les fonctions partagées
 - `css/style.css` : l'apparence, thèmes clair et sombre

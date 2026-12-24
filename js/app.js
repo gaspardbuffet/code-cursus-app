@@ -91,30 +91,26 @@ function partieVue(k) {
 /* Étape : une page à faire défiler, avec mémoire de la position */
 let lecture = null;
 const passages = (s) => texte(s).replaceAll("<p>", '<p class="passage">');
-function boucle(b) {
-  const x = b.exemple;
-  return `<section data-titre="${h(b.nom)}"><h2>${h(b.nom)}</h2>${passages(b.idee)}${passages(b.notion)}
-    <div class="exemple passage"><h3>${h(x.titre)}</h3><div class="consigne">${texte(x.consigne)}</div><div class="scene"></div></div>
-    ${passages(x.lien)}
-    <div class="pratique passage"><p class="doux">La pratique</p><h3>${h(b.pratique.titre)}</h3><div class="exercice"></div></div></section>`;
-}
+// Le récit : paragraphes, exemples et pratiques se suivent. Un « titre » ouvre une section.
+const recit = (suite) => suite.map((b) => typeof b === "string" ? passages(b)
+  : b.titre ? `</section><section data-titre="${h(b.titre)}"><h2>${h(souder(b.titre))}</h2>`
+  : b.exemple ? `<div class="exemple passage"><h3>${h(b.exemple.titre)}</h3>${b.exemple.consigne ? `<div class="consigne">${texte(b.exemple.consigne)}</div>` : ""}<div class="scene"></div></div>`
+  : `<div class="pratique passage"><h3>${h(b.pratique.titre)}</h3><div class="exercice"></div></div>`).join("");
 function sujet(s) {
   const p = lire(), pos = p.lu[s.id], reprendre = etat(p, s) === "encours";
   afficher(s.titre, `<div class="ecran lecon">
     <header class="tete">${RETOUR(adresse(s.k), COURS[s.k].titre)}<p>${h(COURS[s.k].titre)}</p>${reprendre ? `<button type="button" class="lien debut">Revenir au début</button>` : ""}${THEME}</header>
     <div class="colonnes"><div class="cadre">${objet(s.id, "etape", part(p, s))}</div>
       <main class="texte">
-        <section data-titre="${h(s.titre)}"><h1>${h(s.titre)}</h1>${passages(s.accroche)}<p class="question passage">${h(souder(s.question))}</p></section>
-        ${s.boucles.map(boucle).join("")}
+        <section data-titre="${h(s.titre)}"><h1>${h(s.titre)}</h1>${passages(s.accroche)}<p class="question passage">${ligne(souder(s.question))}</p>
+        ${recit(s.recit)}</section>
         <section data-titre="À retenir"><h2>À retenir</h2><div class="retenir">${passages(s.retenir)}</div>
           <details><summary>Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
-        ${bouton(p.fait[s.id] ? "Refaire le quiz" : "Passer au quiz", `#/${s.id}/quiz`)}
-      </main></div></div>`);
+      </main></div></div>
+    ${bouton(p.fait[s.id] ? "Refaire le quiz" : "Passer au quiz", `#/${s.id}/quiz`)}`);
   const scenes = app.querySelectorAll(".scene"), exercices = app.querySelectorAll(".exercice");
-  s.boucles.forEach(({ exemple: x, pratique: q }, i) => {
-    MOULES[x.moule](scenes[i], x);
-    PRATIQUES[q.ordre ? "ordre" : q.lignes ? "ligne" : "choix"](exercices[i], q);
-  });
+  s.recit.filter((b) => b.exemple).forEach(({ exemple: x }, i) => MOULES[x.moule](scenes[i], x));
+  s.recit.filter((b) => b.pratique).forEach(({ pratique: q }, i) => PRATIQUES[q.ordre ? "ordre" : q.lignes ? "ligne" : "choix"](exercices[i], q));
 
   const blocs = [...app.querySelectorAll(".passage")];
   lecture = { s, blocs, i: 0, vu: pos?.vu || 0, fini: !!pos?.fini, valide: !!p.fait[s.id] };
@@ -172,6 +168,7 @@ function quiz(s) {
       zone.innerHTML = `<button type="button" class="bouton">${dansBouton(file.length ? "Question suivante" : "Voir le résultat")}</button>`;
       monterBoutons();
       zone.firstChild.addEventListener("click", () => { file.length ? poser() : resultat(s, notes); window.scrollTo(0, 0); });
+      app.querySelector(".retour").scrollIntoView({ block: "nearest", behavior: calme.matches ? "auto" : "smooth" });
     });
     const enonce = app.querySelector(".consigne");
     enonce.setAttribute("role", "heading");

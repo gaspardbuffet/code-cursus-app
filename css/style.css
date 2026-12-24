@@ -5,6 +5,7 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --r: 6px;
   --bord: max(20px, env(safe-area-inset-left));
+  --bas: calc(env(safe-area-inset-bottom) + 56px); /* la hauteur prise par le bouton */
 }
 .light {
   color-scheme: light;
@@ -18,7 +19,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: calc(var(--bas) + 20px); }
 body { min-height: 100dvh; background: var(--fond); color: var(--encre); font: 400 1.0625rem/1.55 var(--corps); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { text-wrap: balance; }
 h1 { font: 900 2.8rem/1 var(--titre); letter-spacing: -0.04em; }
@@ -29,13 +30,16 @@ ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 strong { font-weight: 650; }
+h4 { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
 code { font-family: var(--mono); font-size: 0.87em; background: var(--bloc); padding: 0.1em 0.35em; border-radius: 4px; }
 :focus-visible { outline: 2px solid var(--encre); outline-offset: 4px; border-radius: 2px; }
 [tabindex="-1"]:focus { outline: none; }
+/* Un mot comme « a-t-il » ne se coupe pas. */
+.lie { white-space: nowrap; }
 .doux, small { color: var(--doux); font-size: 0.9375rem; line-height: 1.4; }
 
 /* Structure d'un écran */
-.ecran { max-width: 1280px; margin-inline: auto; padding: calc(env(safe-area-inset-top) + 14px) var(--bord) calc(env(safe-area-inset-bottom) + 48px); animation: entree 0.28s ease-out; }
+.ecran { max-width: 1280px; margin-inline: auto; padding: calc(env(safe-area-inset-top) + 14px) var(--bord) calc(var(--bas) + 40px); animation: entree 0.28s ease-out; }
 @keyframes entree { from { opacity: 0; } }
 .tete { display: flex; align-items: center; gap: 6px; min-height: 48px; }
 .tete p { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -60,9 +64,13 @@ a.ic { margin-left: -12px; }
 .cadre { display: grid; justify-items: center; margin: 22px 0 24px; }
 .quiz .cadre { margin: 6px 0 18px; }
 
-/* Le bouton en gros pixels, voir js/boutons.js */
-.bouton { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; height: 56px; padding: 0 29px; border: 0; background: none; color: var(--sur-vif); font-weight: 600; font-size: 1.03rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.bouton:focus-visible { outline-offset: 10px; }
+/* Le bouton en gros pixels, sur toute la largeur en bas de l'écran. Voir js/boutons.js.
+   Pendant la lecture, il attend à la fin du texte. */
+.bouton { position: fixed; inset: auto 0 env(safe-area-inset-bottom); z-index: 1; isolation: isolate; display: grid; place-items: center; width: 100%; height: 56px; padding: 0 20px; border: 0; background: var(--fond); color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bouton::after { content: ""; position: absolute; inset: 100% 0 auto; height: env(safe-area-inset-bottom); background: var(--vif); }
+.lecon ~ .bouton { position: relative; inset: 0; margin-bottom: env(safe-area-inset-bottom); }
+.lecon { padding-bottom: 24px; }
+.bouton:focus-visible { outline-color: var(--sur-vif); outline-offset: -8px; }
 .bouton .pixels { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .bouton .plein { fill: var(--vif); }
 .bouton .fonce { fill: var(--fonce); }
@@ -73,7 +81,7 @@ a.ic { margin-left: -12px; }
 .accueil, .partie .duo { display: flex; flex-direction: column; }
 .accueil .etape { order: 1; }
 .accueil .objets { order: 2; }
-section.etape { display: grid; gap: 16px; margin-top: 26px; }
+section.etape { margin-top: 26px; }
 .etape h2 { margin: 2px 0 4px; }
 .etape p { line-height: 1.45; }
 /* Les objets d'une même rangée posent sur la même ligne, même si un nom prend deux lignes. */
@@ -101,18 +109,21 @@ a:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
 .exemple { margin: 24px 0; padding: 20px 16px; background-color: var(--bloc); }
 .exemple.marque { background-color: var(--marque); }
 .consigne { line-height: 1.45; margin: 4px 0 18px; }
+.exemple h3 + .scene { margin-top: 16px; }
 .consigne p + p { margin-top: 0.6em; }
 .pratique { margin-top: 30px; margin-bottom: 0; }
 .retenir .passage { font-size: 1.3rem; line-height: 1.38; letter-spacing: -0.01em; }
-details { margin: 22px 0 34px; color: var(--doux); }
+details { margin: 22px 0 16px; color: var(--doux); }
 summary { cursor: pointer; padding: 10px 0; }
 details a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Exemples */
-.vue { min-height: 72px; }
+.exemple :not(pre) > code { background: var(--fond); }
+.vue[aria-live] { min-height: 72px; }
 .note { margin-top: 12px; line-height: 1.5; }
 .etiquette { font-size: 0.9375rem; color: var(--doux); margin: 14px 0 6px; }
 .grand { font: 900 clamp(1.8rem, 8.5vw, 2.7rem)/1.1 var(--titre); letter-spacing: -0.03em; }
+.etapes .grand { font-size: 1.7rem; }
 .code { font: 0.86rem/1.65 var(--mono); background: var(--fond); border-radius: 4px; padding: 13px 15px; overflow-x: auto; tab-size: 4; }
 .code code { background: none; padding: 0; font-size: inherit; }
 .code + .vue, .vue > * + .grand, .vue > * + .code { margin-top: 14px; }
@@ -127,6 +138,7 @@ details a { display: inline-block; padding: 6px 0; text-decoration: underline; t
 .puce { background: var(--fond); border-radius: 4px; padding: 5px 12px; font-variant-numeric: tabular-nums; }
 .puce.on { background: var(--encre); color: var(--fond); }
 .barres { display: grid; gap: 12px; }
+.puces + .barres { margin-top: 16px; }
 .barre { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; line-height: 1.35; }
 .barre i { grid-column: 1 / -1; grid-row: 2; height: 8px; background: var(--trait); }
 .barre b { display: block; height: 100%; background: var(--encre); transition: width 0.25s; }
@@ -135,39 +147,53 @@ details a { display: inline-block; padding: 6px 0; text-decoration: underline; t
 table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.35; }
 th { text-align: left; color: var(--doux); font-weight: 500; }
 th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
-tr.exclue td { color: var(--doux); text-decoration: line-through; }
 tr.on td { font-weight: 600; }
+.exemple :is(td, th) > code { white-space: pre; padding: 0; background: none; }
 .page { background: #fff; color: #1c1c1c; border-radius: 4px; padding: 16px; min-height: 6rem; }
+.page > * + * { margin-top: 0.6em; }
 .page button { border: 1px solid #888; background: #eee; color: #111; padding: 6px 12px; }
 .pastille { height: 7rem; margin-bottom: 12px; }
-.vue svg:not(.points) { display: block; width: 100%; height: auto; font-family: var(--corps); }
-.figure path { fill: none; stroke: var(--encre); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.document { background: var(--fond); border-radius: 4px; padding: 6px; }
+.document p { padding: 6px 10px; line-height: 1.4; }
+
+/* Les dessins des exemples, voir js/dessins.js */
+.scene svg { display: block; width: 100%; height: auto; font-family: var(--corps); }
+.scene .figure { max-width: 480px; margin-inline: auto; }
+.figure path { fill: none; stroke: var(--encre); stroke-width: 1.5; }
 .figure .d { fill: var(--fond); fill-rule: evenodd; }
 .figure .r { stroke: var(--vif); stroke-width: 2; }
+.figure .pale, .figure .tirets { stroke: var(--pale); }
+.figure .tirets { stroke-dasharray: 4 4; }
+.figure .vif .d { stroke: var(--vif); stroke-width: 2; }
+.figure .plein .d { fill: var(--trait); }
+.figure .fond-vif { fill: var(--vif); stroke: none; }
+.figure .fond-encre { fill: var(--encre); stroke: none; }
+.figure .numero { fill: var(--fond); stroke: var(--encre); stroke-width: 1.5; }
 .figure .eteint path { stroke: var(--pale); stroke-dasharray: 4 4; }
-.figure text { font-size: 15px; font-weight: 500; fill: var(--encre); text-anchor: middle; }
-.figure .nom { font-weight: 600; }
+.figure text { font-size: 14px; font-weight: 500; fill: var(--encre); text-anchor: middle; }
+.figure :is(.nom, .fort) { font-weight: 600; }
+.figure .petit { font-size: 12.5px; fill: var(--doux); }
+.figure .eteint text { fill: var(--doux); }
+.figure .mono { font-family: var(--mono); font-size: 13px; }
+.figure .debut-ligne { text-anchor: start; }
+.figure .fin-ligne { text-anchor: end; }
+
+/* Un déroulé et ses étapes, plusieurs cas côte à côte */
+.etapes { counter-reset: etape; display: grid; gap: 18px; }
+.vue + .etapes { margin-top: 18px; gap: 12px; }
+.etapes li { counter-increment: etape; position: relative; min-width: 0; padding-left: 36px; line-height: 1.45; }
+.etapes li::before { content: counter(etape); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 24px; height: 24px; box-shadow: inset 0 0 0 1.5px var(--encre); font-weight: 600; font-size: 0.875rem; line-height: 1; }
+.etapes li > * + * { margin-top: 8px; }
+.cas { display: grid; gap: 26px; }
+.cas > div { min-width: 0; }
+.cas > div > * + * { margin-top: 10px; }
+.cas p { line-height: 1.45; }
+:is(.code, .page, .etapes, .defile) + :is(.code, .page, .note, .defile, .figure, .etapes), .defile + .etiquette { margin-top: 14px; }
 
 .reglages { display: grid; gap: 12px; margin-top: 18px; }
 .reglage label { display: grid; grid-template-columns: 1fr auto; gap: 3px; }
 .reglage output { font-weight: 600; font-variant-numeric: tabular-nums; }
 input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-color: var(--encre); }
-.choix { display: flex; flex-wrap: wrap; gap: 6px; }
-.scene > .choix { margin-top: 18px; }
-.choix.pile { flex-direction: column; }
-.choix button, .commandes button { flex: 1 1 auto; min-height: 46px; padding: 8px 14px; border: 0; border-radius: var(--r); background: var(--fond); font-weight: 500; line-height: 1.3; transition: background-color 0.2s; }
-.choix.pile button { text-align: left; }
-.choix button:hover, .commandes button:hover:not(:disabled) { background: var(--trait); }
-.choix button[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
-.bascule { width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: none; border: 0; padding: 0; }
-.bascule i { flex: none; width: 48px; height: 28px; border: 2px solid var(--encre); position: relative; transition: background-color 0.15s; }
-.bascule i::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 16px; background: var(--encre); transition: transform 0.15s; }
-.bascule[aria-checked="true"] i { background: var(--encre); }
-.bascule[aria-checked="true"] i::after { transform: translateX(20px); background: var(--fond); }
-.commandes { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-.commandes span { color: var(--doux); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.commandes button:disabled { background: none; color: var(--doux); cursor: default; }
-.revele:not(:empty) { margin-top: 18px; }
 .lampes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 60px)); justify-content: center; gap: 10px; margin-bottom: 18px; }
 .lampes button { background: none; border: 0; padding: 0; }
 .lampes i { display: block; aspect-ratio: 1; background: var(--fond); box-shadow: inset 0 0 0 2px var(--pale); }
@@ -177,13 +203,6 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 /* Un carreau foncé vaut 0, un carreau clair vaut 1, dans les deux thèmes. */
 .mosaique i { background: #2b2a33; box-shadow: inset 0 0 0 2px var(--pale); }
 .mosaique [aria-pressed="true"] i { background: #ffffff; box-shadow: inset 0 0 0 2px var(--pale); }
-.intervalle { position: relative; height: 8px; background: var(--trait); margin-top: 16px; }
-.intervalle i { position: absolute; inset-block: 0; background: var(--encre); transition: 0.25s; }
-.document { background: var(--fond); border-radius: 4px; padding: 6px; }
-.document button { display: block; width: 100%; min-height: 44px; text-align: left; background: none; border: 0; border-radius: 4px; padding: 8px 10px; line-height: 1.4; }
-.document button:hover { background: var(--bloc); }
-.document .trouve { background: var(--marque); }
-.document .neutre { color: var(--doux); }
 
 /* Pratique et quiz */
 .reponses, .lignes { display: grid; gap: 8px; }
@@ -207,7 +226,6 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .quiz main { min-width: 0; }
 .quiz .consigne { font: 900 2.25rem/1.04 var(--titre); letter-spacing: -0.04em; margin: 8px 0 24px; text-wrap: balance; }
 .quiz .consigne code { font-size: 0.8em; letter-spacing: 0; }
-.suite-quiz { margin-top: 20px; }
 .resultat h1 { margin: 4px 0 14px; }
 .revoir { margin-top: 32px; }
 .revoir h2 { margin-bottom: 14px; }
@@ -216,14 +234,13 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 
 @media (min-width: 620px) {
   .objets { grid-template-columns: repeat(3, 1fr); }
-  .bouton { display: inline-grid; width: auto; }
-  section.etape { grid-template-columns: 1fr auto; align-items: end; }
 }
 @media (min-width: 960px) {
   body { font-size: 1.125rem; }
   h1 { font-size: 4.9rem; }
   .ecran { --bord: max(64px, env(safe-area-inset-left)); padding-top: 24px; }
   .tete { min-height: 74px; }
+  .intro { max-width: 80ch; }
   .partie .tete { flex-wrap: nowrap; gap: 14px; }
   .partie h1 { order: 0; width: auto; font-size: 4.9rem; margin: 0 0 8px; }
   .partie .tete { align-items: flex-start; }
@@ -236,10 +253,10 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   .objets .fait .nom { border-color: var(--encre); }
   .objets .cours .nom { border-color: var(--vif); }
   .accueil section.etape { margin-top: 64px; }
-  .partie .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px 72px; align-items: center; margin-top: 24px; }
-  .partie .cadre { grid-area: 1 / 2; margin: 0; }
-  .partie .liste { grid-area: 1 / 1; }
-  .partie section.etape { grid-column: 1 / -1; margin: 0; }
+  .partie .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-rows: 1fr auto; gap: 12px 72px; margin-top: 16px; }
+  .partie .cadre { grid-area: 1 / 2; align-self: center; margin: 0; }
+  .partie .liste { grid-area: 1 / 1 / 3 / 2; }
+  .partie section.etape { grid-area: 2 / 2; margin: 0; }
   .objet { --z: 2; }
   .objet.grande { --z: 2; }
   .colonnes { display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 1fr); gap: 72px; align-items: start; }
