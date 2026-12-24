@@ -1,8 +1,8 @@
 # Code Cursus
 
-Comprendre le code et l'informatique en 30 sujets courts, du binaire aux agents IA. L'application s'installe sur téléphone et fonctionne hors connexion.
+Comprendre le code et l'informatique en 30 étapes courtes, du binaire aux agents IA. L'application s'installe sur téléphone et fonctionne hors connexion.
 
-L'accueil est un poste de travail dessiné au trait : six pièces, une par partie. Une pièce se colore quand sa partie est validée. L'orange marque l'endroit en cours.
+Chaque partie et chaque étape a son objet en pixel art. Il est gris au départ, prend ses couleurs à mesure que le sujet est appris, et bouge légèrement. Le rouge marque l'endroit en cours et l'action.
 
 ## Lancer
 
@@ -14,15 +14,15 @@ Puis ouvrir http://localhost:8000. Il n'y a ni installation ni compilation.
 
 ## Le parcours
 
-1. **Accueil** : les parties, la progression, et le bouton pour reprendre.
-2. **Partie** : le plan de ses sous-parties et leur état (À lire, En cours, Quiz à faire, Validée).
-3. **Sous-partie** : une seule page à faire défiler. La position est gardée : au retour, le passage est surligné un instant.
-4. **Quiz** : une question manquée revient à la fin, puis le résultat colore la pièce.
+1. **Accueil** : les six parties, chacune colorée selon les étapes validées, et le bouton pour reprendre.
+2. **Partie** : ses étapes et leur état (En cours, Quiz à faire, Validée).
+3. **Étape** : une seule page à faire défiler. La lecture colore la moitié de l'objet. La position est gardée : au retour, le passage est surligné un instant.
+4. **Quiz** : chaque bonne réponse colore un peu plus l'objet. Une question manquée revient à la fin.
 
-## La structure d'un sujet
+## La structure d'une étape
 
 1. **L'accroche** : un élément surprenant et vrai.
-2. **La question** : ce que le sujet permet de comprendre.
+2. **La question** : ce que l'étape permet de comprendre.
 3. **La boucle**, une à trois fois :
    - **L'idée** : une image simple, sans mot technique.
    - **La notion** : le vrai mot et sa définition.
@@ -57,11 +57,25 @@ Un moule est un mécanisme réutilisable, dans `js/moules.js`. Le contenu apport
 ## Les fichiers
 
 - `js/contenu/` : les textes, un fichier par partie
-- `js/dessins.js` : le poste de travail, les plans des parties, et leurs repères
+- `objets/` : les objets en volume, leur moteur de rendu, et le programme qui les dessine
+- `js/objets.js` : le résultat, généré. Ne pas le modifier à la main
+- `js/images.js` : affiche les objets, leur couleur et leur mouvement
+- `js/boutons.js` : le bouton principal, dont les pixels suivent le curseur
 - `js/moules.js` : les exemples interactifs et les exercices
 - `js/app.js` : les écrans, la position de lecture, la progression, le thème
 - `js/outils.js` : les fonctions partagées
 - `css/style.css` : l'apparence, thèmes clair et sombre
 - `sw.js` : le mode hors connexion. Ajouter tout nouveau fichier à sa liste.
 
-Ajouter un sujet demande aussi sa pièce dans `PLANS`, à la même place.
+## Les objets
+
+Un objet est décrit par des volumes simples dans `objets/etapes.js` (une étape) ou `objets/parties.js` (une partie). Son nom est l'`id` de l'étape. Après un changement :
+
+```bash
+node objets/generer.js boucles
+```
+
+Sans nom, la commande redessine tout en une minute environ. Aucune dépendance n'est nécessaire.
+
+- Un seul sujet, simple, reconnaissable en gris comme en couleur.
+- Un seul mouvement par objet, lent et court. Il s'arrête quand l'appareil demande moins d'animations.

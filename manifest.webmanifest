@@ -1,7 +1,7 @@
 {
   "name": "Code Cursus",
   "short_name": "Code Cursus",
-  "description": "Comprendre le code et l'informatique en 30 sujets courts, du binaire aux agents IA.",
+  "description": "Comprendre le code et l'informatique en 30 étapes courtes, du binaire aux agents IA.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

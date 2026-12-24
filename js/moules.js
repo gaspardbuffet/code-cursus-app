@@ -173,8 +173,9 @@ const PRATIQUES = {
       const b = e.target.closest("button");
       if (!b || b.disabled) return;
       const juste = options[b.dataset.i].juste;
-      el.querySelectorAll(".reponses button").forEach((x, i) => { x.disabled = true; if (options[i].juste) { x.classList.add("juste"); x.insertAdjacentHTML("beforeend", "<small>Bonne réponse</small>"); } });
-      if (!juste) { b.classList.add("faux"); b.insertAdjacentHTML("beforeend", "<small>Réponse choisie</small>"); }
+      const marquer = (x, classe, icone, mention) => { x.classList.add(classe); x.querySelector("i").innerHTML = pixels(icone, 2); x.insertAdjacentHTML("beforeend", `<small>${mention}</small>`); };
+      el.querySelectorAll(".reponses button").forEach((x, i) => { x.disabled = true; if (options[i].juste) marquer(x, "juste", "bon", "Bonne réponse"); });
+      if (!juste) marquer(b, "faux", "faux", "Réponse choisie");
       retour(el, juste, p.pourquoi);
       fini(juste);
     });
