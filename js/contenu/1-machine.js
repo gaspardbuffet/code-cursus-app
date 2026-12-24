@@ -99,7 +99,7 @@ partie({
           notion: "Un son est une vibration. L'**échantillonnage** consiste à mesurer cette vibration à intervalles réguliers, puis à enregistrer les mesures sous forme de nombres.",
           exemple: {
             moule: "interrupteurs", titre: "Suivre la vague",
-            consigne: "Augmenter le nombre de mesures et regarder la courbe orange rejoindre la vraie vibration.",
+            consigne: "Augmenter le nombre de mesures et regarder la courbe rouge rejoindre la vraie vibration.",
             etat: { n: 6 },
             reglages: [{ type: "curseur", nom: "Mesures", cle: "n", min: 4, max: 60 }],
             vue: ({ n }) => { const pts = (k) => Array.from({ length: k + 1 }, (_, i) => `${((i / k) * 300).toFixed(1)},${onde(i / k).toFixed(1)}`); return `<svg viewBox="-4 0 308 120" role="img" aria-label="Vibration mesurée ${n} fois"><polyline points="${pts(200).join(" ")}" fill="none" stroke="var(--pale)" stroke-width="2"/><polyline points="${pts(n).join(" ")}" fill="none" stroke="var(--vif)" stroke-width="2.5"/>${pts(n).map((p) => `<circle cx="${p.split(",")[0]}" cy="${p.split(",")[1]}" r="3" fill="var(--vif)"/>`).join("")}</svg>`; },
