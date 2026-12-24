@@ -1,4 +1,4 @@
-/* La résolution : un objet en pixel art par sujet, gris au départ, en couleur une fois appris. Le reste de la page est neutre. Le rouge marque l'endroit en cours et l'action. */
+/* La résolution : un objet en pixel art par sujet, en gros pixels gris au départ, net et en couleur une fois appris. Le reste de la page est neutre. Le rouge marque l'endroit en cours et l'action. */
 :root {
   --titre: Doto, ui-monospace, monospace;
   --corps: Onest, system-ui, Arial, sans-serif;
