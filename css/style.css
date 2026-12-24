@@ -89,7 +89,7 @@ section.etape { margin-top: 26px; }
 .objets { display: grid; grid-template-columns: 1fr 1fr; margin: 12px -8px 0; }
 .objets :is(li, a) { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; }
 .objets a { padding: 0 8px; }
-.objets canvas { align-self: end; margin: 30px 0 8px -12px; }
+.objets canvas { align-self: end; margin: 30px 0 8px; }
 .objets .nom { display: block; line-height: 1.2; }
 .objets small { display: block; margin-top: 2px; }
 .objets .fait .nom, .objets .cours .nom { font-weight: 550; }
