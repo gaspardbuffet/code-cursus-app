@@ -1,78 +1,92 @@
-// Les objets en pixel art. Un objet commence en gros pixels gris, sans détail. À mesure que le sujet est appris, il gagne en résolution, en tons,
-// en couleur puis en détails. Les dessins viennent de js/objets.js.
+// Les objets en pixel art. Un objet est une seule image, finie. Ce qui est appris s'y lit de gauche à droite : le dessin net et en couleur
+// d'un côté, la même image en gros pixels gris de l'autre, et entre les deux une bande à mi-chemin. Les dessins viennent de js/objets.js.
 // part : ce qui est appris, de 0 à 1. faits : une suite de 0 et de 1, une étape par chiffre, pour le programme découpé en lignes.
 const objet = (nom, taille, part, faits = "") => `<canvas class="objet ${taille}" data-nom="${nom}" data-taille="${taille}" data-part="${part}" data-faits="${faits}" aria-hidden="true"></canvas>`;
 
-// La part où chaque niveau est atteint. La lecture mène aux couleurs simples (0,5), le quiz au dessin fini (1).
-const PALIERS = [0, 1 / 6, 1 / 3, 1 / 2, 1];
-// Trame de 4 sur 4 : elle adoucit la limite entre deux niveaux.
-const TRAME = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], LIMITE = 14;
+// Les trois précisions, selon la taille du plus gros pixel : la taille d'un pixel, et la force de sa couleur. La quatrième sert au programme, dont les lignes sont fines.
+const precisions = (gros) => [[gros, 0], [gros / 2, 0.75], [1, 1], [gros / 2, 0]];
+const GROS = { petite: 4, grande: 6, etape: 6 };
+// La part de l'image prise par la bande du milieu.
+const BANDE = 0.18;
+// Dans la palette, 1 est transparent et 2 est l'ombre au sol, absente en thème sombre. Les couleurs suivent.
+const OMBRE = 2, TEINTES = PALETTE.map((c) => c && [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+const lumiere = ([r, v, b]) => 0.3 * r + 0.59 * v + 0.11 * b;
+const couleur = ([r, v, b]) => ((255 << 24) | (b << 16) | (v << 8) | r) >>> 0;
 const deplier = (s) => {
   const paires = atob(s), L = [];
   for (let i = 0; i < paires.length; i += 2) for (let n = paires.charCodeAt(i + 1); n; n--) L.push(paires.charCodeAt(i));
   return Uint8Array.from(L);
 };
-// Prépare un objet : son rythme, et peindre(part, pas, sortie), qui donne le numéro de couleur de chaque pixel.
-function composer(o, faits) {
-  const { w, h } = o, n = w * h, sections = o.s && deplier(o.s), fin = sections ? sections.reduce((a, b) => Math.max(a, b)) : 0;
-  // Un niveau se prépare à sa première utilisation. « ou » : le gros pixel qui couvre un pixel. « seuil » : quand il passe au niveau suivant.
-  const niveaux = o.n.map(([k, dx, dy, base, suite]) => {
-    let pret;
-    return () => {
-      if (pret) return pret;
-      const lw = Math.ceil((w + dx) / k), ou = new Uint32Array(n), seuil = new Float32Array(n), images = [deplier(base)];
-      suite.forEach((d) => images.push(deplier(d).map((v, q) => v || images[0][q])));
-      for (let q = 0; q < n; q++) {
-        const x = Math.floor(((q % w) + dx) / k), y = Math.floor((Math.floor(q / w) + dy) / k);
-        const cx = Math.max(0, Math.min(w - 1, x * k + (k >> 1) - dx)), cy = Math.max(0, Math.min(h - 1, y * k + (k >> 1) - dy)), s = fin && sections[cy * w + cx];
-        ou[q] = y * lw + x;
-        seuil[q] = ((s ? ((s - 1) / fin) * w : cx) + (TRAME[(y % 4) * 4 + (x % 4)] / 16) * LIMITE) / (w + LIMITE);
+// Prépare un objet : son rythme, la colonne où il commence, et peindre(part, pas, nuit, sortie), qui donne la couleur de chaque pixel.
+function composer(taille, nom, faits) {
+  const o = OBJETS[taille][nom], { w, h } = o, PRECISIONS = precisions(GROS[taille]), n = w * h, base = deplier(o.i[0]), complet = (s) => deplier(s).map((v, q) => v || base[q]), images = [base, ...o.i.slice(1).map(complet)];
+  const lignes = o.s && deplier(o.s), apprise = (q) => lignes && lignes[q] && faits[lignes[q] - 1] === "1";
+  // Les gris vont du plus sombre au plus clair de l'objet : il reste lisible quelle que soit sa couleur.
+  const tons = [...base].filter((v) => v > OMBRE).map((v) => lumiere(TEINTES[v])).sort((a, b) => a - b), bas = tons[Math.floor(tons.length * 0.1)], haut = tons[Math.floor(tons.length * 0.95)];
+  const gris = (c, nuit) => { const l = Math.max(0, Math.min(1, (lumiere(c) - bas) / (haut - bas))), g = nuit ? 40 + 72 * l : 138 + 92 * l; return nuit ? [g, g, g * 1.08] : [g, g, g * 0.985]; };
+  const adoucir = (c, force, nuit) => { if (!force) return gris(c, nuit); const l = lumiere(c); return c.map((v) => l + (v - l) * force); };
+  // L'image dans une précision. Un gros pixel est à l'objet, à son ombre ou au fond, selon ce qui le remplit.
+  const reduire = (image, [k, force], nuit) => {
+    const S = new Uint32Array(n);
+    for (let y = 0; y < h; y += k) for (let x = 0; x < w; x += k) {
+      const total = [0, 0, 0], cases = [];
+      let plein = 0, ombre = 0;
+      for (let j = y; j < y + k; j++) for (let i = x; i < x + k; i++) {
+        const q = j * w + i, v = image[q];
+        cases.push(q);
+        if (k > 1 && apprise(q)) continue;
+        if (v === OMBRE) ombre++;
+        else if (v > OMBRE) { plein++; TEINTES[v].forEach((c, e) => { total[e] += c; }); }
       }
-      return (pret = { ou, seuil, images });
-    };
-  });
+      const c = plein >= k * k * 0.4 ? couleur(adoucir(total.map((t) => t / plein), force, nuit)) : plein + ombre >= k * k * 0.5 && !nuit ? couleur(TEINTES[OMBRE]) : 0;
+      if (c) cases.forEach((q) => { S[q] = c; });
+    }
+    return S;
+  };
+  const prets = new Map(), rendu = (image, precision, nuit) => {
+    const cle = `${images.indexOf(image)} ${precision} ${nuit}`;
+    if (!prets.has(cle)) prets.set(cle, reduire(image, PRECISIONS[precision], nuit));
+    return prets.get(cle);
+  };
   if (o.k) {
-    // Le programme : les lignes apprises s'exécutent l'une après l'autre, puis le curseur clignote devant la suivante.
-    const lignes = o.k.length / 3, curseur = faits.indexOf("0"), extras = o.k.map(deplier), brut = niveaux[0](), net = niveaux[1](), apprise = (q) => sections[q] && faits[sections[q] - 1] === "1";
-    const passage = Array.from({ length: lignes }, (_, i) => i).filter((i) => faits[i] === "1").map((i) => [2 * lignes + i, 110]);
-    const attente = curseur < 0 ? [[-1, 2600]] : [0, 1, 0, 1, 0, 1].map((e) => [2 * curseur + e, 520]);
-    return { w, h, temps: [...attente, ...passage], peindre(part, [i], sortie) {
-      // Pendant l'exécution, le curseur reste allumé.
-      const K = extras[i], enCours = i >= 2 * lignes, repos = enCours && curseur >= 0 ? extras[2 * curseur] : null;
-      for (let q = 0; q < n; q++) sortie[q] = (K && (!enCours || !sections[q] || apprise(q)) && K[q]) || (repos && repos[q]) || (apprise(q) ? net.images[0][q] : brut.images[0][brut.ou[q]]);
+    // Le programme se lit ligne par ligne. Les lignes apprises s'exécutent l'une après l'autre, puis le curseur clignote devant la suivante.
+    const nombre = o.k.length / 3, curseur = faits.indexOf("0"), attente = curseur < 0 ? [base, base] : [complet(o.k[2 * curseur]), complet(o.k[2 * curseur + 1])];
+    const passage = Array.from({ length: nombre }, (_, i) => i).filter((i) => faits[i] === "1");
+    images.push(...attente, ...passage.map((i) => complet(o.k[2 * nombre + i])));
+    const pause = curseur < 0 ? [[0, 2600]] : [0, 1, 0, 1, 0, 1].map((e) => [e, 520]);
+    return { w, h, temps: [...pause, ...passage.map((_, i) => [2 + i, 110])], peindre(part, [i], nuit, sortie) {
+      const [allume, eteint] = attente, image = images[images.length - passage.length - 2 + i], net = rendu(i > 1 ? image : base, 2, nuit), brut = rendu(eteint, 3, nuit), trait = rendu(allume, 2, nuit);
+      for (let q = 0; q < n; q++) sortie[q] = i !== 1 && allume[q] !== eteint[q] ? trait[q] : apprise(q) || (i > 1 && !lignes[q] && image[q] !== base[q]) ? net[q] : brut[q];
     } };
   }
-  return { w, h, temps: o.t, peindre(part, [i], sortie) {
-    let k = PALIERS.length - 1;
-    while (part < PALIERS[k]) k--;
-    const avant = niveaux[k](), A = avant.images[i], suivant = k < PALIERS.length - 1 && part > PALIERS[k] ? niveaux[k + 1]() : null, B = suivant?.images[i], avance = suivant && (part - PALIERS[k]) / (PALIERS[k + 1] - PALIERS[k]);
-    for (let q = 0; q < n; q++) sortie[q] = suivant && avant.seuil[q] < avance ? B[suivant.ou[q]] : A[avant.ou[q]];
+  // avant[x] : la part du dessin qui se trouve à gauche de la colonne x.
+  const avant = new Float32Array(w + 1);
+  for (let x = 0; x < w; x++) { let c = 0; for (let y = 0; y < h; y++) if (base[y * w + x] > OMBRE) c++; avant[x + 1] = avant[x] + c / tons.length; }
+  return { w, h, temps: o.t, gauche: avant.findIndex((v) => v > 0) - 1, peindre(part, [i], nuit, sortie) {
+    // Le front avance de la gauche, à 0, jusqu'à la droite, à 1. Un gros pixel change d'un bloc.
+    const front = [part * (1 + BANDE), part * (1 + BANDE) - BANDE];
+    for (let x = 0; x < w; x++) {
+      let e = 0;
+      while (e < 2 && avant[x - (x % PRECISIONS[e][0]) + PRECISIONS[e][0] / 2 | 0] < front[e]) e++;
+      if (part >= 1) e = 2;
+      const S = rendu(images[i], e, nuit);
+      for (let q = x; q < n; q += w) sortie[q] = S[q];
+    }
   } };
 }
 
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const TOILES = new Map();
-let teintes;
-function teinter() {
-  const nuit = document.documentElement.className === "dark";
-  teintes = Uint32Array.from(PALETTE, (c) => {
-    c = nuit && c in NUIT ? NUIT[c] : c;
-    if (!c) return 0;
-    const [r, v, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-    return ((255 << 24) | (b << 16) | (v << 8) | r) >>> 0;
-  });
-  TOILES.forEach((t) => t.dessiner());
-}
+const teinter = () => TOILES.forEach((t) => t.dessiner());
 
 function toile(el, rang) {
-  const { nom, taille, faits } = el.dataset, o = composer(OBJETS[taille][nom], faits), { w, temps } = o, lien = el.closest("a"), ctx = el.getContext("2d"), fixe = temps.length < 2;
+  const { nom, taille, faits } = el.dataset, o = composer(taille, nom, faits), { w, temps } = o, lien = el.closest("a"), ctx = el.getContext("2d"), fixe = temps.length < 2;
   el.width = w; el.height = o.h;
-  const points = ctx.createImageData(w, o.h), tampon = new Uint32Array(points.data.buffer), couleurs = new Uint8Array(tampon.length);
+  const points = ctx.createImageData(w, o.h), tampon = new Uint32Array(points.data.buffer);
   let part = Number(el.dataset.part), cible = part, pas = 0, minuteur = 0, image = 0, visible = false;
 
   const dessiner = () => {
-    o.peindre(part, temps[pas], couleurs);
-    for (let q = 0; q < tampon.length; q++) tampon[q] = teintes[couleurs[q]];
+    o.peindre(part, temps[pas], document.documentElement.className === "dark", tampon);
     ctx.putImageData(points, 0, 0);
   };
   // Sur l'accueil, un objet pas encore commencé reste au repos. Il s'anime au survol.
@@ -92,9 +106,11 @@ function toile(el, rang) {
   // Un pixel du dessin couvre toujours un nombre entier de pixels de l'écran : il reste net et carré.
   const ajuster = () => {
     const dpr = devicePixelRatio || 1, voulu = Number(getComputedStyle(el).getPropertyValue("--z")) || 2;
-    // Côte à côte, les objets partagent la même échelle. L'ombre peut dépasser un peu de la colonne.
+    // Côte à côte, les objets partagent la même échelle, et chacun commence au bord de sa colonne. Seule l'ombre dépasse.
     const place = taille === "petite" ? (el.parentElement.clientWidth + 34) / 100 : el.parentElement.clientWidth / w;
-    el.style.width = `${(w * Math.max(1, Math.floor(Math.min(voulu, place) * dpr + 0.01))) / dpr}px`;
+    const z = Math.max(1, Math.floor(Math.min(voulu, place) * dpr + 0.01)) / dpr;
+    el.style.width = `${w * z}px`;
+    if (taille === "petite") el.style.marginLeft = `${-o.gauche * z}px`;
   };
   const vue = new IntersectionObserver(([e]) => { visible = e.isIntersecting; clearTimeout(minuteur); if (visible) minuteur = setTimeout(tourner, (rang * 430) % 1900); });
   vue.observe(el);
@@ -110,7 +126,6 @@ function toile(el, rang) {
 
 // À appeler après chaque changement d'écran.
 function monterObjets() {
-  if (!teintes) teinter();
   TOILES.forEach((t, el) => { if (!el.isConnected) { t.arreter(); TOILES.delete(el); } });
   document.querySelectorAll("canvas.objet").forEach((el, i) => { if (!TOILES.has(el)) TOILES.set(el, toile(el, i)); });
 }

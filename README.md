@@ -2,7 +2,7 @@
 
 Comprendre le code et l'informatique en 30 étapes courtes, du binaire aux agents IA. L'application s'installe sur téléphone et fonctionne hors connexion.
 
-Chaque partie et chaque étape a son objet en pixel art. Il commence en gros pixels gris, sans détail. À mesure que le sujet est appris, il gagne en résolution, en nuances, en couleur puis en détails. Chaque objet a un petit mouvement. Le rouge marque l'endroit en cours et l'action.
+Chaque partie et chaque étape a son objet en pixel art. C'est la même image du début à la fin : nette et en couleur là où le sujet est appris, encore en gros pixels gris pour la suite. La limite avance de gauche à droite. Chaque objet a un petit mouvement. Le rouge marque l'endroit en cours et l'action.
 
 ## Lancer
 
@@ -14,10 +14,10 @@ Puis ouvrir http://localhost:8000. Il n'y a ni installation ni compilation.
 
 ## Le parcours
 
-1. **Accueil** : les six parties, chacune plus ou moins précise selon les étapes validées, et le bouton pour reprendre.
+1. **Accueil** : les six parties, chacune nette et en couleur à la mesure des étapes validées, et le bouton pour reprendre.
 2. **Partie** : ses étapes et leur état (En cours, Quiz à faire, Validée).
-3. **Étape** : une seule page à faire défiler. La lecture affine l'objet, puis lui donne ses couleurs. La position est gardée : au retour, le passage est surligné un instant.
-4. **Quiz** : chaque bonne réponse ajoute des détails à l'objet, jusqu'au dessin fini. Une question manquée revient à la fin.
+3. **Étape** : une seule page à faire défiler. La lecture fait avancer la limite jusqu'au milieu de l'objet. La position est gardée : au retour, le passage est surligné un instant.
+4. **Quiz** : chaque bonne réponse la fait avancer encore, jusqu'au bout. Une question manquée revient à la fin.
 
 L'action principale est toujours en bas de l'écran, sur toute la largeur. Pendant la lecture, elle attend à la fin du texte.
 
@@ -83,7 +83,7 @@ Un moule est une forme d'exemple réutilisable, dans `js/moules.js`. Le contenu 
 - `js/contenu/` : les textes, un fichier par partie
 - `objets/` : les objets en volume, leur moteur de rendu, et le programme qui les dessine
 - `js/objets.js` : le résultat, généré. Ne pas le modifier à la main
-- `js/images.js` : affiche les objets, leur niveau de précision et leur mouvement
+- `js/images.js` : affiche les objets, leur progression et leur mouvement
 - `js/moules.js` : les formes d'exemples et les exercices
 - `js/dessins.js` : les outils de dessin des exemples
 - `js/app.js` : les écrans, la position de lecture, la progression, le thème
@@ -102,5 +102,6 @@ node objets/generer.js boucles
 Sans nom, la commande redessine tout en une à deux minutes. Aucune dépendance n'est nécessaire.
 
 - Un seul sujet, simple, reconnaissable en gros pixels comme en détail.
-- Cinq niveaux : les masses en gros pixels, plus de résolution, plus de tons et un contour, les couleurs, les détails. `fin` vaut vrai quand l'objet montre ses détails.
+- Un seul dessin par objet, le dessin fini. `js/images.js` en tire les gros pixels gris et la bande du milieu, puis place la limite selon ce qui est appris.
+- Le programme de la page « Le code » se lit ligne par ligne, une par étape.
 - Un seul mouvement par objet, lent et court. Il s'arrête quand l'appareil demande moins d'animations.

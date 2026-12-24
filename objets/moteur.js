@@ -1,7 +1,7 @@
 // Moteur des objets : des volumes isométriques décrits par des fonctions de distance, rendus en pixels et en rampes de tons.
 // À l'écran, x' = X - Y et y' = (X + Y) / 2 - Z. L'œil est en (1, 1, 1). La lumière vient du haut à droite, de derrière :
 // le dessus est clair, le flanc droit (+X) est chaud, le flanc gauche (+Y) est froid.
-const { abs, max, min, hypot, floor, round, sin, cos, atan2, PI } = Math;
+const { abs, max, min, hypot, floor, sin, cos, atan2, PI } = Math;
 const unite = (a) => { const l = hypot(...a) || 1; return a.map((v) => v / l); };
 const LUMIERE = unite([0.74, -0.36, 0.57]);
 
@@ -18,12 +18,8 @@ const RAMPES = {
   ecran: [["#0a2530", "#0d3a42", "#125257", "#1a6f6c", "#2f978a", "#6fd0b4"], ["#081d29", "#0a2d37", "#0f4249", "#155c5c", "#267f76", "#58b89e"]],
 };
 const TON = { rouge: -1.15, bleu: -0.9, vert: -1.2, mer: -0.8, or: -0.9, metal: -0.35 };
-const TON_GRIS = { beige: 0.5, metal: 0.3, rouge: 0.6, bleu: 0.4, vert: 0.4, mer: 0.5, or: 0.6, encre: -2.6, ecran: -2.4 };
 const LUEURS = { signe: "#a8ffd2", feu: "#ffd46c", vif: "#ff7a55", blanc: "#ffffff" };
 const CONTOUR = "#1a1330", OMBRE = "#e4e6ee";
-const GRIS = ["#a6a6a3", "#bdbdba", "#d1d1ce", "#e2e2df", "#f0f0ee", "#fafaf9"], CONTOUR_GRIS = "#a0a09d", LIGNE_GRISE = "#bdbdb8", BRUT = ["#92928e", "#adada9", "#c9c9c5", "#dfdfdc"], OMBRE_GRISE = "#f1f1ef", MESSAGE_GRIS = "#8c8c88";
-// Le thème sombre garde les couleurs, change les gris et enlève l'ombre au sol.
-const NUIT = { "#a6a6a3": "#1a1922", "#bdbdba": "#23222d", "#d1d1ce": "#2e2d39", "#e2e2df": "#3c3b49", "#f0f0ee": "#4e4d5d", "#fafaf9": "#666577", [CONTOUR_GRIS]: "#111018", [LIGNE_GRISE]: "#615f76", [OMBRE_GRISE]: null, [OMBRE]: null, "#92928e": "#1f1e29", "#adada9": "#2b2a36", "#c9c9c5": "#3b3a47", "#dfdfdc": "#4e4d5d", [MESSAGE_GRIS]: "#9a98b0" };
 
 /* Formes. Chacune donne la distance d'un point à sa surface, négative à l'intérieur. « a » arrondit les arêtes. */
 const boite = (x0, y0, z0, x1, y1, z1, a = 0) => {
@@ -90,11 +86,10 @@ const plus = (...F) => (x, y, z) => { let m = 1e9; for (const f of F) m = min(m,
 const tourne = (f, a) => { const c = cos(a), s = sin(a); return (x, y, z) => f(x * c + y * s, y * c - x * s, z); };
 
 /* Rendu. Une forme est { f, m } : sa distance, et sa matière en un point, [rampe, écart de ton, lueur éventuelle].
-   Options d'une forme : courbe (dégradé tramé), mou (sans arête claire), pose (sans contour), plat (peu de relief en gris),
-   saut (profondeur qui déclenche un contour intérieur), sec (numéro de section), gris (jamais en couleur). */
-function rendre(formes, { w, h, cx, cy, couleur = true, brut = false, portee = 12, apres }) {
+   Options d'une forme : courbe (dégradé tramé), mou (sans arête claire), pose (sans contour),
+   saut (profondeur qui déclenche un contour intérieur), sec (numéro de section). */
+function rendre(formes, { w, h, cx, cy, portee, apres }) {
   const n = w * h, id = new Int16Array(n).fill(-1), prof = new Float32Array(n), N = new Float32Array(n * 3), ton = new Float32Array(n), ombre = new Uint8Array(n), mat = new Array(n), sec = new Int8Array(n).fill(-1);
-  const vive = (k) => couleur && !formes[k].gris;
   const scene = (x, y, z) => { let m = 1e9, k = -1; for (let i = 0; i < formes.length; i++) { const d = formes[i].f(x, y, z); if (d < m) { m = d; k = i; } } return [m, k]; };
   const dist = (x, y, z) => scene(x, y, z)[0];
   const cache = (x, y, z, loin = 130) => {
@@ -103,24 +98,6 @@ function rendre(formes, { w, h, cx, cy, couleur = true, brut = false, portee = 1
     return 0;
   };
   const sol = (i, j) => { const u = i + 0.5 - cx, v = j + 0.25 - cy; return [v + u / 2, v - u / 2]; };
-
-  // Le dessin brut : quatre tons, sans contour ni ombre au sol. Un ton par orientation, un de moins pour une matière sombre.
-  const masses = () => {
-    const rang = Int8Array.from(ton, (_, q) => {
-      if (id[q] < 0) return -1;
-      const g = [0, 1, 2].map((k) => N[3 * q + k]), l = 0.27 + 0.25 * max(0, g[2]) + (ombre[q] ? 0 : 0.72 * max(0, g[0] * LUMIERE[0] + g[1] * LUMIERE[1] + g[2] * LUMIERE[2]));
-      return (l < 0.5 ? 1 : l < 0.86 ? 2 : 3) - (mat[q][0] === "encre" || mat[q][0] === "ecran" || mat[q][1] <= -0.9 ? 1 : 0);
-    });
-    // Ce qui n'a pas au moins quatre points du même ton autour de lui se fond dans son volume : il ne reste que les masses.
-    const net = rang.map((r, q) => {
-      if (r < 0) return r;
-      const n = [0, 0, 0, 0];
-      for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const k = q + b * w + a; if (id[k] === id[q]) n[rang[k]]++; }
-      return n[r] < 4 ? n.indexOf(max(...n)) : r;
-    });
-    // Un volume qui passe derrière un autre est un ton plus bas au bord : ils restent distincts.
-    return Array.from(net, (r, q) => (r < 0 ? null : BRUT[max(0, r - ([q + 1, q - 1, q + w, q - w].some((k) => id[k] >= 0 && prof[k] > prof[q] + (formes[id[k]].saut || 1.4 * brut) && !formes[id[k]].pose) ? 1 : 0))]));
-  };
 
   // 1. Un rayon par pixel, de l'œil vers le sol.
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
@@ -132,9 +109,9 @@ function rendre(formes, { w, h, cx, cy, couleur = true, brut = false, portee = 1
       const e = 0.12, g = unite([dist(x + e, y, z) - dist(x - e, y, z), dist(x, y + e, z) - dist(x, y - e, z), dist(x, y, z + e) - dist(x, y, z - e)]);
       const F = formes[k], o = cache(x + g[0] * 0.5, y + g[1] * 0.5, z + g[2] * 0.5), m = F.m({ x, y, z, n: g });
       const eclat = max(0, g[0] * LUMIERE[0] + g[1] * LUMIERE[1] + g[2] * LUMIERE[2]);
-      const base = (0.27 + 0.25 * max(0, g[2]) + 0.72 * eclat * (1 - o)) * 5.1 - 0.35 + (TON[m[0]] || 0) - (vive(k) && z < 2.5 ? 0.6 : 0);
+      const base = (0.27 + 0.25 * max(0, g[2]) + 0.72 * eclat * (1 - o)) * 5.1 - 0.35 + (TON[m[0]] || 0) - (z < 2.5 ? 0.6 : 0);
       id[q] = k; prof[q] = z; N.set(g, q * 3); ombre[q] = o; mat[q] = m;
-      ton[q] = !vive(k) && F.plat ? 2.3 + base * 0.36 + (m[1] || 0) : base + (m[1] || 0);
+      ton[q] = base + (m[1] || 0);
       if (F.sec) sec[q] = F.sec(x, y, z);
       break;
     }
@@ -142,29 +119,26 @@ function rendre(formes, { w, h, cx, cy, couleur = true, brut = false, portee = 1
 
   // 2. Les arêtes claires : le bord d'un dessus, et l'angle entre deux flancs.
   const clair = Float32Array.from(ton);
-  if (couleur) for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+  for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
     const q = j * w + i, bas = q + w, gauche = q - 1;
-    if (id[q] < 0 || formes[id[q]].mou || !vive(id[q])) continue;
+    if (id[q] < 0 || formes[id[q]].mou) continue;
     if (id[bas] === id[q] && N[3 * q + 2] > N[3 * bas + 2] + 0.45) clair[q] += ombre[q] ? 0.5 : 0.9;
     else if (id[gauche] === id[q] && N[3 * q] > N[3 * gauche] + 0.45 && abs(N[3 * q + 2] - N[3 * gauche + 2]) < 0.4) clair[q] += ombre[q] ? 0.4 : 0.9;
   }
 
-  if (brut) return { w, h, S: masses(), sec };
-
   // 3. Les contours, l'ombre au sol, puis la couleur.
   const S = new Array(n).fill(null), voisins = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  const contour = (q, k) => { S[q] = vive(id[k]) ? CONTOUR : CONTOUR_GRIS; if (sec[k] >= 0) sec[q] = sec[k]; };
+  const contour = (q, k) => { S[q] = CONTOUR; if (sec[k] >= 0) sec[q] = sec[k]; };
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const q = j * w + i, autour = voisins.map(([a, b]) => [i + a, j + b]).filter(([x, y]) => x >= 0 && y >= 0 && x < w && y < h).map(([x, y]) => y * w + x).filter((k) => id[k] >= 0);
     if (id[q] < 0) {
       if (autour.length) contour(q, autour.reduce((a, b) => (prof[b] > prof[a] ? b : a)));
-      else if (cache(...sol(i, j), 0, portee)) S[q] = couleur ? OMBRE : OMBRE_GRISE;
+      else if (cache(...sol(i, j), 0, portee)) S[q] = OMBRE;
       continue;
     }
     const devant = autour.filter((k) => { const F = formes[id[k]]; return (id[k] !== id[q] || F.saut) && prof[k] > prof[q] + (F.saut || 1.6) && !F.pose; }).pop();
     if (devant !== undefined) { contour(q, devant); continue; }
     const [rampe, , lueur] = mat[q], l = clair[q];
-    if (!vive(id[q])) { S[q] = GRIS[max(0, min(5, round(l * 0.92 + (TON_GRIS[rampe] || 0))))]; continue; }
     if (lueur) { S[q] = LUEURS[lueur]; continue; }
     const b = floor(l), reste = l - b, courbe = formes[id[q]].courbe;
     const cran = b + (reste > (courbe ? 0.68 : 0.5) || (courbe && reste > 0.32 && (i + j) % 2) ? 1 : 0);
@@ -174,7 +148,7 @@ function rendre(formes, { w, h, cx, cy, couleur = true, brut = false, portee = 1
   // 4. Un dernier dessin au trait, posé sur les volumes (les liaisons du globe).
   if (apres) {
     const avant = [...S];
-    apres(couleur, [LIGNE_GRISE, MESSAGE_GRIS], (x, y, z, c) => {
+    apres((x, y, z, c) => {
       const i = floor(cx + x - y), j = floor(cy + (x + y) / 2 - z), q = j * w + i;
       if (i < 0 || j < 0 || i >= w || j >= h || (id[q] >= 0 && prof[q] > z + 0.6)) return;
       S[q] = typeof c === "function" ? c(avant[q]) : c;
@@ -182,4 +156,4 @@ function rendre(formes, { w, h, cx, cy, couleur = true, brut = false, portee = 1
   }
   return { w, h, S, sec };
 }
-module.exports = { unite, rendre, boite, fut, futX, futY, boule, oeuf, trace, forme, arc, corde, moins, plus, tourne, NUIT };
+module.exports = { unite, rendre, boite, fut, futX, futY, boule, oeuf, trace, forme, arc, corde, moins, plus, tourne, OMBRE };
