@@ -46,7 +46,7 @@ const RETOUR = (href, nom) => `<a class="ic" href="${href}" aria-label="Retour :
 const adresse = (k) => `#/partie-${k + 1}`;
 const compter = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 const objetPartie = (p, k, taille) => { const L = COURS[k].sujets.map((s) => (p.fait[s.id] ? 1 : 0)); return objet(OBJETS_PARTIES[k], taille, faits(p, k) / L.length, L.join("")); };
-// La part apprise d'une étape : la lecture en colore la moitié, le quiz le reste.
+// La part apprise d'une étape : la lecture mène aux couleurs simples, le quiz au dessin fini.
 const part = (p, s) => (p.fait[s.id] ? 1 : p.lu[s.id]?.fini ? 0.5 : (p.lu[s.id]?.vu || 0) / 2);
 function afficher(titre, html) {
   document.title = titre ? `${titre} · Code Cursus` : "Code Cursus";
@@ -152,7 +152,7 @@ function retenir() {
 window.addEventListener("scroll", suivre, { passive: true });
 window.addEventListener("pagehide", retenir);
 
-/* Quiz : une question manquée revient à la fin. Chaque bonne réponse colore l'objet un peu plus. */
+/* Quiz : une question manquée revient à la fin. Chaque bonne réponse précise l'objet un peu plus. */
 function quiz(s) {
   ecrire((p) => { p.dernier = s.id; p.lu[s.id] = { i: 0, ...p.lu[s.id], fini: true }; });
   const file = s.quiz.map((q, n) => ({ q, n })), notes = [], total = s.quiz.length, depart = part(lire(), s);
