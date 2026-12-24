@@ -84,7 +84,6 @@ Un moule est une forme d'exemple réutilisable, dans `js/moules.js`. Le contenu 
 - `objets/` : les objets en volume, leur moteur de rendu, et le programme qui les dessine
 - `js/objets.js` : le résultat, généré. Ne pas le modifier à la main
 - `js/images.js` : affiche les objets, leur niveau de précision et leur mouvement
-- `js/boutons.js` : le bouton principal, en bas de l'écran, dont les pixels suivent le curseur
 - `js/moules.js` : les formes d'exemples et les exercices
 - `js/dessins.js` : les outils de dessin des exemples
 - `js/app.js` : les écrans, la position de lecture, la progression, le thème

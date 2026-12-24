@@ -10,12 +10,14 @@
 .light {
   color-scheme: light;
   --fond: #ffffff; --encre: #121212; --doux: #616161; --trait: #d8d8d8; --pale: #8a8a8a;
-  --bloc: #f3f3f3; --marque: #fde9e3; --vif: #d42d12; --sur-vif: #ffffff; --fonce: #a51c14;
+  --bloc: #f3f3f3; --marque: #fde9e3; --vif: #d42d12; --sur-vif: #ffffff; --survol: #b8230d; --appui: #981a0a;
+  --juste: #1b6e31; --fond-juste: #e2f3e2; --faux: #ab200d; --fond-faux: #fde4dd;
 }
 .dark {
   color-scheme: dark;
   --fond: #0d0d0e; --encre: #f4f2ee; --doux: #a3a19c; --trait: #333336; --pale: #7b7975;
-  --bloc: #1a1a1c; --marque: #3a1d17; --vif: #ff6a4d; --sur-vif: #0d0d0e; --fonce: #e8573f;
+  --bloc: #1a1a1c; --marque: #3a1d17; --vif: #ff6a4d; --sur-vif: #0d0d0e; --survol: #f0583a; --appui: #da4a2d;
+  --juste: #86d692; --fond-juste: #16301c; --faux: #ff8a72; --fond-faux: #3d1c15;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -64,18 +66,17 @@ a.ic { margin-left: -12px; }
 .cadre { display: grid; justify-items: center; margin: 22px 0 24px; }
 .quiz .cadre { margin: 6px 0 18px; }
 
-/* Le bouton en gros pixels, sur toute la largeur en bas de l'écran. Voir js/boutons.js.
-   Pendant la lecture, il attend à la fin du texte. */
-.bouton { position: fixed; inset: auto 0 env(safe-area-inset-bottom); z-index: 1; isolation: isolate; display: grid; place-items: center; width: 100%; height: 56px; padding: 0 20px; border: 0; background: var(--fond); color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.bouton::after { content: ""; position: absolute; inset: 100% 0 auto; height: env(safe-area-inset-bottom); background: var(--vif); }
-.lecon ~ .bouton { position: relative; inset: 0; margin-bottom: env(safe-area-inset-bottom); }
-.lecon { padding-bottom: 24px; }
+/* Le bouton principal, sur toute la largeur en bas de l'écran. Pendant la lecture, il attend à la fin du texte. */
+.bouton { position: fixed; inset: auto 0 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; height: var(--bas); padding: 0 20px env(safe-area-inset-bottom); border: 0; background: var(--vif); color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background-color 0.2s; }
+.bouton .points { transition: transform 0.2s ease-out; }
 .bouton:focus-visible { outline-color: var(--sur-vif); outline-offset: -8px; }
-.bouton .pixels { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.bouton .plein { fill: var(--vif); }
-.bouton .fonce { fill: var(--fonce); }
-.bouton .mot { display: inline-flex; align-items: center; gap: 14px; pointer-events: none; }
-.bouton .vides { position: absolute; inset: 0; display: grid; place-items: center; color: var(--encre); visibility: hidden; pointer-events: none; }
+@media (hover: hover) {
+  .bouton:hover { background: var(--survol); }
+  .bouton:hover .points { transform: translateX(5px); }
+}
+.bouton:active { background: var(--appui); transition-duration: 0.05s; }
+.lecon ~ .bouton { position: relative; }
+.lecon { padding-bottom: 24px; }
 
 /* Accueil et parties */
 .accueil, .partie .duo { display: flex; flex-direction: column; }
@@ -222,7 +223,13 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .suite li { padding: 9px 14px; margin-bottom: 8px; background: var(--encre); color: var(--fond); border-radius: var(--r); }
 .suite li::before { counter-increment: n; content: counter(n) ". "; }
 .retour { margin-top: 18px; }
-.bulle > strong:first-child { display: block; }
+/* Le commentaire prend une teinte, verte ou rouge, qui passe de gauche à droite. */
+.bulle { --teinte: var(--fond-faux); padding: 14px 16px; border-radius: var(--r); background: linear-gradient(var(--teinte), var(--teinte)) 0 0 / 100% 100% no-repeat; animation: teinter 0.45s ease-out; }
+.bulle.ok { --teinte: var(--fond-juste); }
+@keyframes teinter { from { background-size: 0 100%; } }
+.bulle > strong:first-child { display: block; color: var(--faux); }
+.bulle.ok > strong:first-child { color: var(--juste); }
+.bulle code { background: var(--fond); }
 .quiz main { min-width: 0; }
 .quiz .consigne { font: 900 2.25rem/1.04 var(--titre); letter-spacing: -0.04em; margin: 8px 0 24px; text-wrap: balance; }
 .quiz .consigne code { font-size: 0.8em; letter-spacing: 0; }
