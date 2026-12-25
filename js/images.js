@@ -1,11 +1,11 @@
-// Les objets en pixel art. Un objet est une seule image, finie. Ce qui est appris s'y lit de gauche à droite : le dessin net et en couleur
+// Les objets en pixel art. Un objet est une seule image, finie. Celui d'une étape se montre complet. Dans celui d'une partie, ce qui est appris se lit de gauche à droite : le dessin net et en couleur
 // d'un côté, la même image en gros pixels gris de l'autre. Entre les deux, les gros pixels se divisent et prennent leur couleur un par un,
 // sans ligne de coupe. Les dessins viennent de js/objets.js.
 // part : ce qui est appris, de 0 à 1. faits : une suite de 0 et de 1, une étape par chiffre, pour le programme découpé en lignes.
 const objet = (nom, taille, part, faits = "") => `<canvas class="objet ${taille}" data-nom="${nom}" data-taille="${taille}" data-part="${part}" data-faits="${faits}" aria-hidden="true"></canvas>`;
 
 // La taille des pixels, du plus gros au plus fin. Les lignes du programme sont fines : leurs gros pixels le sont aussi.
-const TAILLES = { petite: [3, 1], grande: [4, 2, 1], etape: [4, 2, 1] }, TAILLES_PROGRAMME = [2, 1];
+const TAILLES = { petite: [3, 1], grande: [4, 2, 1], etape: [1] }, TAILLES_PROGRAMME = [2, 1];
 // La part de l'image prise par le passage de l'un à l'autre, et la part de hasard dans la division des blocs.
 const PASSAGE = 0.6, HASARD = 0.6;
 const hasard = (x, y) => { let v = Math.imul(x + 11, 374761393) ^ Math.imul(y + 7, 668265263); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 2 ** 32 - 0.5; };
@@ -92,7 +92,8 @@ function toile(el, rang) {
   const { nom, taille, faits } = el.dataset, o = composer(taille, nom, faits), { w, temps } = o, lien = el.closest("a"), ctx = el.getContext("2d"), fixe = temps.length < 2;
   el.width = w; el.height = o.h;
   const points = ctx.createImageData(w, o.h), tampon = new Uint32Array(points.data.buffer);
-  let part = Number(el.dataset.part), cible = part, pas = 0, minuteur = 0, image = 0, visible = false;
+  const part = Number(el.dataset.part);
+  let pas = 0, minuteur = 0, visible = false;
 
   const dessiner = () => {
     o.peindre(part, temps[pas], document.documentElement.className === "dark", tampon);
@@ -105,12 +106,6 @@ function toile(el, rang) {
     minuteur = 0;
     if (!eveille()) { if (pas) { pas = 0; dessiner(); } return; }
     minuteur = setTimeout(() => { pas = (pas + 1) % temps.length; dessiner(); tourner(); }, temps[pas][1]);
-  };
-  const avancer = () => {
-    image = 0;
-    part = calme.matches || Math.abs(cible - part) < 0.004 ? cible : part + (cible - part) * 0.09;
-    dessiner();
-    if (part !== cible) image = requestAnimationFrame(avancer);
   };
   // Un pixel du dessin couvre toujours un nombre entier de pixels de l'écran : il reste net et carré.
   const ajuster = () => {
@@ -128,8 +123,7 @@ function toile(el, rang) {
   dessiner();
   return {
     dessiner, ajuster, tourner,
-    colorer: (p) => { cible = p; if (!image) image = requestAnimationFrame(avancer); },
-    arreter: () => { vue.disconnect(); clearTimeout(minuteur); cancelAnimationFrame(image); },
+    arreter: () => { vue.disconnect(); clearTimeout(minuteur); },
   };
 }
 
@@ -138,7 +132,6 @@ function monterObjets() {
   TOILES.forEach((t, el) => { if (!el.isConnected) { t.arreter(); TOILES.delete(el); } });
   document.querySelectorAll("canvas.objet").forEach((el, i) => { if (!TOILES.has(el)) TOILES.set(el, toile(el, i)); });
 }
-const colorer = (part) => TOILES.forEach((t) => t.colorer(part));
 addEventListener("resize", () => TOILES.forEach((t) => t.ajuster()));
 document.addEventListener("visibilitychange", () => TOILES.forEach((t) => t.tourner()));
 calme.addEventListener("change", () => TOILES.forEach((t) => t.tourner()));

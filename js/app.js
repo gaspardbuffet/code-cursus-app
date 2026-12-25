@@ -46,8 +46,6 @@ const RETOUR = (href, nom) => `<a class="ic" href="${href}" aria-label="Retour :
 const adresse = (k) => `#/partie-${k + 1}`;
 const compter = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 const objetPartie = (p, k, taille) => { const L = COURS[k].sujets.map((s) => (p.fait[s.id] ? 1 : 0)); return objet(OBJETS_PARTIES[k], taille, faits(p, k) / L.length, L.join("")); };
-// La part apprise d'une étape : la lecture mène aux couleurs simples, le quiz au dessin fini.
-const part = (p, s) => (p.fait[s.id] ? 1 : p.lu[s.id]?.fini ? 0.5 : (p.lu[s.id]?.vu || 0) / 2);
 function afficher(titre, html) {
   document.title = titre ? `${titre} · Code Cursus` : "Code Cursus";
   app.innerHTML = html;
@@ -73,7 +71,7 @@ function accueil() {
   afficher("", `<main class="ecran accueil">
     <header class="tete"><h1>Code Cursus</h1>${THEME}</header>
     <p class="intro">Comprendre l'informatique, du binaire aux agents IA.</p>
-    <ol class="objets">${COURS.map((x, k) => { const n = faits(p, k), t = x.sujets.length; return `<li class="${n === t ? "fait" : k === s?.k ? "cours" : ""}"><a href="${adresse(k)}">${objetPartie(p, k, "petite")}<span><span class="nom">${h(x.titre)}</span><small>${n === t ? "Terminée" : n ? `${compter(n, "étape")} sur ${t}` : compter(t, "étape")}</small></span></a></li>`; }).join("")}</ol>
+    <ol class="objets">${COURS.map((x, k) => { const n = faits(p, k), t = x.sujets.length; return `<li class="${n === t ? "fait" : k === s?.k ? "cours" : ""}" style="--fait: ${(100 * n) / t}%"><a href="${adresse(k)}">${objetPartie(p, k, "petite")}<span><span class="nom">${h(x.titre)}</span><small>${n === t ? "Terminée" : n ? `${compter(n, "étape")} sur ${t}` : compter(t, "étape")}</small></span></a></li>`; }).join("")}</ol>
     ${s ? prochaine(p, s, `, dans « ${COURS[s.k].titre} »`) : `<section class="etape"><div><h2>Cursus terminé</h2><p>Les ${SUJETS.length} étapes sont validées. Elles restent toutes ouvertes à la relecture.</p></div></section>`}
   </main>`);
 }
@@ -102,12 +100,12 @@ function sujet(s) {
   const p = lire(), pos = p.lu[s.id], reprendre = etat(p, s) === "encours";
   afficher(s.titre, `<div class="ecran lecon">
     <header class="tete">${RETOUR(adresse(s.k), COURS[s.k].titre)}<p>${h(COURS[s.k].titre)}</p>${reprendre ? `<button type="button" class="lien debut">Revenir au début</button>` : ""}${THEME}</header>
-    <div class="colonnes"><div class="cadre">${objet(s.id, "etape", part(p, s))}</div>
+    <div class="colonnes"><div class="cadre">${objet(s.id, "etape", 1)}</div>
       <main class="texte">
         <section data-titre="${h(s.titre)}"><h1>${h(s.titre)}</h1>${passages(s.accroche)}<p class="question passage">${ligne(souder(s.question))}</p>
         ${recit(s.recit)}</section>
         <section data-titre="À retenir"><h2>À retenir</h2><div class="retenir">${passages(s.retenir)}</div>
-          <details><summary>Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
+          <details><summary>${pixels("chevron")}Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
       </main></div></div>
     ${bouton(p.fait[s.id] ? "Refaire le quiz" : "Passer au quiz", `#/${s.id}/quiz`)}`);
   const scenes = app.querySelectorAll(".scene"), exercices = app.querySelectorAll(".exercice");
@@ -115,7 +113,7 @@ function sujet(s) {
   s.recit.filter((b) => b.pratique).forEach(({ pratique: q }, i) => PRATIQUES[q.ordre ? "ordre" : q.lignes ? "ligne" : "choix"](exercices[i], q));
 
   const blocs = [...app.querySelectorAll(".passage")];
-  lecture = { s, blocs, i: 0, vu: pos?.vu || 0, fini: !!pos?.fini, valide: !!p.fait[s.id] };
+  lecture = { s, blocs, i: 0, fini: !!pos?.fini };
   ecrire((x) => { x.dernier = s.id; });
   const cible = reprendre && blocs[Math.min(pos.i, blocs.length - 1)];
   if (cible) {
@@ -133,39 +131,33 @@ function suivre() {
   if (!lecture) return;
   const reste = racine.scrollHeight - innerHeight;
   lecture.i = scrollY < 60 ? 0 : Math.max(0, lecture.blocs.findLastIndex((b) => b.getBoundingClientRect().top <= innerHeight * 0.32));
-  if (reste > 0) {
-    lecture.vu = Math.max(lecture.vu, Math.min(1, scrollY / reste));
-    if (scrollY > reste - 80) lecture.fini = true;
-    colorer(lecture.valide ? 1 : lecture.fini ? 0.5 : lecture.vu / 2);
-  }
+  if (reste > 0 && scrollY > reste - 80) lecture.fini = true;
   clearTimeout(lecture.minuteur);
   lecture.minuteur = setTimeout(retenir, 250);
 }
 function retenir() {
   if (!lecture) return;
-  const { s, i, blocs, vu, fini } = lecture;
+  const { s, i, blocs, fini } = lecture;
   clearTimeout(lecture.minuteur);
-  ecrire((p) => { p.lu[s.id] = { i, titre: blocs[i].closest("section").dataset.titre, vu: Math.round(vu * 100) / 100, fini }; });
+  ecrire((p) => { p.lu[s.id] = { i, titre: blocs[i].closest("section").dataset.titre, fini }; });
 }
 window.addEventListener("scroll", suivre, { passive: true });
 window.addEventListener("pagehide", retenir);
 
-/* Quiz : une question manquée revient à la fin. Chaque bonne réponse précise l'objet un peu plus. */
+/* Quiz : une question manquée revient à la fin. */
 function quiz(s) {
   ecrire((p) => { p.dernier = s.id; p.lu[s.id] = { i: 0, ...p.lu[s.id], fini: true }; });
-  const file = s.quiz.map((q, n) => ({ q, n })), notes = [], total = s.quiz.length, depart = part(lire(), s);
-  const acquis = () => depart + ((1 - depart) * (total - file.length)) / total;
+  const file = s.quiz.map((q, n) => ({ q, n })), notes = [], total = s.quiz.length;
   const poser = () => {
     const { q, n, reprise } = file[0];
     afficher(`Quiz, ${s.titre}`, `<div class="ecran quiz">
       <header class="tete">${RETOUR(`#/${s.id}`, `relire « ${s.titre} »`)}<p>${h(s.titre)}</p>${THEME}</header>
-      <div class="colonnes"><div class="cadre">${objet(s.id, "etape", acquis())}</div>
+      <div class="colonnes"><div class="cadre">${objet(s.id, "etape", 1)}</div>
         <main><p class="doux">${reprise ? "Nouvel essai" : `Question ${n + 1} sur ${total}`}</p><div class="exercice"></div><div class="suite-quiz"></div></main></div></div>`);
     PRATIQUES.choix(app.querySelector(".exercice"), { ...q, q: souder(q.q) }, (juste) => {
       file.shift();
       if (!reprise) notes[n] = juste;
       if (!juste) file.push({ q, n, reprise: true });
-      colorer(acquis());
       const zone = app.querySelector(".suite-quiz");
       zone.innerHTML = `<button type="button" class="bouton">${etiquette(file.length ? "Question suivante" : "Voir le résultat")}</button>`;
       zone.firstChild.addEventListener("click", () => { file.length ? poser() : resultat(s, notes); window.scrollTo(0, 0); });

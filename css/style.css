@@ -5,23 +5,25 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --r: 6px;
   --bord: max(20px, env(safe-area-inset-left));
-  --bas: calc(env(safe-area-inset-bottom) + 56px); /* la hauteur prise par le bouton */
+  --p: 2px; /* un pixel du bouton : la marche de ses coins. Son ombre est décalée de deux pixels, comme sa course à l'appui. */
+  --sous: max(20px, env(safe-area-inset-bottom)); /* l'espace sous le bouton */
+  --bas: calc(var(--sous) + 56px + 14px); /* la hauteur prise par le bouton et ses marges */
 }
 .light {
   color-scheme: light;
   --fond: #ffffff; --encre: #121212; --doux: #616161; --trait: #d8d8d8; --pale: #8a8a8a;
-  --bloc: #f3f3f3; --marque: #fde9e3; --vif: #d42d12; --sur-vif: #ffffff; --survol: #b8230d; --appui: #981a0a;
+  --bloc: #f3f3f3; --marque: #fde9e3; --vif: #d42d12; --sur-vif: #ffffff; --survol: #b8230d; --appui: #981a0a; --ombre: #121212;
   --juste: #1b6e31; --fond-juste: #e2f3e2; --faux: #ab200d; --fond-faux: #fde4dd;
 }
 .dark {
   color-scheme: dark;
   --fond: #0d0d0e; --encre: #f4f2ee; --doux: #a3a19c; --trait: #333336; --pale: #7b7975;
-  --bloc: #1a1a1c; --marque: #3a1d17; --vif: #ff6a4d; --sur-vif: #0d0d0e; --survol: #f0583a; --appui: #da4a2d;
+  --bloc: #1a1a1c; --marque: #3a1d17; --vif: #ff6a4d; --sur-vif: #0d0d0e; --survol: #f0583a; --appui: #da4a2d; --ombre: #f4f2ee;
   --juste: #86d692; --fond-juste: #16301c; --faux: #ff8a72; --fond-faux: #3d1c15;
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: calc(var(--bas) + 20px); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: calc(var(--bas) + 6px); }
 body { min-height: 100dvh; background: var(--fond); color: var(--encre); font: 400 1.0625rem/1.55 var(--corps); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { text-wrap: balance; }
 h1 { font: 900 2.8rem/1 var(--titre); letter-spacing: -0.04em; }
@@ -67,16 +69,23 @@ a.ic { margin-left: -12px; }
 .cadre { display: grid; justify-items: center; margin: 22px 0 24px; }
 .quiz .cadre { margin: 6px 0 18px; }
 
-/* Le bouton principal, sur toute la largeur en bas de l'écran. Pendant la lecture, il attend à la fin du texte. */
-.bouton { position: fixed; inset: auto 0 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; height: var(--bas); padding: 0 20px env(safe-area-inset-bottom); border: 0; background: var(--vif); color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background-color 0.2s; }
-.bouton .points { transition: transform 0.2s ease-out; }
-.bouton:focus-visible { outline-color: var(--sur-vif); outline-offset: -8px; }
+/* Le bouton principal, en bas de l'écran, aligné sur le contenu. Pendant la lecture, il attend à la fin du texte. */
+.bouton { position: fixed; inset: auto 0 var(--sous); z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; width: calc(min(100%, 1280px) - 2 * var(--bord)); height: 56px; margin-inline: auto; padding: 0 20px; border: 0; background: none; color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+/* Son ombre, puis sa face : la même forme, aux coins arrondis en pixels. À l'appui, la face et le texte recouvrent l'ombre. Le bouton lui-même ne bouge pas : un clic sur le bord n'est jamais perdu. */
+.bouton::before, .bouton::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 calc(3 * var(--p)), var(--p) calc(3 * var(--p)), var(--p) var(--p), calc(3 * var(--p)) var(--p), calc(3 * var(--p)) 0, calc(100% - 3 * var(--p)) 0, calc(100% - 3 * var(--p)) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(3 * var(--p)), 100% calc(3 * var(--p)), 100% calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) 100%, calc(3 * var(--p)) 100%, calc(3 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - 3 * var(--p)), 0 calc(100% - 3 * var(--p))); }
+.bouton::before { background: var(--ombre); translate: calc(2 * var(--p)) calc(2 * var(--p)); }
+.bouton::after { background: var(--vif); transition: background-color 0.2s, translate 0.14s ease-out; }
+.bouton > * { transition: translate 0.14s ease-out, transform 0.2s ease-out; }
+.bouton:focus-visible { outline-color: var(--sur-vif); outline-offset: -10px; }
+/* Le contenu qui défile passe derrière un fond uni. */
+.etape::after, .suite-quiz:not(:empty)::after { content: ""; position: fixed; inset: auto 0 0; height: var(--bas); background: var(--fond); }
 @media (hover: hover) {
-  .bouton:hover { background: var(--survol); }
+  .bouton:hover::after { background: var(--survol); }
   .bouton:hover .points { transform: translateX(5px); }
 }
-.bouton:active { background: var(--appui); transition-duration: 0.05s; }
-.lecon ~ .bouton { position: relative; }
+.bouton:active::after { background: var(--appui); }
+.bouton:active::after, .bouton:active > * { translate: calc(2 * var(--p)) calc(2 * var(--p)); transition-duration: 0.05s; }
+.lecon ~ .bouton { position: relative; inset: auto; margin-bottom: var(--sous); }
 .lecon { padding-bottom: 24px; }
 
 /* Accueil et parties */
@@ -117,7 +126,10 @@ a:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
 .pratique { margin-top: 30px; margin-bottom: 0; }
 .retenir .passage { font-size: 1.3rem; line-height: 1.38; letter-spacing: -0.01em; }
 details { margin: 22px 0 16px; color: var(--doux); }
-summary { cursor: pointer; padding: 10px 0; }
+summary { display: flex; align-items: center; gap: 16px; width: fit-content; cursor: pointer; padding: 10px 0; }
+summary::-webkit-details-marker { display: none; }
+summary .points { color: var(--encre); transition: transform 0.14s ease-out; }
+[open] > summary .points { transform: translate(4.5px, -0.5px) rotate(90deg); }
 details a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Exemples */
@@ -245,9 +257,10 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   .objets { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 960px) {
+  :root { --bord: max(64px, env(safe-area-inset-left)); }
   body { font-size: 1.125rem; }
   h1 { font-size: 4.9rem; }
-  .ecran { --bord: max(64px, env(safe-area-inset-left)); padding-top: 24px; }
+  .ecran { padding-top: 24px; }
   .tete { min-height: 74px; }
   .intro { max-width: 80ch; }
   .partie .tete { flex-wrap: nowrap; gap: 14px; }
@@ -258,9 +271,8 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   .accueil :is(.etape, .objets) { order: 0; }
   .accueil .objets { margin: 28px 0 0; column-gap: 14px; }
   .objets a { padding: 0; }
-  .objets .nom { padding-top: 10px; border-top: 2px solid var(--trait); }
-  .objets .fait .nom { border-color: var(--encre); }
-  .objets .cours .nom { border-color: var(--vif); }
+  /* La ligne sous une partie est sa barre de progression. */
+  .objets .nom { padding-top: 10px; border-top: 2px solid; border-image: linear-gradient(90deg, var(--encre) var(--fait), var(--trait) 0) 1; }
   .accueil section.etape { margin-top: 64px; }
   .partie .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-rows: 1fr auto; gap: 12px 72px; margin-top: 16px; }
   .partie .cadre { grid-area: 1 / 2; align-self: center; margin: 0; }
