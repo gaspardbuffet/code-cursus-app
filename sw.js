@@ -1,5 +1,5 @@
 // Réseau d'abord, cache en secours : la dernière version en ligne, et tout le cursus hors connexion.
-const CACHE = "code-cursus-resolution-5";
+const CACHE = "code-cursus-resolution-6";
 const FICHIERS = ["./", "index.html", "css/style.css", "js/outils.js", "js/objets.js", "js/images.js", "js/dessins.js", "js/moules.js", "js/app.js",
   "js/contenu/1-machine.js", "js/contenu/2-code.js", "js/contenu/3-donnees.js", "js/contenu/4-web.js", "js/contenu/5-logiciel.js", "js/contenu/6-ia.js",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
