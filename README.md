@@ -2,7 +2,7 @@
 
 Comprendre le code et l'informatique en 30 étapes courtes, du binaire aux agents IA. L'application s'installe sur téléphone et fonctionne hors connexion.
 
-Chaque partie et chaque étape a son objet en pixel art. C'est la même image du début à la fin : nette et en couleur là où le sujet est appris, encore en gros pixels gris pour la suite. La limite avance de gauche à droite. Chaque objet a un petit mouvement. Le rouge marque l'endroit en cours et l'action.
+Chaque partie et chaque étape a son objet en pixel art. C'est la même image du début à la fin : nette et en couleur là où le sujet est appris, encore en gros pixels gris pour la suite, avec un palier à mi-chemin entre les deux. La limite avance de gauche à droite. Chaque objet a un petit mouvement. Le rouge marque l'endroit en cours et l'action.
 
 ## Lancer
 
@@ -102,6 +102,6 @@ node objets/generer.js boucles
 Sans nom, la commande redessine tout en une à deux minutes. Aucune dépendance n'est nécessaire.
 
 - Un seul sujet, simple, reconnaissable en gros pixels comme en détail.
-- Un seul dessin par objet, le dessin fini. `js/images.js` en tire les gros pixels gris et la bande du milieu, puis place la limite selon ce qui est appris.
+- Un seul dessin par objet, le dessin fini. `js/images.js` en tire les gros pixels gris et le palier du milieu, puis place la limite selon ce qui est appris.
 - Le programme de la page « Le code » se lit ligne par ligne, une par étape.
 - Un seul mouvement par objet, lent et court. Il s'arrête quand l'appareil demande moins d'animations.

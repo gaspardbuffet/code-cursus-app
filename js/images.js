@@ -1,13 +1,14 @@
 // Les objets en pixel art. Un objet est une seule image, finie. Ce qui est appris s'y lit de gauche à droite : le dessin net et en couleur
-// d'un côté, la même image en gros pixels gris de l'autre, et entre les deux une bande à mi-chemin. Les dessins viennent de js/objets.js.
+// d'un côté, la même image en gros pixels gris de l'autre, et entre les deux un palier à mi-chemin. Les dessins viennent de js/objets.js.
 // part : ce qui est appris, de 0 à 1. faits : une suite de 0 et de 1, une étape par chiffre, pour le programme découpé en lignes.
 const objet = (nom, taille, part, faits = "") => `<canvas class="objet ${taille}" data-nom="${nom}" data-taille="${taille}" data-part="${part}" data-faits="${faits}" aria-hidden="true"></canvas>`;
 
-// Les trois précisions, selon la taille du plus gros pixel : la taille d'un pixel, et la force de sa couleur. La quatrième sert au programme, dont les lignes sont fines.
-const precisions = (gros) => [[gros, 0], [gros / 2, 0.75], [1, 1], [gros / 2, 0]];
+// Les trois précisions, selon la taille du plus gros pixel : la taille d'un pixel, et le chemin fait du gris vers la couleur.
+// Les deux dernières servent au programme, dont les lignes sont fines : ce qui reste à apprendre, puis la ligne en cours.
+const precisions = (gros) => [[gros, 0], [gros / 2, 0.5], [1, 1], [gros / 2, 0], [gros / 3, 0.5]];
 const GROS = { petite: 4, grande: 6, etape: 6 };
-// La part de l'image prise par la bande du milieu.
-const BANDE = 0.18;
+// La part de l'image prise par le palier du milieu.
+const BANDE = 0.3;
 // Dans la palette, 1 est transparent et 2 est l'ombre au sol, absente en thème sombre. Les couleurs suivent.
 const OMBRE = 2, TEINTES = PALETTE.map((c) => c && [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
 const lumiere = ([r, v, b]) => 0.3 * r + 0.59 * v + 0.11 * b;
@@ -24,7 +25,7 @@ function composer(taille, nom, faits) {
   // Les gris vont du plus sombre au plus clair de l'objet : il reste lisible quelle que soit sa couleur.
   const tons = [...base].filter((v) => v > OMBRE).map((v) => lumiere(TEINTES[v])).sort((a, b) => a - b), bas = tons[Math.floor(tons.length * 0.1)], haut = tons[Math.floor(tons.length * 0.95)];
   const gris = (c, nuit) => { const l = Math.max(0, Math.min(1, (lumiere(c) - bas) / (haut - bas))), g = nuit ? 40 + 72 * l : 138 + 92 * l; return nuit ? [g, g, g * 1.08] : [g, g, g * 0.985]; };
-  const adoucir = (c, force, nuit) => { if (!force) return gris(c, nuit); const l = lumiere(c); return c.map((v) => l + (v - l) * force); };
+  const adoucir = (c, force, nuit) => { if (force === 1) return c; const g = gris(c, nuit); return c.map((v, i) => g[i] + (v - g[i]) * force); };
   // L'image dans une précision. Un gros pixel est à l'objet, à son ombre ou au fond, selon ce qui le remplit.
   const reduire = (image, [k, force], nuit) => {
     const S = new Uint32Array(n);
@@ -49,14 +50,14 @@ function composer(taille, nom, faits) {
     return prets.get(cle);
   };
   if (o.k) {
-    // Le programme se lit ligne par ligne. Les lignes apprises s'exécutent l'une après l'autre, puis le curseur clignote devant la suivante.
+    // Le programme se lit ligne par ligne. Les lignes apprises s'exécutent l'une après l'autre, puis le curseur clignote devant la suivante, à mi-chemin.
     const nombre = o.k.length / 3, curseur = faits.indexOf("0"), attente = curseur < 0 ? [base, base] : [complet(o.k[2 * curseur]), complet(o.k[2 * curseur + 1])];
     const passage = Array.from({ length: nombre }, (_, i) => i).filter((i) => faits[i] === "1");
     images.push(...attente, ...passage.map((i) => complet(o.k[2 * nombre + i])));
     const pause = curseur < 0 ? [[0, 2600]] : [0, 1, 0, 1, 0, 1].map((e) => [e, 520]);
     return { w, h, temps: [...pause, ...passage.map((_, i) => [2 + i, 110])], peindre(part, [i], nuit, sortie) {
-      const [allume, eteint] = attente, image = images[images.length - passage.length - 2 + i], net = rendu(i > 1 ? image : base, 2, nuit), brut = rendu(eteint, 3, nuit), trait = rendu(allume, 2, nuit);
-      for (let q = 0; q < n; q++) sortie[q] = i !== 1 && allume[q] !== eteint[q] ? trait[q] : apprise(q) || (i > 1 && !lignes[q] && image[q] !== base[q]) ? net[q] : brut[q];
+      const [allume, eteint] = attente, image = images[images.length - passage.length - 2 + i], net = rendu(i > 1 ? image : base, 2, nuit), brut = rendu(eteint, 3, nuit), milieu = curseur > 0 ? rendu(eteint, 4, nuit) : brut, trait = rendu(allume, 2, nuit);
+      for (let q = 0; q < n; q++) sortie[q] = i !== 1 && allume[q] !== eteint[q] ? trait[q] : apprise(q) || (i > 1 && !lignes[q] && image[q] !== base[q]) ? net[q] : lignes[q] === curseur + 1 ? milieu[q] : brut[q];
     } };
   }
   // avant[x] : la part du dessin qui se trouve à gauche de la colonne x.
