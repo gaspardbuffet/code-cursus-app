@@ -1,5 +1,6 @@
 // Les six objets des parties, et le programme de la page « Le code ».
 // Même règle que les étapes : une fonction de t, où t est l'image de l'animation, et « temps » pour le rythme.
+// g est l'épaisseur d'un trait qui fait un pixel : 1, et 1,5 sur l'accueil, où les objets sont plus petits.
 const { unite, boite, fut, futY, boule, trace, moins } = require("./moteur.js"), { hypot, abs, max, min, floor, sin, cos, atan2, asin, acos, PI } = Math;
 const uni = (r, o = 0) => () => [r, o], devant = (n, k = 0.6) => n[0] > k;
 const P = {};
@@ -7,7 +8,7 @@ const objet = (nom, temps, f) => { f.temps = temps; P[nom] = f; };
 
 // 1. L'ordinateur : les bits défilent à l'écran.
 const CHIFFRES = { 0: ["111", "101", "101", "101", "111"], 1: [".1.", "11.", ".1.", ".1.", "111"] };
-objet("machine", [[0, 900], [1, 900], [2, 900], [3, 900]], (t = 0) => {
+objet("machine", [[0, 900], [1, 900], [2, 900], [3, 900]], (t = 0, g = 1) => {
   const bits = ["0110", "1001", "0101", "1100"].map((_, i, L) => L[(i + t) % 4]);
   const corps = ({ x, y, z, n }) => {
     const u = 24 - y;
@@ -15,18 +16,20 @@ objet("machine", [[0, 900], [1, 900], [2, 900], [3, 900]], (t = 0) => {
       if (z > 14.5 && z < 17 && u > 25 && u < 41) return ["encre", -1];
       if (z > 13 && z < 14.5 && u > 25 && u < 41) return ["beige", 0.9];
       if (u > 6 && u < 9 && z > 14 && z < 17) return ["ecran", 0, "signe"];
-      if (z > 21 && z < 22) return ["beige", -1.4];
+      if (z > 21 && z < 21 + g) return ["beige", -1.4];
       if (z < 8) return ["beige", -0.7];
     }
-    if (n[1] > 0.6 && z > 40 && z < 54 && x < 8 && x > -14 && floor(z) % 3 === 0) return ["beige", -1.3];
-    if (n[1] > 0.6 && abs(z - 21.5) < 0.6) return ["beige", -0.7];
+    if (n[1] > 0.6 && z > 40 && z < 54 && x < 8 && x > -14 && floor(z / g) % 3 === 0) return ["beige", -1.3];
+    if (n[1] > 0.6 && abs(z - 21 - g / 2) < 0.6 * g) return ["beige", -0.7];
     return ["beige", 0];
   };
+  // Quatre chiffres sur trois lignes, ou trois sur deux quand la place manque.
+  const [large, haut, du, dw] = g > 1 ? [3, 2, 2, 3] : [4, 3, 6, 3];
   const ecran = ({ y, z }) => {
-    const u = floor(18 - y) - 6, w = floor(53.5 - z) - 3, c = floor(u / 7), l = floor(w / 8);
-    if (u >= 0 && c < 4 && w >= 0 && l < 3 && u % 7 < 6 && w % 8 < 5 && CHIFFRES[bits[l][c]][w % 8][floor((u % 7) / 2)] === "1") return ["ecran", 0, "signe"];
+    const u = floor((18 - y) / g) - du, w = floor((53.5 - z) / g) - dw, c = floor(u / 7), l = floor(w / 8);
+    if (u >= 0 && c < large && w >= 0 && l < haut && u % 7 < 6 && w % 8 < 5 && CHIFFRES[bits[l][c]][w % 8][floor((u % 7) / 2)] === "1") return ["ecran", 0, "signe"];
     const reflet = 18 - y + (z - 26) * 0.9;
-    return ["ecran", (floor(z) % 2 ? -1.2 : -1.9) + (reflet > 44 && reflet < 52 ? 1 : 0)];
+    return ["ecran", (floor(z / g) % 2 ? -1.2 : -1.9) + (reflet > 44 && reflet < 52 ? 1 : 0)];
   };
   return [
     { f: boite(-17, -20, 0, 17, 20, 5), m: uni("encre", 0.4) },
@@ -52,11 +55,11 @@ objet("code", [[0, 1900], [2, 90], [4, 90], [6, 420], [5, 150], [4, 150], [3, 15
 });
 
 // 3. Les disques : la pile s'ouvre, les voyants passent au jaune, elle se referme.
-objet("donnees", [[0, 1500], [1, 110], [2, 1000], [1, 110]], (t = 0) => [0, 1, 2].map((k) => ({ k, z0: k * (19 + [0, 4, 7][t]) })).map(({ k, z0 }) => ({
-  courbe: 1, f: fut(0, 0, 28.5, z0 + (k ? 1 : 0), z0 + 16, 1.6),
+objet("donnees", [[0, 1500], [1, 110], [2, 1000], [1, 110]], (t = 0, g = 1) => [0, 1, 2].map((k) => ({ k, z0: k * (19 + [0, 4, 7][t]) })).map(({ k, z0 }) => ({
+  f: fut(0, 0, 28.5, z0 + (k ? 1 : 0), z0 + 16, 1.6),
   m: ({ x, y, z, n }) => {
     const w = z - z0, a = atan2(y, x), d = hypot(x, y);
-    if (n[2] > 0.7) return ["bleu", k < 2 || d > 21.4 ? 0 : d > 20 ? -1.3 : -0.35];
+    if (n[2] > 0.7) return ["bleu", k < 2 || d > 21.4 ? 0 : d > 22.2 - 2.2 * g ? -1.3 : -0.35];
     if (w < 6 || w > 11) return ["bleu", 0];
     const p = (a * 30) / 4.6, c = floor(p), u = p - c;
     if (a > 0.35 && a < 1.2 && u > 0.3 && u < 0.85 && w > 7 && w < 10) return ["encre", 0, t < 2 && (c * 7 + k * 5) % 4 ? "signe" : "feu"];
@@ -100,11 +103,11 @@ objet("reseaux", Array.from({ length: TEMPS }, (_, i) => [i, 150]), (t = 0) => {
     if (abs(la) > 79) return ["metal", 0.4];
     return d < 1 ? ["vert", d < 0.55 ? 0 : 0.35] : ["mer", d < 1.22 ? 0.9 : 0];
   };
-  return Object.assign([{ courbe: 1, f: boule(0, 0, CENTRE, RAYON), m: surface }, { f: fut(0, 0, 14, 0, 3, 1), m: uni("encre", 0.6) }], { apres: liaisons(t) });
+  return Object.assign([{ f: boule(0, 0, CENTRE, RAYON), m: surface }, { f: fut(0, 0, 14, 0, 3, 1), m: uni("encre", 0.6) }], { apres: liaisons(t) });
 });
 
 // 5. Une fenêtre d'application, et la pièce qui vient la compléter.
-objet("logiciel", [[0, 1300], [1, 80], [2, 80], [3, 80], [4, 1500], [3, 80], [2, 80], [1, 80]], (t = 0) => {
+objet("logiciel", [[0, 1300], [1, 80], [2, 80], [3, 80], [4, 1500], [3, 80], [2, 80], [1, 80]], (t = 0, g = 1) => {
   const loin = [1, 0.8, 0.5, 0.2, 0][t], x0 = -3.4 + 16 * loin, dy = 3 * loin, dz = 8 * loin;
   const page = ({ y, z, n }) => {
     const u = 33 - y;
@@ -113,7 +116,7 @@ objet("logiciel", [[0, 1300], [1, 80], [2, 80], [3, 80], [4, 1500], [3, 80], [2,
       const rond = [[7, "rouge"], [13, "or"], [19, "vert"]].find(([c]) => hypot(u - c, z - 56) < 2.3);
       return rond ? [rond[1], 0] : ["bleu", -0.2];
     }
-    if (z > 49) return ["metal", -2];
+    if (z > 50 - g) return ["metal", -2];
     if (u > 5 && u < 61 && z > 31 && z < 45) {
       if (hypot(u - 52, z - 40.5) < 2.6) return ["or", 0.6];
       return z < 40 - abs(u - 22) * 0.75 ? ["vert", -0.6] : z < 38 - abs(u - 40) * 0.6 ? ["vert", 0.3] : ["mer", 0.7];
@@ -126,7 +129,7 @@ objet("logiciel", [[0, 1300], [1, 80], [2, 80], [3, 80], [4, 1500], [3, 80], [2,
 });
 
 // 6. La tête du robot, qui cligne des yeux.
-objet("ia", [[0, 2800], [1, 110], [0, 180], [1, 110]], (t = 0) => {
+objet("ia", [[0, 2800], [1, 110], [0, 180], [1, 110]], (t = 0, g = 1) => {
   const visage = ({ y, z }) => {
     const oeil = min(hypot(y - 9, z - 32), hypot(y + 9, z - 32));
     if (t ? oeil < 4.4 && abs(z - 32) < 1 : oeil < 3.6) return ["ecran", 0, "signe"];
@@ -137,12 +140,12 @@ objet("ia", [[0, 2800], [1, 110], [0, 180], [1, 110]], (t = 0) => {
   };
   return [
     { f: boite(-11, -13, 0, 11, 13, 6, 1), m: uni("encre", 0.8) },
-    { f: moins(boite(-19, -24, 7, 19, 24, 53, 5), boite(16, -19, 17, 30, 19, 43, 3)), m: ({ z, n }) => (!devant(n, 0.9) && n[2] < 0.5 && abs(z - 14) < 0.6 ? ["metal", -1.5] : ["metal", 0]) },
+    { f: moins(boite(-19, -24, 7, 19, 24, 53, 5), boite(16, -19, 17, 30, 19, 43, 3)), m: ({ z, n }) => (!devant(n, 0.9) && n[2] < 0.5 && abs(z - 14) < 0.6 * g ? ["metal", -1.5] : ["metal", 0]) },
     { pose: 1, mou: 1, f: boite(14, -19, 17, 16.6, 19, 43), m: visage },
-    { courbe: 1, f: futY(0, 31, 9, 23, 28), m: ({ x, z, n }) => (n[1] > 0.7 && hypot(x, z - 31) < 4.5 ? ["rouge", 1.2] : ["metal", n[1] > 0.7 ? 0.6 : 0]) },
+    { f: futY(0, 31, 9, 23, 28), m: ({ x, z, n }) => (n[1] > 0.7 && hypot(x, z - 31) < 4.5 ? ["rouge", 1.2] : ["metal", n[1] > 0.7 ? 0.6 : 0]) },
     { f: futY(0, 31, 9, -28, -23), m: uni("metal") },
     { f: fut(0, 0, 1.6, 52, 62), m: uni("metal", -0.6) },
-    { courbe: 1, f: boule(0, 0, 66, 4.4), m: uni("rouge", 0.3) }];
+    { f: boule(0, 0, 66, 4.4), m: uni("rouge", 0.3) }];
 });
 
 /* Le programme : une ligne par étape de « Le code ». « sec » rattache chaque forme à sa ligne, les accolades à la première et à la dernière. [retrait, longueur, couleur, longueur, couleur] */

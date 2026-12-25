@@ -2,7 +2,7 @@
 
 Comprendre le code et l'informatique en 30 étapes courtes, du binaire aux agents IA. L'application s'installe sur téléphone et fonctionne hors connexion.
 
-Chaque partie et chaque étape a son objet en pixel art. C'est la même image du début à la fin : nette et en couleur là où le sujet est appris, encore en gros pixels gris pour la suite, avec un palier à mi-chemin entre les deux. La limite avance de gauche à droite. Chaque objet a un petit mouvement. Le rouge marque l'endroit en cours et l'action.
+Chaque partie et chaque étape a son objet en pixel art. C'est la même image du début à la fin : nette et en couleur là où le sujet est appris, encore en gros pixels gris pour la suite. Entre les deux, les pixels se divisent et prennent leur couleur peu à peu. Le passage avance de gauche à droite. Chaque objet a un petit mouvement. Le rouge marque l'endroit en cours et l'action.
 
 ## Lancer
 
@@ -16,8 +16,8 @@ Puis ouvrir http://localhost:8000. Il n'y a ni installation ni compilation.
 
 1. **Accueil** : les six parties, chacune nette et en couleur à la mesure des étapes validées, et le bouton pour reprendre.
 2. **Partie** : ses étapes et leur état (En cours, Quiz à faire, Validée).
-3. **Étape** : une seule page à faire défiler. La lecture fait avancer la limite jusqu'au milieu de l'objet. La position est gardée : au retour, le passage est surligné un instant.
-4. **Quiz** : chaque bonne réponse la fait avancer encore, jusqu'au bout. Une question manquée revient à la fin.
+3. **Étape** : une seule page à faire défiler. La lecture fait avancer le passage jusqu'au milieu de l'objet. La position est gardée : au retour, le passage est surligné un instant.
+4. **Quiz** : chaque bonne réponse le fait avancer encore, jusqu'au bout. Une question manquée revient à la fin.
 
 L'action principale est toujours en bas de l'écran, sur toute la largeur. Pendant la lecture, elle attend à la fin du texte.
 
@@ -99,9 +99,10 @@ Un objet est décrit par des volumes simples dans `objets/etapes.js` (une étape
 node objets/generer.js boucles
 ```
 
-Sans nom, la commande redessine tout en une à deux minutes. Aucune dépendance n'est nécessaire.
+Sans nom, la commande redessine tout en moins d'une minute. Aucune dépendance n'est nécessaire.
 
 - Un seul sujet, simple, reconnaissable en gros pixels comme en détail.
-- Un seul dessin par objet, le dessin fini. `js/images.js` en tire les gros pixels gris et le palier du milieu, puis place la limite selon ce qui est appris.
+- Un seul dessin par objet, le dessin fini. `js/images.js` en tire les gros pixels gris, puis place le passage vers la couleur selon ce qui est appris.
+- Du vrai pixel art : une unité du dessin vaut un pixel, les tons sont des aplats, et un détail fait au moins un pixel d'épaisseur. Sur l'accueil, les objets sont dessinés aux deux tiers : un détail y fait au moins 1,5 unité.
 - Le programme de la page « Le code » se lit ligne par ligne, une par étape.
 - Un seul mouvement par objet, lent et court. Il s'arrête quand l'appareil demande moins d'animations.
