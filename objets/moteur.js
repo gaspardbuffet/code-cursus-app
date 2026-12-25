@@ -86,7 +86,8 @@ const plus = (...F) => (x, y, z) => { let m = 1e9; for (const f of F) m = min(m,
 const tourne = (f, a) => { const c = cos(a), s = sin(a); return (x, y, z) => f(x * c + y * s, y * c - x * s, z); };
 
 /* Rendu. Une forme est { f, m } : sa distance, et sa matière en un point, [rampe, écart de ton, lueur éventuelle].
-   Options d'une forme : courbe (dégradé tramé), mou (sans arête claire), pose (sans contour),
+   Les tons sont des aplats, sans tramage : le dessin garde de vraies marches de pixels.
+   Options d'une forme : mou (sans arête claire), pose (sans contour),
    saut (profondeur qui déclenche un contour intérieur), sec (numéro de section). */
 function rendre(formes, { w, h, cx, cy, portee, apres }) {
   const n = w * h, id = new Int16Array(n).fill(-1), prof = new Float32Array(n), N = new Float32Array(n * 3), ton = new Float32Array(n), ombre = new Uint8Array(n), mat = new Array(n), sec = new Int8Array(n).fill(-1);
@@ -140,9 +141,7 @@ function rendre(formes, { w, h, cx, cy, portee, apres }) {
     if (devant !== undefined) { contour(q, devant); continue; }
     const [rampe, , lueur] = mat[q], l = clair[q];
     if (lueur) { S[q] = LUEURS[lueur]; continue; }
-    const b = floor(l), reste = l - b, courbe = formes[id[q]].courbe;
-    const cran = b + (reste > (courbe ? 0.68 : 0.5) || (courbe && reste > 0.32 && (i + j) % 2) ? 1 : 0);
-    S[q] = RAMPES[rampe][N[3 * q + 1] > max(N[3 * q], 0) + 0.12 ? 1 : 0][max(0, min(5, cran))];
+    S[q] = RAMPES[rampe][N[3 * q + 1] > max(N[3 * q], 0) + 0.12 ? 1 : 0][max(0, min(5, Math.round(l)))];
   }
 
   // 4. Un dernier dessin au trait, posé sur les volumes (les liaisons du globe).

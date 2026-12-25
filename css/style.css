@@ -59,10 +59,11 @@ a.ic { margin-left: -12px; }
 .lien:hover { text-decoration-thickness: 2px; }
 
 /* Les objets. --z : la taille voulue d'un pixel du dessin, arrondie dans js/images.js. */
-.objet { display: block; max-width: none; image-rendering: pixelated; --z: 1.67; }
-.objet.grande { --z: 1.5; }
-.quiz .objet { --z: 1; }
-.resultat .objet { --z: 1.67; }
+.objet { display: block; max-width: none; image-rendering: pixelated; --z: 2.5; }
+.objet.grande { --z: 3; }
+.objet.grande[data-nom="code"] { --z: 2.5; }
+.quiz .objet { --z: 1.67; }
+.resultat .objet { --z: 2.5; }
 .cadre { display: grid; justify-items: center; margin: 22px 0 24px; }
 .quiz .cadre { margin: 6px 0 18px; }
 
@@ -265,12 +266,13 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   .partie .cadre { grid-area: 1 / 2; align-self: center; margin: 0; }
   .partie .liste { grid-area: 1 / 1 / 3 / 2; }
   .partie section.etape { grid-area: 2 / 2; margin: 0; }
-  .objet { --z: 2; }
-  .objet.grande { --z: 2; }
+  .objet { --z: 3; }
+  .objet.grande { --z: 4; }
+  .objet.grande[data-nom="code"] { --z: 3; }
   .colonnes { display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 1fr); gap: 72px; align-items: start; }
   .colonnes .cadre { grid-area: 1 / 2; position: sticky; top: 72px; justify-items: end; margin: 46px 0 0; }
   .colonnes main { grid-area: 1 / 1; }
-  .objet.etape, .quiz .objet, .resultat .objet { --z: 2.5; }
+  .objet.etape, .quiz .objet, .resultat .objet { --z: 3.75; }
   .texte { padding-top: 40px; line-height: 1.6; }
   .texte h1 { font-size: 5.6rem; margin: 0 0 20px -4px; }
   .texte h2 { font-size: 1.9rem; margin-top: 64px; }

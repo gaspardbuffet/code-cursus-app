@@ -1,21 +1,21 @@
 // Dessine les objets et écrit js/objets.js. À relancer après chaque changement dans ce dossier.
-// node objets/generer.js : tout redessiner (une à deux minutes). node objets/generer.js boucles listes : ces objets seulement.
+// node objets/generer.js : tout redessiner (moins d'une minute). node objets/generer.js boucles listes : ces objets seulement.
 const { fork } = require("child_process"), { rendre, OMBRE } = require("./moteur.js"), { parties, programme, lignes, CURSEUR } = require("./parties.js"), etapes = require("./etapes.js"), fs = require("fs"), path = require("path"), os = require("os");
 
-// Trois tailles : la partie sur l'accueil, la partie sur sa page, l'étape.
+// Trois tailles : la partie sur l'accueil, la partie sur sa page, l'étape. À l'échelle 1, une unité du dessin vaut un pixel.
 const TACHES = [...Object.keys(parties).map((n) => [n, "petite"]), ...Object.keys(parties).map((n) => [n, "grande"]), ...Object.keys(etapes).map((n) => [n, "etape"])];
-const ECHELLE = { petite: 1, grande: 2, etape: 1.5 };
+const ECHELLE = { petite: 2 / 3, grande: 1, etape: 1 }, PROGRAMME = 2 / 3;
 // Le cadre est un multiple du plus gros pixel affiché, le même que dans js/images.js : aucun n'est coupé au bord.
-const GROS = { petite: 4, grande: 6, etape: 6 };
+const GROS = { petite: 3, grande: 4, etape: 4 };
 const agrandir = (formes, s) => formes.map((F) => ({
   ...F, saut: F.saut && F.saut * s, f: (x, y, z) => F.f(x / s, y / s, z / s) * s, sec: F.sec && ((x, y, z) => F.sec(x / s, y / s, z / s)), m: ({ x, y, z, n }) => F.m({ x: x / s, y: y / s, z: z / s, n }),
 }));
 
 function dessiner(nom, taille) {
-  const o = parties[nom] || etapes[nom], code = nom === "code" && taille === "grande", s = code ? 1 : ECHELLE[taille] * (o.echelle || 1), rond = (v) => Math.ceil(v / 12) * 12;
-  const cadre = code ? { w: 240, h: 276, cx: 120, cy: 204 } : { w: rond(80 * s) * 2, h: rond(68 * s) * 2, cx: rond(80 * s), cy: rond(102 * s) }, { w: W, h: H } = cadre;
-  const vue = (formes) => rendre(agrandir(formes, s), { ...cadre, portee: 12, apres: formes.apres && ((point) => formes.apres((x, y, z, c) => point(x * s, y * s, z * s, c))) });
-  const temps = code ? [[0, 1000]] : o.temps, images = [...new Set(temps.map(([i]) => i))].sort((a, b) => a - b), vues = images.map((t) => vue(code ? programme() : o(t)));
+  const o = parties[nom] || etapes[nom], code = nom === "code" && taille === "grande", s = code ? PROGRAMME : ECHELLE[taille] * (o.echelle || 1), rond = (v) => Math.ceil(v + 8), fin = Math.max(1, 1 / s);
+  const cadre = code ? { w: rond(120 * s) * 2, h: rond(138 * s) * 2, cx: rond(120 * s), cy: rond(204 * s) } : { w: rond(80 * s) * 2, h: rond(68 * s) * 2, cx: rond(80 * s), cy: rond(102 * s) }, { w: W, h: H } = cadre;
+  const vue = (formes) => rendre(agrandir(formes, s), { ...cadre, portee: 8 * s, apres: formes.apres && ((point) => formes.apres((x, y, z, c) => point(x * s, y * s, z * s, c))) });
+  const temps = code ? [[0, 1000]] : o.temps, images = [...new Set(temps.map(([i]) => i))].sort((a, b) => a - b), vues = images.map((t) => vue(code ? programme() : o(t, fin)));
   // Le programme : le curseur, allumé puis éteint, devant chaque ligne, puis chaque ligne qui s'avance à son tour.
   const extras = [], rangs = Array.from({ length: code ? lignes : 0 }, (_, i) => i);
   rangs.forEach((i) => { const eteint = vue(programme({ curseur: i })).S, v = vue(programme({ curseur: i, allume: true })); extras.push(eteint.map((c, q) => (v.sec[q] === CURSEUR ? v.S[q] : c)), eteint); });
