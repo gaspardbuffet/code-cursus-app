@@ -1,10 +1,10 @@
 // Réseau d'abord, cache en secours : la dernière version en ligne, et tout le cursus hors connexion.
-const CACHE = "code-cursus-atelier-1";
-const FICHIERS = ["./", "index.html", "css/style.css", "js/outils.js", "js/dessins.js", "js/moules.js", "js/app.js",
+const CACHE = "code-cursus-resolution-9";
+const FICHIERS = ["./", "index.html", "css/style.css", "js/outils.js", "js/objets.js", "js/images.js", "js/dessins.js", "js/moules.js", "js/app.js",
   "js/contenu/1-machine.js", "js/contenu/2-code.js", "js/contenu/3-donnees.js", "js/contenu/4-web.js", "js/contenu/5-logiciel.js", "js/contenu/6-ia.js",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 
-const POLICES = "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap";
+const POLICES = "https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Onest:wght@300..700&display=swap";
 // Les polices viennent de Google Fonts. Sans elles, l'application s'affiche avec une police de l'appareil.
 async function polices(c) {
   try {
