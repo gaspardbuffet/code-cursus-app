@@ -12,13 +12,13 @@
 .light {
   color-scheme: light;
   --fond: #ffffff; --encre: #121212; --doux: #616161; --trait: #d8d8d8; --pale: #8a8a8a;
-  --bloc: #f3f3f3; --marque: #fde9e3; --vif: #d42d12; --sur-vif: #ffffff; --survol: #b8230d; --appui: #981a0a; --ombre: #121212;
+  --bloc: #f3f3f3; --marque: #fde9e3; --vif: #d42d12; --sur-vif: #ffffff; --survol: #b8230d; --appui: #981a0a; --ombre: #121212; --lisere: rgb(255 255 255 / 0.3);
   --juste: #1b6e31; --fond-juste: #e2f3e2; --faux: #ab200d; --fond-faux: #fde4dd;
 }
 .dark {
   color-scheme: dark;
   --fond: #0d0d0e; --encre: #f4f2ee; --doux: #a3a19c; --trait: #333336; --pale: #7b7975;
-  --bloc: #1a1a1c; --marque: #3a1d17; --vif: #ff6a4d; --sur-vif: #0d0d0e; --survol: #f0583a; --appui: #da4a2d; --ombre: #f4f2ee;
+  --bloc: #1a1a1c; --marque: #3a1d17; --vif: #ff6a4d; --sur-vif: #0d0d0e; --survol: #f0583a; --appui: #da4a2d; --ombre: #f4f2ee; --lisere: rgb(255 255 255 / 0.36);
   --juste: #86d692; --fond-juste: #16301c; --faux: #ff8a72; --fond-faux: #3d1c15;
 }
 
@@ -52,13 +52,17 @@ code { font-family: var(--mono); font-size: 0.87em; background: var(--bloc); pad
 .tete .debut + .theme { margin-left: 0; }
 .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; }
 a.ic { margin-left: -12px; }
+/* Au survol, un lien passe au rouge. */
+@media (hover: hover) {
+  .lien:hover, .ic:hover, details a:hover, summary:hover, summary:hover .points, a:hover .nom { color: var(--vif); }
+  a:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
+}
 .points { display: block; flex: none; overflow: visible; fill: currentColor; }
 /* Sur mobile, le titre d'une partie passe sous la barre. */
 .partie .tete { flex-wrap: wrap; }
 .partie h1 { order: 1; width: 100%; font-size: 2.3rem; margin: 6px 0 12px; }
 .intro { color: var(--doux); max-width: 60ch; }
 .lien { display: inline-block; padding: 9px 0; background: none; border: 0; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.lien:hover { text-decoration-thickness: 2px; }
 
 /* Les objets. --z : la taille voulue d'un pixel du dessin, arrondie dans js/images.js. */
 .objet { display: block; max-width: none; image-rendering: pixelated; --z: 2.5; }
@@ -74,16 +78,17 @@ a.ic { margin-left: -12px; }
 /* Son ombre, puis sa face : la même forme, aux coins arrondis en pixels. À l'appui, la face et le texte recouvrent l'ombre. Le bouton lui-même ne bouge pas : un clic sur le bord n'est jamais perdu. */
 .bouton::before, .bouton::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 calc(3 * var(--p)), var(--p) calc(3 * var(--p)), var(--p) var(--p), calc(3 * var(--p)) var(--p), calc(3 * var(--p)) 0, calc(100% - 3 * var(--p)) 0, calc(100% - 3 * var(--p)) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(3 * var(--p)), 100% calc(3 * var(--p)), 100% calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) 100%, calc(3 * var(--p)) 100%, calc(3 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - 3 * var(--p)), 0 calc(100% - 3 * var(--p))); }
 .bouton::before { background: var(--ombre); translate: calc(2 * var(--p)) calc(2 * var(--p)); }
-.bouton::after { background: var(--vif); transition: background-color 0.2s, translate 0.14s ease-out; }
+/* La face, et sa fine bordure intérieure : trois rectangles centrés laissent voir un pixel plus clair tout autour, coins compris. */
+.bouton::after { color: var(--vif); background: linear-gradient(currentColor 0 0) center / calc(100% - 6 * var(--p)) calc(100% - 2 * var(--p)) no-repeat, linear-gradient(currentColor 0 0) center / calc(100% - 4 * var(--p)) calc(100% - 4 * var(--p)) no-repeat, linear-gradient(currentColor 0 0) center / calc(100% - 2 * var(--p)) calc(100% - 6 * var(--p)) no-repeat, linear-gradient(var(--lisere) 0 0), linear-gradient(currentColor 0 0); transition: color 0.2s, translate 0.14s ease-out; }
 .bouton > * { transition: translate 0.14s ease-out, transform 0.2s ease-out; }
 .bouton:focus-visible { outline-color: var(--sur-vif); outline-offset: -10px; }
 /* Le contenu qui défile passe derrière un fond uni. */
 .etape::after, .suite-quiz:not(:empty)::after { content: ""; position: fixed; inset: auto 0 0; height: var(--bas); background: var(--fond); }
 @media (hover: hover) {
-  .bouton:hover::after { background: var(--survol); }
+  .bouton:hover::after { color: var(--survol); }
   .bouton:hover .points { transform: translateX(5px); }
 }
-.bouton:active::after { background: var(--appui); }
+.bouton:active::after { color: var(--appui); }
 .bouton:active::after, .bouton:active > * { translate: calc(2 * var(--p)) calc(2 * var(--p)); transition-duration: 0.05s; }
 .lecon ~ .bouton { position: relative; inset: auto; margin-bottom: var(--sous); }
 .lecon { padding-bottom: 24px; }
@@ -104,7 +109,6 @@ section.etape { margin-top: 26px; }
 .objets small { display: block; margin-top: 2px; }
 .objets .fait .nom, .objets .cours .nom { font-weight: 550; }
 .objets .cours small, .liste .cours :is(.n, .nom, small) { color: var(--vif); }
-a:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
 .partie section.etape { margin: 0 0 26px; }
 .liste a { display: grid; grid-template-columns: 28px 1fr auto; gap: 0 8px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--trait); line-height: 1.35; }
 .liste .n { color: var(--doux); font-size: 0.9375rem; }
@@ -126,11 +130,11 @@ a:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
 .pratique { margin-top: 30px; margin-bottom: 0; }
 .retenir .passage { font-size: 1.3rem; line-height: 1.38; letter-spacing: -0.01em; }
 details { margin: 22px 0 16px; color: var(--doux); }
-summary { display: flex; align-items: center; gap: 16px; width: fit-content; cursor: pointer; padding: 10px 0; }
+summary { display: flex; align-items: center; gap: 14px; width: fit-content; cursor: pointer; padding: 10px 0; }
 summary::-webkit-details-marker { display: none; }
 summary .points { color: var(--encre); transition: transform 0.14s ease-out; }
-[open] > summary .points { transform: translate(4.5px, -0.5px) rotate(90deg); }
-details a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+[open] > summary .points { transform: translateX(3px) rotate(90deg); }
+details a { display: inline-block; transition: color 0.15s; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Exemples */
 .exemple :not(pre) > code { background: var(--fond); }
