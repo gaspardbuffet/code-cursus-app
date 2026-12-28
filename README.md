@@ -1,8 +1,8 @@
 # Code Cursus
 
-Comprendre le code et l'informatique en 30 sujets courts, du binaire aux agents IA. L'application s'installe sur téléphone et fonctionne hors connexion.
+Comprendre le code et l'informatique en 49 étapes courtes, du binaire aux métiers du code. L'application s'installe sur téléphone et fonctionne hors connexion.
 
-L'accueil est un poste de travail dessiné au trait : six pièces, une par partie. Une pièce se colore quand sa partie est validée. L'orange marque l'endroit en cours.
+Les illustrations sont en pixel art isométrique, de jour en thème clair et de nuit en thème sombre. Chacune a un petit mouvement, absent quand l'appareil demande moins d'animations. Le rouge marque l'endroit en cours et l'action.
 
 ## Lancer
 
@@ -14,54 +14,107 @@ Puis ouvrir http://localhost:8000. Il n'y a ni installation ni compilation.
 
 ## Le parcours
 
-1. **Accueil** : les parties, la progression, et le bouton pour reprendre.
-2. **Partie** : le plan de ses sous-parties et leur état (À lire, En cours, Quiz à faire, Validée).
-3. **Sous-partie** : une seule page à faire défiler. La position est gardée : au retour, le passage est surligné un instant.
-4. **Quiz** : une question manquée revient à la fin, puis le résultat colore la pièce.
+1. **Accueil** : une carte par étape, à la couleur de son thème. Le passage de l'une à l'autre se fait en glissant, à la molette, avec les flèches du clavier, ou avec la progression en bas de l'écran : un bloc par étape, plein une fois l'étape validée. Une étape à faire a une image d'une seule encre, celle de son thème. Son quiz réussi lui donne toutes ses couleurs et l'étiquette « Validée ». L'accueil s'ouvre sur l'étape à suivre, ou sur celle qui vient d'être quittée.
+2. **Étape** : une seule page à faire défiler. L'étape suivante s'ouvre depuis le bas de page une fois le quiz réussi. Son titre reste en haut, au-dessus d'un filet qui suit la part lue. La position est gardée : au retour, le passage est surligné un instant.
+3. **Quiz** : les questions seules, sans image. Il commence par des rappels, des questions sur des étapes déjà validées : aucun au premier quiz, un aux deux suivants, puis deux. Ils comptent à part. Une question manquée revient à la fin. Une fois toutes les questions réussies, l'étape est validée.
 
-## La structure d'un sujet
+Les huit parties n'ont pas de page : elles donnent un tag et une couleur à leurs étapes.
 
-1. **L'accroche** : un élément surprenant et vrai.
-2. **La question** : ce que le sujet permet de comprendre.
-3. **La boucle**, une à trois fois :
-   - **L'idée** : une image simple, sans mot technique.
-   - **La notion** : le vrai mot et sa définition.
-   - **L'exemple** : une petite scène où la notion agit.
-   - **La pratique** : un essai sans aide.
-4. **À retenir** : la réponse à la question.
-5. **Le quiz** : 3 ou 4 questions sur des cas nouveaux. Une question manquée revient à la fin.
+La tête de page est la même partout : elle colle en haut, et son texte et ses icônes s'alignent sur le contenu. Sur l'accueil, elle prend toute la largeur de la page. Son bouton passe du thème de l'appareil au jour, puis à la nuit. Pendant la lecture et le quiz, son filet suit l'avancée.
+
+Le bouton principal a la largeur de son texte. Dans le quiz, il a celle des réponses. Sur une carte, il est toujours en bas à droite. Pendant la lecture, il attend à la fin du texte.
+
+### Le bas de page
+
+Il est le même pendant la lecture et au résultat du quiz. Une carte, en aplat neutre, porte le quiz et un titre tiré de ses questions. Une ligne, dessous, porte l'étape précédente à gauche et la suivante à droite.
+
+| État | La carte | L'étape suivante |
+|---|---|---|
+| Quiz pas encore réussi | Le nombre de questions, « Faire le quiz » en rouge | Verrouillée, avec un cadenas |
+| Étape validée | Le meilleur score, « Refaire le quiz » sans rouge | Ouverte, avec une flèche |
+| Dernière étape validée | Le meilleur score, « Refaire le quiz » | « Revenir à l'accueil » |
+
+Les étapes s'ouvrent dans l'ordre. Sur l'accueil, une étape reste désactivée tant que les précédentes ne sont pas validées : sa carte se consulte, son bouton est gris et dit « À venir ». Un clic sur cette carte ramène à la dernière étape ouverte. Son adresse mène à la carte. Une étape validée reste toujours ouverte.
+
+## La structure d'une étape
+
+Une seule colonne, toujours dans cet ordre :
+
+1. **L'image** : elle montre le cas raconté dans l'introduction.
+2. **Le titre**, puis une phrase qui dit ce que l'étape apprend, et le temps de lecture.
+3. **L'introduction** : deux paragraphes qui racontent une situation, en phrases complètes, et montrent ce qu'elle a d'étonnant. Les faits sont vrais et sourcés, ou annoncés comme imaginaires.
+4. **La question** : elle découle de l'introduction. C'est une phrase mise en exergue entre deux filets, et non un titre.
+5. **Le récit** : un texte continu, avec ses exemples, ses pratiques et, dans 30 étapes, une seconde illustration légendée, qui montre l'idée elle-même.
+6. **À retenir** : la réponse complète à la question. Elle se comprend sans avoir lu la page.
+7. **Le quiz** : 5 ou 6 questions, une par notion importante, et deux `rappels`, posés plus tard dans le quiz d'autres étapes.
+
+Dans le code, `recit` est une liste où se suivent des paragraphes, `{ titre }`, `{ exemple }` et `{ pratique }`. La phrase de description, le titre du quiz, les légendes et la place de la seconde illustration sont dans `js/legendes.js`.
 
 ## Écrire un contenu
 
-- Ton neutre : ni « tu », ni « vous », ni « on ».
-- Une seule idée par boucle, et la longueur suit le contenu.
-- Une accroche est vraie, sourcée et liée à la question.
-- Des données inventées sont signalées dans l'exemple.
-- La bonne réponse d'une question s'écrit en premier. L'application mélange l'ordre.
-- Les mauvaises réponses sont crédibles et de longueur comparable.
+Les règles de rédaction sont dans [docs/guide-redaction.md](docs/guide-redaction.md). Voici seulement ce qui concerne les exemples :
+
+- Le texte annonce l'exemple, puis le commente.
+- Un exemple explique, sans mode d'emploi : pas de « Avancer », « Choisir » ou « Observer ». La consigne ne donne qu'un fait nécessaire.
+- Un déroulé ou une comparaison se voit d'un coup. Pas de Suivant / Précédent, ni de bouton qui cache un texte.
+- Un curseur ne se justifie que si bouger la valeur apprend quelque chose.
+- Un exemple se regarde avant de se lire. S'il n'est pas déjà visuel (couleur, courbe, page web), un schéma en blocs montre le mécanisme. Le code et les tableaux de données restent tels quels quand ils sont le sujet.
+- Dans le code, la bonne réponse d'une question s'écrit en premier. L'application mélange l'ordre.
 
 ## Les moules
 
-Un moule est un mécanisme réutilisable, dans `js/moules.js`. Le contenu apporte l'histoire.
+Un moule est une forme d'exemple réutilisable, dans `js/moules.js`. Le contenu apporte l'histoire.
 
 | Moule | Ce qu'il permet |
 |---|---|
-| `interrupteurs`, `lampes` | changer une valeur et voir le résultat |
-| `pas` | avancer étape par étape |
-| `comparaison` | passer d'une version à l'autre |
-| `enquete`, `indices` | filtrer ou repérer |
-| `pari`, `devine` | choisir, puis découvrir |
-| `panne` | agir et observer la conséquence |
-| `code`, `table` | montrer simplement |
+| `figure` | un dessin, du code ou un tableau, avec des explications numérotées |
+| `cas` | plusieurs cas montrés ensemble, chacun avec son nom |
+| `pas` | toutes les étapes d'un déroulé, expliquées une à une |
+| `table` | un tableau simple |
+| `curseurs`, `lampes` | changer une valeur et voir le résultat |
+| `page` | du code web et son rendu réel |
+
+## Les dessins des exemples
+
+`js/dessins.js` fournit les outils : `dessin`, `boite`, `fleche`, `mot`, `trace`, `numero`, `croix`. Le cadre fait 360 de large. Un dessin montre une seule idée, avec le moins d'éléments possible : ce que le texte dit déjà n'y est pas répété. `boite` dessine un bloc à la couleur de la partie, comme dans les illustrations. Le rouge marque ce qu'il faut suivre, les pointillés ce qui est absent ou arrêté. Le dessin d'une étape s'écrit en haut de son fichier de contenu, et sa description sert aux lecteurs d'écran.
 
 ## Les fichiers
 
 - `js/contenu/` : les textes, un fichier par partie
-- `js/dessins.js` : le poste de travail, les plans des parties, et leurs repères
-- `js/moules.js` : les exemples interactifs et les exercices
+- `objets/` : les scènes en volume, leur moteur, et le programme qui les dessine
+- `images/` et `js/illustrations.js` : le résultat, généré. Ne pas le modifier à la main
+- `js/legendes.js` : la description de chaque étape, les légendes et les textes de remplacement des images
+- `js/images.js` : affiche les images, choisit le format et le thème
+- `js/moules.js` : les formes d'exemples et les exercices
+- `js/dessins.js` : les outils de dessin des exemples
 - `js/app.js` : les écrans, la position de lecture, la progression, le thème
 - `js/outils.js` : les fonctions partagées
 - `css/style.css` : l'apparence, thèmes clair et sombre
-- `sw.js` : le mode hors connexion. Ajouter tout nouveau fichier à sa liste.
+- `polices/` : Doto pour les titres, Onest pour le texte, avec leur licence libre (SIL OFL). Les fichiers viennent de Google Fonts, mais l'app ne lui demande rien
+- `sw.js` : le mode hors connexion. Ajouter tout nouveau fichier à sa liste. Les illustrations y sont ajoutées toutes seules. Après un changement, augmenter le numéro de version en haut du fichier.
 
-Ajouter un sujet demande aussi sa pièce dans `PLANS`, à la même place.
+## Les illustrations
+
+Une étape a une scène dans `objets/scenes/`, dont le nom est l'`id` de l'étape. Une partie a la sienne dans `objets/parties/`, au format cube seulement. `objets/atelier.mjs` fournit les volumes, la lumière et la nuit. Après un changement :
+
+```bash
+node objets/generer.mjs boucles
+```
+
+Les icônes sont dans `icons/`. `favicon.svg` montre deux accolades sans fond, dont le rouge s'éclaircit quand l'appareil est en sombre. L'icône d'app a une version claire et une sombre, faites par `node objets/icones.mjs`. La page choisit la fiche d'installation, `manifest.webmanifest` ou `manifest-sombre.webmanifest`, d'après le thème de l'appareil. L'icône installée ne change plus ensuite.
+
+L'objet est seul : aucun sol, aucune plaque. Tout ce qui est montré se touche, se chevauche ou est relié, pour former un seul bloc. Un accessoire qui reste à l'écart est retiré.
+
+`objets/concepts/` contient la seconde image, sous le même nom que la première : la commande dessine les deux. Les objets de ces images sont dans les fichiers `pieces`, un par partie.
+
+Sans nom, la commande redessine tout en une minute environ. Aucune dépendance n'est nécessaire. Pour regarder une scène sans toucher à l'application (demande ffmpeg) :
+
+```bash
+node objets/regarder.mjs /tmp/vues boucles
+```
+
+- Un seul sujet par image, lisible en une seconde, avec peu d'éléments et de l'espace autour. La première ligne du fichier le dit en une phrase.
+- Deux formats, chacun avec sa composition : le pavé (160 × 320 × 120) quand la place le permet, le cube (160 × 160 × 120) sur téléphone et dans une colonne étroite.
+- Le jour et la nuit : la nuit vient de vraies lampes, déclarées dans la scène.
+- Un seul mouvement, lent, en boucle fermée. `debut` choisit l'image fixe, montrée quand l'appareil demande moins d'animations : la plus parlante.
+- Du vrai pixel art : un pixel du dessin couvre toujours un nombre entier de pixels de l'écran.
