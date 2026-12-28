@@ -18,6 +18,13 @@ const combinaisons = () => dessin(166, "Une lampe donne 2 messages, deux lampes 
   [1, 2, 3].map((n) => { const y = n * 46 - 26; return [mot(2, y, `${n} lampe${n > 1 ? "s" : ""}`, "nom debut-ligne"), mot(2, y + 17, `${2 ** n} messages`, "petit debut-ligne"),
     Array.from({ length: 2 ** n }, (_, c) => Array.from({ length: n }, (_, b) => `<rect class="${(c >> (n - 1 - b)) & 1 ? "lampe" : "numero"}" x="${94 + (c % 4) * 68 + b * 16}" y="${y - 4 + Math.floor(c / 4) * 28}" width="12" height="12"/>`))]; }));
 
+// Treize en décimal puis en binaire : la valeur de chaque place est au-dessus de son chiffre.
+const deuxSystemes = () => dessin(176, "Treize s'écrit 13 en décimal, soit une dizaine et trois unités. Il s'écrit 1101 en binaire, soit 8 plus 4 plus 1.",
+  [["Décimal", [10, 1], [1, 3], "10 + 3"], ["Binaire", [8, 4, 2, 1], [1, 1, 0, 1], "8 + 4 + 1"]].map(([nom, places, chiffres, somme], l) => {
+    const y = 30 + l * 92, x = (i) => 84 + (4 - places.length + i) * 48;
+    return [mot(2, y + 28, nom, "nom debut-ligne"), places.map((p, i) => [mot(x(i) + 22, y - 10, `${p}`, "petit"), boite(x(i), y, 44, 44, `${chiffres[i]}`, { classe: chiffres[i] ? "" : "eteint" })]), mot(320, y + 28, somme)];
+  }));
+
 // Les deux octets de « é », lus avec deux règles.
 const deuxLectures = () => dessin(172, "Les deux mêmes octets, lus ensemble, donnent é. Lus séparément, ils donnent deux autres caractères.",
   boite(96, 4, 84, 40, "octet 1"), boite(180, 4, 84, 40, "octet 2"), fleche(130, 48, 92, 88), fleche(230, 48, 268, 88, "r"),
@@ -43,11 +50,11 @@ partie({
   sujets: [
     {
       id: "binaire", titre: "Le binaire",
-      accroche: "Le soir du 18 avril 1775, à Boston, deux hommes accrochent deux lanternes en haut d'un clocher, puis s'enfuient. Sur l'autre rive, des guetteurs attendent ce signal. Une seule lanterne annoncerait que les soldats britanniques partent par la terre. Avec deux, ils traversent en bateau.\n\nUne lumière allumée ou éteinte suffit donc à porter un message. Un ordinateur enregistre lui aussi ses données avec des éléments qui n'ont que deux états. Il garde ainsi des livres entiers, des photos et des films.",
+      accroche: "Un soir de l'automne 2001, à Berlin, des images animées défilent sur la façade d'un immeuble de bureaux. Des passants y jouent même à Pong avec leur téléphone. Un club d'informatique a placé une lampe derrière 144 fenêtres. Un ordinateur allume ou éteint chacune d'elles.\n\nUne fenêtre est donc claire ou sombre, sans nuance entre les deux. Un ordinateur enregistre lui aussi ses données avec des éléments qui n'ont que deux états.",
       question: "Comment tout écrire avec seulement deux signes, 0 et 1 ?",
       recit: [
         { titre: "La réponse tient dans l'assemblage des signes" },
-        "Une seule lanterne ne dit presque rien : elle est allumée, ou elle est éteinte. À Boston, la seconde a permis d'ajouter un message. L'ordinateur procède de la même façon, en assemblant beaucoup d'éléments très pauvres.",
+        "Une seule fenêtre ne dit presque rien : elle est claire, ou elle est sombre. À Berlin, les images naissent de l'ensemble des 144 fenêtres. L'ordinateur procède de la même façon, en assemblant beaucoup d'éléments très pauvres.",
         "Une information qui n'a que deux valeurs possibles s'appelle un **bit**. Ses deux valeurs sont notées `0` et `1`. Aucun chiffre n'est inscrit dans la machine. Les signes 0 et 1 sont les noms donnés à deux états électriques, comme une tension basse et une tension haute.",
         "Distinguer dix niveaux de tension serait possible, mais fragile. À la moindre perturbation, un 6 passerait pour un 7. Deux niveaux très éloignés se confondent beaucoup moins. Les circuits qui calculent n'utilisent donc que deux états.",
         { titre: "Chaque bit ajouté double les possibilités" },
@@ -55,9 +62,11 @@ partie({
         { exemple: { moule: "figure", titre: "Une, deux, puis trois lampes", vue: combinaisons() } },
         "Six lampes donnent donc 64 combinaisons, en comptant celle où toutes sont éteintes. Huit bits forment un **octet**, l'unité qui sert à mesurer la taille des fichiers. Un octet permet 256 combinaisons, et deux octets en permettent 65 536.",
         { pratique: { titre: "Cinq interrupteurs", ...qcm("Un boîtier a cinq interrupteurs, chacun levé ou baissé. Combien de réglages sont possibles ?", ["32", "10", "25"], "Chaque interrupteur double le total : 2, 4, 8, 16, puis 32. Multiplier 5 par 2 oublie que les positions se combinent.") } },
-        { titre: "Chaque place vaut le double de sa voisine" },
-        "Pour écrire un nombre, il faut décider ce que vaut chaque bit. L'écriture habituelle repose déjà sur ce choix. Dans 13, le 1 vaut dix et le 3 vaut trois, parce que chaque place vaut dix fois celle de sa droite.",
-        "Avec deux signes au lieu de dix, chaque place vaut deux fois celle de sa droite : 1, 2, 4, 8, et ainsi de suite. Le nombre est la somme des places marquées `1`. Cette écriture s'appelle le **binaire**.",
+        { titre: "Le décimal compte par dix, le binaire par deux" },
+        "Les nombres de tous les jours s'écrivent en **décimal**, avec dix chiffres, de 0 à 9. Après 9, il n'y a plus de chiffre disponible. Il faut ouvrir une place à gauche et écrire 10, soit une dizaine et zéro unité. Chaque place vaut donc dix fois celle de sa droite : 1, 10, 100.",
+        "Le **binaire** suit la même règle avec deux chiffres seulement, 0 et 1. La place à gauche s'ouvre donc bien plus tôt. Après 1, le nombre deux s'écrit déjà `10`. Chaque place vaut donc deux fois celle de sa droite : 1, 2, 4, 8.",
+        { exemple: { moule: "figure", titre: "Le nombre treize, écrit deux fois", vue: deuxSystemes() } },
+        "Les deux écritures désignent la même quantité. Pour lire un nombre binaire, il faut additionner les places marquées `1`. Une lampe allumée peut tenir le rôle du `1`, et une lampe éteinte celui du `0`.",
         {
           exemple: {
             moule: "lampes", titre: "Le nombre 13, avec quatre lampes", valeurs: [8, 4, 2, 1], etat: [[1, 1, 0, 1]],
@@ -67,7 +76,7 @@ partie({
         "Les lampes 8, 4 et 1 sont allumées, donc 13 s'écrit `1101`. Avec quatre bits, le plus grand nombre possible est 15. Pour écrire 16, il faut une place de plus à gauche.",
         { pratique: { titre: "Lire un autre nombre", ...qcm("Les places valent 4, 2 et 1. Que vaut `110` ?", ["6", "3", "110"], "Les places 4 et 2 sont marquées 1, donc 4 + 2 = 6. Lire « cent dix » serait appliquer la règle des dizaines.") } },
         { titre: "Une règle donne leur sens aux bits" },
-        "Les mêmes bits peuvent représenter autre chose qu'un nombre. Rangés en grille, vingt-cinq bits forment une petite mosaïque où `1` désigne un carreau clair et `0` un carreau foncé.",
+        "Les mêmes bits peuvent représenter autre chose qu'un nombre. Rangés en grille, comme les fenêtres de l'immeuble, vingt-cinq bits forment une petite mosaïque où `1` désigne un carreau clair et `0` un carreau foncé.",
         {
           exemple: {
             moule: "lampes", mosaique: true, titre: "Un cœur en vingt-cinq bits",
@@ -75,9 +84,9 @@ partie({
             vue: (e) => codeVue(e.map((l) => l.join(" ")).join("\n")),
           },
         },
-        "Rien dans ces 0 et ces 1 n'indique qu'il s'agit d'un cœur. Il faut connaître la règle de lecture, choisie à l'avance. De même, les lanternes de Boston n'avertissaient que les personnes qui connaissaient le code.",
+        "Rien dans ces 0 et ces 1 n'indique qu'il s'agit d'un cœur. Il faut connaître la règle de lecture, choisie à l'avance. À Berlin aussi, l'ordinateur devait savoir quelle fenêtre correspondait à chaque bit.",
       ],
-      retenir: "Un ordinateur assemble des éléments qui n'ont que deux états, notés 0 et 1. Une information à deux valeurs s'appelle un **bit**. Seul, un bit ne permet que deux messages.\n\nChaque bit ajouté double le nombre de possibilités. Huit bits, soit un **octet**, en donnent 256. Pour écrire un nombre en **binaire**, chaque place vaut le double de celle de sa droite. Ainsi, `1101` vaut 8 + 4 + 0 + 1, c'est-à-dire 13.\n\nLes mêmes bits peuvent aussi représenter une lettre ou un dessin. Ils n'ont pas de sens par eux-mêmes : une règle de lecture, choisie à l'avance, dit comment les comprendre.",
+      retenir: "Un ordinateur assemble des éléments qui n'ont que deux états, notés 0 et 1. Une information à deux valeurs s'appelle un **bit**. Chaque bit ajouté double le nombre de possibilités. Huit bits, soit un **octet**, en donnent 256.\n\nL'écriture habituelle des nombres, le **décimal**, a dix chiffres. Chaque place y vaut dix fois celle de sa droite. Le **binaire** n'a que deux chiffres, donc chaque place y vaut seulement le double. Ainsi, `1101` vaut 8 + 4 + 0 + 1, c'est-à-dire 13.\n\nLes mêmes bits peuvent aussi représenter une lettre ou un dessin. Ils n'ont pas de sens par eux-mêmes : une règle de lecture, choisie à l'avance, dit comment les comprendre.",
       quiz: [
         qcm("Une machine range ses pièces en deux tas, « bonne » ou « mauvaise ». Combien de bits par pièce faut-il pour noter le résultat ?", ["Un seul", "Deux", "Huit"], "Deux valeurs possibles tiennent dans un bit. Il en faudrait deux pour distinguer quatre tas."),
         qcm("Un cadenas a trois molettes, et chacune n'a que les chiffres 0 et 1. Combien de codes sont possibles ?", ["8", "6", "9"], "Chaque molette double le total : 2, puis 4, puis 8."),
@@ -90,7 +99,7 @@ partie({
         qcm("Une guirlande a quatre ampoules, chacune allumée ou éteinte. Combien de motifs différents peut-elle afficher ?", ["16", "8", "4"], "Chaque ampoule double le nombre de motifs : 2, 4, 8, puis 16."),
         qcm("Un capteur enregistre `01000001`. Le résultat est-il un nombre ou une lettre ?", ["Les bits seuls ne le disent pas", "Un nombre, puisque ce sont des chiffres", "Une lettre, puisqu'il y a huit bits"], "Les mêmes bits peuvent valoir 65 ou désigner la lettre A. C'est la règle de lecture qui tranche."),
       ],
-      sources: [["Les lanternes de l'église Old North, à Boston (en anglais)", "https://www.nps.gov/places/old-north-church.htm"], ["Système binaire", "https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire"]],
+      sources: [["Blinkenlights, l'immeuble devenu écran (en anglais)", "https://blinkenlights.de/en/blinkenlights"], ["Système binaire", "https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire"]],
     },
     {
       id: "medias", titre: "Texte, images et sons",

@@ -4,7 +4,7 @@
 // image : ce que montre l'image en tête de page, dit en toutes lettres.
 // concept et place : la légende de la seconde image, et l'endroit du récit où elle va. 0 : juste après la question. Sans place, une seule image suffit.
 const LEGENDES = {
-  binaire: { d: "Écrire un nombre, un texte ou un dessin quand la machine ne distingue que deux états.", quiz: "Que vaut 1001\u00a0?", place: 11,
+  binaire: { d: "Écrire un nombre, un texte ou un dessin quand la machine ne distingue que deux états.", quiz: "Que vaut 1001\u00a0?", place: 16,
     image: "Quatre ampoules, allumées ou éteintes. Une ampoule allumée vaut 1, une ampoule éteinte vaut 0.",
     concept: "Cinq interrupteurs valent 16, 8, 4, 2 et 1. Le nombre affiché est la somme de ceux qui sont allumés." },
   medias: { d: "Transformer une lettre, une couleur ou un son en nombres, puis les relire avec la même règle.", quiz: "Réparer un e-mail illisible", place: 11,
