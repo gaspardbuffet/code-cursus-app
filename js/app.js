@@ -1,14 +1,16 @@
 const CLE = "code-cursus-v2";
 const app = document.getElementById("app");
 const SUJETS = COURS.flatMap((p, k) => p.sujets.map((s, i) => ({ ...s, k, i })));
-// L'objet de chaque partie, dans l'ordre des parties. Une étape a l'objet de son id.
-const OBJETS_PARTIES = ["machine", "code", "donnees", "reseaux", "logiciel", "ia"];
+// Le nom de chaque partie dans les images, dans l'ordre du parcours.
+const OBJETS_PARTIES = ["machine", "code", "langages", "donnees", "reseaux", "logiciel", "ia", "metiers"];
+// Les mêmes mots partout pour ouvrir une étape, selon son état.
+const ACTIONS = { lire: "Commencer", encours: "Reprendre", lue: "Faire le quiz", validee: "Relire" };
 const ETATS = { encours: "En cours", lue: "Quiz à faire", validee: "Validée" };
 
-/* Progression : fait = quiz réussis, lu = où la lecture s'est arrêtée, et la part déjà vue. */
-localStorage.removeItem("code-cursus-progress-v1");
+/* Progression : fait = quiz réussis, dans l'ordre, lu = où la lecture s'est arrêtée, et la part déjà vue, rappels = les questions déjà revues, et celles à revoir. */
+["code-cursus-progress-v1", "code-cursus-pause"].forEach((c) => localStorage.removeItem(c));
 function lire() {
-  const vide = { fait: {}, lu: {} };
+  const vide = { fait: {}, lu: {}, rappels: {} };
   try { return { ...vide, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { return vide; }
 }
 function ecrire(changer) {
@@ -17,104 +19,261 @@ function ecrire(changer) {
   try { localStorage.setItem(CLE, JSON.stringify(p)); } catch { /* stockage indisponible : la lecture reste possible */ }
 }
 const etat = (p, s) => (p.fait[s.id] ? "validee" : p.lu[s.id]?.fini ? "lue" : p.lu[s.id]?.i > 0 ? "encours" : "lire");
-const faits = (p, k) => COURS[k].sujets.filter((s) => p.fait[s.id]).length;
-function suivant(p) {
-  const commence = (s) => ["encours", "lue"].includes(etat(p, s));
-  return SUJETS.find((s) => s.id === p.dernier && commence(s)) || SUJETS.find(commence) || SUJETS.find((s) => !p.fait[s.id]);
-}
+// Les étapes s'ouvrent dans l'ordre : seule la première qui n'est pas validée est à faire. Une étape validée reste ouverte.
+const suivant = (p) => SUJETS.find((s) => !p.fait[s.id]);
+function ouverte(p, s) { return !!p.fait[s.id] || s === suivant(p); }
 
-/* Thème : celui de l'appareil, sauf choix contraire. */
+/* Thème : jour, nuit, ou celui de l'appareil. Sans choix, l'appareil décide. */
 const racine = document.documentElement;
-const systeme = matchMedia("(prefers-color-scheme: dark)");
-function theme(choix) {
-  try {
-    if (choix) localStorage.setItem("code-cursus-theme", choix);
-    choix = localStorage.getItem("code-cursus-theme");
-  } catch { /* le choix vaut pour cette visite */ }
-  const sombre = (choix || (systeme.matches ? "dark" : "light")) === "dark";
+const appareil = matchMedia("(prefers-color-scheme: dark)");
+const MODES = { systeme: "système", jour: "jour", nuit: "nuit" };
+let mode = "systeme";
+try { mode = { light: "jour", dark: "nuit" }[localStorage.getItem("code-cursus-theme")] || mode; } catch { /* le choix vaut pour cette visite */ }
+const modeSuivant = () => { const m = Object.keys(MODES); return m[(m.indexOf(mode) + 1) % m.length]; };
+const nomMode = () => `Thème : ${MODES[mode]}. Passer à : ${MODES[modeSuivant()]}`;
+const boutonTheme = () => `<button type="button" class="ic theme" aria-label="${nomMode()}" title="${nomMode()}">${pixels(mode)}</button>`;
+function theme() {
+  const sombre = mode === "nuit" || (mode === "systeme" && appareil.matches);
   racine.className = sombre ? "dark" : "light";
   teinter();
   document.querySelector('meta[name="theme-color"]').content = sombre ? "#0d0d0e" : "#ffffff";
-  document.querySelectorAll(".theme").forEach((b) => b.setAttribute("aria-label", sombre ? "Passer au thème clair" : "Passer au thème sombre"));
 }
-systeme.addEventListener("change", () => theme());
-app.addEventListener("click", (e) => { if (e.target.closest(".theme")) theme(racine.className === "dark" ? "light" : "dark"); });
+appareil.addEventListener("change", theme);
+app.addEventListener("click", (e) => {
+  const b = e.target.closest(".theme");
+  if (!b) return;
+  mode = modeSuivant();
+  try { mode === "systeme" ? localStorage.removeItem("code-cursus-theme") : localStorage.setItem("code-cursus-theme", mode === "nuit" ? "dark" : "light"); } catch { /* le choix vaut pour cette visite */ }
+  b.setAttribute("aria-label", nomMode());
+  b.title = nomMode();
+  b.innerHTML = pixels(mode);
+  theme();
+});
 
 /* Morceaux partagés */
-const THEME = `<button type="button" class="ic theme">${pixels("theme")}</button>`;
+// La tête de page est la même partout, à la largeur du contenu qu'elle surmonte. filet : un trait, dessous, suit l'avancée.
+const tete = (texte, retour = "", filet = false) => `<header class="tete${filet ? " filet" : ""}">${retour}<p>${texte}</p>${boutonTheme()}</header>`;
 const RETOUR = (href, nom) => `<a class="ic" href="${href}" aria-label="Retour : ${h(nom)}">${pixels("retour")}</a>`;
-const adresse = (k) => `#/partie-${k + 1}`;
+const VERS_ACCUEIL = () => RETOUR("#/", "toutes les étapes");
+const nomPartie = (s) => OBJETS_PARTIES[s.k];
+const trouver = (id) => SUJETS.find((s) => s.id === id);
+const figureVue = (source, texte) => `<figure class="image"><div class="cadre">${illustration(source)}</div><figcaption>${h(texte)}</figcaption></figure>`;
+const imageEtape = (s) => `<div class="cadre heros">${illustration(s.id, LEGENDES[s.id].image)}</div>`;
+// Le temps de lecture, à 200 mots par minute, exemples et pratiques compris.
+const duree = (s) => (s.minutes ||= Math.max(2, Math.round(JSON.stringify([s.accroche, s.recit, s.retenir]).split(/\s+/).length / 200)));
+const temps = (n) => `${n} min`;
 const compter = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
-const objetPartie = (p, k, taille) => { const L = COURS[k].sujets.map((s) => (p.fait[s.id] ? 1 : 0)); return objet(OBJETS_PARTIES[k], taille, faits(p, k) / L.length, L.join("")); };
 function afficher(titre, html) {
   document.title = titre ? `${titre} · Code Cursus` : "Code Cursus";
   app.innerHTML = html;
   monterObjets();
 }
-// Le bouton principal, en bas de l'écran.
+// Le bouton principal, à la largeur de son texte.
 const etiquette = (texte) => `<span>${h(texte)}</span>${pixels("suite", 2)}`;
 const bouton = (texte, href) => `<a class="bouton" href="${href}">${etiquette(texte)}</a>`;
-// L'étape à ouvrir ensuite, avec le bouton pour y aller.
-function prochaine(p, s, precision = "") {
-  const e = etat(p, s), arret = p.lu[s.id]?.titre;
-  const [libelle, detail, action] = {
-    lire: ["Étape suivante", souder(s.question), "Commencer"],
-    encours: ["Étape en cours", arret && arret !== s.titre ? `Arrêt à « ${arret} »` : souder(s.question), "Reprendre"],
-    lue: ["Étape en cours", "Lecture terminée. Il reste le quiz.", "Passer au quiz"],
-  }[e];
-  return `<section class="etape"><div><p class="doux">${libelle}${h(precision)}</p><h2>${h(s.titre)}</h2><p>${h(detail)}</p></div>${bouton(action, `#/${s.id}${e === "lue" ? "/quiz" : ""}`)}</section>`;
+/* Le bas de page, le même du début à la fin d'une étape : une carte avec le quiz, puis une ligne avec l'étape précédente et la suivante. La suivante reste verrouillée tant que le quiz n'est pas réussi. */
+// L'icône reste collée au dernier mot.
+const avecIcone = (nom, icone) => { const i = nom.lastIndexOf(" ") + 1; return `${h(nom.slice(0, i))}<span class="lie">${h(nom.slice(i))}${pixels(icone, 2)}</span>`; };
+const lienFin = (href, note, nom, classe = "") => href ? `<a class="${classe}" href="${href}"><small>${note}</small><span class="nom">${classe ? avecIcone(nom, "suite") : h(nom)}</span></a>`
+  : `<p class="${classe} fermee"><small>${note}</small><span class="nom">${avecIcone(nom, "cadenas")}<span class="cache">, à venir</span></span></p>`;
+function fin(p, s) {
+  const n = nombreRappels(p, s), fait = p.fait[s.id], avant = SUJETS[SUJETS.indexOf(s) - 1], apres = SUJETS[SUJETS.indexOf(s) + 1];
+  const suite = apres ? lienFin(ouverte(p, apres) && `#/${apres.id}`, "Étape suivante", apres.titre, "suivante") : suivant(p) ? "" : lienFin("#/", "Cursus terminé", "Revenir à l'accueil", "suivante");
+  return `<nav class="fin" aria-label="Quiz et étapes voisines"><section class="apres${fait ? " fait" : ""}"><div class="mots"><p class="doux">Quiz</p><h2>${h(LEGENDES[s.id].quiz)}</h2><p>${fait ? `Meilleur score : ${fait.score} sur ${fait.total}` : compter(s.quiz.length, "question") + (n ? ` et ${compter(n, "rappel")}` : "")}</p></div>${bouton(fait ? "Refaire le quiz" : "Faire le quiz", `#/${s.id}/quiz`)}</section>
+    <div class="autres">${avant && ouverte(p, avant) ? lienFin(`#/${avant.id}`, "Étape précédente", avant.titre) : ""}${suite}</div></nav>`;
 }
 
-/* Accueil : toutes les parties */
-function accueil() {
-  const p = lire(), s = suivant(p);
-  afficher("", `<main class="ecran accueil">
-    <header class="tete"><h1>Code Cursus</h1>${THEME}</header>
-    <p class="intro">Comprendre l'informatique, du binaire aux agents IA.</p>
-    <ol class="objets">${COURS.map((x, k) => { const n = faits(p, k), t = x.sujets.length; return `<li class="${n === t ? "fait" : k === s?.k ? "cours" : ""}" style="--fait: ${(100 * n) / t}%"><a href="${adresse(k)}">${objetPartie(p, k, "petite")}<span><span class="nom">${h(x.titre)}</span><small>${n === t ? "Terminée" : n ? `${compter(n, "étape")} sur ${t}` : compter(t, "étape")}</small></span></a></li>`; }).join("")}</ol>
-    ${s ? prochaine(p, s, `, dans « ${COURS[s.k].titre} »`) : `<section class="etape"><div><h2>Cursus terminé</h2><p>Les ${SUJETS.length} étapes sont validées. Elles restent toutes ouvertes à la relecture.</p></div></section>`}
-  </main>`);
+/* Accueil : une étape par écran, comme une couverture. On passe de l'une à l'autre du doigt, à la molette, au clavier, ou avec la progression en bas. */
+const TAGS = ["Machine", "Code", "Langages", "Données", "Réseaux", "Logiciel", "IA", "Métiers"];
+const tag = (k) => `<span class="tag" data-partie="${OBJETS_PARTIES[k]}">${TAGS[k]}</span>`;
+const rang = (s) => SUJETS.indexOf(s) + 1;
+const etatBref = (p, s) => (ouverte(p, s) && { encours: ETATS.encours, lue: ETATS.lue }[etat(p, s)] || temps(duree(s)));
+const boutonEtape = (p, s) => !ouverte(p, s) ? `<button type="button" class="bouton" aria-label="À venir. Aller à la dernière étape ouverte : ${h(suivant(p).titre)}"><span>À venir</span>${pixels("cadenas", 2)}</button>` : bouton(ACTIONS[etat(p, s)], `#/${s.id}${etat(p, s) === "lue" ? "/quiz" : ""}`);
+function bilan(p) {
+  const n = SUJETS.filter((s) => p.fait[s.id]).length;
+  return `${n} sur ${SUJETS.length}<span class="mot"> ${n > 1 ? "validées" : "validée"}</span>`;
 }
-
-/* Partie : toutes ses étapes */
-function partieVue(k) {
-  const p = lire(), x = COURS[k], reste = SUJETS.filter((s) => s.k === k && !p.fait[s.id]), prevu = suivant(p), ici = prevu?.k === k ? prevu : reste[0], s = ici || prevu;
-  afficher(x.titre, `<main class="ecran partie">
-    <header class="tete">${RETOUR("#/", "Accueil")}<h1>${h(x.titre)}</h1>${THEME}</header>
-    <p class="intro">${h(x.intro)}</p>
-    <div class="duo"><div class="cadre">${objetPartie(p, k, "grande")}</div>
-      ${s ? prochaine(p, s, s.k === k ? "" : `, dans « ${COURS[s.k].titre} »`) : ""}
-      <ol class="liste">${x.sujets.map((t, i) => { const e = etat(p, t), courant = t.id === ici?.id; return `<li class="${e} ${courant ? "cours" : ""}"><a href="#/${t.id}"><span class="n">${i + 1}</span><span class="nom">${h(t.titre)}</span><small>${e === "lire" ? (courant ? "Étape suivante" : "") : ETATS[e]}</small></a></li>`; }).join("")}</ol></div>
-  </main>`);
+let defile = null; // le pas vers une autre étape, quand l'accueil est affiché
+function accueil(k) {
+  const p = lire(), prevue = suivant(p), ici = trouver(venuDe) || (COURS[k] ? SUJETS.find((s) => s.k === k && !p.fait[s.id]) || SUJETS.find((s) => s.k === k) : prevue) || SUJETS[0];
+  afficher("", `<div class="accueil">${tete(`<strong>Code Cursus</strong><small>${bilan(p)}</small>`)}
+    <main><h1 tabindex="-1" class="cache">Code Cursus, les ${SUJETS.length} étapes</h1>
+      <ol class="cartes">${SUJETS.map((s) => `<li data-id="${s.id}" data-partie="${nomPartie(s)}" class="${p.fait[s.id] ? "fait" : ouverte(p, s) ? "" : "avenir"}"><div class="carte">${p.fait[s.id] ? `<p class="validee">${pixels("bon", 2)}Validée</p>` : ""}<div class="cadre plein">${illustration(s.id).replace("<img", '<img loading="lazy"')}</div>
+        <div class="mots"><h2>${h(s.titre)}</h2><p class="description">${h(LEGENDES[s.id].d)}</p><div class="agir"><p>${tag(s.k)}<small>${etatBref(p, s)}</small></p>${boutonEtape(p, s)}</div></div></div></li>`).join("")}</ol></main>
+    <div class="progression" style="--n:${SUJETS.length}"><div aria-hidden="true">${COURS.map((x, i) => `<span data-partie="${OBJETS_PARTIES[i]}" style="flex-grow:${x.sujets.length}"><b>${TAGS[i]}</b>${x.sujets.map((s) => `<i${p.fait[s.id] ? ' class="fait"' : ""}></i>`).join("")}</span>`).join("")}</div>
+      <input type="range" min="1" max="${SUJETS.length}" value="${rang(ici)}" aria-label="Étape"></div></div>`);
+  const C = app.querySelector(".cartes"), L = [...C.children], R = app.querySelector(".progression input"), T = app.querySelectorAll(".progression i");
+  let n = -1, vise = rang(ici) - 1, tenu = false, geste = null;
+  const pas = () => L[1].offsetLeft - L[0].offsetLeft, borner = (x, max) => Math.max(0, Math.min(max, x));
+  // Tout mouvement passe par ici : la rangée rejoint « but » en douceur, et le calage du navigateur reprend à l'arrivée.
+  let but = 0, x = 0, image = 0, heure = 0, elan = 0, rythme = 90;
+  const lacher = () => { cancelAnimationFrame(image); image = 0; C.style.scrollSnapType = ""; };
+  const glisse = (t) => {
+    if (!C.isConnected) return;
+    const dt = Math.min(50, t - heure);
+    heure = t;
+    // Un ressort sans rebond : la rangée part et s'arrête en douceur, sans à-coup quand le but change en route.
+    const e = Math.exp(-dt / rythme), d = x - but, w = elan + d / rythme;
+    x = but + (d + w * dt) * e;
+    elan = (elan - w * dt / rythme) * e;
+    const la = Math.abs(but - x) < 0.5;
+    C.scrollLeft = la ? but : x;
+    if (la && !geste) lacher(); else image = requestAnimationFrame(glisse);
+  };
+  const rejoindre = (b, r = 90) => {
+    rythme = r;
+    but = borner(b, pas() * (L.length - 1));
+    if (image) return;
+    x = C.scrollLeft; elan = 0; heure = performance.now(); C.style.scrollSnapType = "none";
+    image = requestAnimationFrame(glisse);
+  };
+  const aller = (i, doux) => {
+    vise = borner(i, L.length - 1);
+    if (doux && !calme.matches) return rejoindre(vise * pas());
+    lacher();
+    C.scrollTo({ left: vise * pas(), behavior: "instant" });
+  };
+  const deborde = () => L[n].firstChild.scrollHeight > L[n].firstChild.clientHeight + 1;
+  const noter = () => {
+    if (!C.isConnected) return;
+    const m = borner(Math.round(C.scrollLeft / pas()), L.length - 1);
+    if (m === n) return;
+    n = m;
+    if (!tenu) R.value = (image && !geste ? vise : n) + 1;
+    R.setAttribute("aria-valuetext", `${n + 1} sur ${L.length}, ${SUJETS[n].titre}, ${TAGS[SUJETS[n].k]}`);
+    T.forEach((t, i) => t.classList.toggle("ici", i === n));
+    L.forEach((li, i) => { li.inert = i !== n; if (Math.abs(i - n) < 3) li.querySelector("img").loading = "eager"; });
+    // Un texte très agrandi peut dépasser : la carte défile alors de haut en bas.
+    C.classList.toggle("depasse", deborde());
+  };
+  defile = (d) => aller(vise + d, true);
+  C.addEventListener("scroll", noter, { passive: true });
+  C.addEventListener("scrollend", () => { if (!image) vise = n; });
+  R.addEventListener("pointerdown", () => { tenu = true; });
+  for (const fin of ["pointerup", "pointercancel"]) R.addEventListener(fin, () => { tenu = false; });
+  R.addEventListener("input", () => {
+    const i = R.value - 1;
+    for (const li of L.slice(Math.max(0, i - 1), i + 2)) li.querySelector("img").loading = "eager";
+    aller(i, true);
+  });
+  // Les voisines ne reçoivent pas le clic : c'est la rangée qui le reçoit.
+  C.addEventListener("click", (e) => {
+    if (e.target === C) return defile(e.clientX > innerWidth / 2 ? 1 : -1);
+    // Toute la carte ouvre son étape, comme son bouton. Un mouvement en cours ou un texte sélectionné n'ouvre rien.
+    if (!e.target.closest(".avenir")) {
+      if (!e.target.closest("a") && !image && getSelection().isCollapsed) L[n].querySelector(".bouton").dispatchEvent(new MouseEvent("click", e));
+      return;
+    }
+    // Une carte verrouillée ramène à la dernière étape ouverte. Au clavier, le focus y va aussi.
+    const cible = rang(prevue) - 1, clavier = e.detail === 0;
+    aller(cible, !clavier);
+    if (clavier) { noter(); L[cible].querySelector(".bouton").focus({ preventScroll: true }); }
+  });
+  // De haut en bas, la rangée suit le geste, puis se cale sur une carte. Une carte trop longue défile d'abord elle-même.
+  const occupee = (d) => { const c = L[n].firstChild; return C.classList.contains("depasse") && (d > 0 ? c.scrollTop + c.clientHeight < c.scrollHeight - 1 : c.scrollTop > 1); };
+  const commencer = () => { geste = { de: image ? vise : n, base: image ? but : C.scrollLeft, total: 0, nombre: 0 }; };
+  // Chaque carte retient la rangée : le geste la décolle à peine, puis elle file vers la suivante passé la moitié du chemin.
+  const cran = (f) => { const r = Math.round(f), e = f - r; return r + Math.sign(e) * 2 * e * e; };
+  const suivreGeste = (total) => { geste.total = total; geste.f = borner((geste.base + total) / pas(), L.length - 1); rejoindre(cran(geste.f) * pas(), 45); };
+  const caler = (seuil) => {
+    const { de, total, f = de } = geste, sens = Math.sign(total);
+    geste = null;
+    // Un geste avance d'une carte au moins. Au-delà, la rangée s'arrête sur la carte la plus proche.
+    aller(Math.abs(total) < seuil ? de : sens > 0 ? Math.max(de + 1, Math.round(f)) : Math.min(de - 1, Math.round(f)), true);
+  };
+  // Molette et trackpad. L'élan qui suit un geste ne compte pas : la rangée se cale dès qu'il commence.
+  let avant = 0, reste = 0, dernier = 0, force = 0, pic = 0, baisse = 0, sourd = false, minuteur;
+  app.querySelector(".accueil").addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) { if (!geste) lacher(); return; }
+    const d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 30 : e.deltaMode ? 700 : 1), sens = Math.sign(e.deltaY), ecart = e.timeStamp - avant, nouveau = ecart > 140;
+    // Un geste lent continue parfois après le calage, avec de petites pauses : cette suite n'ouvre pas un nouveau geste.
+    if (ecart > 400 || d >= 30 || sens !== dernier) reste = 0;
+    if (!geste && reste > 0) { reste -= d; avant = e.timeStamp; force = d; e.preventDefault(); return; }
+    if (!geste && nouveau && occupee(sens)) { sourd = "carte"; }
+    else if (nouveau || (sourd === "elan" && d > force * 1.3 + 3)) { sourd = false; pic = baisse = 0; }
+    avant = e.timeStamp;
+    if (sourd === "carte") return;
+    e.preventDefault();
+    baisse = d < force ? baisse + 1 : d > force ? 0 : baisse;
+    force = d; pic = Math.max(pic, d);
+    if (sourd) return;
+    if (!geste) commencer();
+    geste.nombre++;
+    suivreGeste(geste.total + sens * d * pas() / 700);
+    clearTimeout(minuteur);
+    dernier = sens;
+    const fin = () => { reste = 300; if (geste) caler(geste.nombre < 3 ? 0 : pas() / 40); };
+    if (pic >= 20 && baisse >= 3 && d < pic * 0.7) { sourd = "elan"; fin(); }
+    else minuteur = setTimeout(fin, 140);
+  }, { passive: false });
+  // Le doigt. De gauche à droite, le navigateur s'en charge seul.
+  let doigt = null;
+  C.addEventListener("touchstart", (e) => {
+    doigt = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    if (geste) caler(0);
+  }, { passive: true });
+  C.addEventListener("touchmove", (e) => {
+    if (!doigt) return;
+    const dx = doigt.x - e.touches[0].clientX, dy = doigt.y - e.touches[0].clientY;
+    if (!doigt.suivi) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      if (Math.abs(dy) <= Math.abs(dx) || occupee(dy) || !e.cancelable) { doigt = null; lacher(); return; }
+      doigt.suivi = true;
+      commencer();
+    }
+    e.preventDefault();
+    suivreGeste(dy * pas() / (C.clientHeight * 0.7));
+  }, { passive: false });
+  for (const fin of ["touchend", "touchcancel"]) C.addEventListener(fin, () => { if (doigt?.suivi && geste) caler(pas() * 0.06); doigt = null; });
+  C.replacer = () => { aller(n, false); C.classList.toggle("depasse", deborde()); };
+  aller(vise, false);
+  noter();
+}
+addEventListener("resize", () => app.querySelector(".cartes")?.replacer());
+document.addEventListener("keydown", (e) => {
+  const pas = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
+  if (!pas || !app.querySelector(e.key.match(/Left|Right/) ? ".cartes" : ".cartes:not(.depasse)") || e.target.matches("input") || e.metaKey || e.ctrlKey || e.altKey) return;
+  e.preventDefault();
+  defile(pas);
+});
+// Pendant la lecture, un trait sous la tête de page suit la part déjà lue.
+function avancer() {
+  const reste = racine.scrollHeight - innerHeight;
+  app.querySelector(".tete").style.setProperty("--lu", reste > 0 ? Math.min(1, scrollY / reste) : 1);
 }
 
 /* Étape : une page à faire défiler, avec mémoire de la position */
 let lecture = null;
 const passages = (s) => texte(s).replaceAll("<p>", '<p class="passage">');
 // Le récit : paragraphes, exemples et pratiques se suivent. Un « titre » ouvre une section.
-const recit = (suite) => suite.map((b) => typeof b === "string" ? passages(b)
+const recit = (suite, s) => suite.map((b, i) => glisser(s, i) + (typeof b === "string" ? passages(b)
   : b.titre ? `</section><section data-titre="${h(b.titre)}"><h2>${h(souder(b.titre))}</h2>`
   : b.exemple ? `<div class="exemple passage"><h3>${h(b.exemple.titre)}</h3>${b.exemple.consigne ? `<div class="consigne">${texte(b.exemple.consigne)}</div>` : ""}<div class="scene"></div></div>`
-  : `<div class="pratique passage"><h3>${h(b.pratique.titre)}</h3><div class="exercice"></div></div>`).join("");
+  : `<div class="pratique passage"><h3>${h(b.pratique.titre)}</h3><div class="exercice"></div></div>`)).join("") + glisser(s, suite.length);
+// La seconde image d'une étape, glissée dans son récit.
+const glisser = (s, i) => { const { place, concept } = LEGENDES[s.id]; return place === i ? figureVue(`concepts/${s.id}`, concept) : ""; };
 function sujet(s) {
   const p = lire(), pos = p.lu[s.id], reprendre = etat(p, s) === "encours";
-  afficher(s.titre, `<div class="ecran lecon">
-    <header class="tete">${RETOUR(adresse(s.k), COURS[s.k].titre)}<p>${h(COURS[s.k].titre)}</p>${reprendre ? `<button type="button" class="lien debut">Revenir au début</button>` : ""}${THEME}</header>
-    <div class="colonnes"><div class="cadre">${objet(s.id, "etape", 1)}</div>
-      <main class="texte">
-        <section data-titre="${h(s.titre)}"><h1>${h(s.titre)}</h1>${passages(s.accroche)}<p class="question passage">${ligne(souder(s.question))}</p>
-        ${recit(s.recit)}</section>
-        <section data-titre="À retenir"><h2>À retenir</h2><div class="retenir">${passages(s.retenir)}</div>
-          <details><summary>${pixels("chevron")}Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
-      </main></div></div>
-    ${bouton(p.fait[s.id] ? "Refaire le quiz" : "Passer au quiz", `#/${s.id}/quiz`)}`);
+  afficher(s.titre, `${tete(`${h(s.titre)}<small>${rang(s)}/${SUJETS.length}</small>`, VERS_ACCUEIL(), true)}<div class="ecran lecon page-cours">
+    <main class="texte">${imageEtape(s)}
+      <section data-titre="${h(s.titre)}"><h1 tabindex="-1">${h(s.titre)}</h1>
+        <p class="description">${h(LEGENDES[s.id].d)}</p>
+        <p class="doux">${tag(s.k)}${temps(duree(s))} de lecture${p.fait[s.id] ? ", validée" : ""}</p>
+        ${reprendre ? `<button type="button" class="lien debut">Revenir au début</button>` : ""}
+        ${passages(s.accroche)}<p class="question passage">${ligne(souder(s.question))}</p>
+        ${recit(s.recit, s)}</section>
+      <section data-titre="À retenir"><h2>À retenir</h2><div class="retenir">${passages(s.retenir)}</div>
+        <details><summary>${pixels("chevron")}Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
+    </main>
+    ${fin(p, s)}</div>`);
+  app.querySelector(".ecran").dataset.partie = nomPartie(s);
   const scenes = app.querySelectorAll(".scene"), exercices = app.querySelectorAll(".exercice");
   s.recit.filter((b) => b.exemple).forEach(({ exemple: x }, i) => MOULES[x.moule](scenes[i], x));
   s.recit.filter((b) => b.pratique).forEach(({ pratique: q }, i) => PRATIQUES[q.ordre ? "ordre" : q.lignes ? "ligne" : "choix"](exercices[i], q));
 
   const blocs = [...app.querySelectorAll(".passage")];
   lecture = { s, blocs, i: 0, fini: !!pos?.fini };
-  ecrire((x) => { x.dernier = s.id; });
   const cible = reprendre && blocs[Math.min(pos.i, blocs.length - 1)];
   if (cible) {
     const aller = () => window.scrollTo(0, cible.getBoundingClientRect().top + scrollY - innerHeight * 0.3);
@@ -129,9 +288,11 @@ function sujet(s) {
 }
 function suivre() {
   if (!lecture) return;
+  avancer();
   const reste = racine.scrollHeight - innerHeight;
   lecture.i = scrollY < 60 ? 0 : Math.max(0, lecture.blocs.findLastIndex((b) => b.getBoundingClientRect().top <= innerHeight * 0.32));
-  if (reste > 0 && scrollY > reste - 80) lecture.fini = true;
+  // La lecture est finie quand la carte du bas apparaît.
+  if (reste > 0 && app.querySelector(".fin").getBoundingClientRect().top < innerHeight - 60) lecture.fini = true;
   clearTimeout(lecture.minuteur);
   lecture.minuteur = setTimeout(retenir, 250);
 }
@@ -142,25 +303,54 @@ function retenir() {
   ecrire((p) => { p.lu[s.id] = { i, titre: blocs[i].closest("section").dataset.titre, fini }; });
 }
 window.addEventListener("scroll", suivre, { passive: true });
+// « Refaire le quiz », depuis son résultat : l'adresse est déjà la bonne, il faut seulement recommencer.
+app.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a?.hash && a.hash === location.hash && !a.target) { e.preventDefault(); router(); } });
 window.addEventListener("pagehide", retenir);
+
+/* Rappels : chaque quiz commence par des questions sur des étapes déjà validées. Aucune au premier, une aux deux suivants, puis deux.
+   Celles qui ont été manquées passent d'abord. Sinon, une étape récente et une plus ancienne, si possible d'une autre partie. */
+const nombreRappels = (p, s) => [0, 1, 1][Object.keys(p.fait).map(trouver).filter((t) => t && t !== s).length] ?? 2;
+function rappelsPour(p, s) {
+  const valides = Object.keys(p.fait).map(trouver).filter((t) => t && t !== s), n = nombreRappels(p, s);
+  // L'étape tout juste apprise attend, sauf s'il n'y a qu'elle.
+  const proche = (t) => t === valides.at(-1) || SUJETS.indexOf(t) === SUJETS.indexOf(s) - 1;
+  const reste = valides.some((t) => !proche(t)) ? valides.filter((t) => !proche(t)) : valides;
+  const vue = (t, i) => p.rappels[`${t.id}:${i}`] || { vu: 0 };
+  const cartes = melange(reste).flatMap((t) => t.rappels.map((q, i) => ({ t, q, cle: `${t.id}:${i}`, ...vue(t, i), deja: vue(t, 0).vu + vue(t, 1).vu })))
+    .sort((a, b) => a.deja - b.deja || a.vu - b.vu);
+  const pris = [], prendre = (liste) => { const c = liste.find((x) => pris.every((y) => y.t !== x.t)); if (c && pris.length < n) pris.push(c); };
+  const recentes = reste.slice(-5), dans = (liste) => cartes.filter((c) => liste.includes(c.t));
+  prendre(cartes.filter((c) => c.rate));
+  prendre(cartes.filter((c) => c.rate));
+  if (!pris.length) prendre(dans(recentes));
+  const anciennes = dans(reste.filter((t) => !recentes.includes(t))), ailleurs = (l) => l.filter((c) => c.t.k !== s.k && pris.every((y) => y.t.k !== c.t.k));
+  for (const liste of [ailleurs(anciennes), anciennes, ailleurs(cartes), cartes]) prendre(liste);
+  return pris;
+}
 
 /* Quiz : une question manquée revient à la fin. */
 function quiz(s) {
-  ecrire((p) => { p.dernier = s.id; p.lu[s.id] = { i: 0, ...p.lu[s.id], fini: true }; });
-  const file = s.quiz.map((q, n) => ({ q, n })), notes = [], total = s.quiz.length;
+  ecrire((p) => { p.lu[s.id] = { i: 0, ...p.lu[s.id], fini: true }; });
+  const rappels = rappelsPour(lire(), s), notes = [], total = s.quiz.length;
+  const file = [...rappels.map((rappel) => ({ q: rappel.q, rappel })), ...s.quiz.map((q, n) => ({ q, n }))], toutes = file.length;
   const poser = () => {
-    const { q, n, reprise } = file[0];
-    afficher(`Quiz, ${s.titre}`, `<div class="ecran quiz">
-      <header class="tete">${RETOUR(`#/${s.id}`, `relire « ${s.titre} »`)}<p>${h(s.titre)}</p>${THEME}</header>
-      <div class="colonnes"><div class="cadre">${objet(s.id, "etape", 1)}</div>
-        <main><p class="doux">${reprise ? "Nouvel essai" : `Question ${n + 1} sur ${total}`}</p><div class="exercice"></div><div class="suite-quiz"></div></main></div></div>`);
+    const { q, n, reprise, rappel } = file[0];
+    const place = rappel ? `Rappel${reprise ? ", nouvel essai" : ""}` : reprise ? "Nouvel essai" : `Question ${n + 1} sur ${total}`;
+    afficher(`Quiz, ${s.titre}`, `${tete(`${h(s.titre)}<small>Quiz</small>`, RETOUR(`#/${s.id}`, `relire « ${s.titre} »`), true)}<div class="ecran quiz page-cours">
+        <main><p class="doux">${place}</p><div class="exercice"></div><div class="suite-quiz"></div></main></div>`);
+    const suivreQuiz = () => app.querySelector(".tete").style.setProperty("--lu", (toutes - file.length) / toutes);
+    suivreQuiz();
     PRATIQUES.choix(app.querySelector(".exercice"), { ...q, q: souder(q.q) }, (juste) => {
       file.shift();
-      if (!reprise) notes[n] = juste;
-      if (!juste) file.push({ q, n, reprise: true });
+      // Un rappel compte à part : il ne change pas le score de l'étape.
+      if (rappel && !reprise) { rappel.juste = juste; ecrire((p) => { p.rappels[rappel.cle] = { vu: rappel.vu + 1, rate: !juste }; }); }
+      else if (!reprise) notes[n] = juste;
+      if (!juste) file.push({ q, n, rappel, reprise: true });
+      suivreQuiz();
+      if (rappel) app.querySelector(".bulle").insertAdjacentHTML("beforeend", `<p class="origine">Question tirée de l'étape « ${h(rappel.t.titre)} ».</p>`);
       const zone = app.querySelector(".suite-quiz");
       zone.innerHTML = `<button type="button" class="bouton">${etiquette(file.length ? "Question suivante" : "Voir le résultat")}</button>`;
-      zone.firstChild.addEventListener("click", () => { file.length ? poser() : resultat(s, notes); window.scrollTo(0, 0); });
+      zone.firstChild.addEventListener("click", () => { file.length ? poser() : resultat(s, notes, rappels); window.scrollTo(0, 0); });
       app.querySelector(".retour").scrollIntoView({ block: "nearest", behavior: calme.matches ? "auto" : "smooth" });
     });
     const enonce = app.querySelector(".consigne");
@@ -171,35 +361,43 @@ function quiz(s) {
   };
   poser();
 }
-function resultat(s, notes) {
+function resultat(s, notes, rappels) {
   const score = notes.filter(Boolean).length, total = s.quiz.length;
   ecrire((p) => { p.fait[s.id] = { score: Math.max(score, p.fait[s.id]?.score || 0), total }; delete p.lu[s.id]; });
-  const p = lire(), x = COURS[s.k], n = faits(p, s.k), manquees = s.quiz.filter((_, i) => !notes[i]);
-  const suite = SUJETS.slice(SUJETS.indexOf(s) + 1).find((t) => !p.fait[t.id]) || suivant(p);
-  afficher(`${s.titre}, étape validée`, `<div class="ecran quiz resultat">
-    <header class="tete">${RETOUR(adresse(s.k), x.titre)}<p>${h(x.titre)}</p>${THEME}</header>
-    <div class="colonnes"><div class="cadre">${objet(s.id, "etape", 1)}</div>
-      <main><p class="doux">${h(s.titre)}</p><h1 tabindex="-1">Étape validée</h1>
-        <p>${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total} au premier essai. ${n === x.sujets.length ? `La partie « ${h(x.titre)} » est terminée.` : `${compter(n, "étape")} sur ${x.sujets.length} dans « ${h(x.titre)} ».`}</p>
-        ${manquees.length ? `<section class="revoir"><h2>À revoir</h2>${manquees.map((q) => `<div><strong>${ligne(q.q)}</strong>${texte(q.pourquoi)}</div>`).join("")}<a class="lien" href="#/${s.id}">Relire l'étape</a></section>` : ""}
-        ${suite ? prochaine(p, suite, suite.k === s.k ? "" : `, dans « ${COURS[suite.k].titre} »`) : `<section class="etape"><div><h2>Cursus terminé</h2><p>Les ${SUJETS.length} étapes sont validées.</p></div>${bouton("Revenir à l'accueil", "#/")}</section>`}</main></div></div>`);
+  const p = lire(), revus = rappels.filter((r) => r.juste).length;
+  const manquees = [...s.quiz.filter((_, i) => !notes[i]).map((q) => ({ q, t: s })), ...rappels.filter((r) => !r.juste)];
+  afficher(`${s.titre}, étape validée`, `${tete(h(s.titre), VERS_ACCUEIL())}<div class="ecran quiz resultat page-cours" data-partie="${nomPartie(s)}">
+      <main>${imageEtape(s)}<p class="doux">${h(s.titre)}</p><h1 tabindex="-1">Étape validée</h1>
+        <p>${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total} au premier essai.${rappels.length ? ` ${compter(rappels.length, "rappel").replace(" ", "\u00a0")}, dont ${revus} ${revus > 1 ? "réussis" : "réussi"}.` : ""} ${compter(SUJETS.filter((x) => p.fait[x.id]).length, "étape")} sur ${SUJETS.length}.</p>
+        ${manquees.length ? `<section class="revoir"><h2>À revoir</h2>${manquees.map(({ q, t }) => `<div><strong>${ligne(q.q)}</strong>${texte(q.pourquoi)}<a class="lien" href="#/${t.id}">Relire « ${h(t.titre)} »</a></div>`).join("")}</section>` : ""}</main>
+      ${fin(p, s)}</div>`);
   app.querySelector("h1").focus({ preventScroll: true });
 }
 
+let venuDe = null, etapeVue = null; // l'étape quittée, et celle qui est ouverte
 /* Adresses : #/, #/partie-1, #/binaire, #/binaire/quiz */
 function router() {
   retenir();
   lecture = null;
   window.scrollTo(0, 0);
-  const [, id, suite] = location.hash.split("/");
+  let [, id, suite] = location.hash.split("/");
+  // Une étape encore fermée : son adresse mène à sa carte, sur l'accueil.
+  if (trouver(id) && !ouverte(lire(), trouver(id))) { etapeVue = id; id = ""; history.replaceState(null, "", "#/"); }
+  venuDe = etapeVue;
+  etapeVue = trouver(id) ? id : null;
   const k = /^partie-\d+$/.test(id) ? Number(id.slice(7)) - 1 : -1, s = SUJETS.find((x) => x.id === id);
-  if (COURS[k]) partieVue(k);
-  else if (s) suite === "quiz" ? quiz(s) : sujet(s);
-  else accueil();
+  if (s) suite === "quiz" ? quiz(s) : sujet(s);
+  else accueil(k);
   theme();
 }
 history.scrollRestoration = "manual";
-window.addEventListener("hashchange", router);
+// Le titre reçoit le focus après chaque changement de page : un lecteur d'écran l'annonce.
+window.addEventListener("hashchange", () => {
+  router();
+  if (location.hash.endsWith("/quiz")) return;
+  // De retour à l'accueil, l'étape quittée le reçoit.
+  (app.querySelector(".cartes li:not([inert]) a") || app.querySelector("h1"))?.focus({ preventScroll: true });
+});
 router();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");

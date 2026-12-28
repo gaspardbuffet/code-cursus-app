@@ -1,13 +1,45 @@
-/* La résolution : un objet en pixel art par sujet, en gros pixels gris au départ, net et en couleur une fois appris. Le reste de la page est neutre. Le rouge marque l'endroit en cours et l'action. */
+/* Une page se lit toujours dans le même ordre : l'image, le titre, la description, le contenu. Tout tient sur une colonne, alignée à gauche. Le reste est neutre. Le rouge marque l'endroit en cours et l'action. */
+/* Les polices sont dans l'app, pour ne dépendre d'aucun autre site. Leurs licences sont dans polices/. Le second fichier de chacune ne se charge que pour les signes rares, comme le « ᵉ » de « XIXᵉ ». */
+@font-face {
+  font-family: "Doto";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../polices/doto-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Doto";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../polices/doto-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../polices/onest-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../polices/onest-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   --titre: Doto, ui-monospace, monospace;
   --corps: Onest, system-ui, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --r: 6px;
   --bord: max(20px, env(safe-area-inset-left));
+  --page: 724px; /* la largeur du contenu, la même pour une carte de l'accueil, une étape, un quiz et leur tête de page */
   --p: 2px; /* un pixel du bouton : la marche de ses coins. Son ombre est décalée de deux pixels, comme sa course à l'appui. */
-  --sous: max(20px, env(safe-area-inset-bottom)); /* l'espace sous le bouton */
-  --bas: calc(var(--sous) + 56px + 14px); /* la hauteur prise par le bouton et ses marges */
 }
 .light {
   color-scheme: light;
@@ -23,7 +55,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: calc(var(--bas) + 6px); }
+html { -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; background: var(--fond); color: var(--encre); font: 400 1.0625rem/1.55 var(--corps); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { text-wrap: balance; }
 h1 { font: 900 2.8rem/1 var(--titre); letter-spacing: -0.04em; }
@@ -43,85 +75,165 @@ code { font-family: var(--mono); font-size: 0.87em; background: var(--bloc); pad
 .doux, small { color: var(--doux); font-size: 0.9375rem; line-height: 1.4; }
 
 /* Structure d'un écran */
-.ecran { max-width: 1280px; margin-inline: auto; padding: calc(env(safe-area-inset-top) + 14px) var(--bord) calc(var(--bas) + 40px); animation: entree 0.28s ease-out; }
-@keyframes entree { from { opacity: 0; } }
-.tete { display: flex; align-items: center; gap: 6px; min-height: 48px; }
-.tete p { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tete .theme { margin: 0 -12px 0 auto; }
-.tete .debut { margin-left: auto; flex: none; }
-.tete .debut + .theme { margin-left: 0; }
+.ecran { margin-inline: auto; padding: 14px var(--bord) 60px; }
+/* La tête : d'un bord à l'autre de l'écran, avec son texte et ses icônes alignés sur le contenu. */
+.tete { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; min-height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) max(var(--bord), calc(50% - var(--page) / 2)) 0; background: var(--fond); }
+.tete p { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; }
-a.ic { margin-left: -12px; }
+/* Une icône fait 27 pixels dans une cible de 44 : elle dépasse d'autant pour s'aligner sur le contenu. */
+a.ic { margin-left: -8.5px; }
+button.ic { margin-right: -8.5px; }
 /* Au survol, un lien passe au rouge. */
 @media (hover: hover) {
   .lien:hover, .ic:hover, details a:hover, summary:hover, summary:hover .points, a:hover .nom { color: var(--vif); }
   a:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
 }
 .points { display: block; flex: none; overflow: visible; fill: currentColor; }
-/* Sur mobile, le titre d'une partie passe sous la barre. */
-.partie .tete { flex-wrap: wrap; }
-.partie h1 { order: 1; width: 100%; font-size: 2.3rem; margin: 6px 0 12px; }
-.intro { color: var(--doux); max-width: 60ch; }
 .lien { display: inline-block; padding: 9px 0; background: none; border: 0; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
-/* Les objets. --z : la taille voulue d'un pixel du dessin, arrondie dans js/images.js. */
-.objet { display: block; max-width: none; image-rendering: pixelated; --z: 2.5; }
-.objet.grande { --z: 3; }
-.objet.grande[data-nom="code"] { --z: 2.5; }
-.quiz .objet { --z: 1.67; }
-.resultat .objet { --z: 2.5; }
-.cadre { display: grid; justify-items: center; margin: 22px 0 24px; }
-.quiz .cadre { margin: 6px 0 18px; }
+/* Une page du cours : une seule colonne, de la largeur de l'image. */
+.page-cours { max-width: calc(var(--page) + 2 * var(--bord)); }
+.page-cours h1 { font-size: 2.5rem; margin: 0 0 12px -1px; }
+.description { max-width: 40em; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
+.description + .doux { margin: 10px 0 26px; }
+.heros { margin: 14px 0 22px; }
 
-/* Le bouton principal, en bas de l'écran, aligné sur le contenu. Pendant la lecture, il attend à la fin du texte. */
-.bouton { position: fixed; inset: auto 0 var(--sous); z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; width: calc(min(100%, 1280px) - 2 * var(--bord)); height: 56px; margin-inline: auto; padding: 0 20px; border: 0; background: none; color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+/* Les images. --z : la plus grande taille voulue d'un pixel du dessin, arrondie dans js/images.js. */
+.illustration { display: block; max-width: none; image-rendering: pixelated; --z: 1.5; }
+.illustration.lisse { image-rendering: auto; }
+.cadre { display: grid; justify-items: center; min-width: 0; }
+/* L'image glissée dans le récit, avec sa légende. */
+.image { margin: 34px 0; }
+.image figcaption { max-width: 36em; margin: 12px auto 0; color: var(--doux); font-size: 0.9375rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+/* Le bouton principal : à la largeur de son texte, aligné à gauche avec lui. */
+.bouton { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; width: fit-content; max-width: 100%; height: 56px; padding: 0 26px; border: 0; background: none; color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 /* Son ombre, puis sa face : la même forme, aux coins arrondis en pixels. À l'appui, la face et le texte recouvrent l'ombre. Le bouton lui-même ne bouge pas : un clic sur le bord n'est jamais perdu. */
-.bouton::before, .bouton::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 calc(3 * var(--p)), var(--p) calc(3 * var(--p)), var(--p) var(--p), calc(3 * var(--p)) var(--p), calc(3 * var(--p)) 0, calc(100% - 3 * var(--p)) 0, calc(100% - 3 * var(--p)) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(3 * var(--p)), 100% calc(3 * var(--p)), 100% calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) 100%, calc(3 * var(--p)) 100%, calc(3 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - 3 * var(--p)), 0 calc(100% - 3 * var(--p))); }
+.bouton::before, .bouton::after, .carte::before, .apres::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 calc(3 * var(--p)), var(--p) calc(3 * var(--p)), var(--p) var(--p), calc(3 * var(--p)) var(--p), calc(3 * var(--p)) 0, calc(100% - 3 * var(--p)) 0, calc(100% - 3 * var(--p)) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(3 * var(--p)), 100% calc(3 * var(--p)), 100% calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) 100%, calc(3 * var(--p)) 100%, calc(3 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - 3 * var(--p)), 0 calc(100% - 3 * var(--p))); }
 .bouton::before { background: var(--ombre); translate: calc(2 * var(--p)) calc(2 * var(--p)); }
 /* La face, et sa fine bordure intérieure : trois rectangles centrés laissent voir un pixel plus clair tout autour, coins compris. */
 .bouton::after { color: var(--vif); background: linear-gradient(currentColor 0 0) center / calc(100% - 6 * var(--p)) calc(100% - 2 * var(--p)) no-repeat, linear-gradient(currentColor 0 0) center / calc(100% - 4 * var(--p)) calc(100% - 4 * var(--p)) no-repeat, linear-gradient(currentColor 0 0) center / calc(100% - 2 * var(--p)) calc(100% - 6 * var(--p)) no-repeat, linear-gradient(var(--lisere) 0 0), linear-gradient(currentColor 0 0); transition: color 0.2s, translate 0.14s ease-out; }
+.bouton > span { min-width: 0; white-space: normal; text-align: center; text-wrap: balance; }
 .bouton > * { transition: translate 0.14s ease-out, transform 0.2s ease-out; }
 .bouton:focus-visible { outline-color: var(--sur-vif); outline-offset: -10px; }
-/* Le contenu qui défile passe derrière un fond uni. */
-.etape::after, .suite-quiz:not(:empty)::after { content: ""; position: fixed; inset: auto 0 0; height: var(--bas); background: var(--fond); }
 @media (hover: hover) {
-  .bouton:hover::after { color: var(--survol); }
-  .bouton:hover .points { transform: translateX(5px); }
+  .bouton:hover::after, .carte:hover .bouton::after { color: var(--survol); }
+  .bouton:hover .points, .carte:hover .bouton .points { transform: translateX(5px); }
 }
 .bouton:active::after { color: var(--appui); }
 .bouton:active::after, .bouton:active > * { translate: calc(2 * var(--p)) calc(2 * var(--p)); transition-duration: 0.05s; }
-.lecon ~ .bouton { position: relative; inset: auto; margin-bottom: var(--sous); }
-.lecon { padding-bottom: 24px; }
+/* Dans le quiz, il a la largeur des réponses. */
+.suite-quiz .bouton { width: 100%; margin-top: 20px; }
+.lecon { padding-bottom: 40px; }
+/* La fin d'une étape : une carte neutre pour avancer, puis une ligne avec les étapes voisines. */
+.fin { margin-top: 36px; }
+.apres { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: end; gap: 20px 32px; margin-inline: -16px; padding: 20px 16px 24px; }
+@media (min-width: 720px) { .apres { margin-inline: -28px; padding: 26px 28px 30px; } }
+.apres::before { --p: 4px; background: var(--bloc); }
+.apres .mots { flex: 1 1 300px; min-width: 0; line-height: 1.45; }
+.apres h2 { margin: 4px 0 8px -1px; font: 900 clamp(1.8rem, 8.6vw, 2.3rem)/1 var(--titre); letter-spacing: -0.04em; }
+.apres .bouton { margin-left: auto; }
+.autres { display: flex; justify-content: space-between; gap: 24px; margin-top: 12px; }
+.autres a { display: block; padding: 10px 0; line-height: 1.3; }
+.autres small { display: block; margin-bottom: 2px; white-space: nowrap; }
+.autres > * { flex: 0 1 auto; min-width: 0; }
+.autres .suivante { margin-left: auto; text-align: right; }
+.autres .points { display: inline-block; margin-left: 9px; vertical-align: -1px; }
+.suivante .nom { text-wrap: balance; }
+.fermee { padding: 10px 0; line-height: 1.3; color: var(--doux); }
+.tag::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--dessus); }
+.lecon .doux .tag { margin-right: 14px; color: var(--encre); }
 
-/* Accueil et parties */
-.accueil, .partie .duo { display: flex; flex-direction: column; }
-.accueil .etape { order: 1; }
-.accueil .objets { order: 2; }
-section.etape { margin-top: 26px; }
-.etape h2 { margin: 2px 0 4px; }
-.etape p { line-height: 1.45; }
-/* Les objets d'une même rangée posent sur la même ligne, même si un nom prend deux lignes. */
-.objets { display: grid; grid-template-columns: 1fr 1fr; margin: 12px -8px 0; }
-.objets :is(li, a) { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; }
-.objets a { padding: 0 8px; }
-.objets canvas { align-self: end; margin: 30px 0 8px; }
-.objets .nom { display: block; line-height: 1.2; }
-.objets small { display: block; margin-top: 2px; }
-.objets .fait .nom, .objets .cours .nom { font-weight: 550; }
-.objets .cours small, .liste .cours :is(.n, .nom, small) { color: var(--vif); }
-.partie section.etape { margin: 0 0 26px; }
-.liste a { display: grid; grid-template-columns: 28px 1fr auto; gap: 0 8px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--trait); line-height: 1.35; }
-.liste .n { color: var(--doux); font-size: 0.9375rem; }
-.liste :is(.validee, .cours) .nom { font-weight: 550; }
+/* Pendant la lecture et le quiz, un filet sous la tête noircit avec la part déjà faite. */
+.tete small { margin-left: 10px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.filet::before, .filet::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--trait); }
+.filet::after { background: var(--encre); transform: scaleX(var(--lu, 0)); transform-origin: 0 0; transition: transform 0.2s ease-out; }
+
+/* Accueil : un écran, une étape. L'image prend toute la place que le texte laisse. Le bouton ne change jamais de place. */
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.accueil { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; overflow: hidden; }
+/* Sur l'accueil, la tête prend toute la largeur de la page, comme la rangée de cartes et la progression. */
+.accueil .tete { padding-inline: max(clamp(20px, 2.2vw, 32px), env(safe-area-inset-left)); }
+.accueil main { min-height: 0; }
+.cartes { --marge: var(--bord); position: relative; display: flex; gap: 8px; height: 100%; padding: 8px var(--marge) 4px; overflow: auto hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pinch-zoom; cursor: pointer; }
+.cartes::-webkit-scrollbar { display: none; }
+.cartes.depasse { touch-action: auto; }
+/* Une carte, à la couleur de son thème, avec les coins en pixels du bouton. Les bords des voisines dépassent. */
+.cartes li { flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; view-timeline: --passage inline; }
+.carte { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100%; padding: 0 20px 22px; overflow: hidden; cursor: pointer; }
+.carte::before { --p: 4px; background: color-mix(in srgb, var(--dessus) 15%, var(--fond)); }
+.carte > * { min-width: 0; }
+/* Une carte qui s'éloigne recule et s'estompe, au rythme du doigt : celle du centre se détache. Son cadre, lui, ne bouge pas : c'est sur lui que la rangée se cale. */
+@supports (animation-timeline: view()) {
+  .carte { animation: carte linear both; animation-timeline: --passage; }
+  @keyframes carte { 0% { scale: 0.88; opacity: 0.45; transform-origin: 0 50%; animation-timing-function: ease-out; } 50% { scale: 1; opacity: 1; transform-origin: 50% 50%; animation-timing-function: ease-in; } 100% { scale: 0.88; opacity: 0.45; transform-origin: 100% 50%; } }
+}
+.depasse .carte { overflow-y: auto; }
+.cartes .cadre { flex: 1 0 130px; align-content: center; margin: 14px -10px 0; }
+.cartes .illustration { --z: 2; }
+.cartes h2 { margin: 6px 0 10px -1px; font: 900 clamp(1.9rem, 9.6vw, 2.5rem)/0.98 var(--titre); letter-spacing: -0.04em; }
+.cartes .description { font-size: 1.125rem; }
+.agir { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+/* Le bouton est sous le pouce, en bas à droite. */
+.agir .bouton { margin-left: auto; }
+.agir p { display: grid; line-height: 1.35; }
+
+/* À faire : l'image est imprimée d'une seule encre, celle de son thème. Validée : elle a toutes ses couleurs, une étiquette, et un bouton qui n'est plus rouge. */
+.avenir .illustration { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); }
+.fait .carte::before { background: color-mix(in srgb, var(--dessus) 34%, var(--fond)); }
+.validee { position: absolute; top: 18px; left: 20px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 10px; background: var(--cote); color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
+.fait .cadre { margin-top: 52px; }
+.fait small { color: var(--encre); }
+.apres.fait .bouton { --ombre: var(--pale); }
+.fait .bouton { --vif: var(--encre); --survol: var(--encre); --appui: var(--encre); --sur-vif: var(--fond); --ombre: var(--dessus); }
+/* Verrouillée : le bouton est à plat, sans ombre ni appui. Toute la carte ramène à la dernière étape ouverte. */
+.avenir .bouton { --ombre: transparent; --lisere: var(--vif); --vif: color-mix(in srgb, var(--encre) 11%, color-mix(in srgb, var(--dessus) 15%, var(--fond))); --survol: var(--vif); --appui: var(--vif); color: var(--encre); }
+.avenir .bouton::after, .avenir .bouton > *, .avenir .carte:hover .bouton .points { translate: none; transform: none; }
+.avenir .bouton:focus-visible { outline-color: var(--encre); }
+/* Au résultat du quiz, l'image prend ses couleurs. */
+.resultat .heros .illustration { animation: colorer 1.4s 0.3s ease-out backwards; }
+@keyframes colorer { from { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); } to { filter: grayscale(0) contrast(1) brightness(1) sepia(0) hue-rotate(var(--teinte)) saturate(1); } }
+
+/* La progression : un bloc par étape, d'un bord à l'autre de l'écran. Couleur pleine, l'étape est validée. Le bloc le plus haut est celle qu'on regarde : il garde sa couleur. */
+.progression { --socle: env(safe-area-inset-bottom); position: relative; padding-top: 14px; }
+.progression > div { display: flex; gap: 3px; }
+.progression span { position: relative; flex: 1 1 0; display: flex; align-items: end; gap: 1px; height: calc(34px + var(--socle)); }
+.progression i { flex: 1; height: calc(16px + var(--socle)); background: color-mix(in srgb, var(--dessus) 32%, var(--fond)); }
+.progression .fait { background: var(--dessus); }
+.progression .ici { height: 100%; }
+.progression b { display: none; }
+.progression input { position: absolute; inset: 0 0 var(--socle); width: 100%; height: 48px; margin: 0; appearance: none; -webkit-appearance: none; background: none; opacity: 0; cursor: pointer; touch-action: none; }
+/* Le curseur, invisible, a la largeur d'un bloc : le doigt tombe toujours sur le bon. */
+.progression input::-webkit-slider-thumb { -webkit-appearance: none; width: calc(100vw / var(--n)); height: 48px; }
+.progression input::-moz-range-thumb { width: calc(100vw / var(--n)); height: 48px; border: 0; }
+.progression:has(:focus-visible) > div { outline: 2px solid var(--encre); outline-offset: -2px; }
+
+/* Un petit téléphone : le bouton se resserre, l'image aussi, et tout tient sur la carte. */
+@media (max-width: 400px) { .cartes .bouton { padding: 0 18px; } .agir { column-gap: 14px; } }
+@media (max-width: 359px) { .mot { display: none; } .cartes .bouton { padding: 0 14px; } .cartes .description { font-size: 1.0625rem; line-height: 1.35; } }
+@media (max-width: 359px), (max-height: 540px) and (min-width: 560px) and (max-width: 760px) { .cartes .bouton .points { display: none; } .agir { column-gap: 12px; } }
+@media (max-height: 600px) { .cartes .cadre { flex-basis: 72px; margin-top: 8px; } .fait .cadre { margin-top: 48px; } .validee { top: 12px; } .agir { margin-top: 14px; } .carte { padding-bottom: 16px; } }
+
+/* Un téléphone couché, une fenêtre très basse : l'image à gauche, le texte à droite. */
+@media (max-height: 540px) and (min-width: 560px) {
+  .cartes { --marge: 44px; }
+  .carte { flex-direction: row; align-items: center; gap: 20px; padding: 0 24px; }
+  .cartes .cadre { flex: 1 1 0; height: 100%; margin: 0; }
+  .fait .cadre { height: calc(100% - 52px); margin-top: 48px; }
+  .validee { top: 14px; left: 24px; }
+  .cartes .mots { flex: 1.15 1 0; min-width: 0; }
+  .cartes h2 { font-size: 1.75rem; }
+  .cartes .description { font-size: 1rem; line-height: 1.35; }
+  .agir { margin-top: 14px; }
+}
+
 
 /* Étape */
 .texte { min-width: 0; }
-.texte h1 { margin: 0 0 14px -2px; }
 .texte h2 { margin: 52px 0 12px; }
 .passage { margin: 0 -14px 6px; padding: 5px 14px; border-radius: var(--r); transition: background-color 1.2s; }
 .passage.marque { background-color: var(--marque); transition: none; }
 /* La question qui ouvre l'étape, en exergue entre deux filets. */
-.question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.6rem; font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; text-wrap: balance; }
 .exemple { margin: 24px 0; padding: 20px 16px; background-color: var(--bloc); }
 .exemple.marque { background-color: var(--marque); }
 .consigne { line-height: 1.45; margin: 4px 0 18px; }
@@ -134,7 +246,7 @@ summary { display: flex; align-items: center; gap: 14px; width: fit-content; cur
 summary::-webkit-details-marker { display: none; }
 summary .points { color: var(--encre); transition: transform 0.14s ease-out; }
 [open] > summary .points { transform: translateX(3px) rotate(90deg); }
-details a { display: inline-block; transition: color 0.15s; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+details a { display: inline-block; min-width: 24px; transition: color 0.15s; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Exemples */
 .exemple :not(pre) > code { background: var(--fond); }
@@ -159,8 +271,8 @@ details a { display: inline-block; transition: color 0.15s; padding: 6px 0; text
 .barres { display: grid; gap: 12px; }
 .puces + .barres { margin-top: 16px; }
 .barre { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; line-height: 1.35; }
-.barre i { grid-column: 1 / -1; grid-row: 2; height: 8px; background: var(--trait); }
-.barre b { display: block; height: 100%; background: var(--encre); transition: width 0.25s; }
+.barre i { grid-column: 1 / -1; grid-row: 2; height: 18px; background: linear-gradient(var(--trait) 0 0) 0 100% / 100% 1px no-repeat; }
+.barre b { display: block; height: 100%; background: linear-gradient(var(--dessus) 6px, var(--cote) 0); transition: width 0.25s; }
 .barre em { font-style: normal; color: var(--doux); font-variant-numeric: tabular-nums; }
 .defile { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.35; }
@@ -175,20 +287,42 @@ tr.on td { font-weight: 600; }
 .document { background: var(--fond); border-radius: 4px; padding: 6px; }
 .document p { padding: 6px 10px; line-height: 1.4; }
 
+/* Les couleurs d'une partie, celles de sa plaque : le dessus d'un bloc et son côté. */
+:root { --dessus: #6d7dc4; --cote: #3d4680; }
+[data-partie="machine"] { --teinte: 175deg; --force: 2.6; --dessus: #5b86d8; --cote: #2b4c97; }
+[data-partie="code"] { --teinte: 300deg; --force: 2.6; --dessus: #d9587c; --cote: #8b2750; }
+[data-partie="langages"] { --teinte: 35deg; --force: 1.8; --dessus: #a3b83f; --cote: #56641a; }
+[data-partie="donnees"] { --teinte: 112deg; --force: 1.5; --dessus: #4fbd8c; --cote: #1f6e58; }
+[data-partie="reseaux"] { --teinte: 156deg; --force: 1.8; --dessus: #55b2d8; --cote: #1f629f; }
+[data-partie="logiciel"] { --teinte: 190deg; --force: 1.1; --dessus: #8a93c0; --cote: #4b5080; }
+[data-partie="ia"] { --teinte: 214deg; --force: 2.6; --dessus: #9d83ea; --cote: #57429f; }
+[data-partie="metiers"] { --teinte: 0deg; --force: 1.8; --dessus: #dca43c; --cote: #85560f; }
+
 /* Les dessins des exemples, voir js/dessins.js */
 .scene svg { display: block; width: 100%; height: auto; font-family: var(--corps); }
 .scene .figure { max-width: 480px; margin-inline: auto; }
 .figure path { fill: none; stroke: var(--encre); stroke-width: 1.5; }
-.figure .d { fill: var(--fond); fill-rule: evenodd; }
+.figure .d { fill: var(--fond); stroke: var(--cote); }
+.figure .dessus { fill: var(--dessus); stroke: var(--cote); }
+.figure .cote { fill: var(--cote); stroke: var(--cote); }
+.figure .bloc path { stroke-width: 1; stroke-linejoin: round; }
+.figure .trait { stroke-width: 3; }
+.figure .pointe { fill: var(--encre); stroke: none; }
+.figure .trait.r { stroke-width: 3; }
+.figure .pointe.r { fill: var(--vif); stroke: none; }
 .figure .r { stroke: var(--vif); stroke-width: 2; }
 .figure .pale, .figure .tirets { stroke: var(--pale); }
 .figure .tirets { stroke-dasharray: 4 4; }
-.figure .vif .d { stroke: var(--vif); stroke-width: 2; }
-.figure .plein .d { fill: var(--trait); }
+.figure .vif .dessus { fill: #ff8264; stroke: #9c1f0b; }
+.figure .vif .cote { fill: #b32a12; stroke: #9c1f0b; }
+.figure .vif .d { stroke: #9c1f0b; }
+.figure .plein .d { fill: color-mix(in srgb, var(--dessus) 28%, var(--fond)); }
 .figure .fond-vif { fill: var(--vif); stroke: none; }
 .figure .fond-encre { fill: var(--encre); stroke: none; }
 .figure .numero { fill: var(--fond); stroke: var(--encre); stroke-width: 1.5; }
-.figure .eteint path { stroke: var(--pale); stroke-dasharray: 4 4; }
+.figure .plein.vif .d { fill: #d42d12; }
+.figure .lampe { fill: #ffd860; stroke: #b5790c; }
+.figure .eteint path { fill: none; stroke: var(--pale); stroke-dasharray: 4 4; }
 .figure text { font-size: 14px; font-weight: 500; fill: var(--encre); text-anchor: middle; }
 .figure :is(.nom, .fort) { font-weight: 600; }
 .figure .petit { font-size: 12.5px; fill: var(--doux); }
@@ -215,9 +349,11 @@ tr.on td { font-weight: 600; }
 input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-color: var(--encre); }
 .lampes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 60px)); justify-content: center; gap: 10px; margin-bottom: 18px; }
 .lampes button { background: none; border: 0; padding: 0; }
-.lampes i { display: block; aspect-ratio: 1; background: var(--fond); box-shadow: inset 0 0 0 2px var(--pale); }
+.lampes i { display: block; aspect-ratio: 1; background: var(--fond); box-shadow: inset 0 0 0 2px var(--pale), 0 7px var(--pale); }
+.lampes:not(.mosaique) { row-gap: 16px; }
+.lampes:not(.mosaique) small { margin-top: 14px; }
 .lampes small { display: block; margin-top: 6px; font-size: 1rem; }
-.lampes [aria-pressed="true"] i { background: var(--vif); box-shadow: none; }
+.lampes [aria-pressed="true"] i { background: #ffd860; box-shadow: inset 0 0 0 2px #b5790c, 0 7px #b5790c; }
 .mosaique { grid-template-columns: repeat(var(--n), minmax(0, 48px)); gap: 4px; }
 /* Un carreau foncé vaut 0, un carreau clair vaut 1, dans les deux thèmes. */
 .mosaique i { background: #2b2a33; box-shadow: inset 0 0 0 2px var(--pale); }
@@ -248,60 +384,48 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .bulle > strong:first-child { display: block; color: var(--faux); }
 .bulle.ok > strong:first-child { color: var(--juste); }
 .bulle code { background: var(--fond); }
+.origine { margin-top: 8px; color: var(--doux); font-size: 0.9375rem; }
 .quiz main { min-width: 0; }
-.quiz .consigne { font: 900 2.25rem/1.04 var(--titre); letter-spacing: -0.04em; margin: 8px 0 24px; text-wrap: balance; }
-.quiz .consigne code { font-size: 0.8em; letter-spacing: 0; }
+.quiz .consigne { font-size: 1.6rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; margin: 8px 0 24px; text-wrap: balance; }
 .resultat h1 { margin: 4px 0 14px; }
 .revoir { margin-top: 32px; }
 .revoir h2 { margin-bottom: 14px; }
+/* Une question à revoir, et l'étape où la relire. */
 .revoir div { border-top: 1px solid var(--trait); padding: 14px 0; }
-.resultat section.etape { margin-top: 40px; }
 
-@media (min-width: 620px) {
-  .objets { grid-template-columns: repeat(3, 1fr); }
-}
 @media (min-width: 960px) {
   :root { --bord: max(64px, env(safe-area-inset-left)); }
   body { font-size: 1.125rem; }
-  h1 { font-size: 4.9rem; }
-  .ecran { padding-top: 24px; }
-  .tete { min-height: 74px; }
-  .intro { max-width: 80ch; }
-  .partie .tete { flex-wrap: nowrap; gap: 14px; }
-  .partie h1 { order: 0; width: auto; font-size: 4.9rem; margin: 0 0 8px; }
-  .partie .tete { align-items: flex-start; }
-  .partie .ic { height: 4.9rem; }
-  .etape h2 { font-size: 2.1rem; }
-  .accueil :is(.etape, .objets) { order: 0; }
-  .accueil .objets { margin: 28px 0 0; column-gap: 14px; }
-  .objets a { padding: 0; }
-  /* La ligne sous une partie est sa barre de progression. */
-  .objets .nom { padding-top: 10px; border-top: 2px solid; border-image: linear-gradient(90deg, var(--encre) var(--fait), var(--trait) 0) 1; }
-  .accueil section.etape { margin-top: 64px; }
-  .partie .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-rows: 1fr auto; gap: 12px 72px; margin-top: 16px; }
-  .partie .cadre { grid-area: 1 / 2; align-self: center; margin: 0; }
-  .partie .liste { grid-area: 1 / 1 / 3 / 2; }
-  .partie section.etape { grid-area: 2 / 2; margin: 0; }
-  .objet { --z: 3; }
-  .objet.grande { --z: 4; }
-  .objet.grande[data-nom="code"] { --z: 3; }
-  .colonnes { display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 1fr); gap: 72px; align-items: start; }
-  .colonnes .cadre { grid-area: 1 / 2; position: sticky; top: 72px; justify-items: end; margin: 46px 0 0; }
-  .colonnes main { grid-area: 1 / 1; }
-  .objet.etape, .quiz .objet, .resultat .objet { --z: 3.75; }
-  .texte { padding-top: 40px; line-height: 1.6; }
-  .texte h1 { font-size: 5.6rem; margin: 0 0 20px -4px; }
-  .texte h2 { font-size: 1.9rem; margin-top: 64px; }
-  .question { margin-block: 52px; padding-block: 36px 40px; font-size: 2.4rem; }
-  .retenir .passage { font-size: 1.6rem; }
+  .tete { min-height: 72px; }
+  .ecran { padding-top: 18px; }
+  .page-cours h1 { font-size: 3.6rem; margin-bottom: 16px; }
+  .page-cours { line-height: 1.6; }
+  .description { font-size: 1.4375rem; }
+  .texte h2 { font-size: 1.8rem; margin-top: 60px; }
+  .question { margin-block: 46px; padding-block: 32px 36px; font-size: 2.1rem; }
+  .retenir .passage { font-size: 1.45rem; }
   .exemple { padding: 26px 28px; margin-inline: -14px; }
-  .quiz main { padding-top: 40px; }
-  .quiz .consigne { font-size: 3.4rem; margin-bottom: 30px; }
+  .quiz main { padding-top: 28px; }
+  .quiz .consigne { font-size: 2.1rem; margin-bottom: 28px; }
   .quiz .reponses button { min-height: 68px; padding: 12px 20px; grid-template-columns: 34px 1fr auto; }
   .quiz .reponses small { grid-column: 3; margin-left: 16px; }
 }
-@media (min-width: 1240px) {
-  .objets { grid-template-columns: repeat(6, 1fr); }
+@media (min-width: 720px) and (min-height: 541px) {
+  .cartes { --marge: max(var(--bord), calc(50% - var(--page) / 2)); gap: 28px; align-items: center; }
+  .cartes li { max-height: 780px; }
+  .carte { padding: 0 44px 40px; }
+  .cartes .cadre { margin-inline: -20px; }
+  .validee { top: 28px; left: 44px; }
+  .cartes h2 { font-size: 3.4rem; margin-bottom: 14px; }
+  .cartes .description { font-size: 1.375rem; }
+}
+@media (min-width: 900px) and (min-height: 541px) {
+  .progression span { height: 62px; }
+  .progression i { height: 22px; }
+  .progression .ici { height: 34px; }
+  .progression b { display: block; position: absolute; top: 0; left: 12px; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; color: var(--doux); }
+  .progression span:has(.ici) b { color: var(--encre); font-weight: 600; }
+  .progression input { height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
