@@ -27,12 +27,20 @@ partie({
   sujets: [
     {
       id: "apprentissage", titre: "L'apprentissage",
-      accroche: "Qu'est-ce qui distingue un citron d'un pamplemousse ? Le pamplemousse est plus gros et plus lourd, et le citron plus ovale. Un enfant fait la différence sans connaître la moindre règle, après en avoir vu quelques-uns.\n\nÉcrire cette différence dans un programme est moins simple. À partir de combien de grammes un fruit devient-il un pamplemousse ? Une autre approche consiste à donner au programme beaucoup de fruits déjà nommés et à le laisser trouver la limite.",
+      cadre: "Certaines règles sont très difficiles à écrire. Reconnaître un visage ou une voix en demanderait des milliers, avec autant d'exceptions. L'apprentissage automatique prend un autre chemin. Une personne fournit des exemples, et le programme règle lui-même ses calculs.",
+      notions: [
+        ["IA", "intelligence artificielle", "Le domaine qui regroupe ces méthodes et d'autres."],
+        ["Apprentissage automatique", "« machine learning »", "La méthode qui règle un programme à partir d'exemples."],
+        ["Modèle", "", "Le résultat de ces réglages."],
+        ["Réseau de neurones", "", "Un très grand nombre de petits calculs reliés entre eux."],
+        ["Surapprentissage", "« overfitting »", "Le défaut d'un modèle qui a retenu ses exemples par cœur."],
+      ],
       question: "Comment un programme peut-il apprendre une règle que personne ne lui a écrite ?",
       recit: [
         { titre: "Le programme règle des nombres à partir d'exemples" },
         "Dans un programme ordinaire, une personne écrit la règle. Avec l'**apprentissage automatique**, elle fournit des exemples et une façon de mesurer les erreurs. Le programme ajuste alors des nombres pour se tromper moins souvent. Le résultat de ces réglages s'appelle un **modèle**.",
         "Le mot « apprendre » peut faire imaginer un enfant qui comprend. Ici, il s'agit d'un calcul de réglages. Le programme ne sait pas ce qu'est un fruit, il compare des nombres.",
+        { cas: { titre: "Citron ou pamplemousse ?", texte: "Le pamplemousse est plus gros et plus lourd, et le citron plus ovale. Un enfant fait la différence après en avoir vu quelques-uns.\n\nÉcrire cette règle est moins simple. À partir de combien de grammes un fruit devient-il un pamplemousse ? Le programme peut trouver cette limite avec des fruits déjà nommés." } },
         { titre: "Une limite sépare les deux fruits" },
         "Prenons d'abord une seule mesure, la masse. Le programme doit trouver la limite qui sépare le mieux les citrons des pamplemousses.",
         {
@@ -81,12 +89,20 @@ partie({
     },
     {
       id: "llm", titre: "Les LLM",
-      accroche: "En 1966, une personne se confie à un ordinateur du MIT. « Ma mère m'inquiète. » La machine répond par une question sur sa famille. Le programme, ELIZA, imite un psychothérapeute grâce à quelques règles de Joseph Weizenbaum.\n\nIl repérait des mots et retournait la phrase. Des personnes lui ont pourtant prêté une véritable écoute. Les assistants actuels écrivent des réponses bien plus variées, et la même question revient à chaque échange. Que se passe-t-il vraiment derrière le texte ?",
+      cadre: "Les assistants comme ChatGPT, Claude ou Gemini répondent à des questions, résument des textes et écrivent du code. Ils reposent sur un même type de modèle, entraîné sur une immense quantité de textes. Savoir comment ce modèle écrit aide à comprendre ses réussites et ses erreurs.",
+      notions: [
+        ["LLM", "« large language model », grand modèle de langage", "Un modèle entraîné à écrire la suite d'un texte."],
+        ["Token", "« jeton »", "Un mot ou une partie de mot."],
+        ["Contexte", "", "Tous les textes que le modèle reçoit pour répondre."],
+        ["Prompt", "« consigne »", "La demande écrite par la personne."],
+        ["Hallucination", "", "Une réponse fausse, mais bien écrite."],
+      ],
       question: "Comment un programme peut-il écrire des réponses aussi convaincantes, et parfois fausses ?",
       recit: [
         { titre: "Le modèle calcule la suite d'un texte" },
         "Un **LLM**, ou grand modèle de langage, a été entraîné sur une immense quantité de textes. Son exercice de départ était de prévoir le morceau suivant. Cet exercice explique une grande partie de ses réussites et de ses erreurs. Les assistants reçoivent ensuite un autre entraînement, qui leur apprend à répondre à des demandes.",
-        "Le clavier d'un téléphone propose déjà des mots pour finir une phrase. Un LLM part de la même idée. La comparaison a une limite, car il tient compte de textes bien plus longs et rédige des réponses entières.", "ELIZA suivait des règles écrites à la main. Un LLM a appris les siennes sur des textes. Il est tentant d'y voir une encyclopédie, mais il ne va pas chercher une phrase toute prête dans un livre. Il calcule la suite.",
+        "Le clavier d'un téléphone propose déjà des mots pour finir une phrase. Un LLM part de la même idée. La comparaison a une limite, car il tient compte de textes bien plus longs et rédige des réponses entières.",
+        { cas: { titre: "ELIZA, en 1966", texte: "Au MIT, une personne écrit à un ordinateur que sa mère l'inquiète. La machine lui demande d'en dire plus sur sa famille. Le programme, ELIZA, imite un psychothérapeute grâce à quelques règles de Joseph Weizenbaum.\n\nIl repère des mots et retourne la phrase. Des personnes lui ont pourtant prêté une véritable écoute." } }, "ELIZA suivait des règles écrites à la main. Un LLM a appris les siennes sur des textes. Il est tentant d'y voir une encyclopédie, mais il ne va pas chercher une phrase toute prête dans un livre. Il calcule la suite.",
         { titre: "La réponse se construit morceau par morceau" },
         "Un texte est d'abord découpé en **tokens**, des mots ou des parties de mots. Pour chaque token possible, le modèle calcule une probabilité d'être le suivant.",
         {
@@ -144,12 +160,19 @@ partie({
     },
     {
       id: "agents", titre: "Les agents",
-      accroche: "« Trouve-moi un train pour Nantes demain matin, à moins de 50 €. » Un assistant ordinaire pourrait expliquer comment chercher. Celui-ci consulte les horaires, compare les prix et revient avec une proposition.\n\nIl s'arrête juste avant de payer et demande un accord. Dans cette scène imaginée, le modèle n'a pas changé. Il sait seulement écrire du texte. Un programme placé autour de lui transforme certains de ses textes en actions.",
+      cadre: "Un modèle de langage sait seulement écrire du texte. Il ne peut ni ouvrir un site, ni envoyer un message. Un programme placé autour de lui peut toutefois lire ses textes et exécuter certaines demandes. L'ensemble devient capable d'agir, et il faut alors fixer ses limites.",
+      notions: [
+        ["Agent", "", "Un modèle de langage relié à des outils, dans une boucle."],
+        ["Outil", "« tool »", "Une action que le modèle peut demander."],
+        ["Injection de prompt", "« prompt injection »", "Un ordre caché dans un texte que l'agent lit."],
+        ["Moindre privilège", "« least privilege »", "Le principe de ne donner que les droits nécessaires."],
+      ],
       question: "Comment un modèle qui écrit du texte peut-il agir, et jusqu'où le laisser faire ?",
       recit: [
         { titre: "Un programme exécute les demandes du modèle" },
         "Le modèle écrit une demande, par exemple « chercher les trains de demain ». Le programme la lit, lance la recherche et renvoie le résultat au modèle. Celui-ci choisit alors l'étape suivante.",
         "Cet ensemble s'appelle un **agent**. Le nom suggère une personne autonome. Il s'agit d'un modèle, d'outils et d'une boucle, et ce sont des personnes qui fixent son but et ses droits.",
+        { cas: { titre: "Un train pour Nantes", texte: "Dans cette scène imaginée, une personne demande un train pour Nantes à moins de 50 €. Un assistant ordinaire expliquerait comment chercher. L'agent consulte les horaires, compare les prix et revient avec une proposition.\n\nIl s'arrête juste avant de payer et demande un accord. Le modèle écrit toujours du texte. Le programme en tire des actions." } },
         { titre: "L'agent avance par petits tours" },
         "Un **outil** est une action que le programme met à la disposition du modèle, comme lire un fichier ou consulter un horaire. Voici la recherche du train.",
         {
@@ -183,7 +206,7 @@ partie({
         "Le **moindre privilège** consiste à donner seulement les droits nécessaires. Un agent qui cherche un train n'a pas besoin de lire toute la messagerie. Une erreur dans une réponse se corrige en la relisant. Une erreur dans une action peut dépenser de l'argent ou effacer un fichier.",
         { pratique: { titre: "Quand demander un accord ?", ...qcm("Un agent range des documents. Quelle action mérite une confirmation humaine ?", ["Supprimer définitivement un dossier", "Lire la liste des fichiers", "Proposer un nom pour un dossier"], "Une suppression définitive ne se rattrape pas. Les deux autres actions sont sans conséquence.") } },
       ],
-      retenir: "Un **agent** est un modèle de langage relié à des outils, dans une boucle. Le modèle écrit une demande, un programme l'exécute et lui rend le résultat. L'agent recommence jusqu'à atteindre son but ou une limite.\n\nUne action a des conséquences, donc ses droits se règlent selon le risque. Chercher un horaire peut se faire seul. Payer un billet demande un accord. Le **moindre privilège** consiste à ne donner que les droits nécessaires.\n\nUn texte lu par l'agent peut contenir un ordre caché. Cette attaque s'appelle une **injection de prompt**. Des droits limités et un accord avant les actions importantes en réduisent les dégâts.",
+      retenir: "Un **agent** est un modèle de langage relié à des outils, dans une boucle. Le modèle écrit une demande, un programme l'exécute et lui rend le résultat. L'agent recommence jusqu'à atteindre son but ou une limite.\n\nUne action a des conséquences, donc les droits de l'agent se règlent selon le risque. Chercher un horaire peut se faire seul. Payer un billet demande un accord. Le **moindre privilège** consiste à ne donner que les droits nécessaires.\n\nUn texte lu par l'agent peut contenir un ordre caché. Cette attaque s'appelle une **injection de prompt**. Des droits limités et un accord avant les actions importantes en réduisent les dégâts.",
       quiz: [
         qcm("Un modèle écrit « envoyer l'e-mail à Paul ». Qui envoie réellement l'e-mail ?", ["Le programme placé autour de lui", "Le modèle, en écrivant la phrase", "Paul, à la réception"], "Le modèle produit un texte. Un programme le lit et utilise l'outil correspondant."),
         qcm("Un agent doit classer des photos. Quel droit faut-il lui refuser ?", ["L'accès à la banque", "La lecture des photos", "La création de dossiers"], "Le moindre privilège donne seulement ce qui sert à la tâche."),
@@ -199,11 +222,18 @@ partie({
     },
     {
       id: "mcp", titre: "MCP",
-      accroche: "Une prise pour le clavier, une autre pour la souris, une plus large pour l'imprimante : l'arrière d'un ordinateur du début des années 1990 en compte beaucoup. En janvier 1996, la première version de l'USB propose une prise commune.\n\nLes assistants fondés sur un modèle de langage ont rencontré un problème semblable. Chacun devait être relié à chaque logiciel par un programme particulier. Fin 2024, l'entreprise Anthropic a publié une règle commune pour ces branchements, MCP.",
+      cadre: "Un assistant devient plus utile quand il peut lire un agenda ou chercher dans des dossiers. Pendant un temps, chaque assistant devait être relié à chaque logiciel par un programme particulier. MCP, publié fin 2024 par l'entreprise Anthropic, propose une règle commune pour ces branchements.",
+      notions: [
+        ["MCP", "« Model Context Protocol »", "La règle commune entre les assistants et les logiciels."],
+        ["Protocole", "", "Un ensemble de règles partagées par des programmes."],
+        ["Serveur MCP", "", "Le petit programme qui présente un logiciel aux assistants."],
+        ["Outil", "« tool »", "Une action que le modèle peut demander."],
+      ],
       question: "Comment relier un assistant à beaucoup de logiciels sans tout réécrire à chaque fois ?",
       recit: [
         { titre: "Une règle commune réduit le nombre de branchements" },
         "Un **protocole** est un ensemble de règles partagées par des programmes. **MCP**, pour « Model Context Protocol », décrit comment un logiciel présente ce qu'il sait faire et comment un assistant s'en sert. Chacun écrit son côté une fois.",
+        { cas: { titre: "Une prise commune, l'USB", texte: "Au début des années 1990, l'arrière d'un ordinateur compte beaucoup de prises. Il y en a une pour le clavier, une autre pour la souris et une plus large pour l'imprimante. En janvier 1996, la première version de l'USB propose une prise commune.\n\nMCP joue un rôle semblable entre un assistant et des logiciels. Il s'agit cette fois d'une règle d'échange, sans prise ni câble." } },
         {
           exemple: {
             moule: "curseurs", titre: "Compter les branchements",
@@ -242,7 +272,7 @@ partie({
         },
         { pratique: { titre: "L'assistant de la comptable", ...qcm("Une comptable veut que son assistant résume les factures du mois. Quel serveur brancher ?", ["Un serveur qui lit seulement les factures", "Un serveur qui lit, paie et supprime", "Tous ceux qui parlent de comptabilité"], "Résumer demande seulement de lire. Un droit inutile ne peut servir qu'à une erreur.") } },
       ],
-      retenir: "**MCP** est un **protocole**, une règle commune entre des assistants et des logiciels. Un assistant n'a plus besoin d'un branchement particulier pour chaque logiciel.\n\nUn **serveur MCP** présente les **outils** d'un logiciel, par exemple chercher une recette, avec leur description. Le modèle choisit un outil et prépare la demande. L'assistant la transmet, puis reçoit la réponse.\n\nUne prise commune facilite le branchement. Elle ne prouve pas que l'outil est sûr. Il faut vérifier qui publie le serveur et limiter ses droits. Une action importante, comme envoyer un message ou payer, doit demander un accord.",
+      retenir: "**MCP** est un **protocole**, c'est-à-dire une règle commune entre des assistants et des logiciels. Chacun écrit son côté une seule fois. Un assistant n'a donc pas besoin d'un branchement particulier pour chaque logiciel.\n\nUn **serveur MCP** présente les **outils** d'un logiciel, par exemple chercher une recette, avec leur description. Le modèle choisit un outil et prépare la demande. L'assistant la transmet, puis reçoit la réponse.\n\nUne prise commune facilite le branchement. Elle ne prouve pas que l'outil est sûr. Il faut vérifier qui publie le serveur et limiter ses droits. Une action importante, comme envoyer un message ou payer, doit demander un accord.",
       quiz: [
         qcm("Quatre assistants doivent utiliser cinq logiciels. Combien de branchements faut-il avec une règle commune ?", ["9", "20", "4"], "Chaque assistant et chaque logiciel suivent la règle une fois, soit 4 + 5. Sans elle, il en faudrait 4 × 5."),
         qcm("Un serveur MCP inconnu promet de trier les e-mails. Que faut-il vérifier d'abord ?", ["Qui le publie et quels droits il demande", "Le nombre d'outils qu'il propose", "La longueur de sa description"], "Le protocole organise les échanges. Il ne garantit pas que le serveur est honnête."),

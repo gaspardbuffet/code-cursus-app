@@ -67,7 +67,13 @@ partie({
   sujets: [
     {
       id: "niveaux", titre: "Les niveaux de langage",
-      accroche: "Sur une photo de 1969, l'ingénieure Margaret Hamilton se tient à côté d'une pile de papier aussi haute qu'elle. C'est le code de guidage des missions Apollo vers la Lune, écrit avec son équipe au MIT.\n\nUne grande partie de ce code demande au processeur un petit geste par ligne, comme prendre un nombre ou l'ajouter à un autre. Aujourd'hui, une seule ligne de Python peut déclencher des milliers de gestes semblables. Les deux façons d'écrire continuent d'exister.",
+      cadre: "Un langage de programmation sert à donner des ordres à un ordinateur. Il en existe beaucoup, et tous n'ont pas la même distance à la machine. Certains nomment chaque petit geste du processeur. D'autres laissent écrire une idée entière en une ligne, et s'occupent du reste.",
+      notions: [
+        ["Langage machine", "", "Les instructions en 0 et en 1 que le processeur exécute."],
+        ["Assembleur", "", "Un langage qui donne un nom court à chacune de ces instructions."],
+        ["Haut niveau", "", "Se dit d'un langage éloigné de la machine, comme Python."],
+        ["Bas niveau", "", "Se dit d'un langage proche de la machine, comme l'assembleur."],
+      ],
       question: "Pourquoi existe-t-il plusieurs façons de donner le même ordre à un ordinateur ?",
       recit: [
         { titre: "Chaque langage choisit sa distance à la machine" },
@@ -89,8 +95,9 @@ partie({
         "L'**assembleur** donne un nom court à chaque instruction du processeur. C et Python sont des langages de **haut niveau** : une ligne peut y correspondre à de nombreuses instructions. Python est plus haut que C, car il gère aussi la mémoire à la place du programmeur.",
         { pratique: { titre: "Du plus bas au plus haut", q: "Du plus proche de la machine au plus proche de l'humain, dans quel ordre se placent ces langages ?", ordre: ["Langage machine", "Assembleur", "C", "Python"], pourquoi: "Chaque niveau cache quelques détails du précédent." } },
         { titre: "Le contrôle et le temps ne se gagnent pas ensemble" },
-        "Un débutant peut croire qu'un langage de bas niveau est dépassé, ou au contraire réservé aux vrais experts. Il répond surtout à une contrainte. L'ordinateur de bord d'Apollo disposait d'environ 4 000 octets de mémoire modifiable, soit moins que le texte de cette page. L'équipe devait choisir la place de chaque valeur.",
+        "Un débutant peut croire qu'un langage de bas niveau est dépassé, ou au contraire réservé aux vrais experts. Il répond surtout à une contrainte. Quand la mémoire est très petite, il permet de choisir la place de chaque valeur.",
         "Un langage de bas niveau donne ce contrôle. Un langage de haut niveau fait gagner du temps à la personne qui écrit, mais ses programmes demandent souvent plus de mémoire et de calcul.",
+        { cas: { titre: "Le code des missions Apollo", texte: "Sur une photo de 1969, l'ingénieure Margaret Hamilton se tient à côté d'une pile de papier aussi haute qu'elle. C'est le code de guidage des missions vers la Lune, écrit avec son équipe au MIT.\n\nL'ordinateur de bord avait environ 4 000 octets de mémoire modifiable. Une grande partie du code demande donc un petit geste par ligne, comme prendre un nombre ou l'ajouter à un autre." } },
         {
           exemple: {
             moule: "figure", titre: "Trois projets, trois niveaux", vue: echelleDesNiveaux(),
@@ -103,7 +110,7 @@ partie({
         },
         { pratique: { titre: "Un script pour demain", ...qcm("Il faut renommer 300 fichiers avant demain matin. Quel choix est le plus raisonnable ?", ["Python, rapide à écrire", "L'assembleur, rapide à exécuter", "Le langage machine, sans traduction"], "Le calcul prendra peu de temps dans tous les cas. C'est le temps d'écriture qui manque.") } },
       ],
-      retenir: "Un processeur n'exécute que du **langage machine**, fait de 0 et de 1 et presque illisible pour un humain. D'autres langages ont donc été créés, et un programme les traduit pour la machine.\n\nCertains restent proches du processeur, comme l'**assembleur**, qui donne un nom à chacune de ses instructions. Ils permettent de contrôler la mémoire et la vitesse. Les langages de **haut niveau**, comme Python, prennent ces détails en charge et font gagner du temps à la personne qui écrit.\n\nLe choix dépend de la contrainte principale du projet. L'ordinateur d'Apollo avait très peu de mémoire, donc il fallait tout contrôler. Pour trier des photos, écrire vite compte davantage.",
+      retenir: "Un processeur n'exécute que du **langage machine**, fait de 0 et de 1 et presque illisible pour un humain. D'autres langages ont donc été créés, et un programme les traduit pour la machine.\n\nCertains restent proches du processeur, comme l'**assembleur**, qui donne un nom à chacune de ses instructions. Ils permettent de contrôler la mémoire et la vitesse. Les langages de **haut niveau**, comme Python, prennent ces détails en charge et font gagner du temps à la personne qui écrit.\n\nLe choix dépend de la contrainte principale du projet. Un petit appareil a très peu de mémoire, donc son programme doit la contrôler de près. Pour trier des photos sur un ordinateur, écrire vite compte davantage.",
       quiz: [
         qcm("Un fabricant livre un processeur neuf, sans aucun logiciel. Quel langage peut-il exécuter tel quel ?", ["Son propre langage machine", "Le Python", "L'assembleur, avec ses mots courts"], "Même l'assembleur doit être traduit en bits. Cette traduction est presque mot à mot."),
         qcm("Un petit capteur dispose de très peu de mémoire. Quel type de langage convient à son programme ?", ["Un langage qui laisse gérer la mémoire", "Un langage qui gère la mémoire tout seul", "Le langage le plus récent"], "Quand la mémoire manque, il faut pouvoir décider de la place de chaque valeur."),
@@ -119,12 +126,19 @@ partie({
     },
     {
       id: "traduction", titre: "De mon code à la machine",
-      accroche: "« On me disait que les ordinateurs ne savaient faire que de l'arithmétique. » Grace Hopper résume ainsi l'accueil réservé à son idée, au début des années 1950. Elle proposait que l'ordinateur prépare lui-même une partie de ses instructions, au lieu de les recevoir en longues suites de nombres.\n\nSon programme, A-0, date de 1952. Il est l'un des ancêtres des outils qui traduisent aujourd'hui le code. Une ligne comme `print(\"Bonjour\")` se lit presque comme une phrase, alors que le processeur n'exécute toujours que son langage machine.",
+      cadre: "Le code écrit par une personne est un texte. Le processeur, lui, n'exécute que du langage machine, fait de 0 et de 1. Entre les deux, un programme doit traduire. Selon les langages, cette traduction a lieu avant le lancement, pendant l'exécution, ou en deux fois.",
+      notions: [
+        ["Compilateur", "", "Il traduit tout le code avant le lancement."],
+        ["Interpréteur", "", "Il lit le code et l'exécute au fur et à mesure."],
+        ["Bytecode", "« code en octets »", "Une forme intermédiaire, qui ne vise aucun processeur précis."],
+        ["Machine virtuelle", "VM, « virtual machine »", "Le programme qui exécute le bytecode."],
+      ],
       question: "Comment un texte lisible devient-il des instructions que le processeur peut exécuter ?",
       recit: [
         { titre: "Un programme traduit les autres programmes" },
         "Entre le texte et le processeur, il y a un traducteur, et ce traducteur est lui-même un programme. Il lit le code, vérifie qu'il est bien écrit, puis en tire des instructions pour la machine.",
         "Un débutant pense parfois que l'ordinateur « comprend » les mots `print` ou `if`. Il n'en est rien : ces mots n'ont de sens que pour le traducteur. Celui-ci peut intervenir avant le lancement ou pendant l'exécution.",
+        { cas: { titre: "L'idée de Grace Hopper", texte: "Au début des années 1950, les programmes sont de longues suites de nombres. Grace Hopper propose que l'ordinateur en prépare lui-même une partie. « On me disait que les ordinateurs ne savaient faire que de l'arithmétique », raconte-t-elle plus tard.\n\nSon programme, A-0, date de 1952. Il est l'un des ancêtres des traducteurs actuels." } },
         { titre: "La traduction a lieu avant ou pendant l'exécution" },
         "Un **compilateur** traduit tout le code avant le lancement et produit un fichier en langage machine. Ce fichier s'exécute ensuite sans le compilateur. Un **interpréteur** ne livre pas de fichier à lancer. Il lit le code et effectue les actions demandées au fur et à mesure.",
         { exemple: { moule: "figure", titre: "Deux chemins vers le processeur", vue: deuxTraductions() } },
@@ -163,13 +177,21 @@ partie({
     },
     {
       id: "usages", titre: "À chaque langage son usage",
-      accroche: "Un doigt touche le bouton « Acheter » d'une boutique en ligne. La théière rejoint le panier, un message le confirme et la commande est enregistrée.\n\nPour la personne qui achète, il n'y a qu'un bouton. Derrière lui, quatre langages ont travaillé. L'un a placé le bouton dans la page et un autre lui a donné sa couleur. Un troisième a réagi au toucher, puis le dernier a enregistré la commande. Apprendre un seul langage semblerait plus économique.",
+      cadre: "Une application utilise souvent plusieurs langages de programmation. Chacun a été créé pour un travail, comme décrire une page ou interroger des données. Les connaître tous n'est pas nécessaire. Il faut surtout savoir à quoi sert chaque famille, et ce qui guide le choix.",
+      notions: [
+        ["HTML", "« HyperText Markup Language »", "Il décrit le contenu d'une page."],
+        ["CSS", "« Cascading Style Sheets », feuilles de style en cascade", "Il décrit l'apparence d'une page."],
+        ["JavaScript", "JS", "Il fait réagir la page."],
+        ["SQL", "« Structured Query Language »", "Il interroge une base de données."],
+        ["Bibliothèque", "", "Du code déjà écrit, prêt à être réutilisé."],
+      ],
       question: "Pourquoi ne pas utiliser un seul langage pour tout ?",
       recit: [
         { titre: "Chaque langage a été conçu pour un travail" },
         "HTML décrit bien une page, mais il n'a pas d'instruction pour calculer une moyenne. SQL interroge des données et ne sait pas dessiner un bouton. Un langage est plus à l'aise dans le travail pour lequel il a été conçu.",
-        "Un débutant cherche souvent « le meilleur langage ». La question utile est plus précise : le meilleur pour quel travail, et à quel endroit ? Le bouton « Acheter » en donne quatre exemples.",
-        { titre: "Quatre langages se partagent le bouton" },
+        "Un débutant cherche souvent « le meilleur langage ». La question utile est plus précise : le meilleur pour quel travail, et à quel endroit ?",
+        { cas: { titre: "Le bouton « Acheter »", texte: "Un doigt touche le bouton « Acheter » d'une boutique en ligne. La théière rejoint le panier, et la commande est enregistrée.\n\nUn langage a placé le bouton dans la page et un autre lui a donné sa couleur. Un troisième a réagi au toucher, puis le dernier a enregistré la commande." } },
+        { titre: "Un seul bouton peut utiliser quatre langages" },
         {
           exemple: {
             moule: "pas", titre: "Le bouton « Acheter »",
@@ -225,7 +247,14 @@ partie({
     },
     {
       id: "variables", titre: "Les variables et les types",
-      accroche: "226 kilomètres : c'est la distance à laquelle la sonde Mars Climate Orbiter devait survoler Mars, en septembre 1999. Selon les calculs, elle est passée à 57 kilomètres. Le contact a été perdu.\n\nL'erreur se trouvait dans les logiciels restés sur Terre. L'un donnait l'effet des moteurs dans une unité anglo-saxonne, fondée sur la livre-force. L'autre lisait les mêmes nombres comme s'ils étaient fondés sur le newton, l'unité internationale. Aucun message d'erreur n'est apparu.",
+      cadre: "Un programme manipule des valeurs, comme un prix, un nom ou une température. Dans la mémoire, ce ne sont que des bits. Le code doit donc dire comment retrouver chaque valeur et ce qu'il est permis d'en faire. Le reste, comme l'unité de mesure, n'est connu que des personnes.",
+      notions: [
+        ["Variable", "", "Un nom associé à une valeur."],
+        ["Type", "", "La nature d'une valeur, qui fixe les opérations possibles."],
+        ["int, float", "« integer », « floating point »", "Un nombre entier, un nombre à virgule."],
+        ["str", "« string », chaîne de caractères", "Un texte, écrit entre guillemets."],
+        ["bool", "de George Boole, mathématicien", "Vrai ou faux."],
+      ],
       question: "Comment un programme sait-il ce que représente une valeur ?",
       recit: [
         { titre: "Le programme connaît un nom et un type" },
@@ -256,7 +285,9 @@ partie({
         "La dernière erreur rend service, car elle arrête le programme avant qu'un résultat faux ne se propage.",
         { pratique: { titre: "Le bon type", ...qcm("Quel type convient à un numéro de téléphone comme 06 12 34 56 78 ?", ["Du texte", "Un entier", "Un nombre à virgule"], "Un numéro de téléphone ne sert pas à calculer, et un entier perdrait le zéro du début.") } },
         { titre: "Le type ne dit rien de l'unité" },
-        "Les types n'auraient pas arrêté l'erreur de la sonde. Les deux logiciels échangeaient bien des nombres, et toutes les opérations étaient permises. Voici le même malentendu avec une force de 100.",
+        "Le type annonce que 100 est un nombre. Il ne dit pas si ce nombre compte des mètres, des euros ou des newtons. Quand deux programmes n'emploient pas la même unité, toutes les opérations restent permises et le résultat est faux.",
+        { cas: { titre: "La sonde Mars Climate Orbiter", texte: "En septembre 1999, cette sonde devait survoler Mars à 226 kilomètres. Selon les calculs, elle est passée à 57 kilomètres. Le contact a été perdu.\n\nSur Terre, un logiciel donnait l'effet des moteurs dans une unité fondée sur la livre-force. Un autre lisait ces nombres comme s'ils étaient fondés sur le newton. Aucun message d'erreur n'est apparu." } },
+        "Voici le même malentendu avec une force de 100.",
         { exemple: { moule: "figure", titre: "Un nombre juste, mal compris", vue: deuxUnites() } },
         "Une livre-force vaut environ 4,45 newtons, donc le second logiciel aurait dû lire 445. L'effet des moteurs était sous-estimé plus de quatre fois. L'écart s'est accumulé pendant le voyage.",
         "Un nom de variable peut rendre l'unité visible. Une personne qui compte en livres-force a une chance de remarquer le problème si elle lit `poussee_newtons`. Le nom `poussee` l'oblige à deviner.",
@@ -278,12 +309,19 @@ partie({
     },
     {
       id: "conditions", titre: "Les conditions",
-      accroche: "« Solde insuffisant. » L'écran du distributeur refuse le retrait de 50 €, alors qu'il reste 49,99 € sur le compte. Il manque un centime.\n\nUn employé de banque aurait peut-être tenu compte de la situation. Dans cet exemple inventé, la machine applique une règle écrite bien avant le retrait, la même pour tous les clients. Elle ne sait ni pourquoi l'argent est demandé, ni combien la différence est petite.",
+      cadre: "Un programme ne fait pas la même chose dans toutes les situations. Il ouvre un compte si le mot de passe est juste, et affiche un refus sinon. Ces choix sont écrits à l'avance, sous forme de questions auxquelles la machine répond par vrai ou faux.",
+      notions: [
+        ["Condition", "", "Une question dont la réponse est vraie ou fausse."],
+        ["if, else", "« si », « sinon »", "Les deux chemins possibles."],
+        ["elif", "contraction de « else if »", "Une question de plus, posée si les précédentes sont fausses."],
+        ["and, or, not", "« et », « ou », « non »", "Les mots qui combinent ou inversent des réponses."],
+      ],
       question: "Comment un programme choisit-il entre deux actions, sans personne pour décider ?",
       recit: [
         { titre: "Une décision est une question préparée à l'avance" },
-        "Le programme du distributeur pose une question dont la réponse est vraie ou fausse : le solde atteint-il 50 € ? La suite est déjà écrite pour chacune des deux réponses.",
+        "Un programme pose une question dont la réponse est vraie ou fausse, comme : le solde atteint-il 50 € ? La suite est déjà écrite pour chacune des deux réponses.",
         "Dire que la machine « décide » est donc un raccourci. Le choix a été fait par la personne qui a écrit le programme. La machine compare deux valeurs et suit le chemin prévu.",
+        { cas: { titre: "Il manque un centime", texte: "Dans cet exemple inventé, un distributeur refuse un retrait de 50 €, alors qu'il reste 49,99 € sur le compte.\n\nUn employé de banque aurait peut-être tenu compte de la situation. La machine compare les deux nombres. Elle ne sait ni pourquoi l'argent est demandé, ni combien la différence est petite." } },
         { titre: "Les mots if et else ouvrent deux chemins" },
         "Une question à laquelle répond vrai ou faux s'appelle une **condition**. En Python, `if` veut dire « si » et `else` veut dire « sinon ». Les lignes décalées vers la droite appartiennent à chaque cas, et un seul des deux s'exécute.",
         {
@@ -331,12 +369,19 @@ partie({
     },
     {
       id: "boucles", titre: "Les boucles",
-      accroche: "Le 31 décembre 2008, un écran de baladeur reste figé sur l'image de démarrage. Aucun bouton ne répond. Le même jour, des milliers de Zune, un modèle vendu par Microsoft, se bloquent de la même façon.\n\nLe coupable est un petit morceau de code qui calcule la date. L'année 2008 est bissextile, et ce jour est son 366ᵉ jour. L'appareil refait le même calcul sans jamais en sortir. Il redevient utilisable le lendemain, une fois la batterie vidée puis rechargée.",
+      cadre: "Un ordinateur répète la même action des millions de fois sans se fatiguer. Écrire cette action autant de fois serait impossible. Les langages permettent donc de l'écrire une seule fois, puis d'indiquer quand la refaire. Toute la difficulté est de prévoir l'arrêt.",
+      notions: [
+        ["Boucle", "", "Un bloc de code que le programme répète."],
+        ["Tour", "", "Un passage dans ce bloc."],
+        ["for", "« pour »", "La boucle qui fait un tour par élément d'une liste."],
+        ["while", "« tant que »", "La boucle qui continue tant qu'une condition est vraie."],
+        ["Boucle infinie", "", "Une boucle qui n'atteint pas sa fin."],
+      ],
       question: "Comment répéter une action sans la réécrire, et en étant sûr de s'arrêter ?",
       recit: [
         { titre: "Une boucle répète un bloc de code" },
         "Répéter demande peu de travail à une machine. L'action est écrite une fois, et le programme y revient autant que nécessaire. Ce bloc répété s'appelle une **boucle**. Un passage dans le bloc est un tour.",
-        "La difficulté est de prévoir l'arrêt. Il est parfois connu d'avance, comme la fin d'une liste de morceaux. Il dépend parfois du calcul en cours, comme dans le code du Zune.",
+        "La difficulté est de prévoir l'arrêt. Il est parfois connu d'avance, comme la fin d'une liste de morceaux. Il dépend parfois du calcul en cours.",
         { titre: "La boucle for suit une liste" },
         "Un baladeur doit lire trois morceaux. La boucle `for`, « pour », répète son bloc une fois par élément. À chaque tour, la variable `morceau` désigne l'élément du moment.",
         {
@@ -358,13 +403,14 @@ partie({
         },
         "La réponse est le 70ᵉ jour de 2007. La boucle s'est arrêtée parce que chaque tour diminue `jours`. La condition finit donc par devenir fausse.",
         { titre: "Une boucle sans progrès ne s'arrête pas" },
-        "Ce programme ignore les années bissextiles. Celui du Zune en tenait compte. Pour une année de 366 jours, il ne retirait ces jours que s'il en restait plus de 366. Le 31 décembre 2008, il en restait exactement 366.",
+        "Chaque tour doit rapprocher la boucle de sa fin. Si rien ne change pendant un tour, la condition garde la même valeur et le tour suivant sera identique. C'est une **boucle infinie**. Le programme travaille sans arrêt et n'avance plus.",
+        { cas: { titre: "Des milliers de baladeurs bloqués", texte: "Le 31 décembre 2008, des milliers de Zune, un baladeur vendu par Microsoft, restent figés sur l'image de démarrage. Un petit morceau de code y calcule la date, et ce jour est le 366ᵉ de l'année.\n\nL'appareil refait le même calcul sans en sortir. Il redevient utilisable le lendemain, une fois la batterie vidée puis rechargée." } },
+        "Le programme montré plus haut ignore les années bissextiles. Celui du Zune en tenait compte. Pour une année de 366 jours, il ne retirait ces jours que s'il en restait plus de 366. Le 31 décembre 2008, il en restait exactement 366.",
         { exemple: { moule: "figure", titre: "Le tour qui ne change rien", vue: boucleDuZune() } },
-        "Rien n'a changé pendant le tour. Comme la condition de départ reste vraie, le tour suivant sera identique. C'est une **boucle infinie**. Le programme travaille sans arrêt et n'avance plus.",
-        "Une longue boucle n'est pas forcément infinie. La différence tient au progrès. Chaque tour doit rapprocher la boucle de sa fin, y compris dans un cas rare comme le dernier jour d'une année bissextile.",
+        "Rien n'a changé pendant ce tour, donc il recommence. Une longue boucle n'est pas forcément infinie. Il faut vérifier que chaque tour la fait avancer, y compris dans un cas rare comme le dernier jour d'une année bissextile.",
         { pratique: { titre: "Trouver l'oubli", ...qcm("Pourquoi ce compte à rebours ne s'arrête-t-il pas ?", ["`n` augmente au lieu de diminuer", "`print` n'accepte pas les nombres", "La condition est fausse dès le début"], "Le programme affiche 5, 6, 7 et ainsi de suite. Il faut écrire `n = n - 1`.", "n = 5\nwhile n > 0:\n    print(n)\n    n = n + 1") } },
       ],
-      retenir: "Une **boucle** répète un bloc de code écrit une seule fois. Chaque passage dans ce bloc s'appelle un tour.\n\nLa boucle `for` fait un tour pour chaque élément d'une liste, par exemple chaque morceau de musique, et s'arrête après le dernier. La boucle `while` recommence tant qu'une condition est vraie, par exemple tant qu'il reste plus de 365 jours à compter.\n\nAvec `while`, chaque tour doit rapprocher la condition du moment où elle sera fausse. Sinon, la boucle tourne sans fin et le programme se bloque. C'est ce qui est arrivé aux baladeurs Zune, le 366ᵉ jour de 2008.",
+      retenir: "Une **boucle** répète un bloc de code écrit une seule fois. Chaque passage dans ce bloc s'appelle un tour.\n\nLa boucle `for` fait un tour pour chaque élément d'une liste, par exemple chaque morceau de musique, et s'arrête après le dernier. La boucle `while` recommence tant qu'une condition est vraie, par exemple tant qu'il reste plus de 365 jours à compter.\n\nAvec `while`, chaque tour doit rapprocher la condition du moment où elle sera fausse. Sinon, la boucle tourne sans fin et le programme se bloque. En 2008, une erreur de ce genre a figé pendant une journée des milliers de baladeurs Zune.",
       quiz: [
         qcm("Un programme envoie un message à chaque personne d'une liste de contacts. Quelle boucle convient le mieux ?", ["`for`", "`while`", "Aucune, il faut un `if`"], "La liste est connue, donc `for` fait un tour par contact. `if` choisit un chemin sans répéter."),
         qcm("Qu'affiche ce programme ?", ["6", "3", "1, puis 3, puis 6"], "`total` vaut 1, puis 3, puis 6. L'affichage n'a lieu qu'une fois, après la boucle.", "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)"),
@@ -381,7 +427,14 @@ partie({
     },
     {
       id: "fonctions", titre: "Les fonctions",
-      accroche: "À Cambridge, en 1951, une armoire contient de courtes bandes de papier perforé. Chacune porte un calcul déjà écrit et vérifié pour l'ordinateur EDSAC, comme une division ou une racine carrée. Une personne qui a besoin de l'un d'eux copie la bande dans son propre programme.\n\nL'équipe dispose alors de 87 morceaux prêts à l'emploi. Ils évitent de réécrire le même calcul, avec le risque d'une nouvelle erreur à chaque fois. Les langages actuels ont gardé cette idée, mais la copie n'est plus nécessaire.",
+      cadre: "Un même calcul sert souvent à plusieurs endroits d'un programme. Le recopier fonctionne jusqu'au jour où il faut le corriger partout. Les langages permettent donc de lui donner un nom et de l'utiliser autant de fois que nécessaire. Il peut même servir à d'autres programmes.",
+      notions: [
+        ["Fonction", "", "Un morceau de code qui porte un nom."],
+        ["Paramètre", "", "Une valeur que la fonction reçoit."],
+        ["return", "« rendre »", "Le mot qui indique le résultat de la fonction."],
+        ["Appel", "", "La ligne qui lance la fonction."],
+        ["Bibliothèque", "", "Un ensemble de fonctions prêtes à l'emploi."],
+      ],
       question: "Comment réutiliser un morceau de programme au lieu de le réécrire ?",
       recit: [
         { titre: "Un calcul peut porter un nom" },
@@ -406,7 +459,8 @@ partie({
         },
         "Quatre corrections restent possibles à la main. Dans un logiciel où la même règle apparaît deux cents fois, le risque d'en oublier une devient très élevé.",
         { titre: "Une bibliothèque réunit des fonctions partagées" },
-        "Avec un nom clair, `avec_tva(12)` se comprend sans lire l'intérieur de la fonction. Elle peut donc servir à d'autres personnes, comme les bandes de Cambridge. Un ensemble de fonctions prêtes à l'emploi s'appelle une **bibliothèque**.",
+        "Avec un nom clair, `avec_tva(12)` se comprend sans lire l'intérieur de la fonction. Elle peut donc servir à d'autres personnes. Un ensemble de fonctions prêtes à l'emploi s'appelle une **bibliothèque**.",
+        { cas: { titre: "L'armoire de Cambridge", texte: "À Cambridge, en 1951, une armoire contient 87 calculs déjà écrits et vérifiés pour l'ordinateur EDSAC. Chacun est perforé sur une courte bande de papier. Une personne qui a besoin d'une racine carrée copie la bande dans son propre programme.\n\nCette armoire est déjà une bibliothèque. Aujourd'hui, un nom remplace la copie." } },
         { exemple: { moule: "figure", titre: "Une racine carrée, déjà écrite", vue: codeVue("import math\n\nmath.sqrt(49)") + grand("7.0"), dit: "La première ligne ouvre la bibliothèque de mathématiques de Python. La seconde appelle sa fonction `sqrt`, de l'anglais « square root », racine carrée." } },
         "Pour utiliser `sqrt`, il faut connaître son nom, ses paramètres et son résultat. La méthode de calcul reste à l'intérieur de la bibliothèque. Contrairement à la bande de papier, rien n'est recopié dans le programme.",
         { pratique: { titre: "Bien nommer", ...qcm("Quel nom convient à une fonction qui vérifie si une adresse e-mail est valide ?", ["`email_est_valide`", "`fonction_numero_2`", "`faire_email_et_autres`"], "Le nom annonce la question posée. La réponse sera vraie ou fausse.") } },
@@ -428,7 +482,13 @@ partie({
     },
     {
       id: "listes", titre: "Les listes et les dictionnaires",
-      accroche: "Une visiteuse américaine cherche la cafétéria, au premier étage. Chez elle, le premier étage est au niveau de la rue. Dans l'ascenseur, elle appuie donc sur 0 et arrive à l'accueil. En France, le premier étage se trouve au-dessus du rez-de-chaussée, souvent noté 0.\n\nDe nombreux langages comptent comme cet ascenseur. Dans une suite de valeurs, la première porte le numéro 0. Ce numéro sert à retrouver une valeur, mais il aide peu quand la question porte sur un nom, comme celui d'un contact.",
+      cadre: "Un programme garde rarement une seule valeur. Il suit les morceaux d'une playlist, les contacts d'un téléphone ou les produits d'un magasin. Ces valeurs se rangent ensemble, sous un seul nom. Il faut alors choisir comment en retrouver une, par sa place ou par son nom.",
+      notions: [
+        ["Liste", "", "Des valeurs gardées dans l'ordre."],
+        ["Indice", "", "Le numéro d'une valeur dans une liste, compté à partir de 0."],
+        ["Dictionnaire", "", "Des valeurs retrouvées par un nom."],
+        ["Clé", "", "Le nom qui mène à une valeur du dictionnaire."],
+      ],
       question: "Comment ranger plusieurs valeurs pour les retrouver sans erreur ?",
       recit: [
         { titre: "Deux rangements répondent à deux questions" },
@@ -436,6 +496,7 @@ partie({
         "Deux questions sont possibles. « Qu'y a-t-il au premier étage ? » porte sur une place. « Quel est le numéro de Zoé ? » porte sur un nom. La liste sert à la première question et le dictionnaire à la seconde.",
         { titre: "La liste retrouve une valeur par sa place" },
         "Une **liste** garde des valeurs dans l'ordre, comme les étages d'un immeuble. Chacune a un numéro, son **indice**. Il commence à 0, car il compte les pas à faire depuis le début. Il faut zéro pas pour atteindre la première valeur et un pas pour la deuxième.",
+        { cas: { titre: "Le premier étage", texte: "Une visiteuse américaine cherche la cafétéria, au premier étage. Chez elle, le premier étage est au niveau de la rue. Elle appuie donc sur 0 et arrive à l'accueil.\n\nEn France, le niveau de la rue est le rez-de-chaussée, souvent noté 0. De nombreux langages numérotent leurs listes comme cet ascenseur." } },
         { exemple: { moule: "figure", titre: "Une liste de quatre étages", vue: immeuble() } },
         "`etages[1]` donne donc « cafétéria », le deuxième élément. Avec quatre valeurs, le dernier indice est 3. Demander `etages[4]` arrête le programme avec une erreur, `IndexError`. Cet écart d'une unité est un piège très courant.",
         "Python accepte aussi `etages[-1]` pour le dernier élément. Une liste peut grandir : après `etages.append(\"toit\")`, l'indice 4 existe.",
@@ -467,11 +528,17 @@ partie({
     },
     {
       id: "classes", titre: "Les classes et les objets",
-      accroche: "Deux vélos électriques attendent à la même station. Ils sortent de la même usine et portent les numéros 12 et 47. Ce matin, le vélo 12 a parcouru 10 kilomètres, et le vélo 47 n'a pas bougé.\n\nLe service de location, imaginaire, doit connaître la batterie de chacun. Le programme qui les suit a donc deux besoins. Il doit décrire ce que tous les vélos ont en commun, et garder pour chaque vélo ses propres valeurs.",
+      cadre: "Beaucoup de programmes suivent des choses semblables, comme des vélos, des comptes ou des ennemis dans un jeu. Elles se décrivent de la même façon, mais chacune change de son côté. Il faut donc écrire la description une seule fois et garder les valeurs de chacune à part.",
+      notions: [
+        ["Classe", "", "La description commune à une sorte de chose."],
+        ["Objet", "", "Une chose précise, créée à partir d'une classe."],
+        ["Attribut", "", "Une valeur gardée par un objet."],
+        ["Méthode", "", "Une action d'un objet, écrite comme une fonction."],
+      ],
       question: "Comment représenter des choses semblables qui changent chacune de leur côté ?",
       recit: [
         { titre: "Un modèle décrit, des objets existent" },
-        "Tous les vélos ont un numéro et une batterie, et tous peuvent rouler. Le programme écrit cette description une seule fois, dans une **classe**. Il crée ensuite les vélos à partir d'elle. Chaque vélo créé est un **objet**.",
+        "Les vélos d'un service de location ont tous un numéro et une batterie, et tous peuvent rouler. Le programme écrit cette description une seule fois, dans une **classe**. Il crée ensuite les vélos à partir d'elle. Chaque vélo créé est un **objet**.",
         "La classe ressemble à un emporte-pièce. Il donne la même forme à tous les biscuits, et chacun reçoit ensuite son propre glaçage. La comparaison a une limite. L'emporte-pièce ne fournit que la forme, alors que la classe contient aussi le code qui fait rouler les vélos.",
         "L'idée vient de Simula, un langage conçu à Oslo dans les années 1960 pour simuler des situations réelles. C++, Java, Python et beaucoup d'autres langages l'ont reprise.",
         { titre: "La classe réunit les valeurs et les actions" },
@@ -489,6 +556,7 @@ partie({
         "Les valeurs gardées par un objet s'appellent des **attributs**. Ses actions s'appellent des **méthodes**, et ce sont des fonctions rangées dans la classe. Le mot `self` désigne le vélo concerné, donc `self.batterie` est la batterie de ce vélo-là.",
         { titre: "Chaque objet garde ses propres valeurs" },
         "Écrire la classe ne crée aucun vélo. C'est `Velo(12)` qui en crée un, avec le numéro 12.",
+        { cas: { titre: "Deux vélos à la même station", texte: "Deux vélos électriques sortent de la même usine et portent les numéros 12 et 47. Ce matin, le vélo 12 a parcouru 10 kilomètres, et le vélo 47 n'a pas bougé.\n\nLeur description est la même. Le programme du service, imaginaire, garde pourtant une batterie pour chacun." } },
         {
           exemple: {
             moule: "figure", titre: "Le trajet du vélo 12", vue: codeVue("a = Velo(12)\nb = Velo(47)\na.rouler(10)") + deuxVelos(),
@@ -522,15 +590,22 @@ partie({
     },
     {
       id: "algorithmes", titre: "Les algorithmes",
-      accroche: "« Je pense à un nombre entre 1 et 1 000 000. — 500 000 ? — Plus petit. — 250 000 ? — Plus grand. » La partie continue ainsi, et le nombre est trouvé en vingt questions au maximum.\n\nUne autre joueuse commence par 1, puis essaie 2, puis 3. Elle trouvera aussi, peut-être après un million de questions. Les deux joueuses arrivent à la bonne réponse. Un programme qui cherche un contact parmi des milliers a le même choix à faire.",
+      cadre: "Un même problème a souvent plusieurs solutions justes. Pour trouver un nom dans une liste triée, un programme peut tout lire ou commencer par le milieu. Les deux méthodes donnent la bonne réponse, mais l'une demande beaucoup plus de travail. Cet écart grandit avec la quantité de données.",
+      notions: [
+        ["Algorithme", "d'après le nom du savant Al-Khwarizmi", "Une méthode faite d'étapes précises, qui se termine."],
+        ["Recherche dichotomique", "du grec « couper en deux »", "Une recherche qui élimine la moitié des données à chaque étape."],
+        ["Complexité", "notée O(…)", "La façon dont le travail grandit avec le nombre de données."],
+      ],
       question: "Qu'est-ce qui distingue une bonne méthode d'une méthode qui marche ?",
       recit: [
         { titre: "Une bonne méthode limite le travail" },
         "Une méthode faite d'étapes précises, et qui se termine, s'appelle un **algorithme**. Il existe avant le code. Le même algorithme peut être suivi à la main ou écrit en Python.",
-        "Les deux joueuses ont chacune un algorithme correct. Une bonne méthode donne la bonne réponse et demande un travail raisonnable, même quand les données deviennent très nombreuses.",
+        "Plusieurs algorithmes peuvent donner la même réponse. Une bonne méthode la trouve avec un travail raisonnable, même quand les données deviennent très nombreuses.",
         "Un ordinateur plus rapide semble régler le problème. Il réduit la durée de chaque étape, mais pas leur nombre.",
         { titre: "Couper en deux élimine la moitié des possibilités" },
-        "La première joueuse propose toujours un nombre au milieu de ceux qui restent. Quelle que soit la réponse, la moitié des possibilités disparaît. Voici la partie entre 1 et 100, quand le nombre secret est 70.",
+        "Pour trouver un nombre secret, il est possible de proposer toujours celui du milieu. Si la réponse est « plus petit » ou « plus grand », la moitié des possibilités disparaît.",
+        { cas: { titre: "Deviner un nombre", texte: "« Je pense à un nombre entre 1 et 1 000 000. — 500 000 ? — Plus petit. — 250 000 ? — Plus grand. » Le nombre est trouvé en vingt questions au maximum.\n\nUne autre joueuse essaie 1, puis 2, puis 3. Elle trouvera aussi, peut-être après un million de questions." } },
+        "Voici une partie plus courte, entre 1 et 100, quand le nombre secret est 70.",
         { exemple: { moule: "figure", titre: "Sept questions pour trouver 70", vue: septQuestions(), dit: "Chaque barre montre les nombres encore possibles." } },
         "Entre 1 et 100, sept questions sont le maximum. Cette méthode s'appelle la **recherche dichotomique**, ce qui veut dire « coupée en deux ».",
         "Elle exige des données triées. Dans un dictionnaire, l'ordre alphabétique permet d'écarter la moitié des pages. Dans un livre aux pages mélangées, ouvrir au milieu n'apprendrait rien.",
@@ -569,12 +644,19 @@ partie({
     },
     {
       id: "erreurs", titre: "Les erreurs et les tests",
-      accroche: "Une cliente commande pour 50 € dans une boutique imaginaire. Le site annonce la livraison gratuite « à partir de 50 € ». Sa facture indique 55 €.\n\nAucun message d'erreur ne s'est affiché, et les commandes de la veille étaient justes. Le programme a fait exactement ce qui était écrit. L'erreur est dans la règle, et elle attendait une commande de ce montant précis pour apparaître.",
+      cadre: "Presque tous les programmes contiennent un jour une erreur. Certaines l'arrêtent et affichent un message. D'autres passent inaperçues, car le programme continue avec un résultat faux. Il existe un outil pour chaque situation : le message d'erreur dans le premier cas, le test dans le second.",
+      notions: [
+        ["Bug", "« insecte » en anglais", "Une erreur dans un programme."],
+        ["Trace", "« traceback »", "Le message de Python qui montre le chemin menant à l'erreur."],
+        ["Test", "", "Une comparaison entre le résultat obtenu et le résultat attendu."],
+        ["assert", "« affirmer »", "Le mot de Python qui vérifie une affirmation."],
+      ],
       question: "Comment trouver une erreur dans un programme et éviter qu'elle revienne ?",
       recit: [
         { titre: "Certaines erreurs restent silencieuses" },
         "Une erreur dans un programme s'appelle un **bug**, « insecte » en anglais. Les ingénieurs employaient déjà ce mot au XIXᵉ siècle. En 1947, à Harvard, une équipe a collé dans son journal un vrai papillon de nuit, trouvé dans sa machine. La plaisanterie est restée célèbre.",
-        "Il existe deux situations. Le programme peut s'arrêter et afficher un message, qu'il faut savoir lire. Il peut aussi continuer avec un résultat faux, comme cette facture. Un programme qui ne se plaint pas n'est donc pas forcément juste.",
+        "Il existe deux situations. Le programme peut s'arrêter et afficher un message, qu'il faut savoir lire. Il peut aussi continuer avec un résultat faux. Un programme qui ne se plaint pas n'est donc pas forcément juste.",
+        { cas: { titre: "Une facture de 55 €", texte: "Une boutique imaginaire annonce la livraison gratuite « à partir de 50 € ». Une cliente commande pour 50 €, et sa facture indique 55 €.\n\nAucun message ne s'est affiché. Le programme a suivi la règle écrite dans son code, et cette règle est fausse pour ce montant précis." } },
         { titre: "Un message d'erreur se lit depuis la fin" },
         "Avant la facture à 55 €, le même programme s'était arrêté dès son premier essai. Il devait ajouter 5 € de livraison à un prix. Python affiche alors une **trace**, c'est-à-dire le chemin qui mène à l'erreur.",
         {

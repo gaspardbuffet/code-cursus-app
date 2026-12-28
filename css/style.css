@@ -250,6 +250,19 @@ button.ic { margin-right: -8.5px; }
 .question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.6rem; font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; text-wrap: balance; }
 .exemple { margin: 24px 0; padding: 20px 16px; background-color: var(--bloc); }
 .exemple.marque { background-color: var(--marque); }
+/* Le cadre et les notions, avant la question. */
+.texte .ouverture h2 { margin: 34px 0 8px; font-size: 1.35rem; }
+.notions { margin-block: 0; }
+.notions > div { padding: 13px 0; border-top: 1px solid var(--trait); }
+.notions > div:last-child { border-bottom: 1px solid var(--trait); }
+.notions dt { font-weight: 600; }
+.notions dt small { display: block; font-weight: 400; }
+.notions dd { margin: 3px 0 0; line-height: 1.4; }
+/* L'exemple : une image, puis son histoire. */
+.cas-illustre { margin: 34px -14px; padding: 22px 14px 18px; border-left: 0; background-color: color-mix(in srgb, var(--dessus) 13%, var(--fond)); }
+.cas-illustre h3 small { display: block; margin-bottom: 3px; font-weight: 400; }
+.cas-illustre :is(.cadre, .scene) { margin: 20px 0; }
+.cas-illustre p + p { margin-top: 0.7em; }
 .consigne { line-height: 1.45; margin: 4px 0 18px; }
 .exemple h3 + .scene { margin-top: 16px; }
 .consigne p + p { margin-top: 0.6em; }
@@ -335,6 +348,13 @@ tr.on td { font-weight: 600; }
 .figure .fond-encre { fill: var(--encre); stroke: none; }
 .figure .numero { fill: var(--fond); stroke: var(--encre); stroke-width: 1.5; }
 .figure .plein.vif .d { fill: #d42d12; }
+.figure .fond-partie { fill: var(--dessus); stroke: none; }
+.figure .rouge { fill: var(--vif); }
+.figure .clair { fill: #fff; }
+.figure .geant { font-size: 34px; font-weight: 600; }
+.figure .noir { fill: #0b0a10; stroke: none; }
+.figure .anneau { fill: none; stroke: #ff9a3c; stroke-width: 10; opacity: 0.9; }
+.figure .sombre { fill: color-mix(in srgb, var(--encre) 14%, var(--fond)); }
 .figure .lampe { fill: #ffd860; stroke: #b5790c; }
 .figure .eteint path { fill: none; stroke: var(--pale); stroke-dasharray: 4 4; }
 .figure text { font-size: 14px; font-weight: 500; fill: var(--encre); text-anchor: middle; }
@@ -432,6 +452,9 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   .description { font-size: 1.4375rem; }
   .texte h2 { font-size: 1.8rem; margin-top: 60px; }
   .question { margin-block: 46px; padding-block: 32px 36px; font-size: 2.1rem; }
+  .notions > div { display: grid; grid-template-columns: 13em 1fr; gap: 0 24px; }
+  .notions dd { margin: 0; }
+  .cas-illustre { padding: 28px; }
   .retenir .passage { font-size: 1.45rem; }
   .exemple { padding: 26px 28px; margin-inline: -14px; }
   .quiz main { padding-top: 28px; }

@@ -38,7 +38,14 @@ partie({
   sujets: [
     {
       id: "c", titre: "C",
-      accroche: "Dans une serre imaginaire, un petit capteur relève la température chaque minute. Il se bloque au bout d'une heure et quarante minutes. Une fois redémarré, il repart, puis se bloque de nouveau après le même délai.\n\nLe thermomètre est en bon état et le calcul est juste. Le programme, écrit en C, réserve un peu de mémoire pour chaque mesure. Il ne la rend jamais. Dans d'autres langages, cette place aurait été récupérée sans intervention.",
+      cadre: "C est un langage du début des années 1970, encore très présent. Il a été conçu pour écrire un système d'exploitation, le programme qui distribue la mémoire à tous les autres. Il laisse donc régler presque tout à la main. Cette liberté rend les programmes rapides, et les oublis coûteux.",
+      notions: [
+        ["Adresse", "", "Le numéro d'une case de mémoire."],
+        ["Pointeur", "", "Une variable qui contient une adresse."],
+        ["malloc", "« memory allocation »", "La fonction qui réserve de la mémoire."],
+        ["free", "« libérer »", "La fonction qui rend la mémoire réservée."],
+        ["Fuite de mémoire", "", "De la mémoire réservée, inutile et jamais rendue."],
+      ],
       question: "Pourquoi un langage laisse-t-il à la personne qui programme le soin de gérer la mémoire ?",
       recit: [
         { titre: "C montre la mémoire telle qu'elle est" },
@@ -59,7 +66,8 @@ partie({
         "Transmettre l'adresse d'une photo évite d'en copier les millions d'octets. Cette économie explique en partie la rapidité des programmes en C.",
         { pratique: { titre: "Suivre l'adresse", ...qcm("Que vaut `prix` à la fin ?", ["8", "5", "L'adresse de `prix`"], "`p` contient l'adresse de `prix`. Écrire dans `*p` modifie donc `prix`.", "int prix = 5;\nint *p = &prix;\n*p = 8;") } },
         { titre: "La mémoire réservée doit être rendue" },
-        "En C, `malloc` réserve des octets et `free` les rend. Le capteur de la serre réserve 16 octets par mesure. Voici ce qui se passe quand `free` manque.",
+        "En C, `malloc` réserve des octets et `free` les rend. Une place réservée, devenue inutile et jamais rendue, est une **fuite de mémoire**. Si elle se répète, la mémoire finit par manquer.",
+        { cas: { titre: "Le capteur d'une serre", texte: "Dans une serre imaginaire, un petit capteur relève la température chaque minute. Il se bloque au bout d'une heure et quarante minutes. Une fois redémarré, il se bloque de nouveau après le même délai.\n\nSon programme, écrit en C, réserve 16 octets par mesure et n'appelle jamais `free`." } },
         {
           exemple: {
             moule: "curseurs", titre: "Les 1 600 octets du capteur",
@@ -68,7 +76,7 @@ partie({
             vue: ({ n }) => `<p class="etiquette">Sans free</p>` + placeRestante(n, false) + `<p class="etiquette">Avec free après chaque envoi</p>` + placeRestante(n, true),
           },
         },
-        "À la centième mesure, il ne reste rien. Une mesure par minute donne bien une heure et quarante minutes. Une place réservée, devenue inutile et jamais rendue, est une **fuite de mémoire**.",
+        "À la centième mesure, il ne reste rien. Une mesure par minute donne bien une heure et quarante minutes.",
         { titre: "C ne vérifie pas les limites" },
         "Un débutant s'attend à un message d'erreur dès qu'un programme sort d'une liste. Python en affiche un. En C, le langage n'impose pas cette vérification.",
         {
@@ -81,7 +89,7 @@ partie({
         "C reste pourtant très présent dans les noyaux de systèmes, les petits appareils et les bibliothèques de calcul. L'interpréteur Python le plus courant est lui-même écrit en C.",
         { pratique: { titre: "Trouver la case de trop", ...qcm("Une liste C contient 5 prix, et une boucle lit les indices 0 à 5. Que peut-il se passer ?", ["Un résultat faux, sans message", "Un sixième prix ajouté par C", "Un arrêt garanti avec une explication"], "Les indices valides vont de 0 à 4. C lit la case suivante sans vérifier qu'elle appartient à la liste.") } },
       ],
-      retenir: "**C** laisse gérer la mémoire parce qu'il a été conçu pour écrire un système d'exploitation, le programme qui distribue la mémoire aux autres. Il sert encore dans les noyaux, les petits appareils et les calculs rapides.\n\nUn **pointeur** est une variable qui contient l'adresse d'une case de mémoire. Il permet d'atteindre une donnée sans la copier. La mémoire réservée doit être rendue avec `free`, sinon elle manque peu à peu. Cette perte s'appelle une **fuite de mémoire**.\n\nC ne vérifie pas qu'un programme reste dans les limites d'une liste. Lire une case de trop peut donner un résultat faux sans aucun message. Plusieurs langages plus récents ont cherché à éviter ces erreurs.",
+      retenir: "**C** est un langage conçu pour écrire un système d'exploitation, le programme qui distribue la mémoire aux autres. Il laisse donc gérer la mémoire à la main. Il sert encore dans les noyaux de systèmes, les petits appareils et les calculs rapides.\n\nUn **pointeur** est une variable qui contient l'adresse d'une case de mémoire. Il permet d'atteindre une donnée sans la copier. La mémoire réservée doit être rendue avec `free`, sinon elle manque peu à peu. Cette perte s'appelle une **fuite de mémoire**.\n\nC ne vérifie pas qu'un programme reste dans les limites d'une liste. Lire une case de trop peut donner un résultat faux sans aucun message. Plusieurs langages plus récents ont cherché à éviter ces erreurs.",
       quiz: [
         qcm("Une application en C prend chaque heure un peu plus de mémoire, sans jamais en rendre. Quel est le problème ?", ["Une fuite de mémoire", "Un virus dans le compilateur", "Un pointeur trop long"], "La place réservée n'est pas rendue avec `free`. Elle s'accumule jusqu'à manquer."),
         qcm("Un capteur a 800 octets libres et en perd 8 à chaque mesure. Après combien de mesures est-il bloqué ?", ["100", "80", "Il ne se bloque pas"], "800 divisé par 8 donne 100. Rendre les 8 octets après chaque mesure éviterait le blocage."),
@@ -97,12 +105,19 @@ partie({
     },
     {
       id: "cpp", titre: "C++",
-      accroche: "« C'était un plaisir d'écrire ce simulateur. » Bjarne Stroustrup parle d'un programme de recherche commencé à Cambridge dans les années 1970. Son langage, Simula, rangeait le code en classes, et le programme restait clair en grandissant.\n\nIl était aussi beaucoup trop lent. Stroustrup a dû tout réécrire dans un langage proche de la machine. L'expérience a été pénible, mais les résultats sont enfin arrivés. En 1979, il a commencé un langage qui devait lui épargner ce choix.",
+      cadre: "Un petit programme peut tenir dans une seule liste d'instructions. Un moteur de jeu ou un navigateur contient des millions de lignes, qu'il faut ranger. C++ ajoute à C de quoi organiser ce code, avec un but affiché : que ce rangement ne ralentisse pas le programme.",
+      notions: [
+        ["C++", "« C plus plus »", "Le langage C, enrichi de classes et d'autres outils."],
+        ["Classe", "", "La description de ce qu'un objet contient et sait faire."],
+        ["Compilateur", "", "Le programme qui traduit le code avant le lancement."],
+        ["Destructeur", "", "Une fonction appelée toute seule quand un objet disparaît."],
+      ],
       question: "Comment écrire un grand programme bien rangé sans le rendre plus lent ?",
       recit: [
         { titre: "C++ ajoute des classes à C" },
-        "Stroustrup est parti de C, rapide et proche de la mémoire. Il lui a ajouté les classes de Simula. La première version s'appelait d'ailleurs « C with Classes », le C avec des classes. Le nom **C++** date de 1983.",
+        "**C++** est parti de C, rapide et proche de la mémoire. Son auteur, Bjarne Stroustrup, lui a ajouté des classes, une idée venue du langage Simula. La première version s'appelait d'ailleurs « C with Classes », le C avec des classes. Le nom actuel date de 1983.",
         "Une classe décrit ce que des objets contiennent et ce qu'ils savent faire. En C++, cette organisation est surtout traitée par le compilateur. Le programme final n'a donc pas à la reconstruire pendant qu'il s'exécute.",
+        { cas: { titre: "Un simulateur trop lent", texte: "Dans les années 1970, à Cambridge, Bjarne Stroustrup écrit un programme de recherche en Simula. Ce langage range le code en classes, et le programme reste clair en grandissant. Il est aussi beaucoup trop lent.\n\nStroustrup doit tout réécrire dans un langage proche de la machine, et l'expérience est pénible. En 1979, il commence un langage qui réunit les deux qualités." } },
         { titre: "Le rangement est payé avant le lancement" },
         "Un débutant peut penser qu'un code plus lisible est forcément plus lent. Voici un point sur une carte, écrit de deux façons.",
         {
@@ -129,7 +144,7 @@ partie({
         "C++ accepte presque tout le code C, y compris les pointeurs et les lectures hors d'une liste. Il propose des outils plus sûrs, mais il n'oblige pas à les choisir. Il a aussi beaucoup grandi depuis 1979, et peu de personnes en utilisent toutes les possibilités.",
         { pratique: { titre: "Le bon moment", q: "Dans quel ordre ces événements se produisent-ils ?", ordre: ["L'objet est créé et réserve la mémoire", "Le programme utilise l'objet", "L'accolade fermante est atteinte", "Le destructeur rend la mémoire"], pourquoi: "Le destructeur s'exécute quand l'objet disparaît, à la fin du bloc où il a été créé." } },
       ],
-      retenir: "**C++** permet d'organiser un grand programme en classes tout en gardant une vitesse proche de C. Une classe décrit ce que des objets contiennent et ce qu'ils savent faire. Le compilateur traite cette organisation avant le lancement.\n\nUne classe peut avoir un **destructeur**, une fonction appelée toute seule quand un objet disparaît. Il rend par exemple la mémoire ou ferme un fichier. Un oubli devient ainsi moins probable.\n\nC++ sert dans les moteurs de jeu et les navigateurs, où chaque milliseconde compte. Il garde cependant les libertés de C, et donc une partie de ses dangers.",
+      retenir: "**C++** est un langage qui ajoute des classes à C, tout en gardant une vitesse proche. Une classe décrit ce que des objets contiennent et ce qu'ils savent faire. Le compilateur traite cette organisation avant le lancement.\n\nUne classe peut avoir un **destructeur**, une fonction appelée toute seule quand un objet disparaît. Il rend par exemple la mémoire ou ferme un fichier. Un oubli devient ainsi moins probable.\n\nC++ sert dans les moteurs de jeu et les navigateurs, où chaque milliseconde compte. Il garde cependant les libertés de C, et donc une partie de ses dangers.",
       quiz: [
         qcm("Pourquoi Stroustrup n'a-t-il pas gardé Simula pour son simulateur ?", ["Le programme était trop lent", "Le code était illisible", "Simula n'avait pas de classes"], "Il appréciait l'organisation en classes. La lenteur empêchait d'obtenir de vrais résultats."),
         qcm("Un objet C++ ouvre une connexion dans une fonction. Quand son destructeur la ferme-t-il ?", ["Quand l'objet disparaît, en fin de bloc", "Au prochain démarrage de l'ordinateur", "Quand la mémoire est entièrement pleine"], "Le destructeur est appelé à la fin de la vie de l'objet, sans ligne à ajouter."),
@@ -145,12 +160,19 @@ partie({
     },
     {
       id: "java", titre: "Java",
-      accroche: "Un fabricant de magnétoscopes choisit un processeur plus récent pour son nouveau modèle. Une bonne partie du programme doit être réécrite. L'année d'après, tout recommence avec le téléviseur.\n\nJames Gosling a entendu ce récit chez plusieurs fabricants. Son équipe, chez Sun Microsystems, travaillait depuis 1991 sur des appareils pour la maison. Elle cherchait un langage dont les programmes pourraient fonctionner sur des machines qui n'existaient pas encore.",
+      cadre: "Un programme compilé ne fonctionne en général que sur un type de processeur et un système. Pour en changer, il faut le compiler de nouveau, et souvent le corriger. Java, présenté en 1995, place un programme intermédiaire entre le code et la machine, pour que le même fichier serve partout.",
+      notions: [
+        ["Machine virtuelle", "JVM, « Java Virtual Machine »", "Le programme qui exécute les programmes Java sur chaque système."],
+        ["Bytecode", "", "La forme traduite d'un programme Java, la même partout."],
+        ["Ramasse-miettes", "GC, « garbage collector »", "Il récupère la mémoire devenue inutile."],
+        ["Type", "", "La nature d'une valeur, à annoncer en Java."],
+      ],
       question: "Comment écrire un programme qui fonctionne sur des appareils très différents, y compris les suivants ?",
       recit: [
         { titre: "Le programme vise une machine imaginaire" },
         "Un programme Java est traduit pour une machine qui n'existe pas. Chaque appareil réel reçoit un programme qui sait jouer le rôle de cette machine. Quand le processeur change, seul ce programme est à refaire.",
         "C'est la **machine virtuelle**, déjà rencontrée avec Python. Le compilateur de Java produit un bytecode, qu'elle exécute sur Windows, sur Mac ou sur un serveur.",
+        { cas: { titre: "Un magnétoscope change de processeur", texte: "Un fabricant choisit un processeur plus récent pour son nouveau magnétoscope. Une bonne partie du programme doit être réécrite. L'année d'après, tout recommence avec le téléviseur.\n\nJames Gosling a entendu ce récit chez plusieurs fabricants. Son équipe, chez Sun Microsystems, travaillait depuis 1991 sur des appareils pour la maison. Java est né de ce problème." } },
         {
           exemple: {
             moule: "table", titre: "Un nouveau processeur arrive",
@@ -177,7 +199,7 @@ partie({
         { exemple: { moule: "figure", titre: "Une erreur arrêtée à temps", vue: codeVue("int etage = \"trois\";") + `<p class="etiquette">Résultat</p>` + codeVue("error: incompatible types:\nString cannot be converted\nto int"), dit: "Le message dit qu'un texte ne peut pas devenir un nombre entier. Aucun fichier n'est produit." } },
         "Le code est plus long à écrire qu'en Python. En échange, une grande équipe sait ce que chaque fonction attend. Java est donc courant dans les banques, les administrations et les grands sites. Les premières applications Android ont aussi été écrites en Java.",
       ],
-      retenir: "Un programme **Java** fonctionne sur des appareils différents parce qu'il est traduit pour une **machine virtuelle**. C'est un programme, adapté à chaque système, qui exécute toujours le même fichier. Un nouveau processeur demande donc d'adapter la machine virtuelle, sans refaire les applications.\n\nJava récupère aussi la mémoire inutile. Son **ramasse-miettes** cherche les objets que le programme ne peut plus atteindre et reprend leur place. Ce confort demande un peu de calcul et de mémoire.\n\nEnfin, les types sont vérifiés avant le lancement. Le code est plus long, mais une grande équipe s'y retrouve mieux. Malgré son nom, JavaScript est un autre langage.",
+      retenir: "**Java** est un langage dont les programmes fonctionnent sur des appareils très différents. Le code est traduit pour une **machine virtuelle**, un programme adapté à chaque système. Quand un nouveau processeur arrive, il faut adapter la machine virtuelle, sans refaire les applications.\n\nJava récupère aussi la mémoire inutile. Son **ramasse-miettes** cherche les objets que le programme ne peut plus atteindre et reprend leur place. Ce confort demande un peu de calcul et de mémoire.\n\nEnfin, les types sont vérifiés avant le lancement. Le code est plus long, mais une grande équipe s'y retrouve mieux. Malgré son nom, JavaScript est un autre langage.",
       quiz: [
         qcm("Une banque remplace ses serveurs par des machines d'un autre type. Que devient son application Java ?", ["Elle s'exécute avec une machine virtuelle adaptée", "Elle doit être réécrite en entier", "Elle fonctionne sans machine virtuelle"], "Le bytecode reste le même. Il faut une machine virtuelle prévue pour les nouveaux serveurs."),
         qcm("Quand le ramasse-miettes peut-il reprendre la place d'un objet ?", ["Quand plus rien n'y mène dans le programme", "Dès que l'objet a plus d'une heure", "Quand l'ordinateur est éteint"], "Un objet inaccessible ne servira plus. Son âge n'a pas d'importance."),
@@ -193,13 +215,20 @@ partie({
     },
     {
       id: "python", titre: "Python",
-      accroche: "L'image montre un anneau orange un peu flou autour d'un disque noir. Publiée en avril 2019, c'est la première image d'un trou noir. Les mesures venaient de radiotélescopes répartis sur plusieurs continents.\n\nUne partie des programmes qui l'ont reconstruite est écrite en Python. Ce langage est pourtant plus lent que C ou Java pour répéter un calcul. Des équipes scientifiques l'ont choisi pour l'un des calculs les plus attendus de leur domaine.",
+      cadre: "Python est un langage de haut niveau, apprécié pour sa lisibilité. Il est lent quand il répète lui-même un calcul. Il est pourtant l'un des plus utilisés en science et en analyse de données. L'explication tient à la façon dont il partage le travail avec d'autres langages.",
+      notions: [
+        ["Python", "d'après les Monty Python", "Un langage lisible, créé par Guido van Rossum."],
+        ["Bibliothèque", "", "Du code partagé et prêt à l'emploi, souvent écrit en C pour les calculs."],
+        ["NumPy", "« Numerical Python »", "La bibliothèque de calcul la plus connue de Python."],
+        ["Indentation", "", "Le décalage des lignes, qui marque les blocs de code."],
+      ],
       question: "Pourquoi un langage lent sert-il à des calculs aussi lourds ?",
       recit: [
         { titre: "Python confie les calculs lourds à d'autres" },
         "Un programme Python décrit surtout l'enchaînement du travail. Lire les mesures, les corriger, les réunir, puis dessiner l'image tient en peu de lignes. Les longues séries de calculs sont confiées à des bibliothèques, souvent écrites en C.",
         { exemple: { moule: "figure", titre: "Chacun son travail", vue: partageDuTravail() } },
-        "La personne écrit donc dans un langage lisible, et le processeur passe l'essentiel de son temps dans du code rapide. Pour le trou noir, la bibliothèque NumPy a joué ce rôle.",
+        "La personne écrit donc dans un langage lisible, et le processeur passe l'essentiel de son temps dans du code rapide. La bibliothèque NumPy joue souvent ce rôle.",
+        { cas: { titre: "La première image d'un trou noir", texte: "Publiée en avril 2019, l'image montre un anneau orange un peu flou autour d'un disque noir. Les mesures venaient de radiotélescopes répartis sur plusieurs continents.\n\nUne partie des programmes qui l'ont reconstruite est écrite en Python. Les longues séries de calculs passaient par NumPy." } },
         { titre: "L'écart de vitesse se mesure" },
         "Voici la même addition, faite de deux manières en Python. Les temps ont été relevés en décembre 2026 sur un Mac.",
         {
@@ -228,7 +257,7 @@ partie({
         "Les types ne sont pas annoncés non plus. Le programme est court à écrire, mais une erreur de type apparaît seulement quand la ligne s'exécute. Les grands projets ajoutent donc des tests, et des indications de type facultatives.",
         { pratique: { titre: "Choisir pour demain", ...qcm("Une biologiste doit comparer deux fichiers de mesures cette semaine. Pourquoi choisir Python ?", ["Le code s'écrit vite et les bibliothèques existent", "Python calcule plus vite que tous les autres langages", "Python empêche les erreurs de mesure"], "Le temps de la personne compte plus ici que celui du processeur.") } },
       ],
-      retenir: "**Python** est lent pour répéter un calcul, mais il sert à des calculs lourds parce qu'il les confie à des bibliothèques, souvent écrites en C. Le programme décrit le travail en peu de lignes, et la bibliothèque fait l'essentiel du calcul.\n\nLe langage a été pensé pour être lu facilement. Le décalage des lignes, ou **indentation**, y marque les blocs, par exemple ce qui dépend d'une condition. Les types n'ont pas à être annoncés.\n\nCe choix fait gagner du temps à la personne qui écrit. Il convient aux sciences, à l'analyse de données et aux petits outils. Il convient moins bien quand chaque milliseconde compte.",
+      retenir: "**Python** est un langage lisible, mais lent quand il répète lui-même un calcul. Pour les calculs lourds, il s'appuie sur des bibliothèques, souvent écrites en C. Le programme décrit le travail en peu de lignes, et la bibliothèque fait l'essentiel du calcul.\n\nLe langage a été pensé pour être lu facilement. Le décalage des lignes, ou **indentation**, y marque les blocs, par exemple ce qui dépend d'une condition. Les types n'ont pas à être annoncés.\n\nCe choix fait gagner du temps à la personne qui écrit. Il convient aux sciences, à l'analyse de données et aux petits outils. Il convient moins bien quand chaque milliseconde compte.",
       quiz: [
         qcm("Une boucle Python sur un million de valeurs est lente. Que faut-il essayer d'abord ?", ["Une bibliothèque qui fait ce calcul", "Des noms de variables plus courts", "Un écran plus grand"], "Les bibliothèques de calcul sont souvent écrites en C. Elles traitent la série entière bien plus vite."),
         qcm("En Python, que se passe-t-il si une ligne d'un `if` n'est pas décalée ?", ["Elle ne fait pas partie du bloc", "Python devine la bonne place", "Elle s'exécute deux fois"], "Le décalage dit ce qui dépend de la condition. Selon le cas, Python signale une erreur ou exécute la ligne à part."),
@@ -244,11 +273,18 @@ partie({
     },
     {
       id: "go", titre: "Go",
-      accroche: "Une bibliothèque municipale imaginaire propose mille liens vers des sites utiles. Un programme doit vérifier chaque nuit que tous répondent. Il demande une page, attend une seconde, note la réponse et passe au lien suivant.\n\nLa vérification dure près de dix-sept minutes. Le processeur, lui, est resté presque inactif, car il attendait des réponses venues d'ailleurs. Un ordinateur plus rapide n'y changerait rien.",
+      cadre: "Un serveur répond à des milliers de personnes à la fois. Il passe beaucoup de temps à attendre une réponse du réseau ou d'une base de données. Go, né chez Google en 2007, a été conçu pour ce genre de travail. Il permet de lancer de très nombreuses tâches avec peu de code.",
+      notions: [
+        ["Concurrence", "", "Plusieurs tâches menées sur la même période."],
+        ["Goroutine", "de « Go » et « routine »", "Une tâche très légère, lancée avec le mot go."],
+        ["Canal", "« channel »", "Un passage où une tâche dépose une valeur pour une autre."],
+        ["Cœur", "", "La partie du processeur qui calcule. Leur nombre limite les calculs lourds."],
+      ],
       question: "Comment un programme peut-il mener des milliers de tâches en même temps ?",
       recit: [
         { titre: "Les attentes peuvent se recouvrir" },
-        "Rien n'oblige à finir le premier lien avant de commencer le deuxième. Un programme peut envoyer toutes les demandes, puis traiter les réponses quand elles arrivent. Mener plusieurs tâches sur la même période s'appelle la **concurrence**.",
+        "Un programme passe souvent du temps à attendre, par exemple la réponse d'un site. Il peut envoyer plusieurs demandes à la suite, puis traiter les réponses quand elles arrivent. Mener plusieurs tâches sur la même période s'appelle la **concurrence**.",
+        { cas: { titre: "Mille liens à vérifier", texte: "Le programme d'une bibliothèque municipale imaginaire vérifie chaque nuit mille liens. Il demande une page, attend une seconde, note la réponse et passe au lien suivant. Il lui faut près de dix-sept minutes.\n\nLe processeur est resté presque inactif pendant ce temps. Un ordinateur plus rapide n'y changerait rien, car l'attente vient des sites." } },
         { exemple: { moule: "figure", titre: "Quatre sites, une seconde chacun", vue: deuxAttentes() } },
         "Une personne qui cuisine fait de même. Elle met l'eau à chauffer, coupe les légumes et surveille le four. Elle n'a pourtant que deux mains. La comparaison s'arrête là, car un processeur à plusieurs cœurs peut vraiment faire plusieurs gestes au même instant.",
         { titre: "Go lance une tâche avec deux lettres" },
@@ -277,7 +313,7 @@ partie({
         "Go a donc peu de mots et une seule mise en forme conseillée, appliquée par un outil. Il a aussi un ramasse-miettes, comme Java. Docker, un outil très utilisé pour lancer des serveurs, est écrit en Go.",
         { pratique: { titre: "Le rôle du canal", ...qcm("Trois goroutines comptent les livres de trois rayons. Comment réunir leurs résultats sans en perdre ?", ["Chacune dépose son total dans un canal", "Toutes modifient le même nombre à la fois", "Chacune l'affiche, sans l'envoyer"], "Le programme reçoit les trois totaux l'un après l'autre, puis il les additionne.") } },
       ],
-      retenir: "Un programme peut mener des milliers de tâches en les lançant sans attendre la fin de chacune. C'est la **concurrence**. Elle fait gagner beaucoup de temps quand les tâches attendent, par exemple la réponse d'un serveur.\n\n**Go** rend cette méthode simple à écrire. Le mot `go` lance une **goroutine**, une tâche très légère. Les tâches échangent leurs résultats par des **canaux**, où l'une dépose une valeur et l'autre la reçoit.\n\nLa concurrence n'accélère pas tout. Un calcul lourd reste limité par le nombre de cœurs du processeur. Go convient donc surtout aux serveurs, qui répondent à beaucoup de personnes à la fois.",
+      retenir: "La **concurrence** consiste à mener plusieurs tâches sur la même période, sans attendre la fin de chacune. Elle fait gagner beaucoup de temps quand les tâches attendent, par exemple la réponse d'un serveur.\n\n**Go** est un langage créé chez Google, qui rend cette méthode simple à écrire. Le mot `go` lance une **goroutine**, une tâche très légère. Les tâches échangent leurs résultats par des **canaux**, où l'une dépose une valeur et l'autre la reçoit.\n\nLa concurrence n'accélère pas tout. Un calcul lourd reste limité par le nombre de cœurs du processeur. Go convient donc surtout aux serveurs, qui répondent à beaucoup de personnes à la fois.",
       quiz: [
         qcm("Un programme demande la météo à 50 villes, une seconde chacune. Combien de temps dure-t-il si tout part ensemble ?", ["Environ une seconde", "Cinquante secondes", "Vingt-cinq secondes"], "Les attentes se recouvrent. La durée est proche de celle de la réponse la plus lente."),
         qcm("Que fait le mot `go` devant un appel de fonction ?", ["Il lance la tâche et passe à la suite", "Il rend le calcul deux fois plus précis", "Il attend la fin avant de continuer"], "La fonction s'exécute de son côté pendant que le programme continue."),
@@ -293,12 +329,19 @@ partie({
     },
     {
       id: "rust", titre: "Rust",
-      accroche: "À Vancouver, en 2006, Graydon Hoare rentre chez lui et trouve l'ascenseur en panne. Le programme qui le commande s'est encore arrêté. Il habite au vingt et unième étage et monte à pied.\n\nHoare est programmeur. Il sait que ces appareils sont souvent commandés par du C ou du C++, et que leurs pannes viennent souvent d'une erreur de mémoire. Il ouvre son ordinateur et commence un langage qui les refuserait. Il l'appelle Rust, du nom d'une famille de champignons très résistants.",
+      cadre: "Une erreur de mémoire peut arrêter un programme, fausser un résultat ou ouvrir la porte à une attaque. Pendant longtemps, il a fallu choisir entre la vitesse de C et la sécurité de Java. Rust propose de vérifier l'usage de la mémoire avant même le lancement.",
+      notions: [
+        ["Rust", "d'une famille de champignons très résistants", "Un langage qui cherche les erreurs de mémoire à la compilation."],
+        ["Propriété", "« ownership »", "La règle qui donne à chaque valeur une seule variable responsable."],
+        ["Prêt", "« borrowing », emprunt", "Le droit d'utiliser une valeur sans en devenir propriétaire."],
+        ["unsafe", "« non sûr »", "Le mot qui signale du code vérifié par la personne seule."],
+      ],
       question: "Comment éviter les erreurs de mémoire sans ralentir le programme ?",
       recit: [
         { titre: "Deux solutions existaient déjà" },
         "C et C++ laissent la personne gérer la mémoire. Le programme est rapide, mais un oubli passe facilement. Java et Python la confient à un ramasse-miettes. Le programme est plus sûr, et une partie du calcul sert au nettoyage.",
         "**Rust** suit une troisième voie. Le compilateur vérifie l'usage de la mémoire avant le lancement. Si une règle n'est pas respectée, il refuse de produire le programme.",
+        { cas: { titre: "L'ascenseur en panne", texte: "À Vancouver, en 2006, Graydon Hoare trouve l'ascenseur de son immeuble en panne. Le programme qui le commande s'est encore arrêté. Il habite au vingt et unième étage et monte à pied.\n\nHoare est programmeur. Il sait que ces appareils sont souvent commandés par du C ou du C++, et que leurs pannes viennent souvent d'une erreur de mémoire. Il commence alors un langage qui les refuserait." } },
         { titre: "Chaque valeur a un seul propriétaire" },
         "En Rust, chaque valeur appartient à une variable. Cette règle s'appelle la **propriété**. Quand la variable disparaît, à la fin de son bloc, la mémoire est rendue. Aucune ligne n'est à écrire et aucun ramasse-miettes ne tourne.",
         "Donner la valeur à une fonction la fait changer de propriétaire. L'ancienne variable ne peut alors plus servir.",
@@ -329,7 +372,7 @@ partie({
         "L'enjeu est réel. Microsoft estime qu'environ 70 % des failles de ses logiciels viennent d'erreurs de mémoire. En décembre 2022, le noyau Linux, écrit en C, a commencé à accepter du Rust.",
         { pratique: { titre: "Ce que Rust vérifie", ...qcm("Un programme Rust se compile sans erreur, mais il calcule une taxe avec le mauvais taux. Pourquoi ?", ["Le compilateur ne connaît pas la bonne taxe", "La mémoire a été rendue trop tard", "Rust interdit les pourcentages"], "Le compilateur contrôle les types et la mémoire. Le sens du calcul reste à tester.") } },
       ],
-      retenir: "**Rust** évite les erreurs de mémoire en les cherchant avant le lancement. Son compilateur refuse un programme qui lirait une mémoire déjà rendue. Comme rien ne tourne à côté pour nettoyer, le programme peut être aussi rapide qu'en C ou en C++.\n\nLa règle principale est la **propriété**. Chaque valeur appartient à une seule variable, et sa mémoire est rendue quand cette variable disparaît. Une valeur peut aussi être prêtée, à plusieurs lecteurs ou à une seule partie qui la modifie.\n\nCes règles rendent l'apprentissage plus long. Elles n'empêchent pas une erreur de calcul, qui demande toujours des tests.",
+      retenir: "**Rust** est un langage qui cherche les erreurs de mémoire avant le lancement. Son compilateur refuse un programme qui lirait une mémoire déjà rendue. Comme rien ne tourne à côté pour nettoyer, le programme peut être aussi rapide qu'en C ou en C++.\n\nLa règle principale est la **propriété**. Chaque valeur appartient à une seule variable, et sa mémoire est rendue quand cette variable disparaît. Une valeur peut aussi être prêtée, à plusieurs lecteurs ou à une seule partie qui la modifie.\n\nCes règles rendent l'apprentissage plus long. Elles n'empêchent pas une erreur de calcul, qui demande toujours des tests.",
       quiz: [
         qcm("Un programme lit une valeur après l'avoir donnée à une fonction. Que fait Rust ?", ["Il refuse de le compiler", "Il affiche une valeur au hasard", "Il recopie la valeur sans le dire"], "La fonction est devenue propriétaire. L'ancienne variable ne peut plus servir."),
         qcm("Pourquoi Rust n'a-t-il pas besoin d'un ramasse-miettes ?", ["La mémoire est rendue quand le propriétaire disparaît", "Les programmes Rust n'utilisent pas de mémoire", "L'ordinateur redémarre après chaque programme"], "Le compilateur sait où finit la vie de chaque valeur. Il place la libération à cet endroit."),
@@ -345,11 +388,19 @@ partie({
     },
     {
       id: "haskell", titre: "Haskell",
-      accroche: "À l'arrivée d'une course de village, Zoé est première, Ali deuxième et Mia troisième. Le programme garde la liste dans cet ordre. Une bénévole ajoute une page qui affiche les noms par ordre alphabétique.\n\nLe lendemain, le diplôme de la gagnante est imprimé au nom d'Ali. La page a trié la liste, et l'impression utilisait la même. Dans cette course imaginaire, aucune ligne n'est fausse à elle seule. L'erreur vient de la rencontre des deux.",
+      cadre: "Dans la plupart des langages, une valeur peut être modifiée à tout moment, depuis plusieurs endroits du programme. C'est pratique, mais une partie du code peut alors en surprendre une autre. Haskell, un langage né de la recherche, fait le choix inverse. Une valeur ordinaire n'y change plus.",
+      notions: [
+        ["Haskell", "du prénom de Haskell Curry, mathématicien", "Un langage fondé sur des fonctions pures."],
+        ["Immuable", "", "Se dit d'une valeur qui ne change plus une fois définie."],
+        ["Fonction pure", "", "Une fonction dont le résultat dépend seulement de ce qu'elle reçoit."],
+        ["IO", "« input/output », entrées et sorties", "La marque des actions, comme lire l'heure ou afficher."],
+      ],
       question: "Comment être sûr qu'une partie du programme n'en modifie pas une autre par surprise ?",
       recit: [
         { titre: "Une donnée partagée peut changer ailleurs" },
-        "Voici le programme de la course, puis la même idée en **Haskell**. Le premier réordonne la liste. Le second en fabrique une autre.",
+        "Une même liste sert souvent à plusieurs endroits d'un programme. Si l'un d'eux la trie, les autres la retrouvent dans un nouvel ordre. Aucune ligne n'est fausse à elle seule. L'erreur vient de leur rencontre.",
+        { cas: { titre: "Le diplôme de la gagnante", texte: "À l'arrivée d'une course imaginaire, Zoé est première, Ali deuxième et Mia troisième. Le programme garde la liste dans cet ordre. Une bénévole ajoute une page qui affiche les noms par ordre alphabétique.\n\nLe lendemain, le diplôme de la gagnante est imprimé au nom d'Ali. La page a trié la liste, et l'impression utilisait la même." } },
+        "Voici le programme de cette course, puis la même idée en **Haskell**. Le premier réordonne la liste. Le second en fabrique une autre.",
         {
           exemple: {
             moule: "cas", titre: "Qui a gagné ?",
@@ -379,7 +430,7 @@ partie({
         "Ses idées ont voyagé plus loin que lui. Python, JavaScript et Java permettent aussi d'écrire des fonctions pures et de créer une nouvelle liste au lieu de modifier l'ancienne. La personne doit alors y penser elle-même.",
         { pratique: { titre: "Reconnaître une fonction pure", ...qcm("Quelle fonction est pure ?", ["Calculer le prix total à partir d'une liste", "Enregistrer une commande", "Tirer un numéro au hasard à chaque appel"], "Le même panier donne toujours le même total. Les deux autres modifient quelque chose ou changent de réponse.") } },
       ],
-      retenir: "Pour éviter qu'une partie du programme en modifie une autre, **Haskell** interdit de changer une valeur ordinaire. Elle est **immuable**. Trier une liste en crée une nouvelle, et la première garde son ordre.\n\nUne fonction **pure** donne toujours le même résultat pour la même entrée et ne modifie rien autour d'elle. Elle est facile à tester et à réutiliser. Les actions, comme lire l'heure ou envoyer un e-mail, restent possibles. Leur type les signale.\n\nPeu d'entreprises utilisent Haskell. Ses idées servent pourtant dans d'autres langages. Créer une nouvelle liste au lieu de modifier l'ancienne évite aussi des surprises en Python ou en JavaScript.",
+      retenir: "**Haskell** est un langage où une valeur ordinaire ne change plus une fois définie. Elle est **immuable**. Trier une liste en crée une nouvelle, et la première garde son ordre. Une partie du programme ne peut donc pas en modifier une autre par surprise.\n\nUne fonction **pure** donne toujours le même résultat pour la même entrée et ne modifie rien autour d'elle. Elle est facile à tester et à réutiliser. Les actions, comme lire l'heure ou envoyer un e-mail, restent possibles. Leur type les signale.\n\nPeu d'entreprises utilisent Haskell. Ses idées servent pourtant dans d'autres langages. Créer une nouvelle liste au lieu de modifier l'ancienne évite aussi des surprises en Python ou en JavaScript.",
       quiz: [
         qcm("Une page trie une liste, et une autre page affiche soudain un ordre différent. Quelle est la cause probable ?", ["Les deux pages partagent la même liste", "Le tri a effacé la seconde page", "L'écran affiche les noms trop vite"], "Le tri a modifié une donnée partagée. Travailler sur une nouvelle liste évite cet effet."),
         qcm("Pourquoi cette erreur est-elle évitée en Haskell ?", ["Trier produit une nouvelle liste", "Les listes ne peuvent pas être triées", "Chaque page a son propre ordinateur"], "Une valeur ordinaire est immuable. La liste d'origine reste donc telle quelle."),
@@ -395,7 +446,13 @@ partie({
     },
     {
       id: "html", titre: "HTML",
-      accroche: "Une personne aveugle cherche une recette avec un lecteur d'écran, un logiciel qui lit la page à voix haute. Sur un premier site, elle passe de titre en titre et trouve la cuisson en quelques secondes.\n\nSur un second, le logiciel ne trouve aucun titre. La page en montre pourtant six, grands et en gras. Ils ont été agrandis à la main, sans que rien n'indique leur rôle. Il faut écouter la recette depuis le début.",
+      cadre: "Une page web est lue par des personnes, mais aussi par des programmes. Le navigateur l'affiche, un moteur de recherche la classe et un lecteur d'écran la dit à voix haute. Ces programmes ne voient pas la page. Ils ont besoin que chaque morceau annonce son rôle.",
+      notions: [
+        ["HTML", "« HyperText Markup Language », langage de balisage hypertexte", "Le langage qui décrit le contenu d'une page."],
+        ["Balise", "« tag »", "La marque qui entoure un morceau et dit ce qu'il est."],
+        ["Attribut", "", "Une information ajoutée dans une balise, comme l'adresse d'un lien."],
+        ["Lecteur d'écran", "", "Un logiciel qui lit la page à voix haute."],
+      ],
       question: "Comment une page peut-elle être comprise par un programme autant que par une personne ?",
       recit: [
         { titre: "Chaque morceau annonce son rôle" },
@@ -411,6 +468,7 @@ partie({
         { pratique: { titre: "La bonne balise", ...qcm("Une recette énumère ses ustensiles. Quelle balise convient à chacun d'eux ?", ["`<li>`", "`<h1>`", "`<a>`"], "Chaque ustensile est un élément de liste. `<h1>` annoncerait un titre et `<a>` un lien.") } },
         { titre: "Le rôle ne se voit pas toujours à l'écran" },
         "Un débutant choisit parfois `h1` parce que le texte s'affiche plus gros. Cette taille n'est que le style par défaut du navigateur. À l'inverse, un texte agrandi autrement peut ressembler à un titre sans en être un.",
+        { cas: { titre: "Une recette lue à voix haute", texte: "Une personne aveugle cherche une recette avec un lecteur d'écran. Sur un premier site, elle passe de titre en titre et trouve la cuisson en quelques secondes.\n\nSur un second, le logiciel ne trouve aucun titre. La page en montre pourtant six, agrandis à la main. Rien n'indique leur rôle, donc il faut écouter la recette depuis le début." } },
         {
           exemple: {
             moule: "cas", titre: "Deux titres identiques à l'œil",
@@ -430,7 +488,7 @@ partie({
         { exemple: { moule: "figure", titre: "La recette, vue comme un arbre", vue: arbreRecette() } },
         "Les premières balises ont été décrites au CERN au début des années 1990. Plusieurs servent encore, dont `h1`, `p`, `li` et `a`. Un navigateur ignore une balise qu'il ne connaît pas et affiche son texte. Des pages très anciennes restent donc lisibles aujourd'hui.",
       ],
-      retenir: "Une page est comprise par un programme quand chaque morceau annonce son rôle. C'est le travail de **HTML**. Ses **balises** marquent un titre, un paragraphe, une liste ou un lien. Un lecteur d'écran et un moteur de recherche s'en servent.\n\nLa taille d'un texte ne dit rien de son rôle. Il faut choisir une balise pour ce qu'elle signifie, puis régler l'apparence à part, avec CSS.\n\nUn **attribut** complète une balise, par exemple avec l'adresse d'un lien ou la description d'une image. Les éléments s'emboîtent les uns dans les autres. La page forme donc un arbre.",
+      retenir: "**HTML** est le langage qui décrit le contenu d'une page web. Ses **balises** annoncent le rôle de chaque morceau, comme un titre, un paragraphe, une liste ou un lien. Un lecteur d'écran et un moteur de recherche s'en servent pour comprendre la page.\n\nLa taille d'un texte ne dit rien de son rôle. Il faut choisir une balise pour ce qu'elle signifie, puis régler l'apparence à part, avec CSS.\n\nUn **attribut** complète une balise, par exemple avec l'adresse d'un lien ou la description d'une image. Les éléments s'emboîtent les uns dans les autres. La page forme donc un arbre.",
       quiz: [
         qcm("Un site affiche un gros texte en gras, sans balise de titre. Quel problème pose-t-il à un lecteur d'écran ?", ["Il ne l'annonce pas comme un titre", "Il lit ce texte beaucoup trop fort", "Il refuse d'ouvrir la page"], "Un lecteur d'écran s'appuie sur les balises. L'apparence ne lui donne pas le rôle du texte."),
         qcm("Une liste de courses est écrite avec un `<h1>` par article. Pourquoi est-ce un mauvais choix ?", ["Chaque article est annoncé comme un titre", "Les articles ne s'affichent pas", "HTML n'accepte qu'un seul mot par balise"], "Un élément de liste se marque avec `<li>`, à l'intérieur de `<ul>` ou `<ol>`."),
@@ -446,7 +504,14 @@ partie({
     },
     {
       id: "css", titre: "CSS",
-      accroche: "La même recette de tarte s'affiche sur un téléphone, une tablette et un ordinateur. Le texte est identique. Sur le téléphone, tout tient dans une colonne. Sur l'ordinateur, trois recettes se placent côte à côte.\n\nPersonne n'a écrit trois pages. Le contenu est dans un seul fichier HTML. Des règles, rangées à part, disent comment le présenter selon la largeur de l'écran.",
+      cadre: "Le contenu d'une page est écrit en HTML. Son apparence est décrite à part, en CSS. Cette séparation permet de changer les couleurs d'un site entier sans toucher aux textes. Elle permet aussi de présenter la même page autrement sur un téléphone et sur un ordinateur.",
+      notions: [
+        ["CSS", "« Cascading Style Sheets », feuilles de style en cascade", "Le langage de l'apparence des pages."],
+        ["Sélecteur", "", "Le début d'une règle, qui désigne les éléments concernés."],
+        ["Cascade", "", "La méthode qui départage deux règles contraires."],
+        ["Media query", "« question sur le support »", "Une règle réservée à certains écrans."],
+        ["Responsive", "« qui réagit »", "Se dit d'une page qui s'adapte à la largeur disponible."],
+      ],
       question: "Comment donner une apparence à une page, sur tous les écrans, sans toucher à son contenu ?",
       recit: [
         { titre: "Une règle vise des éléments" },
@@ -478,6 +543,7 @@ partie({
         "Trois colonnes de recettes se lisent bien sur un ordinateur et mal sur un téléphone. Une page dont la disposition s'adapte à la place disponible est dite **responsive**. En CSS, une **media query** réserve des règles à certains écrans.",
         { exemple: { moule: "figure", titre: "Trois recettes, deux écrans", vue: codeVue("@media (min-width: 600px) {\n  .recettes {\n    grid-template-columns:\n      1fr 1fr 1fr;\n  }\n}") + deuxEcrans() } },
         "Sur un téléphone de 360 pixels de large, la règle est ignorée et les recettes s'empilent. À partir de 600 pixels, elle s'applique et crée trois colonnes de même largeur. Le HTML ne change pas.",
+        { cas: { titre: "Une recette sur trois écrans", texte: "La même recette de tarte s'affiche sur un téléphone, une tablette et un ordinateur. Le texte est identique. Sur le téléphone, tout tient dans une colonne. Sur l'ordinateur, trois recettes se placent côte à côte.\n\nPersonne n'a écrit trois pages. Un seul fichier HTML sert partout, et les règles CSS changent avec la largeur." } },
         "Cette séparation a été proposée en octobre 1994 par Håkon Wium Lie, qui travaillait au CERN. Le web était jeune et chaque navigateur affichait les pages à sa façon. Sa proposition parlait déjà de feuilles de style « en cascade ».",
         { pratique: { titre: "Trop étroit", ...qcm("Sur téléphone, un site affiche trois colonnes illisibles. Quelle correction est la plus adaptée ?", ["Passer à une colonne sur petit écran", "Supprimer deux colonnes de contenu", "Demander d'agrandir la page avec les doigts"], "Le contenu reste complet et s'empile dans l'ordre de lecture.") } },
       ],
@@ -498,7 +564,13 @@ partie({
     },
     {
       id: "javascript", titre: "JavaScript",
-      accroche: "Une crêpe coûte 3 € à la buvette d'une école imaginaire. La caissière tape 4 crêpes dans une page web, puis touche « Ajouter 2 ». La page annonce 42 crêpes et un total de 126 €.\n\nLe calcul de la page est écrit en JavaScript. Le champ lui a donné le texte « 4 », et le programme a collé un 2 derrière. Le langage n'a rien signalé, car cette opération a un sens pour lui.",
+      cadre: "Une page écrite en HTML et en CSS s'affiche, mais elle ne calcule rien et réagit peu. JavaScript lui permet de répondre à un clic, de vérifier un champ ou de mettre à jour un total. Ce langage est très souple. Il accepte donc des opérations que d'autres refuseraient.",
+      notions: [
+        ["JavaScript", "JS, sans rapport avec Java", "Le langage que le navigateur exécute dans les pages."],
+        ["Événement", "« event »", "Ce qui arrive sur la page, comme un clic ou une touche enfoncée."],
+        ["Number", "« nombre »", "La fonction qui convertit un texte en nombre."],
+        ["TypeScript", "TS", "JavaScript avec des types, vérifiés avant le lancement."],
+      ],
       question: "Comment programmer les réactions d'une page sans se laisser surprendre ?",
       recit: [
         { titre: "Une page attend des événements" },
@@ -514,7 +586,8 @@ partie({
         "Ce bouton fonctionne vraiment. Les lignes entre les accolades forment une fonction sans nom. Elle est prête dès le chargement, puis le navigateur l'appelle à chaque clic.",
         { pratique: { titre: "Le bon moment", ...qcm("Un champ doit signaler une adresse e-mail invalide quand la personne a fini de la taper. Quel événement faut-il écouter ?", ["La sortie du champ", "Le chargement de la page", "La fermeture du navigateur"], "En JavaScript, cet événement s'appelle `blur`. Au chargement, le champ est encore vide.") } },
         { titre: "Un champ rend toujours du texte" },
-        "En JavaScript, le signe `+` additionne deux nombres. Si l'un des deux est un texte, il les colle. Or la valeur d'un champ est un texte, même quand elle ressemble à un nombre.",
+        "En JavaScript, le signe `+` additionne deux nombres. Si l'un des deux est un texte, il les colle. Or la valeur d'un champ est un texte, même quand elle ressemble à un nombre. Le langage ne signale rien, car coller deux textes est une opération permise.",
+        { cas: { titre: "Quarante-deux crêpes", texte: "À la buvette d'une école imaginaire, une crêpe coûte 3 €. La caissière tape 4 crêpes dans une page web, puis touche « Ajouter 2 ». La page annonce 42 crêpes et un total de 126 €.\n\nLe champ a donné le texte « 4 » au programme, qui a collé un 2 derrière." } },
         {
           exemple: {
             moule: "table", titre: "Ce que donne « 4 »",

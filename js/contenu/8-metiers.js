@@ -4,12 +4,20 @@ partie({
   sujets: [
     {
       id: "metiers", titre: "Les métiers du code",
-      accroche: "Le 10 février 1982, environ trente-cinq personnes signent une grande feuille de papier chez Apple. Leurs noms seront gravés dans le moule du futur Macintosh, à l'intérieur du boîtier. La plupart des acheteurs ne les verront jamais.\n\nUne application cache souvent beaucoup de monde, elle aussi. Certaines personnes écrivent du code. D'autres choisissent ce qu'il faut construire, dessinent les écrans ou surveillent les machines. Leurs métiers se ressemblent peu, et leurs noms changent d'une entreprise à l'autre.",
+      cadre: "Une application est le travail d'une équipe. Certaines personnes écrivent du code. D'autres choisissent ce qu'il faut construire, dessinent les écrans ou surveillent les machines. Leurs métiers se ressemblent peu, et leurs noms changent d'une entreprise à l'autre.",
+      notions: [
+        ["Produit", "PM, « product manager »", "Il choisit le problème à régler."],
+        ["Design", "UX, « user experience », et UI, « user interface »", "Il travaille l'usage et l'apparence des écrans."],
+        ["Front-end", "« partie avant »", "Le développement de ce qui s'affiche."],
+        ["Back-end", "« partie arrière »", "Le développement de ce qui s'exécute sur le serveur."],
+        ["Full-stack", "« toute la pile »", "Se dit d'une personne qui travaille des deux côtés."],
+      ],
       question: "Qui fait quoi dans une équipe qui construit une application ?",
       recit: [
         { titre: "Chaque métier répond à une question" },
         "Les métiers d'une équipe se partagent les questions posées par un même produit. À qui doit-il servir ? Comment se présente-t-il ? Fonctionne-t-il encore la nuit ? Le code n'apporte qu'une partie des réponses.",
         "Un débutant imagine parfois que tout le monde programme. En France, environ 1,5 million de personnes exerçaient un métier du numérique en 2025, selon l'Insee. Près d'une sur cinq travaillait dans le management et la stratégie. D'autres s'occupaient de communication, de réseaux ou de données.",
+        { cas: { titre: "Des signatures cachées dans le Macintosh", texte: "Le 10 février 1982, environ trente-cinq personnes signent une grande feuille de papier chez Apple. Leurs noms seront gravés dans le moule du futur Macintosh, à l'intérieur du boîtier.\n\nLa plupart des acheteurs ne les verront jamais. Une application cache souvent beaucoup de monde, elle aussi." } },
         { titre: "Une commande de pain mobilise sept métiers" },
         "Prenons une boulangerie imaginaire, qui veut recevoir des commandes sur téléphone. L'équipe compte sept personnes, une par métier.",
         { exemple: { moule: "table", titre: "Sept questions sur une même application", tete: ["Métier", "Sa question"], lignes: [["**Produit**", "Quel problème régler en premier ?"], ["**Design**", "L'écran se comprend-il sans aide ?"], ["**Développement**", "Comment enregistrer une commande ?"], ["**Qualité**", "Que se passe-t-il si le panier est vide ?"], ["**Exploitation**", "Le service répond-il à 7 h du matin ?"], ["**Sécurité**", "Qui peut lire l'adresse des clients ?"], ["**Données**", "Quels pains manquent le samedi ?"]] } },
@@ -25,7 +33,7 @@ partie({
         { exemple: { moule: "pas", titre: "Le pain livré deux fois", etapes: [{ dit: "**Exploitation.** Une alerte signale un nombre de commandes inhabituel." }, { dit: "**Développement.** Un second appui sur « Commander » envoie une deuxième demande au serveur." }, { dit: "**Design.** Rien à l'écran ne montrait que le premier appui avait fonctionné." }, { dit: "**Produit.** La correction passe avant la carte de fidélité prévue cette semaine." }, { dit: "**Qualité.** Un nouveau test appuie deux fois de suite et vérifie qu'une seule commande est créée." }] } },
         "Le problème avait une cause dans le code et une autre à l'écran. Corriger une seule des deux aurait laissé des clients dans le doute. Ces métiers ont donc besoin d'un vocabulaire commun, même quand une partie de l'équipe ne programme pas.",
       ],
-      retenir: "Construire une application réunit plusieurs métiers. Le **produit** choisit le problème à régler, le **design** travaille sur l'écran et le **développement** écrit le code. D'autres personnes s'occupent des tests, des machines, de la sécurité ou des données.\n\nLe développement a ses spécialités. Le **front-end** concerne ce qui s'affiche et réagit devant la personne. Le **back-end** concerne ce qui s'exécute sur le serveur.\n\nLes noms et les limites de ces métiers changent d'une équipe à l'autre. Un problème en traverse souvent plusieurs, comme le pain livré deux fois. Connaître les notions du code aide donc aussi les personnes qui n'en écrivent pas.",
+      retenir: "Construire une application réunit plusieurs métiers. Le **produit** choisit le problème à régler, le **design** travaille sur l'écran et le **développement** écrit le code. D'autres personnes s'occupent des tests, des machines, de la sécurité ou des données.\n\nLe développement a ses spécialités. Le **front-end** concerne ce qui s'affiche et réagit devant la personne. Le **back-end** concerne ce qui s'exécute sur le serveur.\n\nLes noms et les limites de ces métiers changent d'une équipe à l'autre. Un même problème en traverse souvent plusieurs, car il peut avoir une cause dans le code et une autre à l'écran. Connaître les notions du code aide donc aussi les personnes qui n'en écrivent pas.",
       quiz: [
         qcm("Une équipe hésite entre un paiement en ligne et une carte de fidélité. Quel métier aide surtout à choisir ?", ["Le produit", "L'exploitation", "Le back-end"], "Le produit cherche quel problème mérite d'être réglé en premier."),
         qcm("Le site ne répond plus à 3 h du matin. Quel métier reçoit en général l'alerte ?", ["L'exploitation", "Le design", "Le métier des données"], "L'exploitation surveille les machines et rétablit le service."),
@@ -41,11 +49,18 @@ partie({
     },
     {
       id: "evolution", titre: "Un métier qui change",
-      accroche: "Au début des années 1940, le mot anglais « computer » désigne encore une personne qui calcule. En 1945, l'université de Pennsylvanie choisit six de ces calculatrices humaines, dont Jean Bartik, pour programmer l'ENIAC. Elles n'ont pas de manuel. Au début, elles n'ont pas non plus le droit de voir la machine.\n\nElles étudient ses plans et interrogent les ingénieurs. Préparer un problème prend souvent des semaines, puis régler les câbles et les interrupteurs peut durer des jours. Aujourd'hui, quelques phrases permettent parfois d'obtenir un petit programme.",
+      cadre: "Programmer un ordinateur demandait autrefois de régler des câbles. Aujourd'hui, une phrase suffit parfois pour obtenir un petit programme. Entre les deux, chaque nouvel outil a confié une partie du travail à la machine. Cette étape suit ce déplacement, puis regarde ce que l'IA change.",
+      notions: [
+        ["ENIAC", "« Electronic Numerical Integrator and Computer »", "Un ordinateur américain, terminé en 1945."],
+        ["Fortran", "« formula translation », traduction de formules", "Un langage de 1957, encore utilisé en science."],
+        ["IA", "intelligence artificielle", "Ici, les outils qui écrivent du code à partir d'une phrase."],
+        ["Agent", "", "Un modèle de langage relié à des outils, dans une boucle."],
+      ],
       question: "Que devient le travail de programmation quand la machine en prend une partie ?",
       recit: [
         { titre: "Le travail se déplace vers la demande" },
-        "Depuis l'ENIAC, plusieurs outils ont confié à la machine une tâche faite jusque-là par des personnes. Le travail restant s'est déplacé. Il consiste de plus en plus à dire précisément ce qu'il faut obtenir, puis à vérifier le résultat.",
+        "Depuis les premiers ordinateurs, plusieurs outils ont confié à la machine une tâche faite jusque-là par des personnes. Le travail restant s'est déplacé. Il consiste de plus en plus à dire précisément ce qu'il faut obtenir, puis à vérifier le résultat.",
+        { cas: { titre: "Programmer l'ENIAC", texte: "En 1945, l'université de Pennsylvanie choisit six calculatrices humaines, dont Jean Bartik, pour programmer l'ENIAC. Elles n'ont pas de manuel. Au début, elles n'ont pas non plus le droit de voir la machine.\n\nElles étudient ses plans et interrogent les ingénieurs. Préparer un problème prend souvent des semaines, puis régler les câbles et les interrupteurs peut durer des jours." } },
         "La fin des programmeurs a pourtant été annoncée plusieurs fois. En 1981, une entreprise britannique vend The Last One, « le dernier », un logiciel qui écrit des programmes à partir de menus. D'après son nom, plus personne n'aurait à en écrire d'autres. Il a disparu, et le métier existe toujours.",
         { titre: "Cinq dates montrent ce déplacement" },
         { exemple: { moule: "table", titre: "De l'ENIAC aux agents", tete: ["Date", "Ce qui arrive", "Le travail des personnes"], lignes: [["1946", "L'ENIAC est présenté au public", "Régler des câbles et des interrupteurs"], ["1957", "Le langage Fortran est traduit par la machine", "Écrire des formules"], ["1991", "Le web est présenté au public", "Créer des sites, puis des applications"], ["2009", "Une conférence lance le mot DevOps", "Relier l'écriture du code et sa mise en ligne"], ["Années 2020", "Des assistants et des agents écrivent du code", "Décrire le but, relire et essayer"]] } },
@@ -62,7 +77,7 @@ partie({
         { exemple: { moule: "cas", titre: "Une fonction correcte, une règle oubliée", cas: [{ nom: "La première réponse", vue: codeVue("def ouverte(heure):\n    return 7 <= heure < 19"), dit: "Le code fonctionne. La demande ne disait pas que le magasin ferme le lundi." }, { nom: "Après un essai le lundi", vue: codeVue('def ouverte(jour, heure):\n    if jour == "lundi":\n        return False\n    return 7 <= heure < 19'), dit: "Une personne a repéré l'oubli, donné la règle, puis essayé de nouveau." }] } },
         "Pour trouver cet oubli, il fallait connaître la boulangerie, lire une condition et imaginer un cas. Ces notions changent moins vite que les outils. La personne qui met ce code en ligne en reste responsable, même si une machine l'a écrit.",
       ],
-      retenir: "La programmation change depuis ses débuts. Les réglages à la main de l'**ENIAC** ont laissé la place à des langages, puis à des outils capables d'écrire du code. À chaque fois, une partie du travail est passée à la machine.\n\nLe travail restant consiste surtout à comprendre un besoin, à le décrire et à vérifier le résultat. L'oubli du lundi montre qu'un code correct peut répondre à une demande incomplète.\n\nLes effets de l'IA sur la vitesse et sur l'emploi sont encore étudiés. Une mesure faite aux États-Unis montre un écart chez les plus jeunes, sans en prouver la cause. Il faut donc regarder la date, le lieu et les personnes concernées.",
+      retenir: "La programmation change depuis ses débuts. Les premiers ordinateurs, comme l'**ENIAC** en 1945, se réglaient à la main. Des langages sont venus ensuite, puis des outils capables d'écrire du code. À chaque fois, une partie du travail est passée à la machine.\n\nLe travail restant consiste surtout à comprendre un besoin, à le décrire et à vérifier le résultat. Un code correct peut en effet répondre à une demande incomplète. Si personne n'a précisé que le magasin ferme le lundi, le programme l'annoncera ouvert.\n\nLes effets de l'IA sur la vitesse et sur l'emploi sont encore étudiés. Une mesure faite aux États-Unis montre un écart d'emploi chez les plus jeunes, sans en prouver la cause. Devant un chiffre de ce genre, il faut regarder la date, le lieu et les personnes concernées.",
       quiz: [
         qcm("En 1946, comment les programmeuses donnaient-elles un programme à l'ENIAC ?", ["Avec des câbles et des interrupteurs", "Avec un langage proche des formules", "Avec des phrases en anglais"], "Le réglage pouvait durer des jours, après des semaines de préparation."),
         qcm("Un assistant écrit une fonction qui passe tous les tests, mais ignore les jours fériés. Que manquait-il ?", ["Une règle dans la demande", "Un ordinateur plus rapide", "Un autre langage"], "L'assistant n'a pas reçu cette règle. Il faut la donner, puis ajouter un test."),
@@ -78,7 +93,14 @@ partie({
     },
     {
       id: "suite", titre: "Et maintenant ?",
-      accroche: "En août 1991, un étudiant finlandais de 21 ans annonce sur un forum qu'il écrit un système d'exploitation. Il présente ce projet comme un passe-temps, qui ne deviendra pas grand. Il demande aux autres membres ce qu'ils aiment dans le système qu'ils utilisent déjà.\n\nCet étudiant est Linus Torvalds, déjà présent dans l'étape sur le système d'exploitation. Son passe-temps est devenu Linux. La plupart des projets personnels restent petits. Ils font pourtant travailler les mêmes notions, et leur auteur peut en montrer le résultat.",
+      cadre: "Les étapes précédentes ont présenté la machine, le code, les données, les réseaux, le logiciel et l'IA. Dans une application réelle, tout cela fonctionne en même temps. Cette dernière étape réunit ces notions autour d'un seul message, puis donne des pistes pour continuer.",
+      notions: [
+        ["Bit et processeur", "", "Ils gardent et transforment les données."],
+        ["Programme", "", "Il décrit le travail, dans un langage."],
+        ["Client et serveur", "", "L'un demande, l'autre répond, à travers le réseau."],
+        ["Base de données", "", "Elle garde les informations et leurs liens."],
+        ["Test", "", "Il vérifie que le résultat est celui attendu."],
+      ],
       question: "Comment relier toutes ces notions, et par où continuer ?",
       recit: [
         { titre: "Les notions décrivent un même ensemble" },
@@ -91,6 +113,7 @@ partie({
         { pratique: { titre: "Le message perdu", ...qcm("Le message de Nora est dans la table du serveur, mais Paul ne voit rien. Où chercher ensuite ?", ["Entre le serveur et le téléphone de Paul", "Dans le clavier de Nora", "Dans la condition qui refuse un message vide"], "Le message a atteint la table. Les moments précédents ont donc fonctionné.") } },
         { titre: "Un petit projet fait travailler plusieurs notions" },
         "Lire une étape aide à comprendre. Construire quelque chose montre ce qui a été compris, et ce qui manque encore. Un bon premier projet règle un petit problème réel et peut être terminé en quelques jours.",
+        { cas: { titre: "Un passe-temps devenu Linux", texte: "En août 1991, l'étudiant finlandais Linus Torvalds, 21 ans, annonce sur un forum qu'il écrit un système d'exploitation. Il présente ce projet comme un passe-temps, qui ne deviendra pas grand.\n\nCe passe-temps est devenu Linux. La plupart des projets personnels restent petits. Ils font pourtant travailler les mêmes notions, et leur auteur peut en montrer le résultat." } },
         { exemple: { moule: "table", titre: "Quatre premiers projets possibles", tete: ["Projet", "Étapes à relire"], lignes: [["Une page pour une recette de famille", "HTML, CSS, La page web"], ["Un calcul des dépenses du mois, en Python", "Les variables, les boucles, les fonctions"], ["Une liste de livres prêtés", "Les bases de données, SQL"], ["Un petit quiz dans le navigateur", "JavaScript, les conditions"]] } },
         "Un assistant peut expliquer une erreur ou proposer une piste. Son code peut aussi être copié sans être compris. Un bon repère consiste à pouvoir expliquer chaque ligne gardée, avec ses propres mots.",
         { pratique: { titre: "Choisir un début", ...qcm("Une personne débute et dispose de deux week-ends. Quel projet lui convient le mieux ?", ["Une page avec les horaires de son club", "Un réseau social complet", "Un nouveau système d'exploitation"], "Ce projet est utile à quelqu'un et peut être terminé. Il pourra grandir ensuite.") } },
@@ -99,7 +122,7 @@ partie({
         { exemple: { moule: "table", titre: "Quatre questions devant un nouvel outil", tete: ["Question", "Étape liée"], lignes: [["Où s'exécute-t-il ?", "Le serveur et les API"], ["Quelles données garde-t-il ?", "Les bases de données"], ["Quels droits demande-t-il ?", "La sécurité"], ["Comment vérifier son résultat ?", "Les erreurs et les tests"]] } },
         "La documentation officielle répond souvent à une partie de ces questions. Un essai sur un cas sans risque montre le reste. Le sens des mots appris ici peut aussi être revu à tout moment, en rouvrant une étape.",
       ],
-      retenir: "Les notions du cursus forment un ensemble. Un seul message passe par des bits, du code, un réseau, une base de données et un logiciel testé. Suivre ce trajet aide aussi à trouver l'endroit d'une panne.\n\nUn petit projet terminé montre ce qui a été compris. Il vaut mieux partir d'un problème réel, comme les horaires d'un club, et garder un but modeste. Chaque ligne conservée doit pouvoir être expliquée.\n\nUn nouvel outil peut être examiné avec des questions connues. Où s'exécute-t-il ? Quelles données garde-t-il ? Quels droits demande-t-il ? Comment vérifier son résultat ?",
+      retenir: "Les notions de l'informatique forment un ensemble. Un message envoyé par téléphone passe par des bits, du code, un réseau, une base de données et un logiciel testé. Suivre ce trajet aide aussi à trouver l'endroit d'une panne.\n\nConstruire un petit projet et le terminer montre ce qui a été compris. Il vaut mieux partir d'un problème réel, comme les horaires d'un club, et garder un but modeste. Chaque ligne conservée doit pouvoir être expliquée.\n\nUn nouvel outil peut être examiné avec des questions connues. Où s'exécute-t-il ? Quelles données garde-t-il ? Quels droits demande-t-il ? Comment vérifier son résultat ?",
       quiz: [
         qcm("Une photo envoyée à 9 h n'apparaît pas chez son destinataire. Quelle première question fait avancer la recherche ?", ["Jusqu'où est-elle bien arrivée ?", "Quel est le meilleur langage pour les photos ?", "Qui a inventé Internet ?"], "Le dernier endroit atteint réduit la zone où chercher la cause."),
         qcm("Quel premier projet a le plus de chances d'être terminé ?", ["Un compteur de livres lus", "Un moteur de recherche mondial", "Une banque en ligne"], "Son but est petit et précis. Les deux autres demandent de grandes équipes."),

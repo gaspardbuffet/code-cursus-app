@@ -65,12 +65,20 @@ partie({
   sujets: [
     {
       id: "internet", titre: "Internet",
-      accroche: "Une photo part de New York vers Paris. En chemin, elle traverse des machines qui appartiennent à des entreprises différentes, dans plusieurs pays. Un câble sous-marin vient d'être coupé, et certains morceaux de la photo se perdent.\n\nQuelques secondes plus tard, la photo s'affiche en entier. La personne qui l'a envoyée n'a rien remarqué. Le réseau a détecté les pertes, réparé le message et changé de route sans lui poser de question.",
+      cadre: "Aucun fil direct ne relie un ordinateur de New York à un ordinateur de Paris. Entre les deux se trouvent des milliers de réseaux, tenus par des entreprises différentes. Internet est l'ensemble de ces réseaux, et les règles communes qui permettent à un message de les traverser.",
+      notions: [
+        ["Internet", "de l'anglais « internetwork », entre réseaux", "Des réseaux du monde entier, reliés entre eux."],
+        ["Paquet", "", "Un petit morceau numéroté d'un message."],
+        ["Adresse IP", "« Internet Protocol »", "Le numéro de la machine à atteindre."],
+        ["Routeur", "", "La machine qui transmet chaque paquet vers l'étape suivante."],
+        ["TCP", "« Transmission Control Protocol »", "Les règles qui réparent les pertes et remettent de l'ordre."],
+      ],
       question: "Comment un message traverse-t-il le monde sans se perdre ?",
       recit: [
         { titre: "Le message voyage en morceaux, de relais en relais" },
         "**Internet** relie des dizaines de milliers de réseaux. Il n'y a presque jamais de fil direct entre deux ordinateurs éloignés, donc un message passe de machine en machine.",
         "Deux idées l'aident à résister aux pannes. Le message est découpé en morceaux, et chaque relais choisit l'étape suivante. Un débutant imagine parfois un chemin fixé au départ, mais aucune machine ne décide de l'itinéraire complet.",
+        { cas: { titre: "Une photo pendant une coupure", texte: "Une photo part de New York vers Paris. En chemin, elle traverse des machines de plusieurs pays. Un câble sous-marin vient d'être coupé, et certains morceaux de la photo se perdent.\n\nQuelques secondes plus tard, la photo s'affiche en entier. Le réseau a renvoyé les morceaux perdus et changé de route, sans rien demander à la personne." } },
         "Le réseau ARPANET, l'un des ancêtres d'Internet, a transmis son premier message en 1969, entre deux ordinateurs de Californie. Le mot prévu était « login ». Le système est tombé en panne après les deux premières lettres.",
         { titre: "Des numéros permettent de réparer le message" },
         "La photo est découpée en petits morceaux, les **paquets**. Chacun porte un numéro, qui indique sa place. Pour rendre l'exemple lisible, voici un court texte à la place de la photo.",
@@ -102,14 +110,22 @@ partie({
     },
     {
       id: "web", titre: "Le web",
-      accroche: "`https://exemple.fr/menu`. Une personne tape cette adresse pour consulter le menu d'un restaurant, puis appuie sur Entrée. La page apparaît en moins d'une seconde.\n\nCe geste existe grâce à une proposition écrite en 1989 au CERN, près de Genève. Tim Berners-Lee voulait relier les documents des chercheurs, dispersés dans des universités et des instituts du monde entier. L'adresse, le lien et la page viennent de ce projet, devenu le web.",
+      cadre: "Le web est l'un des services qui utilisent Internet. Il relie des pages rangées sur des machines du monde entier. Pour en ouvrir une, une personne tape une adresse ou touche un lien. Plusieurs machines échangent alors des messages, souvent en moins d'une seconde.",
+      notions: [
+        ["URL", "« Uniform Resource Locator »", "L'adresse d'une page."],
+        ["DNS", "« Domain Name System »", "L'annuaire qui donne l'adresse IP d'un site d'après son nom."],
+        ["Client", "", "Le programme qui demande, comme un navigateur."],
+        ["Serveur", "", "La machine ou le programme qui répond."],
+        ["HTTPS", "« HyperText Transfer Protocol Secure »", "Les règles de l'échange, avec une connexion chiffrée."],
+      ],
       question: "Que se passe-t-il entre une adresse tapée et une page affichée ?",
       recit: [
         { titre: "Le navigateur cherche une machine, puis demande la page" },
         "Le **web** est un ensemble de pages et de services reliés par des liens. Il utilise Internet pour les transporter. Les deux mots sont souvent confondus, alors qu'Internet transporte aussi les e-mails et les appels vidéo.",
-        "Pour afficher le menu, le navigateur lit l'adresse, trouve la machine du site et lui demande la page. Il dessine ensuite ce qu'il a reçu.",
+        "Pour afficher une page, le navigateur lit son adresse, trouve la machine du site et lui demande la page. Il dessine ensuite ce qu'il a reçu.",
+        { cas: { titre: "Le premier serveur du web", texte: "En 1989, au CERN, près de Genève, Tim Berners-Lee veut relier les documents des chercheurs. Ils sont dispersés dans des universités et des instituts du monde entier.\n\nSa proposition est devenue le web. L'adresse, le lien et la page viennent de ce projet. L'ordinateur de son bureau en a été le premier serveur." } },
         { titre: "L'adresse indique le site et la page" },
-        "L'adresse d'une page s'appelle une **URL**. Celle du menu contient trois parties.",
+        "L'adresse d'une page s'appelle une **URL**. Voici celle du menu d'un restaurant. Elle contient trois parties.",
         { exemple: { moule: "figure", titre: "Une adresse en trois parties", vue: morceauxAdresse() } },
         "La première partie dit comment communiquer, la deuxième avec quel site et la troisième quelle page demander. Le « s » de `https` indique une connexion chiffrée. Une personne qui l'intercepte ne peut pas lire son contenu.",
         "Le navigateur signale souvent cette connexion par un cadenas. Il ne garantit pas que le site est honnête, car un site frauduleux peut aussi chiffrer ses échanges.",
@@ -135,7 +151,7 @@ partie({
         "Une erreur 404 donne donc une information utile. Un serveur a reçu la demande et y a répondu, mais il n'a pas trouvé cette page. Une erreur 500 se règle chez lui, et le visiteur peut seulement réessayer plus tard.",
         { pratique: { titre: "Qui doit agir ?", ...qcm("Un lien partagé par un ami affiche une erreur 404. Quelle première vérification est la plus utile ?", ["Relire l'adresse", "Redémarrer le serveur du site", "Changer de téléphone"], "Le serveur a répondu, mais il ne trouve pas la page demandée. Une lettre peut manquer dans l'adresse.") } },
       ],
-      retenir: "Le navigateur lit l'adresse, puis consulte le **DNS**, un annuaire qui indique l'adresse IP de la machine du site. Il demande ensuite la page à cette machine, le **serveur**, et affiche ce qu'il reçoit.\n\nLa réponse contient un code. 200 signifie que la demande a réussi, 404 que la page est introuvable et 500 que le serveur a rencontré un problème.\n\nLe **web** est un ensemble de pages reliées par des liens. Il utilise Internet, le réseau qui transporte aussi les e-mails et les appels. Avec `https`, l'échange est chiffré, donc illisible en chemin. Le cadenas ne garantit pas que le site est honnête.",
+      retenir: "Le **web** est un ensemble de pages reliées par des liens. Il utilise Internet, le réseau qui transporte aussi les e-mails et les appels.\n\nPour ouvrir une page, le navigateur lit son adresse, puis consulte le **DNS**, un annuaire qui indique l'adresse IP de la machine du site. Il demande ensuite la page à cette machine, le **serveur**, et affiche ce qu'il reçoit.\n\nLa réponse contient un code. 200 signifie que la demande a réussi, 404 que la page est introuvable et 500 que le serveur a rencontré un problème. Avec `https`, l'échange est chiffré, donc illisible en chemin. Le cadenas ne garantit pas que le site est honnête.",
       quiz: [
         qcm("Une application de messagerie fonctionne, mais aucun navigateur n'est ouvert. Utilise-t-elle Internet ?", ["Oui, Internet ne se limite pas au web", "Non, sans navigateur il n'y a pas d'Internet", "Seulement si elle affiche des pages"], "Le web est l'un des services qui utilisent Internet."),
         qcm("Un site affiche une erreur 500. Où se trouve le problème ?", ["Sur le serveur du site", "Dans l'adresse tapée", "Dans l'écran du visiteur"], "La demande est arrivée, mais le serveur n'a pas réussi à la traiter."),
@@ -152,11 +168,17 @@ partie({
     },
     {
       id: "page-web", titre: "La page web",
-      accroche: "Une voyageuse ouvre la page de sa réservation sur son téléphone et vise « Modifier ». Au même instant, une photo finit de charger. Tout descend d'un coup, et son doigt touche « Annuler le voyage ».\n\nSur ce site imaginaire, le texte est juste, les couleurs sont lisibles et les boutons fonctionnent. Pourtant, la page a changé de forme pendant qu'elle était utilisée. Pour l'expliquer, il faut suivre le travail du navigateur entre le code reçu et l'écran.",
+      cadre: "Une page web arrive sous forme de texte, écrit en HTML, en CSS et en JavaScript. Le navigateur doit en faire des titres, des couleurs et des boutons. Il travaille par étapes, toujours dans le même ordre. Les connaître aide à comprendre une page lente ou un bouton qui se déplace.",
+      notions: [
+        ["Navigateur", "", "Le programme qui affiche les pages, comme Firefox ou Chrome."],
+        ["DOM", "« Document Object Model »", "L'arbre que le navigateur construit à partir du HTML."],
+        ["Mise en page", "« layout »", "Le calcul de la taille et de la place de chaque élément."],
+        ["Décalage de mise en page", "CLS, « cumulative layout shift », pour sa mesure", "Le saut d'une page quand un élément arrive en retard."],
+      ],
       question: "Que fait le navigateur pour transformer trois langages en une page affichée ?",
       recit: [
         { titre: "Trois langages arrivent ensemble" },
-        "HTML, CSS et JavaScript ont chacun une étape dans la partie sur les langages. Voici leur rôle en quelques mots, sur la page de réservation.",
+        "HTML, CSS et JavaScript ont chacun une étape dans la partie sur les langages. Voici leur rôle en quelques mots, sur la page d'une réservation de voyage.",
         {
           exemple: {
             moule: "table", titre: "Le rappel",
@@ -197,7 +219,8 @@ partie({
         "Au prochain chargement, les citrons auront disparu, car le navigateur repartira du fichier resté intact. Pour les garder, il faudrait les enregistrer, par exemple sur un serveur.",
         "Tous les changements ne coûtent pas le même travail. Une nouvelle couleur demande surtout de redessiner. Une nouvelle largeur peut déplacer les éléments voisins, et une partie de la page est mesurée de nouveau.",
         { titre: "Une place réservée évite les sauts" },
-        "La photo de la réservation arrive après le texte. Le navigateur ne connaît pas encore sa hauteur, donc il ne lui garde aucune place. Quand elle arrive, tout ce qui suit descend. Ce saut s'appelle un **décalage de mise en page**.",
+        "Une photo arrive souvent après le texte. Le navigateur ne connaît pas encore sa hauteur, donc il ne lui garde aucune place. Quand elle arrive, tout ce qui suit descend. Ce saut s'appelle un **décalage de mise en page**.",
+        { cas: { titre: "« Annuler » à la place de « Modifier »", texte: "Sur un site imaginaire, une voyageuse ouvre sa réservation et vise le bouton « Modifier ». Au même instant, une photo finit de charger. Tout descend d'un coup, et son doigt touche « Annuler le voyage ».\n\nLe texte est juste et les boutons fonctionnent. La page a seulement changé de forme pendant qu'elle était utilisée." } },
         {
           exemple: {
             moule: "cas", titre: "Une photo arrive en retard",
@@ -210,7 +233,7 @@ partie({
         "Les deux nombres donnent aussi la proportion de l'image. Si le CSS la réduit pour un téléphone, le navigateur sait encore calculer sa hauteur. La même précaution vaut pour une vidéo ou une publicité.",
         { pratique: { titre: "Corriger le saut", ...qcm("Un article descend de dix lignes quand une publicité s'affiche au-dessus. Quelle correction convient ?", ["Réserver la place de la publicité", "Écrire le texte plus gros", "Recharger la page deux fois"], "Si la hauteur est connue à l'avance, l'arrivée de la publicité ne déplace plus le texte.") } },
       ],
-      retenir: "Le navigateur transforme les trois langages en plusieurs étapes. Il construit un arbre à partir du HTML, le **DOM**. Il trouve ensuite les règles CSS de chaque élément, calcule la **mise en page**, puis dessine les pixels.\n\nJavaScript modifie cet arbre, et le navigateur refait le travail nécessaire. Le fichier d'origine ne change pas. Une modification qui n'est pas enregistrée disparaît au rechargement.\n\nUn élément qui arrive en retard peut déplacer tout ce qui le suit. C'est un **décalage de mise en page**. Donner la largeur et la hauteur d'une image permet de réserver sa place.",
+      retenir: "Une page web est écrite en trois langages, HTML, CSS et JavaScript, que le navigateur transforme par étapes. Il construit un arbre à partir du HTML, le **DOM**. Il trouve ensuite les règles CSS de chaque élément, calcule la **mise en page**, puis dessine les pixels.\n\nJavaScript modifie cet arbre, et le navigateur refait le travail nécessaire. Le fichier d'origine ne change pas. Une modification qui n'est pas enregistrée disparaît au rechargement.\n\nUn élément qui arrive en retard peut déplacer tout ce qui le suit. C'est un **décalage de mise en page**. Donner la largeur et la hauteur d'une image permet de réserver sa place.",
       quiz: [
         qcm("Une liste reçoit un nouvel article grâce à JavaScript, puis la page est rechargée. Que devient l'article s'il n'a pas été enregistré ?", ["Il disparaît", "Il reste affiché", "Il apparaît deux fois"], "Seule la page en mémoire avait changé. Le navigateur repart du fichier d'origine."),
         qcm("Un bouton descend juste avant d'être touché. Quelle cause est la plus probable ?", ["Une image arrivée sans place réservée", "Un texte écrit en HTML", "Un clic trop rapide pour l'écran"], "Le navigateur ne connaissait pas la hauteur de l'image. Il a décalé la suite à son arrivée."),
@@ -227,12 +250,18 @@ partie({
     },
     {
       id: "composants", titre: "Les composants",
-      accroche: "L'icône du panier affiche 3. Le bouton du bas propose de « Commander 2 articles », et le total correspond à deux carnets. Sur le site de cette boutique imaginaire, une cliente vient d'ajouter un troisième carnet.\n\nLe code a corrigé l'icône après le clic et oublié les deux autres endroits. L'oubli est petit. Il devient probable dès qu'une page affiche la même information en haut, au milieu et en bas.",
+      cadre: "Une page moderne affiche souvent la même information à plusieurs endroits, et des dizaines de blocs qui se ressemblent. Corriger chaque endroit à la main mène vite à un oubli. Des outils comme React demandent plutôt de garder l'information une fois et de découper la page en morceaux.",
+      notions: [
+        ["État", "« state »", "Les informations qui changent pendant l'utilisation de la page."],
+        ["Composant", "« component »", "Un morceau de page réutilisable, avec son contenu et ses réactions."],
+        ["React", "", "Un outil JavaScript qui construit des pages avec des composants."],
+      ],
       question: "Comment garder une page cohérente quand la même information s'affiche à plusieurs endroits ?",
       recit: [
         { titre: "L'affichage se calcule à partir d'une seule valeur" },
-        "Une première méthode demande au code de retrouver chaque morceau à corriger après un clic. Elle fonctionne tant que rien n'est oublié.",
-        "Une autre méthode garde le nombre d'articles à un seul endroit et calcule tous les affichages à partir de lui. Quand le nombre change, l'icône, le total et le bouton sont calculés de nouveau.",
+        "Une page affiche par exemple le nombre d'articles d'un panier en haut, au milieu et en bas. Une première méthode demande au code de retrouver chaque morceau à corriger après un clic. Elle fonctionne tant que rien n'est oublié.",
+        { cas: { titre: "Trois carnets ou deux ?", texte: "Dans une boutique imaginaire, une cliente ajoute un troisième carnet à son panier. L'icône affiche 3. Le bouton du bas propose pourtant de « Commander 2 articles », et le total correspond à deux carnets.\n\nLe code a corrigé l'icône après le clic et oublié les deux autres endroits." } },
+        "Une autre méthode garde ce nombre à un seul endroit et calcule tous les affichages à partir de lui. Quand le nombre change, l'icône, le total et le bouton sont calculés de nouveau.",
         { titre: "L'état contient ce qui peut changer" },
         "Les informations qui changent pendant l'utilisation forment l'**état** de la page. Ici, il tient en un nombre, la quantité de carnets dans le panier. Un carnet coûte 4 €.",
         {
@@ -276,14 +305,22 @@ partie({
     },
     {
       id: "frameworks", titre: "Les frameworks du web",
-      accroche: "Lundi matin, une développeuse rejoint l'équipe qui gère le site d'un cinéma imaginaire. Le titre de la page des séances contient une faute. Le projet compte des centaines de fichiers, et ses collègues sont en réunion.\n\nElle ouvre le dossier `app`, puis `seances`, puis le fichier `page.js`. La faute est là. Elle n'avait jamais vu ce projet, mais elle connaissait Next.js, l'outil avec lequel il est construit.",
+      cadre: "Tous les sites ont des besoins communs, comme associer une adresse à une page ou contrôler un formulaire. Un framework apporte une solution déjà écrite, avec ses propres règles. React, Next.js, Angular et Tailwind CSS sont souvent cités ensemble, alors qu'ils n'ont pas le même rôle.",
+      notions: [
+        ["Framework", "« charpente », cadre de travail", "Du code déjà écrit, qui fixe la place du code de l'équipe."],
+        ["Bibliothèque", "« library »", "Du code prêt à l'emploi, que le programme appelle quand il veut."],
+        ["Next.js", "", "Un framework construit avec React."],
+        ["Angular", "", "Un framework complet, sans React."],
+        ["Tailwind CSS", "", "Des classes CSS déjà nommées, pour régler l'apparence."],
+      ],
       question: "Qu'apporte un framework à une équipe qui construit un site, et que lui demande-t-il en échange ?",
       recit: [
         { titre: "Un framework fixe la place du code" },
         "Beaucoup de sites ont les mêmes besoins, comme associer une adresse à une page ou contrôler un formulaire. Un **framework** apporte une réponse déjà écrite à ces besoins. Il impose aussi des règles sur la place et la forme du code. Le mot anglais désigne une charpente.",
-        "**Next.js** est un framework publié en 2016. La développeuse a suivi l'une de ses règles, qui donne à chaque adresse son dossier.",
+        "**Next.js** est un framework publié en 2016. L'une de ses règles donne à chaque adresse son dossier.",
         { exemple: { moule: "table", titre: "Une adresse, un dossier", tete: ["Adresse", "Fichier à ouvrir"], lignes: [["`/`", "`app/page.js`"], ["`/seances`", "`app/seances/page.js`"], ["`/films`", "`app/films/page.js`"]] } },
         "Une personne qui connaît cette règle se repère dans un projet Next.js organisé ainsi, même écrit par une autre équipe. Sans framework, chaque équipe choisit son propre rangement et doit l'expliquer aux nouveaux venus.",
+        { cas: { titre: "Une faute à corriger dès le premier matin", texte: "Une développeuse rejoint l'équipe qui gère le site d'un cinéma imaginaire. Le titre de la page des séances contient une faute. Le projet compte des centaines de fichiers, et ses collègues sont en réunion.\n\nElle ouvre le dossier `app`, puis `seances`, puis le fichier `page.js`. La faute est là. Elle n'avait jamais vu ce projet, mais elle connaissait la règle de Next.js." } },
         { pratique: { titre: "Ajouter une page", ...qcm("Le cinéma veut une page à l'adresse `/tarifs`. Quel fichier faut-il créer ?", ["`app/tarifs/page.js`", "`app/page/tarifs.js`", "`tarifs/app/page.js`"], "Le dossier porte le nom de l'adresse, et le fichier garde le nom `page.js`.") } },
         { titre: "Le framework appelle le code de l'équipe" },
         "Une **bibliothèque** est un ensemble de fonctions prêtes à l'emploi, que le programme appelle quand il en a besoin. Avec un framework, l'appel va dans l'autre sens. L'équipe écrit la page des séances, puis Next.js l'exécute lui-même, par exemple quand une personne demande `/seances`.",
@@ -338,12 +375,19 @@ partie({
     },
     {
       id: "serveur", titre: "Le serveur et les API",
-      accroche: "Il pleut à Brest, et il fait 12 °C. Le téléphone qui l'affiche est à Marseille, au fond d'une poche. Il n'a ni pluviomètre ni station météo.\n\nSon application a posé la question à une autre machine, qui avait reçu les mesures. Les horaires de train ou les prix d'une boutique arrivent souvent de la même façon. Les deux machines ont parfois été programmées par des équipes qui ne se connaissent pas.",
+      cadre: "Une application de météo, de train ou de commerce affiche des informations qu'elle ne possède pas. Elles sont gardées ailleurs, sur une machine qui répond aux demandes. Les deux programmes ont parfois été écrits par des équipes différentes. Ils ont donc besoin d'un langage commun et de règles.",
+      notions: [
+        ["Serveur", "", "Le programme qui répond, ou la machine qui l'héberge."],
+        ["API", "« Application Programming Interface »", "Les demandes possibles entre deux programmes, et la forme des réponses."],
+        ["JSON", "« JavaScript Object Notation »", "Un texte organisé en noms et en valeurs."],
+        ["GET, POST, DELETE", "« obtenir », « envoyer », « supprimer »", "Les verbes qui commencent une demande."],
+      ],
       question: "D'où viennent les informations qu'une application affiche ?",
       recit: [
         { titre: "L'application interroge un serveur" },
-        "Les mesures de Brest se trouvent sur un **serveur**, un programme qui répond aux demandes d'autres machines. Le même mot désigne souvent l'ordinateur qui l'héberge. L'application du téléphone est son client.",
-        "L'application envoie une demande, reçoit des données et choisit comment les montrer. Les prévisions n'étaient donc pas dans le téléphone au départ, même si l'écran en donne l'impression.",
+        "Une application demande ses informations à un **serveur**, un programme qui répond aux demandes d'autres machines. Le même mot désigne souvent l'ordinateur qui l'héberge. L'application est son client.",
+        "L'application envoie une demande, reçoit des données et choisit comment les montrer. Ces données n'étaient donc pas dans le téléphone au départ, même si l'écran en donne l'impression.",
+        { cas: { titre: "La pluie de Brest, lue à Marseille", texte: "Il pleut à Brest, et il fait 12 °C. Le téléphone qui l'affiche est à Marseille, au fond d'une poche. Il n'a ni pluviomètre ni station météo.\n\nSon application a posé la question à un serveur, qui avait reçu les mesures de Brest." } },
         { titre: "Une API fixe les règles de l'échange" },
         "Les deux programmes suivent une **API**. Elle décrit les demandes possibles et la forme des réponses. Sur le web, ces réponses sont souvent écrites en **JSON**, un texte organisé en noms et en valeurs.",
         {
@@ -391,11 +435,19 @@ partie({
     },
     {
       id: "comptes", titre: "Les comptes et les accès",
-      accroche: "L'adresse de la tarte de Léa finit par `/recettes/12`. Par curiosité, elle remplace 12 par 13 et arrive sur la soupe de Karim. Elle est connectée au site, avec le bon mot de passe.\n\nLe site, imaginaire, permet à chacun de publier ses recettes. Léa peut modifier la sienne et lire les autres. Si elle envoie une demande pour supprimer la soupe, le site doit la reconnaître et refuser quand même.",
+      cadre: "Un site ouvert à tous reçoit des demandes de personnes très différentes. Certaines sont inconnues, d'autres ont un compte, et quelques-unes administrent le site. Avant d'agir, le serveur doit savoir qui demande et ce que cette personne a le droit de faire. Ce sont deux questions distinctes.",
+      notions: [
+        ["Pare-feu", "« firewall »", "Il bloque les accès inutiles à une machine."],
+        ["Authentification", "", "La vérification de l'identité."],
+        ["Cookie", "« biscuit »", "Une petite note que le navigateur garde et renvoie au site."],
+        ["Empreinte", "« hash »", "Le résultat d'un calcul très difficile à inverser."],
+        ["Autorisation", "", "La vérification des droits, à chaque action."],
+      ],
       question: "Comment un site sait-il qui fait une demande, et s'il doit l'accepter ?",
       recit: [
         { titre: "Trois contrôles répondent à trois questions" },
         "Être connecté ne donne pas tous les droits. Le site vérifie d'abord si la demande peut atteindre la machine, puis de qui elle vient. Il vérifie enfin si cette personne a le droit de faire cette action.",
+        { cas: { titre: "La soupe de Karim", texte: "Sur un site de recettes imaginaire, l'adresse de la tarte de Léa finit par `/recettes/12`. Par curiosité, elle remplace 12 par 13 et arrive sur la soupe de Karim. Elle est connectée, avec le bon mot de passe.\n\nElle peut lire cette recette. Si elle demande à la supprimer, le site doit la reconnaître et refuser quand même." } },
         { exemple: { moule: "figure", titre: "Le chemin d'une demande", vue: troisControles() } },
         { titre: "Le pare-feu ferme les accès inutiles" },
         "Un serveur fait souvent tourner plusieurs programmes. Chacun attend les demandes derrière un numéro, son port. Un **pare-feu** laisse passer certaines demandes et bloque les autres.",

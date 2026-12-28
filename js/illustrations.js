@@ -88,4 +88,5 @@ const ILLUSTRATIONS = {
   "concepts/terminal": { pave: [305,237], cube: [181,141] },
   "concepts/variables": { pave: [304,216], cube: [180,128] },
   "concepts/web": { pave: [314,259], cube: [187,153] },
+  "cas/processeur": { pave: [237,271], cube: [169,195] },
 };

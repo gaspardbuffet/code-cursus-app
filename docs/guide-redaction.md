@@ -1,6 +1,6 @@
 # Guide de rédaction
 
-Statut : approuvé le 28 décembre 2026, puis complété le même jour par la cohérence. Les 49 étapes ont été écrites ou réécrites avec lui.
+Statut : approuvé le 28 décembre 2026, puis complété le même jour par la cohérence et par l'ouverture en deux temps, le cadre et les notions. Les 49 étapes ont été écrites ou réécrites avec lui.
 
 Le lecteur est un adulte curieux qui débute. Il lit sur son téléphone, seul, sans personne à qui poser une question. Le texte doit donc suffire.
 
@@ -23,20 +23,29 @@ Cinq lignes, écrites avant la première phrase. Tant qu'elles ne sont pas clair
 1. **L'idée** : ce que l'étape apprend, en une phrase.
 2. **Ce que le lecteur sait déjà** : les étapes précédentes, et rien d'autre.
 3. **L'erreur courante** : ce qu'un débutant croit souvent, à tort.
-4. **Le cas** : la situation qui montre l'idée, du début à la fin.
+4. **L'exemple** : la situation qui illustre l'idée, et l'image qui la montre.
 5. **Les mots nouveaux** : cinq au plus. Au-delà, l'étape contient deux sujets, ou des mots inutiles.
 
-## Raconter
+## Ouvrir l'étape
 
-- **Le cas porte l'idée.** Test : si l'anecdote disparaît, l'explication perd son appui. Une histoire étonnante mais à côté du sujet fait moins bien apprendre [1].
-- **Un seul cas par étape.** Il ouvre le texte, sert aux exemples et répond à la question. Un second cas ne vient qu'à la fin, pour montrer que l'idée vaut ailleurs.
-- **Une situation, un problème, une question.** L'introduction tient en 60 à 90 mots.
-- **Une suite de causes.** Chaque section répond à une question laissée par la précédente. Les titres, lus seuls, racontent l'étape.
+Chaque page s'ouvre comme une pièce de théâtre : le lecteur sait où il est et qui joue avant que l'action commence.
+
+- **Le cadre** situe le sujet : où il se trouve, à quoi il sert, quel problème il règle. Il ne raconte pas d'anecdote.
+- **Les notions** présentent trois à cinq mots, chacun avec son rôle en une phrase. Un sigle y est développé, un mot anglais y est traduit.
+- **La question** porte sur le concept, jamais sur l'exemple. Elle se comprend juste après le cadre.
+
+## Placer l'exemple
+
+- **Le concept porte la page, l'exemple l'illustre.** Test : si l'exemple disparaît, l'explication reste complète.
+- **L'exemple arrive après l'idée qu'il montre.** Une histoire étonnante mais à côté du sujet fait moins bien apprendre [1]. Il est court, avec son titre, son image et une phrase qui le relie à l'idée.
+- **Il a toujours une image**, qui montre la situation elle-même.
+- **Il ne tire pas la suite.** Un paragraphe peut y revenir pour appliquer une règle déjà expliquée. Il ne raconte pas ce qui arrive ensuite aux personnages.
+- **Une suite de causes.** Chaque section répond à une question laissée par la précédente. Les titres, lus seuls, donnent le plan du concept.
 - **Pas de suspense sur l'explication.** La première section donne la réponse en bref, les suivantes l'expliquent.
 
 ## Expliquer
 
-- **Du concret vers le général.** Le cas d'abord, puis la règle, puis le mot technique. Le lien entre les deux est écrit, pas laissé à deviner [2].
+- **Relier le général et le concret.** La règle d'abord, en mots simples, puis le mot technique, puis l'exemple. Le lien entre les deux est écrit, pas laissé à deviner [2].
 - **Dire ce que fait la machine, pas à pas.** Le lecteur doit pouvoir suivre chaque état.
 - **Corriger l'erreur courante.** La nommer, dire qu'elle est fausse, puis expliquer pourquoi [3].
 - **Une comparaison a une limite, et le texte la dit.** Une seule comparaison par idée.
@@ -88,13 +97,15 @@ Deux colonnes, pour rester précis sans devenir rigide. Le **repère** est la fo
 | Titre d'étape | 1 à 4 mots | 6 mots | Le nom du sujet |
 | Description | 12 à 20 mots | 25 mots | Ce que l'étape apprend, sans promesse |
 | Titre de section | 4 à 8 mots | 10 mots | Une phrase avec un verbe, sans question ni point final |
-| Introduction | 60 à 90 mots | 110 mots | Deux paragraphes |
-| Question de l'étape | 8 à 18 mots | 25 mots | Une question à laquelle « À retenir » répond |
+| Le cadre | 40 à 65 mots | 75 mots | Un paragraphe, sans anecdote |
+| Les notions | 4 lignes | 3 à 5 lignes | Un nom, son sigle développé, son rôle |
+| Exemple illustré | 45 à 75 mots | 90 mots | Un titre, une image, deux paragraphes |
+| Question de l'étape | 8 à 18 mots | 25 mots | Une question sur le concept |
 | Phrase | 8 à 18 mots | 25 mots | Sujet, verbe, complément |
 | Paragraphe | 2 à 4 phrases, 25 à 50 mots | 5 phrases, 70 mots | Une idée, annoncée dès la première phrase |
 | Section | 1 à 3 paragraphes, avec un exemple | 4 paragraphes | Une réponse, et ce qui reste à expliquer |
 | Titre d'exemple | 2 à 7 mots | 9 mots | Ce que l'exemple montre |
-| « À retenir » | 3 paragraphes, 80 à 130 mots | 150 mots | La réponse, le mécanisme, la conséquence |
+| « À retenir » | 3 paragraphes, 80 à 130 mots | 150 mots | La définition, le mécanisme, la conséquence |
 | Question de quiz | 6 à 17 mots | 25 mots | Le cas d'abord, la question à la fin |
 | Réponse proposée | 1 à 8 mots | 12 mots | Trois réponses de même forme et de longueur proche |
 | Explication d'une réponse | 8 à 20 mots | 30 mots | Une ou deux phrases, le pourquoi d'abord |
@@ -125,7 +136,7 @@ Un texte écrit par une IA sans relecture se reconnaît à ses habitudes. Une se
 | « Tout dépend de », « fait toute la différence », « change tout » | Dire de quoi, et quelle différence. |
 | « Certains experts », « de nombreuses études » | Le nom et la source, ou rien. |
 | Des paragraphes de même longueur et de même construction | Laisser l'idée décider. Une phrase longue peut côtoyer une courte. |
-| Des introductions sorties du même moule : une date, un nom, « pourtant », la question | Varier l'entrée : un geste, un objet, un message d'erreur, un dialogue, un chiffre. |
+| Des cadres sortis du même moule : un constat, « pourtant », une solution | Varier l'entrée : un usage, une limite, une définition, un manque. |
 
 **La phrase en deux temps.** Une première moitié, une virgule, puis une seconde moitié de même longueur qui répond à la première. Le balancement donne l'impression d'une idée bien tournée alors que la seconde partie ajoute souvent peu de chose.
 
@@ -145,7 +156,7 @@ Remplacer la virgule par un point ne corrige rien, car le balancement reste. La 
 
 **Le test.** Lire à voix haute, puis demander : cette phrase pourrait-elle ouvrir n'importe quel article sur n'importe quel sujet ? Si oui, elle ne dit rien.
 
-**Dans nos textes.** Trois habitudes reviennent vite et se surveillent : le deux-points, la phrase en deux temps, surtout dans les descriptions, et les introductions trop semblables, où « pourtant » se répète.
+**Dans nos textes.** Trois habitudes reviennent vite et se surveillent : le deux-points, la phrase en deux temps, surtout dans les descriptions, et les cadres trop semblables, où « pourtant » se répète.
 
 ## Dire vrai
 
@@ -184,7 +195,7 @@ Exemple, pour l'étape sur les boucles : « Une playlist contient 300 morceaux. 
 
 ## « À retenir »
 
-Trois courts paragraphes, compréhensibles sans avoir lu la page. Le premier répond à la question. Chaque mot technique y est expliqué de nouveau, avec un exemple. Ici, la répétition est voulue.
+Trois courts paragraphes, compréhensibles sans avoir lu la page. Le premier nomme le sujet et le définit. Il ne commence pas comme une réponse, car la question n'est plus visible à cet endroit. Un exemple de la page n'y est cité que s'il est réexpliqué. Chaque mot technique y est expliqué de nouveau, avec un exemple. Ici, la répétition est voulue.
 
 ## Exemples pris dans nos textes
 
@@ -198,13 +209,14 @@ Trois courts paragraphes, compréhensibles sans avoir lu la page. Le premier ré
 - Après : « Les circuits qui calculent n'utilisent donc que deux états. »
 - Pourquoi : dans beaucoup de SSD, une cellule de mémoire distingue plus de deux niveaux.
 
-**Un seul cas.** Les classes et les objets.
-- Avant : l'étape s'ouvre sur l'histoire du langage Simula, puis passe à des vélos en libre-service.
-- Après : elle s'ouvre sur deux vélos, dont un seul a roulé. Simula tient en une phrase, plus loin.
+**L'exemple à sa place.** Le processeur et la mémoire.
+- Avant : la page s'ouvre sur une coupure de courant, et chaque section revient au rapport perdu.
+- Après : elle s'ouvre sur le rôle du processeur et des mémoires. La coupure arrive après l'explication, avec son image.
 
-**Le cas porte l'idée.** Les erreurs et les tests.
-- Avant : un papillon de nuit coincé dans une machine en 1947. L'histoire est vraie, mais elle n'apprend ni à trouver une erreur, ni à la tester.
-- Après : la commande de 50 € facturée 55 €, déjà présente plus bas, ouvre l'étape.
+**« À retenir » autoportant.** Le processeur et la mémoire.
+- Avant : « Le texte se trouvait seulement dans la mémoire vive. »
+- Après : « Un ordinateur réunit un processeur, qui exécute les instructions des programmes, et plusieurs mémoires, qui gardent les données. »
+- Pourquoi : la première phrase répond à une question que le lecteur n'a plus sous les yeux.
 
 **Une comparaison et sa limite.** Les LLM.
 - Avant : ELIZA, puis « les assistants actuels vont beaucoup plus loin ».
@@ -225,7 +237,7 @@ Dans cet ordre, car corriger une phrase ne sert à rien si le plan change.
 
 1. Remplir la fiche.
 2. Vérifier les faits, ouvrir les sources, exécuter le code.
-3. Revoir le plan : un cas, des titres qui se suivent, cinq mots nouveaux au plus.
+3. Revoir le plan : un exemple bien placé, des titres qui se suivent, cinq mots nouveaux au plus.
 4. Réécrire les paragraphes, puis « À retenir », les pratiques et le quiz.
 5. Relire à trois distances : les titres seuls, puis chaque section, puis l'ensemble.
 6. Relire à voix haute, pour retirer ce qui sonne automatique.
@@ -235,7 +247,8 @@ Dans cet ordre, car corriger une phrase ne sert à rien si le plan change.
 ## Contrôle final
 
 - [ ] Chaque fait a une source lue, ou il est annoncé comme inventé
-- [ ] Le cas de l'introduction sert jusqu'à la fin
+- [ ] Le cadre et les notions se comprennent sans l'exemple, et les sigles sont développés
+- [ ] L'exemple suit l'idée qu'il illustre, il a une image, et l'explication tient sans lui
 - [ ] La première section répond à la question
 - [ ] Chaque mot technique est expliqué avant d'être employé, et garde le même nom
 - [ ] Le texte, les exemples, le quiz et la légende donnent les mêmes faits et les mêmes nombres
@@ -245,10 +258,10 @@ Dans cet ordre, car corriger une phrase ne sert à rien si le plan change.
 - [ ] Les limites de forme sont tenues, ou chaque exception a sa raison
 - [ ] Un deux-points au plus par paragraphe, et aucune formule de la liste « Ce qui sonne automatique »
 - [ ] Une phrase en deux temps par section au plus, aucune dans la description
-- [ ] L'introduction n'a pas la même construction que celles des étapes voisines
+- [ ] Le cadre n'a pas la même construction que ceux des étapes voisines
 - [ ] La moitié du quiz fait raisonner, et la bonne réponse ne se voit pas à sa longueur
 - [ ] Deux questions de rappel sont écrites pour les quiz suivants
-- [ ] « À retenir » se comprend seul
+- [ ] « À retenir » se comprend seul, et sa première phrase nomme le sujet
 
 ## D'où viennent ces règles
 

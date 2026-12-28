@@ -58,9 +58,21 @@ const VERS_ACCUEIL = () => RETOUR("#/", "toutes les étapes");
 const nomPartie = (s) => OBJETS_PARTIES[s.k];
 const trouver = (id) => SUJETS.find((s) => s.id === id);
 const figureVue = (source, texte) => `<figure class="image"><div class="cadre">${illustration(source)}</div><figcaption>${h(texte)}</figcaption></figure>`;
+// Le résultat du quiz reprend l'image de l'accueil. La page, elle, s'ouvre sur l'image du concept quand l'autre montre l'exemple.
 const imageEtape = (s) => `<div class="cadre heros">${illustration(s.id, LEGENDES[s.id].image)}</div>`;
+const imageOuverture = (s) => LEGENDES[s.id].cas === "image" ? `<div class="cadre heros">${illustration(`concepts/${s.id}`, LEGENDES[s.id].concept)}</div>` : imageEtape(s);
+// L'image de l'exemple : une scène faite pour lui, un dessin de cas.js, ou l'une des deux illustrations de l'étape.
+function imageCas(s) {
+  const l = LEGENDES[s.id], scene = `cas/${s.id}`;
+  if (ILLUSTRATIONS[scene]) return `<div class="cadre">${illustration(scene, l.scene)}</div>`;
+  if (CAS[s.id]) return `<div class="scene">${CAS[s.id]}</div>`;
+  return `<div class="cadre">${illustration(l.cas === "concept" ? `concepts/${s.id}` : s.id, l[l.cas])}</div>`;
+}
+// L'ouverture : le cadre, puis les notions et leur rôle, comme une distribution avant la pièce.
+const presentation = (s) => `<section class="ouverture" data-titre="Le cadre"><h2>Le cadre</h2>${passages(s.cadre)}
+        <h2>Les notions</h2><dl class="notions passage">${s.notions.map(([nom, sigle, role]) => `<div><dt>${h(nom)}${sigle ? `<small>${h(sigle)}</small>` : ""}</dt><dd>${ligne(role)}</dd></div>`).join("")}</dl></section>`;
 // Le temps de lecture, à 200 mots par minute, exemples et pratiques compris.
-const duree = (s) => (s.minutes ||= Math.max(2, Math.round(JSON.stringify([s.accroche, s.recit, s.retenir]).split(/\s+/).length / 200)));
+const duree = (s) => (s.minutes ||= Math.max(2, Math.round(JSON.stringify([s.cadre, s.notions, s.recit, s.retenir]).split(/\s+/).length / 200)));
 const temps = (n) => `${n} min`;
 const compter = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 function afficher(titre, html) {
@@ -249,6 +261,7 @@ const passages = (s) => texte(s).replaceAll("<p>", '<p class="passage">');
 // Le récit : paragraphes, exemples et pratiques se suivent. Un « titre » ouvre une section.
 const recit = (suite, s) => suite.map((b, i) => glisser(s, i) + (typeof b === "string" ? passages(b)
   : b.titre ? `</section><section data-titre="${h(b.titre)}"><h2>${h(souder(b.titre))}</h2>`
+  : b.cas ? `<div class="cas-illustre passage"><h3><small>Exemple</small>${h(b.cas.titre)}</h3>${imageCas(s)}${texte(b.cas.texte)}</div>`
   : b.exemple ? `<div class="exemple passage"><h3>${h(b.exemple.titre)}</h3>${b.exemple.consigne ? `<div class="consigne">${texte(b.exemple.consigne)}</div>` : ""}<div class="scene"></div></div>`
   : `<div class="pratique passage"><h3>${h(b.pratique.titre)}</h3><div class="exercice"></div></div>`)).join("") + glisser(s, suite.length);
 // La seconde image d'une étape, glissée dans son récit.
@@ -256,19 +269,20 @@ const glisser = (s, i) => { const { place, concept } = LEGENDES[s.id]; return pl
 function sujet(s) {
   const p = lire(), pos = p.lu[s.id], reprendre = etat(p, s) === "encours";
   afficher(s.titre, `${tete(`${h(s.titre)}<small>${rang(s)}/${SUJETS.length}</small>`, VERS_ACCUEIL(), true)}<div class="ecran lecon page-cours">
-    <main class="texte">${imageEtape(s)}
+    <main class="texte">${imageOuverture(s)}
       <section data-titre="${h(s.titre)}"><h1 tabindex="-1">${h(s.titre)}</h1>
         <p class="description">${h(LEGENDES[s.id].d)}</p>
         <p class="doux">${tag(s.k)}${temps(duree(s))} de lecture${p.fait[s.id] ? ", validée" : ""}</p>
         ${reprendre ? `<button type="button" class="lien debut">Revenir au début</button>` : ""}
-        ${passages(s.accroche)}<p class="question passage">${ligne(souder(s.question))}</p>
+        </section>${presentation(s)}
+      <section data-titre="${h(s.titre)}"><p class="question passage">${ligne(souder(s.question))}</p>
         ${recit(s.recit, s)}</section>
       <section data-titre="À retenir"><h2>À retenir</h2><div class="retenir">${passages(s.retenir)}</div>
         <details><summary>${pixels("chevron")}Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
     </main>
     ${fin(p, s)}</div>`);
   app.querySelector(".ecran").dataset.partie = nomPartie(s);
-  const scenes = app.querySelectorAll(".scene"), exercices = app.querySelectorAll(".exercice");
+  const scenes = app.querySelectorAll(".exemple .scene"), exercices = app.querySelectorAll(".exercice");
   s.recit.filter((b) => b.exemple).forEach(({ exemple: x }, i) => MOULES[x.moule](scenes[i], x));
   s.recit.filter((b) => b.pratique).forEach(({ pratique: q }, i) => PRATIQUES[q.ordre ? "ordre" : q.lignes ? "ligne" : "choix"](exercices[i], q));
 

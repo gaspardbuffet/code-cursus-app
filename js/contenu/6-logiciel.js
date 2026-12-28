@@ -65,14 +65,22 @@ partie({
   sujets: [
     {
       id: "terminal", titre: "Le terminal",
-      accroche: "01.jpg, 02.jpg, 03.jpg… Léa rentre de Corse avec trois mille photos, et leurs noms ne disent rien du voyage. Dans une fenêtre, elle clique sur la première, tape « corse-01 », valide, puis passe à la suivante.\n\nAu bout de dix photos, elle ouvre une autre application. Elle n'y trouve ni bouton ni image, seulement une ligne qui attend du texte. Une commande de trois lignes renommera les trois mille fichiers.",
+      cadre: "Les fenêtres et les boutons ne sont qu'une façon de commander un ordinateur. Une autre, plus ancienne, consiste à écrire des ordres dans un terminal. Elle demande de connaître quelques mots. En échange, une seule ligne peut traiter des milliers de fichiers, et elle se garde pour plus tard.",
+      notions: [
+        ["Terminal", "", "Le programme qui reçoit des ordres écrits."],
+        ["Commande", "", "Un ordre tapé au clavier."],
+        ["pwd, ls, cd", "« print working directory », « list », « change directory »", "Afficher le dossier actuel, lister son contenu, changer de dossier."],
+        ["Pipe", "« tuyau », noté |", "Il donne le résultat d'une commande à la suivante."],
+        ["mv, rm", "« move », « remove »", "Déplacer ou renommer un fichier, le supprimer."],
+      ],
       question: "Pourquoi taper des commandes quand il existe des fenêtres et des boutons ?",
       recit: [
         { titre: "Une commande s'applique à beaucoup de fichiers" },
         "Une fenêtre convient bien pour agir sur quelques éléments visibles. Le **terminal** reçoit des ordres écrits, les **commandes**. Une même commande peut agir sur un fichier ou sur des milliers, et se relancer à l'identique le lendemain.",
         "Les films associent souvent cet écran aux pirates informatiques. Il sert surtout à des tâches ordinaires, comme ranger des fichiers ou lancer un programme. Il est présent sur les Mac, sur Linux et sur Windows, avec quelques différences. Les exemples suivants valent pour Mac et Linux.",
+        { cas: { titre: "Trois mille photos à renommer", texte: "Léa rentre de Corse avec trois mille photos, et leurs noms ne disent rien du voyage. Dans une fenêtre, elle clique sur la première, tape « corse-01 », valide, puis passe à la suivante. Elle abandonne au bout de dix photos.\n\nDans un terminal, une commande de trois lignes renommera tous les fichiers." } },
         { titre: "Le terminal travaille dans un dossier précis" },
-        "Le terminal est toujours placé dans un dossier, même s'il ne le montre pas clairement. Beaucoup d'erreurs de débutant viennent de là. Léa commence donc par vérifier où elle se trouve. Le signe `$` précède ce qu'elle tape.",
+        "Le terminal est toujours placé dans un dossier, même s'il ne le montre pas clairement. Beaucoup d'erreurs de débutant viennent de là. Il vaut mieux commencer par vérifier où il se trouve. Le signe `$` précède ce que la personne tape.",
         {
           exemple: {
             moule: "pas", titre: "Les dossiers de Léa", vue: dossiersDeLea(),
@@ -91,8 +99,9 @@ partie({
         { exemple: { moule: "figure", titre: "Compter les photos", vue: codeVue('$ ls | grep ".jpg" | wc -l\n3') + troisCommandes() } },
         "`ls` liste les fichiers, `grep` garde les lignes qui contiennent « .jpg », et `wc -l` compte les lignes restantes. Avec cinq fichiers, compter à l'œil va aussi vite. Avec trois mille, la commande est la même.",
         { titre: "Une boucle renomme toutes les photos" },
+        "Une commande peut aussi être répétée pour chaque fichier d'un dossier. Trois lignes renomment alors toutes les photos.",
         { exemple: { moule: "figure", titre: "Les photos de Corse", vue: codeVue('for f in *.jpg; do\n  mv "$f" "corse-$f"\ndone') + tableau(["Avant", "Après"], [["01.jpg", "corse-01.jpg"], ["02.jpg", "corse-02.jpg"], ["03.jpg", "corse-03.jpg"]]) } },
-        "`*.jpg` désigne les fichiers dont le nom se termine par « .jpg ». Pour chacun, `mv` remplace l'ancien nom par le même, précédé de « corse- ». C'est la commande que Léa attendait depuis le début.",
+        "`*.jpg` désigne les fichiers dont le nom se termine par « .jpg ». Pour chacun, `mv` remplace l'ancien nom par le même, précédé de « corse- ».",
         "Cette efficacité demande de la prudence. Beaucoup de commandes agissent sans demander de confirmation. `rm`, qui supprime des fichiers, ne passe pas par la corbeille.",
         { pratique: { titre: "Avant d'appuyer sur Entrée", ...qcm("Un site inconnu conseille de coller une longue commande dans le terminal. Que faire ?", ["Comprendre chaque morceau avant de la lancer", "La lancer, car le terminal bloque les dangers", "La lancer deux fois pour vérifier"], "Le terminal exécute ce qui lui est demandé, même si la commande efface des fichiers.") } },
       ],
@@ -113,12 +122,20 @@ partie({
     },
     {
       id: "git", titre: "Git",
-      accroche: "`rapport.doc`, `rapport_v2.doc`, `rapport_final.doc`, `rapport_final_VRAI.doc`. Inès et Paul ne savent plus quel fichier est le bon. Ils ignorent aussi ce qui a changé de l'un à l'autre, et qui a corrigé le total.\n\nLes équipes de Linux avaient le même problème avec des milliers de fichiers. En 2005, Linus Torvalds a créé pour elles un outil qui garde chaque version et sa raison. Il s'appelle Git, et de très nombreuses équipes de développement l'utilisent aujourd'hui.",
+      cadre: "Un projet change tous les jours, et plusieurs personnes y travaillent. Il faut pouvoir retrouver une ancienne version, savoir qui a changé quoi, et réunir le travail de chacun. Git, créé en 2005 par Linus Torvalds pour les équipes de Linux, est l'outil le plus courant pour cela.",
+      notions: [
+        ["Git", "", "L'outil qui garde l'historique d'un dossier."],
+        ["Commit", "« enregistrer »", "Une version enregistrée, avec un message."],
+        ["Branche", "« branch »", "Une ligne de travail séparée."],
+        ["Fusion", "« merge »", "La réunion de deux lignes de travail."],
+        ["GitHub", "", "Un service en ligne qui héberge des projets Git."],
+      ],
       question: "Comment garder les versions d'un projet et y travailler à plusieurs sans effacer le travail des autres ?",
       recit: [
         { titre: "Un historique remplace les copies" },
-        "**Git** garde l'historique d'un dossier entier. Chaque version y est rangée dans l'ordre, avec une date, un auteur et une explication. Les fichiers gardent leur nom, donc il n'y a plus qu'un `rapport`.",
+        "**Git** garde l'historique d'un dossier entier. Chaque version y est rangée dans l'ordre, avec une date, un auteur et une explication. Les fichiers gardent leur nom, donc aucune copie n'est nécessaire.",
         "Git n'enregistre pas tout seul, contrairement à la sauvegarde automatique d'un traitement de texte. Une personne choisit le moment, et décrit ce qu'elle a changé.",
+        { cas: { titre: "Quatre fichiers pour un rapport", texte: "Inès et Paul écrivent un rapport à deux. Leur dossier contient `rapport.doc`, `rapport_v2.doc`, `rapport_final.doc` et `rapport_final_VRAI.doc`.\n\nIls ne savent plus quel fichier est le bon, ni ce qui a changé de l'un à l'autre, ni qui a corrigé le total. Un historique répond à ces trois questions." } },
         { titre: "Un commit enregistre une version et sa raison" },
         "Une version enregistrée s'appelle un **commit**. Elle garde l'état des fichiers suivis à ce moment-là, avec un message. Voici l'historique du rapport, puis ce que Git montre du dernier commit.",
         {
@@ -151,7 +168,7 @@ partie({
         "Git fonctionne sur un ordinateur, même sans connexion. Pour partager leurs commits, Inès et Paul placent une copie du projet chez un hébergeur comme GitHub. Les deux noms se ressemblent, mais Git est l'outil et GitHub un service en ligne qui l'utilise.",
         { pratique: { titre: "Fusionner sans conflit", ...qcm("Inès a changé le titre du rapport, Paul a changé la dernière page. Que fait Git au moment de fusionner ?", ["Il réunit les deux changements", "Il signale un conflit entre les deux", "Il garde seulement le plus récent"], "Les deux changements touchent des lignes éloignées. Git n'a pas besoin de choisir.") } },
       ],
-      retenir: "**Git** garde les versions d'un projet sans multiplier les copies de fichiers. Chaque version enregistrée s'appelle un **commit** et contient un message qui explique le changement. Il est possible de revenir à une version précédente.\n\nPour travailler à plusieurs, chaque personne peut créer une **branche**, une ligne de travail séparée de la version principale. Quand le travail est prêt, une **fusion** réunit les deux.\n\nSi deux personnes ont modifié la même ligne, Git signale un **conflit** et attend que l'une d'elles choisisse. GitHub est un service en ligne qui héberge des projets Git et facilite les échanges.",
+      retenir: "**Git** est un outil qui garde les versions d'un projet, sans multiplier les copies de fichiers. Chaque version enregistrée s'appelle un **commit** et contient un message qui explique le changement. Il est possible de revenir à une version précédente.\n\nPour travailler à plusieurs, chaque personne peut créer une **branche**, une ligne de travail séparée de la version principale. Quand le travail est prêt, une **fusion** réunit les deux.\n\nSi deux personnes ont modifié la même ligne, Git signale un **conflit** et attend que l'une d'elles choisisse. GitHub est un service en ligne qui héberge des projets Git et facilite les échanges.",
       quiz: [
         qcm("Une correction enregistrée hier était une erreur. Que permet l'historique de Git ?", ["Retrouver la version précédente", "Savoir à l'avance quelle version est juste", "Effacer le nom de son auteur"], "Chaque commit garde l'état des fichiers suivis. Il est possible d'y revenir."),
         qcm("Deux personnes modifient la même phrase, chacune sur sa branche. Que se passe-t-il à la fusion ?", ["Git signale un conflit", "Git garde la phrase la plus longue", "Git efface les deux phrases"], "Git ne peut pas savoir quelle phrase est la bonne. Une personne doit choisir."),
@@ -168,12 +185,17 @@ partie({
     },
     {
       id: "projet", titre: "Le projet",
-      accroche: "Douze pains et aucun fruit. C'est le bilan du dernier samedi d'une association imaginaire qui distribue des repas. Pour éviter que cela recommence, elle demande une application mobile avec une messagerie et une carte.\n\nTetris a commencé plus modestement. À Moscou, au milieu des années 1980, Alexeï Pajitnov disposait d'un ordinateur sans affichage graphique. Il a dessiné ses blocs avec des crochets et des espaces. Le jeu était déjà là, sans décor.",
+      cadre: "Un projet commence souvent par une grande idée, avec beaucoup d'écrans et de fonctions. Tout construire avant de montrer un résultat prend des mois, sans garantie que le résultat serve. Les équipes procèdent plutôt par petites versions, essayées par de vraies personnes.",
+      notions: [
+        ["Besoin", "", "Un problème vécu par une personne, dans une situation précise."],
+        ["MVP", "« minimum viable product », produit minimum viable", "La plus petite version qui permet d'apprendre."],
+        ["Itération", "", "Un tour de travail : construire, essayer, corriger."],
+      ],
       question: "Par où commencer quand l'idée est grande ?",
       recit: [
         { titre: "Le projet part d'un problème précis" },
         "Une grande idée donne envie de tout construire avant de montrer un résultat. Le risque est de découvrir, après des mois, que le problème était ailleurs. Il vaut mieux commencer par le problème, puis essayer une petite réponse.",
-        "L'association a déjà choisi une solution. Personne n'a encore vérifié qu'une messagerie ou une carte auraient évité les douze pains.",
+        "Une association imaginaire qui distribue des repas a reçu douze pains et aucun fruit samedi dernier. Elle demande une application avec une messagerie et une carte. Personne n'a encore vérifié que ces outils auraient évité le problème.",
         { titre: "Quelques questions font apparaître le besoin" },
         "Un **besoin** réunit une personne, une situation et un problème. Pour le trouver, il faut demander ce qui se passe aujourd'hui, avant de parler d'écrans ou de boutons.",
         {
@@ -193,13 +215,14 @@ partie({
         "Le besoin sert à trier les idées. La plus petite version qui permet d'apprendre auprès de vraies personnes s'appelle un **MVP**, pour « produit minimum viable ». L'équipe se donne une semaine.",
         { exemple: { moule: "figure", titre: "Deux idées maintenant, trois plus tard", vue: semaineDeTravail() } },
         "Une liste partagée et un rappel le vendredi répondent au besoin. Le MVP n'est pas une version bâclée. Il fait peu de choses, mais ces choses fonctionnent. Les trois autres idées attendent, car leur utilité reste une supposition.",
+        { cas: { titre: "Les débuts de Tetris", texte: "À Moscou, au milieu des années 1980, Alexeï Pajitnov dispose d'un ordinateur sans affichage graphique. Il dessine ses blocs avec des crochets et des espaces.\n\nLes pièces tombent et s'emboîtent, donc le jeu peut déjà être essayé, sans aucun décor." } },
         { titre: "Chaque essai prépare le suivant" },
         "Le premier samedi, les fruits sont là. Plusieurs bénévoles n'ont pourtant pas vu le rappel, envoyé par e-mail. La version suivante l'enverra par SMS. Personne n'a réclamé la messagerie, donc l'équipe garde ce temps pour autre chose.",
         { exemple: { moule: "figure", titre: "Le tour de la semaine", vue: cycleDeProjet() } },
         "Chaque tour part de ce que le précédent a montré. Une mauvaise direction coûte alors une semaine de travail, au lieu de plusieurs mois.",
         { pratique: { titre: "Quoi montrer d'abord ?", ...qcm("Une équipe a trois mois pour créer un site de covoiturage. Que montrer au bout de deux semaines ?", ["Un trajet à proposer et à réserver", "Toutes les pages, sans bouton actif", "Rien, pour garder la surprise"], "Un seul trajet complet permet déjà de voir comment les personnes s'en servent.") } },
       ],
-      retenir: "Il faut commencer par un **besoin**, c'est-à-dire un problème vécu par une personne dans une situation précise. « Il nous faut une application » est déjà une solution. « Les bénévoles ne savent pas qui apporte quoi » décrit un problème.\n\nL'équipe construit ensuite la plus petite version qui permet d'apprendre, appelée **MVP**. Elle fait peu de choses, mais elle fonctionne. Les autres idées attendent.\n\nDes personnes concernées l'essaient tôt. Leur usage montre ce qui manque et ce qui ne sert pas. Une mauvaise direction coûte alors une semaine de travail, au lieu de plusieurs mois.",
+      retenir: "Un projet part d'un **besoin**, c'est-à-dire un problème vécu par une personne dans une situation précise. « Il nous faut une application » est déjà une solution. « Les bénévoles ne savent pas qui apporte quoi » décrit un problème.\n\nL'équipe construit ensuite la plus petite version qui permet d'apprendre, appelée **MVP**. Elle fait peu de choses, mais elle fonctionne. Les autres idées attendent.\n\nDes personnes concernées l'essaient tôt. Leur usage montre ce qui manque et ce qui ne sert pas. Une mauvaise direction coûte alors une semaine de travail, au lieu de plusieurs mois.",
       quiz: [
         qcm("Un ami demande « une application pour ma cave à vin ». Quelle première question aide le plus ?", ["Quel problème rencontre-t-il ?", "Quel langage préfère-t-il ?", "Quelle couleur veut-il pour l'icône ?"], "La réponse révélera le besoin, comme éviter un doublon ou savoir quelle bouteille ouvrir."),
         qcm("Une équipe a dix idées et une semaine. Par laquelle commencer ?", ["Celle qui règle le problème principal", "La plus impressionnante en démonstration", "La plus rapide à programmer"], "Les autres idées attendent les premiers retours."),
@@ -215,15 +238,23 @@ partie({
     },
     {
       id: "securite", titre: "La sécurité",
-      accroche: "Le 12 mai 2017, des hôpitaux anglais ne peuvent plus ouvrir leurs dossiers. À l'écran, un message demande de l'argent pour débloquer les fichiers. Le logiciel responsable, WannaCry, touche plus de 300 000 ordinateurs dans le monde.\n\nIl profitait d'une erreur de Windows que Microsoft avait corrigée le 14 mars. Les ordinateurs mis à jour résistaient à cette attaque. Les hôpitaux n'avaient pas été choisis pour leurs secrets. Leurs machines répondaient au point faible que le logiciel cherchait partout.",
+      cadre: "Un compte ou un ordinateur peut être attaqué sans que personne ne vise son propriétaire. Des programmes essaient les mêmes points faibles sur des millions de machines. La protection repose donc surtout sur quelques habitudes, et sur des outils qui aident à les garder.",
+      notions: [
+        ["Rançongiciel", "« ransomware »", "Un logiciel qui bloque des fichiers contre de l'argent."],
+        ["Gestionnaire de mots de passe", "", "Il crée et retient un mot de passe différent par site."],
+        ["Double authentification", "2FA, « two-factor authentication »", "Une seconde preuve d'identité, comme un code."],
+        ["Hameçonnage", "« phishing »", "Un message qui imite un service de confiance."],
+        ["Chiffrement", "", "Il rend des données illisibles sans une clé secrète."],
+      ],
       question: "Comment protéger ses comptes et ses données sans être expert ?",
       recit: [
         { titre: "Quelques habitudes arrêtent les attaques courantes" },
         "Beaucoup de personnes pensent que leurs comptes n'intéressent personne. La plupart des attaques ne choisissent pourtant pas leur victime. Elles essaient le même point faible sur des millions de machines et profitent de celles qui cèdent.",
         "Quatre habitudes réduisent fortement le risque : installer les mises à jour, garder une copie des fichiers, utiliser des mots de passe différents et se méfier des messages pressants.",
         { titre: "Les mises à jour ferment des portes connues" },
-        "Un logiciel qui bloque des fichiers contre de l'argent s'appelle un **rançongiciel**. WannaCry passait d'une machine à l'autre grâce à une faille, c'est-à-dire une erreur qui permet une attaque. La mise à jour corrigeait cette erreur.",
+        "Un logiciel qui bloque des fichiers contre de l'argent s'appelle un **rançongiciel**. Il peut passer d'une machine à l'autre grâce à une faille, c'est-à-dire une erreur qui permet une attaque. Une mise à jour corrige cette erreur.",
         "Une correction publiée renseigne aussi les attaquants sur l'endroit où chercher. Attendre plusieurs semaines pour l'installer augmente donc le risque.",
+        { cas: { titre: "Les hôpitaux et WannaCry", texte: "Le 12 mai 2017, des hôpitaux anglais ne peuvent plus ouvrir leurs dossiers. Le rançongiciel WannaCry touche plus de 300 000 ordinateurs dans le monde. Il profite d'une faille de Windows que Microsoft avait corrigée le 14 mars.\n\nLes ordinateurs mis à jour résistaient à cette attaque. Les hôpitaux n'avaient pas été choisis pour leurs secrets." } },
         "Une copie des fichiers permet de les retrouver malgré tout. Elle doit être débranchée de l'ordinateur, sur un disque rangé ailleurs par exemple. Une copie qui reste connectée peut être bloquée avec le reste.",
         { titre: "Un mot de passe doit être long et unique" },
         "Une autre attaque essaie des combinaisons, très vite. Chaque caractère ajouté multiplie le travail, donc la longueur protège mieux qu'un signe compliqué au milieu d'un mot court.",
@@ -280,7 +311,14 @@ partie({
     },
     {
       id: "environnement", titre: "Les bibliothèques et les conteneurs",
-      accroche: "Onze lignes de code ont bloqué des milliers de projets. Leur rôle était d'ajouter des caractères au début d'un texte. Le 22 mars 2016, leur auteur a retiré ce petit programme, left-pad, du site où il était partagé.\n\nBeaucoup de développeurs découvrent alors qu'ils en dépendent. Leur projet utilise un outil, qui en utilise un autre, qui a besoin de left-pad. Environ deux heures plus tard, il est remis en ligne et les installations fonctionnent de nouveau.",
+      cadre: "Un logiciel est rarement écrit en entier par une seule équipe. Il s'appuie sur du code partagé par d'autres, et sur les outils installés sur la machine. Si l'un de ces éléments change ou manque, le projet peut cesser de fonctionner. Il faut donc noter ce dont il dépend.",
+      notions: [
+        ["Dépendance", "", "Du code écrit par d'autres, dont un projet a besoin."],
+        ["Gestionnaire de paquets", "comme pip ou npm", "L'outil qui télécharge les dépendances."],
+        ["Environnement virtuel", "venv, « virtual environment »", "Un dossier réservé aux bibliothèques d'un projet Python."],
+        ["Conteneur", "", "Un programme lancé avec ses propres fichiers et outils."],
+        ["Docker", "", "L'outil qui a rendu les conteneurs courants."],
+      ],
       question: "Comment utiliser le code des autres sans que le projet cesse un jour de s'installer ?",
       recit: [
         { titre: "Un projet décrit tout ce qu'il utilise" },
@@ -290,6 +328,7 @@ partie({
         "Un site de recettes imaginaire veut créer des fiches en PDF. Une bibliothèque sait déjà le faire. Un **gestionnaire de paquets**, comme `pip` pour Python ou `npm` pour JavaScript, la télécharge avec ce dont elle a besoin.",
         { exemple: { moule: "figure", titre: "Une demande, quatre installations", vue: arbreDeDependances(), dit: "Les noms sont inventés pour l'exemple." } },
         "Une seule bibliothèque a été demandée, et quatre sont installées. Leur code s'exécute avec celui du site. Avant d'ajouter une dépendance, il est donc utile de regarder qui l'entretient et de quand date sa dernière version.",
+        { cas: { titre: "Onze lignes de code disparaissent", texte: "Le 22 mars 2016, l'auteur de left-pad retire ce petit programme du site où il était partagé. Il ne contient que onze lignes, qui ajoutent des caractères au début d'un texte.\n\nDes milliers de projets ne s'installent plus. Ils utilisaient un outil, qui en utilisait un autre, qui avait besoin de left-pad. Environ deux heures plus tard, il est remis en ligne." } },
         { titre: "Une liste fixe les versions" },
         "Une bibliothèque change avec le temps. La version de l'an prochain peut se comporter autrement. Le projet garde donc une liste dans un fichier livré avec le code. En Python, il s'appelle souvent `requirements.txt`.",
         {
@@ -337,14 +376,22 @@ partie({
     },
     {
       id: "en-ligne", titre: "La mise en ligne",
-      accroche: "« Ton blog ne marche pas. — Chez moi, si. » L'autrice a envoyé une adresse à un ami, qui voit seulement une page d'erreur. Elle regarde son écran, où l'article s'affiche parfaitement.\n\nSon blog, imaginaire, fonctionne sur son ordinateur portable. Quand elle referme l'écran, il s'arrête. Pour qu'une inconnue puisse le lire à trois heures du matin, il doit tourner ailleurs, sur une machine préparée pour cela.",
+      cadre: "Une application écrite sur un ordinateur portable ne fonctionne que pour son auteur. Pour que d'autres l'utilisent, elle doit tourner sur une machine toujours allumée, reliée à Internet et préparée pour elle. Il faut ensuite pouvoir la modifier sans interrompre le service.",
+      notions: [
+        ["Hébergeur", "", "L'entreprise qui garde des machines allumées et reliées à Internet."],
+        ["Cloud", "« nuage »", "Des machines louées à la demande."],
+        ["Intégration continue", "CI, « continuous integration »", "Les tests lancés à chaque changement."],
+        ["Déploiement", "", "La mise en service d'une nouvelle version."],
+        ["Conteneur", "", "Un programme lancé avec ses propres fichiers et outils."],
+      ],
       question: "Comment rendre une application disponible pour tout le monde, à toute heure ?",
       recit: [
         { titre: "L'application doit quitter l'ordinateur personnel" },
-        "**Surfer** sur le web, c'est passer d'un site à un autre, au fil des liens. Pour que des inconnus arrivent ainsi sur le blog, il faut une machine allumée en permanence et accessible par Internet, avec les bons outils installés. Il faut aussi pouvoir publier une nouvelle version sans couper le site trop longtemps.",
+        "**Surfer** sur le web, c'est passer d'un site à un autre, au fil des liens. Pour que des inconnus arrivent ainsi sur un site, il faut une machine allumée en permanence et accessible par Internet, avec les bons outils installés. Il faut aussi pouvoir publier une nouvelle version sans couper le site trop longtemps.",
         "Acheter un nom comme `exemple.fr` ne met rien en ligne. Le nom sert à trouver la machine, grâce au DNS. Il se loue séparément.",
         { titre: "Un hébergeur garde les machines allumées" },
         "**Héberger** un site consiste à le faire fonctionner sur des machines reliées à Internet en permanence. Avec le **cloud**, un fournisseur loue ces machines à la demande. Il est possible d'en ajouter quand les visiteurs sont nombreux.",
+        { cas: { titre: "« Chez moi, ça marche »", texte: "« Ton blog ne marche pas. — Chez moi, si. » L'autrice d'un blog imaginaire a envoyé son adresse à un ami, qui voit seulement une page d'erreur. Sur son propre écran, l'article s'affiche parfaitement.\n\nLe blog fonctionne sur son ordinateur portable et nulle part ailleurs. Il s'arrête quand elle referme l'écran." } },
         {
           exemple: {
             moule: "cas", titre: "Le même blog, à deux endroits",
@@ -375,7 +422,7 @@ partie({
         "L'autrice garde aussi la version précédente. Si la nouvelle pose un problème, elle peut y revenir en quelques minutes, puis chercher la cause.",
         { pratique: { titre: "La panne du soir", ...qcm("Juste après une mise à jour, plus personne ne peut payer. Quel premier geste est raisonnable ?", ["Revenir à la version précédente", "Chercher la cause pendant deux jours", "Ajouter une nouvelle fonction"], "Rétablir le service passe en premier. La cause se cherche ensuite.") } },
       ],
-      retenir: "Pour rester disponible, une application doit fonctionner sur des machines allumées et reliées à Internet en permanence. La placer sur ces machines s'appelle l'**héberger**. Un fournisseur de **cloud** les loue à la demande.\n\nCes machines ont besoin des mêmes outils, dans les bonnes versions, que l'ordinateur où l'application a été écrite. Sans eux, un programme qui marchait peut refuser de démarrer.\n\nAvant une mise à jour, des tests se lancent automatiquement. S'ils échouent, rien n'est publié. S'ils réussissent, la nouvelle version est mise en ligne et surveillée. La version précédente est gardée, pour pouvoir y revenir en cas de problème.",
+      retenir: "Mettre une application en ligne consiste à la placer sur des machines allumées et reliées à Internet en permanence. C'est ce qui s'appelle l'**héberger**. Un fournisseur de **cloud** loue ces machines à la demande.\n\nCes machines ont besoin des mêmes outils, dans les bonnes versions, que l'ordinateur où l'application a été écrite. Sans eux, un programme qui marchait peut refuser de démarrer.\n\nAvant une mise à jour, des tests se lancent automatiquement. S'ils échouent, rien n'est publié. S'ils réussissent, la nouvelle version est mise en ligne et surveillée. La version précédente est gardée, pour pouvoir y revenir en cas de problème.",
       quiz: [
         qcm("Un site marche sur l'ordinateur de son autrice, mais pas chez l'hébergeur. Le code est identique. Que vérifier d'abord ?", ["Les versions des outils", "Le nombre de visiteurs", "Les couleurs de la page"], "La différence vient souvent de ce qui entoure le code, comme la version de Python."),
         qcm("Une personne achète un nom de domaine et rien d'autre. Son site est-il en ligne ?", ["Non, il reste à l'héberger", "Oui, le nom contient les pages", "Oui, mais seulement la nuit"], "Le nom sert à trouver une machine. Il faut encore que l'une d'elles fasse fonctionner le site."),
@@ -391,13 +438,21 @@ partie({
     },
     {
       id: "equipe", titre: "Le travail en équipe",
-      accroche: "Premier jour de Sami sur un site de recettes imaginaire. Le projet contient des centaines de fichiers écrits par des personnes qu'il connaît à peine. Il doit ajouter un bouton pour supprimer une recette.\n\nLe bouton lui-même demande peu de travail. Il faut pourtant trouver où l'ajouter, respecter les habitudes du projet et ne rien casser au passage. Lire tout le code prendrait des semaines.",
+      cadre: "Un développeur travaille souvent sur du code écrit par d'autres. Personne ne connaît tout un grand projet. Les équipes ont donc des habitudes communes pour décider d'un changement, le proposer et le vérifier avant qu'il rejoigne le logiciel.",
+      notions: [
+        ["Ticket", "« issue »", "Une demande écrite, qui dit ce qui est attendu."],
+        ["Branche", "", "Une ligne de travail séparée, dans Git."],
+        ["Pull request", "PR, « demande d'intégration »", "La page qui présente un changement et demande à l'ajouter."],
+        ["Relecture", "« code review »", "La lecture d'un changement par une autre personne."],
+      ],
       question: "Comment modifier un logiciel écrit par d'autres sans le casser ?",
       recit: [
         { titre: "Comprendre, changer peu et faire relire" },
-        "Sami n'a pas besoin de tout connaître. Il doit comprendre la partie qu'il modifie, faire un petit changement et le montrer à une autre personne avant qu'il soit accepté.",
+        "Modifier un logiciel ne demande pas de tout connaître. Il faut comprendre la partie concernée, faire un petit changement et le montrer à une autre personne avant qu'il soit accepté.",
         "Un débutant pense parfois qu'une question montre un manque de niveau. Dans une équipe, elle évite souvent plusieurs heures d'erreur. Une bonne question dit aussi ce qui a déjà été essayé.",
+        { cas: { titre: "Le premier jour de Sami", texte: "Sami rejoint l'équipe d'un site de recettes imaginaire. Le projet contient des centaines de fichiers écrits par des personnes qu'il connaît à peine. Il doit ajouter un bouton pour supprimer une recette.\n\nLe bouton lui-même demande peu de travail. Il faut surtout trouver où l'ajouter, sans rien casser au passage." } },
         { titre: "Une fonction proche sert de guide" },
+        "Un grand projet contient souvent une fonction semblable à celle qu'il faut écrire. La lire donne un modèle à suivre.",
         {
           exemple: {
             moule: "pas", titre: "Les premières heures de Sami",

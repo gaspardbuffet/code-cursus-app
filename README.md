@@ -42,15 +42,16 @@ Les étapes s'ouvrent dans l'ordre. Sur l'accueil, une étape reste désactivée
 
 Une seule colonne, toujours dans cet ordre :
 
-1. **L'image** : elle montre le cas raconté dans l'introduction.
+1. **L'image** : elle montre le concept, ou le sujet de l'étape.
 2. **Le titre**, puis une phrase qui dit ce que l'étape apprend, et le temps de lecture.
-3. **L'introduction** : deux paragraphes qui racontent une situation, en phrases complètes, et montrent ce qu'elle a d'étonnant. Les faits sont vrais et sourcés, ou annoncés comme imaginaires.
-4. **La question** : elle découle de l'introduction. C'est une phrase mise en exergue entre deux filets, et non un titre.
-5. **Le récit** : un texte continu, avec ses exemples, ses pratiques et, dans 30 étapes, une seconde illustration légendée, qui montre l'idée elle-même.
-6. **À retenir** : la réponse complète à la question. Elle se comprend sans avoir lu la page.
-7. **Le quiz** : 5 ou 6 questions, une par notion importante, et deux `rappels`, posés plus tard dans le quiz d'autres étapes.
+3. **Le cadre** : un paragraphe qui situe le sujet et le problème à résoudre, sans anecdote.
+4. **Les notions** : trois à cinq mots avec leur rôle, comme la distribution d'une pièce de théâtre. Les sigles y sont développés.
+5. **La question** : une phrase sur le concept, mise en exergue entre deux filets.
+6. **Le récit** : il explique le concept, avec ses figures et ses pratiques. **L'exemple** y arrive après l'idée qu'il illustre. Il a toujours une image et son propre fond. Dans certaines étapes, une seconde illustration légendée montre l'idée elle-même.
+7. **À retenir** : un résumé autoportant. Sa première phrase nomme et définit le sujet.
+8. **Le quiz** : 5 ou 6 questions, une par notion importante, et deux `rappels`, posés plus tard dans le quiz d'autres étapes.
 
-Dans le code, `recit` est une liste où se suivent des paragraphes, `{ titre }`, `{ exemple }` et `{ pratique }`. La phrase de description, le titre du quiz, les légendes et la place de la seconde illustration sont dans `js/legendes.js`.
+Dans le code, `recit` est une liste où se suivent des paragraphes, `{ titre }`, `{ cas }` (l'exemple illustré, un par étape), `{ exemple }` (une figure) et `{ pratique }`. `notions` contient des listes `[nom, sigle ou traduction, rôle]`. La phrase de description, le titre du quiz, les légendes et la place de la seconde illustration sont dans `js/legendes.js`.
 
 ## Écrire un contenu
 
@@ -86,6 +87,7 @@ Un moule est une forme d'exemple réutilisable, dans `js/moules.js`. Le contenu 
 - `objets/` : les scènes en volume, leur moteur, et le programme qui les dessine
 - `images/` et `js/illustrations.js` : le résultat, généré. Ne pas le modifier à la main
 - `js/legendes.js` : la description de chaque étape, les légendes et les textes de remplacement des images
+- `js/cas.js` : les dessins des exemples illustrés, un par étape, quand aucune illustration ne montre déjà le cas
 - `js/images.js` : affiche les images, choisit le format et le thème
 - `js/moules.js` : les formes d'exemples et les exercices
 - `js/dessins.js` : les outils de dessin des exemples
@@ -108,6 +110,8 @@ Les icônes sont dans `icons/`. `favicon.svg` montre deux accolades sans fond, d
 L'objet est seul : aucun sol, aucune plaque. Tout ce qui est montré se touche, se chevauche ou est relié, pour former un seul bloc. Un accessoire qui reste à l'écart est retiré.
 
 `objets/concepts/` contient la seconde image, sous le même nom que la première : la commande dessine les deux. Les objets de ces images sont dans les fichiers `pieces`, un par partie.
+
+`objets/cas/` contient l'image d'un exemple, quand elle est en pixel art. Elle passe avant le dessin de `js/cas.js`.
 
 Sans nom, la commande redessine tout en une minute environ. Aucune dépendance n'est nécessaire. Pour regarder une scène sans toucher à l'application (demande ffmpeg) :
 
