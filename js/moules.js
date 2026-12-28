@@ -8,10 +8,11 @@ const MOULES = {
     for (const r of s.reglages) {
       const bloc = document.createElement("div"), val = (v) => (r.format ? r.format(v) : v);
       bloc.className = "reglage";
-      bloc.innerHTML = `<label><span>${h(r.nom)}</span><output>${h(val(etat[r.cle]))}</output><input type="range" min="${r.min}" max="${r.max}" step="${r.pas || 1}" value="${etat[r.cle]}"></label>`;
+      bloc.innerHTML = `<label><span>${h(r.nom)}</span><output>${h(val(etat[r.cle]))}</output><input type="range" aria-label="${h(r.nom)}" aria-valuetext="${h(val(etat[r.cle]))}" min="${r.min}" max="${r.max}" step="${r.pas || 1}" value="${etat[r.cle]}"></label>`;
       bloc.querySelector("input").addEventListener("input", (e) => {
         etat[r.cle] = Number(e.target.value);
         bloc.querySelector("output").textContent = val(etat[r.cle]);
+        e.target.setAttribute("aria-valuetext", val(etat[r.cle]));
         montrer();
       });
       el.querySelector(".reglages").append(bloc);

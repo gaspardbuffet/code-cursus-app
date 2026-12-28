@@ -1,0 +1,16 @@
+// Le globe et son réseau : des villes reliées, et des messages qui courent de l'une à l'autre. L'Europe et l'Afrique font face.
+import * as A from '../atelier.mjs';const {Q,boule,fut,mod,SOLS,mur,eclat}=A,{floor,hypot,atan2,asin,sin,cos,PI,abs,round,max,min}=Math;
+const X=80,Y=80,R=42,RZ=51,ZC=(F)=>F+14+RZ,D=PI/180;
+// contours grossiers des continents : longitude, latitude
+const TERRES=[[[-17,15],[-16,22],[-10,30],[-6,36],[10,37],[11,33],[20,31],[32,31],[37,20],[43,12],[51,12],[42,-2],[40,-15],[35,-22],[31,-30],[19,-35],[14,-22],[12,-6],[9,4],[-8,5]],[[-9,37],[-9,43],[-2,44],[-4,48],[2,51],[8,54],[9,57],[21,55],[30,60],[40,66],[70,70],[110,75],[170,68],[140,55],[130,42],[121,30],[108,20],[106,10],[100,12],[98,17],[90,22],[80,15],[77,8],[73,18],[67,25],[57,26],[56,18],[45,13],[39,21],[35,29],[36,36],[27,37],[27,41],[23,37],[19,41],[13,45],[17,40],[15,38],[9,44],[3,43],[0,39],[-5,36]],[[-6,50],[1,51],[0,54],[-3,58],[-6,57],[-3,54]],[[5,59],[12,56],[18,60],[22,65],[28,70],[18,69],[10,64]],[[-24,64],[-14,65],[-18,67]],[[-55,60],[-20,70],[-20,80],[-60,82],[-55,70]],[[-80,8],[-60,10],[-35,-6],[-40,-22],[-58,-36],[-68,-54],[-74,-40],[-71,-18],[-81,-5]],[[-65,45],[-55,52],[-65,60],[-80,55],[-95,60],[-90,70],[-130,70],[-125,45],[-105,22],[-97,26],[-81,26],[-76,36]],[[44,-13],[50,-15],[47,-25],[44,-23]]];
+const terre=(lo,la)=>TERRES.some(p=>{let k=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [a,b]=p[i],[c,d]=p[j];if((b>la)!==(d>la)&&lo<(c-a)*(la-b)/(d-b)+a)k=!k;}return k;});
+// au centre de l'image : 12° est, 35° nord
+const vers=(lo,la)=>{const a=45*D-(lo-12)*D,c=cos(la*D);return [c*cos(a),c*sin(a),sin(la*D)];};
+const V=[[-3,56],[2,45],[24,50],[30,30],[4,14],[37,-2],[18,-26],[62,38],[-38,34],[-30,2]],LIENS=[[0,1],[0,2],[1,3],[1,4],[2,7],[3,5],[4,6],[3,7],[8,0],[8,4],[9,4],[5,6]],NT=36;
+export default A.atelier({nt:NT,ms:110,
+ batir(M){const F=SOLS.signe(M,9,'partie-reseaux'),z=ZC(F);M.solide(fut(X,Y,26,24,F,F+4,32),mur('acier',4),{grp:10});M.solide(fut(X,Y,5,5,F+4,F+20,12),mur('acier',3),{grp:11});
+  boule(M,X,Y,z,[R,R,RZ],({X:x,Y:y,Z,lum})=>{const a=(x-X)/R,b=(y-Y)/R,c=(Z-z)/RZ,l=hypot(a,b,c),la=asin(max(-1,min(1,c/l)))/D;let lo=12-(atan2(b,a)/D-45);lo=mod(lo+180,360)-180;if(la>78)return [Q.blanc,lum*4.6];const t=terre(lo,la);return t?[Q[la<33&&la>14&&lo>-18&&lo<58?'sable':'mousse'],lum*(la<33&&la>14&&lo<58?3.6:4)]:[Q.mer,1.4+lum*3.2];},{grp:12});M.CZ=z;},
+ poser(M){const z=M.CZ,pt=(n,h=1.03)=>M.proj(X+n[0]*R*h,Y+n[1]*R*h,z+n[2]*RZ*h).map(round),arc=([i,j])=>{const a=vers(...V[i]),b=vers(...V[j]),t=Math.acos(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]),L=[];let p=null;for(let k=0;k<=80;k++){const u=k/80,s=(q)=>(sin((1-u)*t)*a[q]+sin(u*t)*b[q])/sin(t),c=pt([s(0),s(1),s(2)],1.02+.07*sin(u*PI));if(!p||c[0]!==p[0]||c[1]!==p[1])L.push(c);p=c;}return L;};return {villes:V.map(v=>pt(vers(...v))),arcs:LIENS.map(arc)};},
+ anime(mettre,t,{villes,arcs},M){const W=M.W;arcs.forEach((L,i)=>{const p=mod(t/NT+i*.29,1)*(L.length+26)-6;L.forEach(([x,y],k)=>{const g=abs(k-p);mettre(y*W+x,Q[g<3.5?'cable':'blanc'],g<2?4:g<3.5?3:4,g<2?0xfff0b0:g<3.5?0xffb060:0x9cc4ea);});});
+  for(const [x,y] of villes)for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){if(abs(a)+abs(b)>3)continue;const o=abs(a)===2||abs(b)===2;mettre((y+b)*W+x+a,o?Q.noir:Q.rouge,o?0:3.4,o?0:0xff8a60);}},
+ lampes:()=>[{p:[[160,50,170]],f:4.6,r:120}]});
