@@ -1,5 +1,5 @@
 // Réseau d'abord, cache en secours : la dernière version en ligne, et tout le cursus hors connexion.
-const CACHE = "code-cursus-resolution-42";
+const CACHE = "code-cursus-resolution-44";
 importScripts("js/illustrations.js");
 const IMAGES = Object.entries(ILLUSTRATIONS).flatMap(([id, formats]) => Object.keys(formats).flatMap((f) => ["jour", "nuit"].map((t) => `images/${id}-${f}-${t}.png`)));
 const FICHIERS = ["./", "index.html", "css/style.css", "polices/onest-latin.woff2", "polices/onest-latin-ext.woff2", "polices/doto-latin.woff2", "polices/doto-latin-ext.woff2", "js/outils.js", "js/illustrations.js", "js/legendes.js", "js/images.js", "js/dessins.js", "js/moules.js", "js/app.js",

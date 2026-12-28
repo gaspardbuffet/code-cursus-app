@@ -7,10 +7,10 @@ const OBJETS_PARTIES = ["machine", "code", "langages", "donnees", "reseaux", "lo
 const ACTIONS = { lire: "Commencer", encours: "Reprendre", lue: "Faire le quiz", validee: "Relire" };
 const ETATS = { encours: "En cours", lue: "Quiz à faire", validee: "Validée" };
 
-/* Progression : fait = quiz réussis, dans l'ordre, lu = où la lecture s'est arrêtée, et la part déjà vue, rappels = les questions déjà revues, et celles à revoir. */
+/* Progression : fait = quiz réussis, dans l'ordre, lu = où la lecture s'est arrêtée, et la part déjà vue, rappels = les questions déjà revues, et celles à revoir, essais = le meilleur score d'un quiz pas encore réussi. */
 ["code-cursus-progress-v1", "code-cursus-pause"].forEach((c) => localStorage.removeItem(c));
 function lire() {
-  const vide = { fait: {}, lu: {}, rappels: {} };
+  const vide = { fait: {}, lu: {}, rappels: {}, essais: {} };
   try { return { ...vide, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { return vide; }
 }
 function ecrire(changer) {
@@ -71,15 +71,15 @@ function afficher(titre, html) {
 // Le bouton principal, à la largeur de son texte.
 const etiquette = (texte) => `<span>${h(texte)}</span>${pixels("suite", 2)}`;
 const bouton = (texte, href) => `<a class="bouton" href="${href}">${etiquette(texte)}</a>`;
-/* Le bas de page, le même du début à la fin d'une étape : une carte avec le quiz, puis une ligne avec l'étape précédente et la suivante. La suivante reste verrouillée tant que le quiz n'est pas réussi. */
-// L'icône reste collée au dernier mot.
+/* Le bas de page d'une étape : une carte avec le quiz, puis une ligne avec l'étape précédente et la suivante. La suivante reste verrouillée tant que le quiz n'est pas réussi. */
+// L'icône reste collée au dernier mot. Sur téléphone, seule la note se voit, avec sa propre icône : « Étape suivante ».
 const avecIcone = (nom, icone) => { const i = nom.lastIndexOf(" ") + 1; return `${h(nom.slice(0, i))}<span class="lie">${h(nom.slice(i))}${pixels(icone, 2)}</span>`; };
-const lienFin = (href, note, nom, classe = "") => href ? `<a class="${classe}" href="${href}"><small>${note}</small><span class="nom">${classe ? avecIcone(nom, "suite") : h(nom)}</span></a>`
-  : `<p class="${classe} fermee"><small>${note}</small><span class="nom">${avecIcone(nom, "cadenas")}<span class="cache">, à venir</span></span></p>`;
+const lienFin = (href, note, nom, classe = "") => href ? `<a class="${classe}" href="${href}"><small>${note}${classe ? pixels("suite", 2) : ""}</small><span class="nom">${classe ? avecIcone(nom, "suite") : h(nom)}</span></a>`
+  : `<p class="${classe} fermee"><small>${note}${pixels("cadenas", 2)}</small><span class="nom">${avecIcone(nom, "cadenas")}<span class="cache">, à venir</span></span></p>`;
 function fin(p, s) {
-  const n = nombreRappels(p, s), fait = p.fait[s.id], avant = SUJETS[SUJETS.indexOf(s) - 1], apres = SUJETS[SUJETS.indexOf(s) + 1];
-  const suite = apres ? lienFin(ouverte(p, apres) && `#/${apres.id}`, "Étape suivante", apres.titre, "suivante") : suivant(p) ? "" : lienFin("#/", "Cursus terminé", "Revenir à l'accueil", "suivante");
-  return `<nav class="fin" aria-label="Quiz et étapes voisines"><section class="apres${fait ? " fait" : ""}"><div class="mots"><p class="doux">Quiz</p><h2>${h(LEGENDES[s.id].quiz)}</h2><p>${fait ? `Meilleur score : ${fait.score} sur ${fait.total}` : compter(s.quiz.length, "question") + (n ? ` et ${compter(n, "rappel")}` : "")}</p></div>${bouton(fait ? "Refaire le quiz" : "Faire le quiz", `#/${s.id}/quiz`)}</section>
+  const n = nombreRappels(p, s), fait = p.fait[s.id], note = fait || p.essais[s.id], avant = SUJETS[SUJETS.indexOf(s) - 1], apres = SUJETS[SUJETS.indexOf(s) + 1];
+  const suite = apres ? lienFin(ouverte(p, apres) && `#/${apres.id}`, "Étape suivante", apres.titre, "suivante") : "";
+  return `<nav class="fin" aria-label="Quiz et étapes voisines"><section class="apres${fait ? " fait" : ""}"><div class="mots"><p class="doux">Quiz</p><h2>${h(LEGENDES[s.id].quiz)}</h2><p>${note ? `Meilleur score : ${note.score} sur ${note.total}` : compter(s.quiz.length, "question") + (n ? ` et ${compter(n, "rappel")}` : "")}</p></div>${bouton(note ? "Refaire le quiz" : "Faire le quiz", `#/${s.id}/quiz`)}</section>
     <div class="autres">${avant && ouverte(p, avant) ? lienFin(`#/${avant.id}`, "Étape précédente", avant.titre) : ""}${suite}</div></nav>`;
 }
 
@@ -361,16 +361,21 @@ function quiz(s) {
   };
   poser();
 }
+/* Le résultat. L'étape n'est validée que si toutes ses questions ont été réussies du premier coup, dans le même quiz. Les rappels ne comptent pas. Une étape déjà validée le reste. */
 function resultat(s, notes, rappels) {
   const score = notes.filter(Boolean).length, total = s.quiz.length;
-  ecrire((p) => { p.fait[s.id] = { score: Math.max(score, p.fait[s.id]?.score || 0), total }; delete p.lu[s.id]; });
-  const p = lire(), revus = rappels.filter((r) => r.juste).length;
+  const valide = score === total || !!lire().fait[s.id];
+  ecrire((p) => {
+    const note = { score: Math.max(score, (p.fait[s.id] || p.essais[s.id])?.score || 0), total };
+    if (valide) { p.fait[s.id] = note; delete p.lu[s.id]; delete p.essais[s.id]; } else p.essais[s.id] = note;
+  });
+  const apres = SUJETS[SUJETS.indexOf(s) + 1];
   const manquees = [...s.quiz.filter((_, i) => !notes[i]).map((q) => ({ q, t: s })), ...rappels.filter((r) => !r.juste)];
-  afficher(`${s.titre}, étape validée`, `${tete(h(s.titre), VERS_ACCUEIL())}<div class="ecran quiz resultat page-cours" data-partie="${nomPartie(s)}">
-      <main>${imageEtape(s)}<p class="doux">${h(s.titre)}</p><h1 tabindex="-1">Étape validée</h1>
-        <p>${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total} au premier essai.${rappels.length ? ` ${compter(rappels.length, "rappel").replace(" ", "\u00a0")}, dont ${revus} ${revus > 1 ? "réussis" : "réussi"}.` : ""} ${compter(SUJETS.filter((x) => p.fait[x.id]).length, "étape")} sur ${SUJETS.length}.</p>
-        ${manquees.length ? `<section class="revoir"><h2>À revoir</h2>${manquees.map(({ q, t }) => `<div><strong>${ligne(q.q)}</strong>${texte(q.pourquoi)}<a class="lien" href="#/${t.id}">Relire « ${h(t.titre)} »</a></div>`).join("")}</section>` : ""}</main>
-      ${fin(p, s)}</div>`);
+  afficher(`${s.titre}, ${valide ? "étape validée" : "quiz à refaire"}`, `${tete(h(s.titre), VERS_ACCUEIL())}<div class="ecran quiz resultat${valide ? "" : " manque"} page-cours" data-partie="${nomPartie(s)}">
+      <main>${imageEtape(s)}<p class="doux">${h(s.titre)}</p><h1 tabindex="-1">${valide ? "Étape validée" : `${score} sur ${total}`}</h1>
+        ${valide ? `<p class="refaire"><a class="lien" href="#/${s.id}/quiz">Refaire le quiz</a></p>` : "<p>Il faut un sans-faute pour valider l'étape.</p>"}
+        ${manquees.length ? `<section class="revoir"><h2>À revoir</h2>${manquees.map(({ q, t }) => `<div><strong>${ligne(q.q)}</strong>${texte(q.pourquoi)}${t === s ? "" : `<a class="lien" href="#/${t.id}">Relire « ${h(t.titre)} »</a>`}</div>`).join("")}</section>` : ""}</main>
+      <nav class="sortie" aria-label="Après le quiz"><a class="bouton discret" href="#/${s.id}"><span>Relire l'étape</span></a>${!valide ? bouton("Refaire le quiz", `#/${s.id}/quiz`) : apres ? bouton("Étape suivante", `#/${apres.id}`) : ""}</nav></div>`);
   app.querySelector("h1").focus({ preventScroll: true });
 }
 

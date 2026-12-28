@@ -139,6 +139,15 @@ button.ic { margin-right: -8.5px; }
 .autres .suivante { margin-left: auto; text-align: right; }
 .autres .points { display: inline-block; margin-left: 9px; vertical-align: -1px; }
 .suivante .nom { text-wrap: balance; }
+.autres small .points { display: none; }
+@media (max-width: 719px) {
+  .autres { gap: 12px; }
+  .autres .nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .autres small { margin: 0; font-size: 1rem; }
+  .autres a small { color: var(--encre); }
+  .autres small .points { display: inline-block; }
+}
+@media (max-width: 359px) { .autres small { font-size: 0.9375rem; } }
 .fermee { padding: 10px 0; line-height: 1.3; color: var(--doux); }
 .tag::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--dessus); }
 .lecon .doux .tag { margin-right: 14px; color: var(--encre); }
@@ -178,7 +187,7 @@ button.ic { margin-right: -8.5px; }
 .agir p { display: grid; line-height: 1.35; }
 
 /* À faire : l'image est imprimée d'une seule encre, celle de son thème. Validée : elle a toutes ses couleurs, une étiquette, et un bouton qui n'est plus rouge. */
-.avenir .illustration { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); }
+.avenir .illustration, .manque .heros .illustration { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); }
 .fait .carte::before { background: color-mix(in srgb, var(--dessus) 34%, var(--fond)); }
 .validee { position: absolute; top: 18px; left: 20px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 10px; background: var(--cote); color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
 .fait .cadre { margin-top: 52px; }
@@ -190,7 +199,7 @@ button.ic { margin-right: -8.5px; }
 .avenir .bouton::after, .avenir .bouton > *, .avenir .carte:hover .bouton .points { translate: none; transform: none; }
 .avenir .bouton:focus-visible { outline-color: var(--encre); }
 /* Au résultat du quiz, l'image prend ses couleurs. */
-.resultat .heros .illustration { animation: colorer 1.4s 0.3s ease-out backwards; }
+.resultat:not(.manque) .heros .illustration { animation: colorer 1.4s 0.3s ease-out backwards; }
 @keyframes colorer { from { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); } to { filter: grayscale(0) contrast(1) brightness(1) sepia(0) hue-rotate(var(--teinte)) saturate(1); } }
 
 /* La progression : un bloc par étape, d'un bord à l'autre de l'écran. Couleur pleine, l'étape est validée. Le bloc le plus haut est celle qu'on regarde : il garde sa couleur. */
@@ -208,6 +217,11 @@ button.ic { margin-right: -8.5px; }
 .progression:has(:focus-visible) > div { outline: 2px solid var(--encre); outline-offset: -2px; }
 
 /* Un petit téléphone : le bouton se resserre, l'image aussi, et tout tient sur la carte. */
+/* Sur téléphone, les cartes prennent toute la hauteur. La progression reste là pour les lecteurs d'écran, et reparaît si le clavier l'atteint. */
+@media (max-width: 719px), (max-height: 540px) {
+  .cartes { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .progression:not(:has(:focus-visible)) { position: absolute; bottom: 0; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+}
 @media (max-width: 400px) { .cartes .bouton { padding: 0 18px; } .agir { column-gap: 14px; } }
 @media (max-width: 359px) { .mot { display: none; } .cartes .bouton { padding: 0 14px; } .cartes .description { font-size: 1.0625rem; line-height: 1.35; } }
 @media (max-width: 359px), (max-height: 540px) and (min-width: 560px) and (max-width: 760px) { .cartes .bouton .points { display: none; } .agir { column-gap: 12px; } }
@@ -356,6 +370,8 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .lampes [aria-pressed="true"] i { background: #ffd860; box-shadow: inset 0 0 0 2px #b5790c, 0 7px #b5790c; }
 .mosaique { grid-template-columns: repeat(var(--n), minmax(0, 48px)); gap: 4px; }
 /* Un carreau foncé vaut 0, un carreau clair vaut 1, dans les deux thèmes. */
+/* Les chiffres reprennent la forme de la grille, centrés dessous. */
+.mosaique ~ .vue .code { text-align: center; word-spacing: 0.45em; }
 .mosaique i { background: #2b2a33; box-shadow: inset 0 0 0 2px var(--pale); }
 .mosaique [aria-pressed="true"] i { background: #ffffff; box-shadow: inset 0 0 0 2px var(--pale); }
 
@@ -387,7 +403,19 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .origine { margin-top: 8px; color: var(--doux); font-size: 0.9375rem; }
 .quiz main { min-width: 0; }
 .quiz .consigne { font-size: 1.6rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; margin: 8px 0 24px; text-wrap: balance; }
+/* Le résultat remplit l'écran : le titre au centre, les deux boutons en bas, toujours visibles. */
+.resultat { display: flex; flex-direction: column; min-height: calc(100vh - 56px - env(safe-area-inset-top)); min-height: calc(100dvh - 56px - env(safe-area-inset-top)); padding-bottom: 0; }
+.resultat main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.resultat h1, .resultat main > p { text-align: center; }
 .resultat h1 { margin: 4px 0 14px; }
+.refaire .lien { display: inline-block; padding: 8px; }
+.sortie { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: space-between; gap: 14px; margin-top: 16px; padding: 14px 0 max(22px, env(safe-area-inset-bottom)); background: var(--fond); }
+.sortie .bouton:not(.discret) { margin-right: 4px; }
+/* Le bouton discret : un contour, sans fond ni ombre. */
+.discret { --vif: var(--fond); --survol: var(--bloc); --appui: var(--bloc); --lisere: var(--pale); --ombre: transparent; --sur-vif: var(--encre); }
+.discret:active::after, .discret:active > * { translate: none; }
+@media (max-width: 400px) { .sortie .bouton { padding: 0 18px; } }
+@media (max-width: 359px) { .sortie { gap: 10px; } .sortie .bouton { padding: 0 11px; font-size: 1rem; } .sortie .points { display: none; } .resultat h1 { font-size: 2.25rem; margin-bottom: 4px; } .resultat .heros { margin: 4px 0 10px; } }
 .revoir { margin-top: 32px; }
 .revoir h2 { margin-bottom: 14px; }
 /* Une question à revoir, et l'étape où la relire. */
@@ -398,6 +426,7 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   body { font-size: 1.125rem; }
   .tete { min-height: 72px; }
   .ecran { padding-top: 18px; }
+  .resultat { min-height: calc(100vh - 72px); min-height: calc(100dvh - 72px); }
   .page-cours h1 { font-size: 3.6rem; margin-bottom: 16px; }
   .page-cours { line-height: 1.6; }
   .description { font-size: 1.4375rem; }
