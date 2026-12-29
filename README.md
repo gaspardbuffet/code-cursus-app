@@ -1,6 +1,6 @@
 # Code Cursus
 
-Comprendre le code et l'informatique en 49 étapes courtes, du binaire aux métiers du code. L'application s'installe sur téléphone et fonctionne hors connexion.
+Comprendre le code et l'informatique en 51 étapes courtes, du binaire aux métiers du code. L'application s'installe sur téléphone et fonctionne hors connexion.
 
 Les illustrations sont en pixel art isométrique, de jour en thème clair et de nuit en thème sombre. Chacune a un petit mouvement, absent quand l'appareil demande moins d'animations. Le rouge marque l'endroit en cours et l'action.
 

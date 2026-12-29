@@ -1,7 +1,7 @@
 {
   "name": "Code Cursus",
   "short_name": "Code Cursus",
-  "description": "Comprendre le code et l'informatique en 49 étapes courtes, du binaire aux métiers du code.",
+  "description": "Comprendre le code et l'informatique en 51 étapes courtes, du binaire aux métiers du code.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",
