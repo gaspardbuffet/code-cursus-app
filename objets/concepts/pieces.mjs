@@ -11,7 +11,7 @@ export const kit=(M,cx,cy,z,s)=>{const K=s>=2?2:1,h=(v)=>z+v*s,g0=()=>M.g++;
     b(x0,y0,z0,x1,y1,z1,mat,o={}){M.solide(boite(cx+x0*s,cy+y0*s,h(z0),cx+x1*s,cy+y1*s,h(z1)),peint(mat,x0,y0,x1,y1,z1,o),{grp:o.g??g0(),mou:o.mou});},
     r(x0,y0,z0,x1,y1,z1,ray,mat,o={}){M.extrude(rondes(cx+x0*s,cy+y0*s,cx+x1*s,cy+y1*s,ray*s),h(z0),h(z1),peint(mat,x0,y0,x1,y1,z1,o),{grp:o.g??g0()});M.solide(boite(cx+x0*s+1,cy+y0*s+1,h(z0),cx+x1*s-1,cy+y1*s-1,h(z1)),()=>[0,0],{invisible:true});},
     f(x,y,r0,r1,z0,z1,mat,o={}){const b=typeof mat==='function'?mat:m(...mat);M.solide(fut(cx+x*s,cy+y*s,r0*s,r1*s,h(z0),h(z1),o.n??(r0*s>14?36:16)),o.dessus?(e)=>{const r=e.n[2]>.5&&o.dessus((e.X-cx)/s-x,(e.Y-cy)/s-y,e);return r?[Q[r[0]],r[1]-(e.o?1:0),r[2]]:b(e);}:b,{grp:o.g??g0(),mou:o.mou});},
-    o(x,y,zz,r,mat,o={}){const [c,l,f]=mat;A.boule(M,cx+x*s,cy+y*s,h(zz),r*s,({lum})=>[Q[c],l*.35+lum*l*.8,f],{grp:o.g??g0()});},
+    o(x,y,zz,r,mat,o={}){const [c,l,f]=mat;A.boule(M,cx+x*s,cy+y*s,h(zz),Array.isArray(r)?r.map((q)=>q*s):r*s,({lum})=>[Q[c],l*.35+lum*l*.8,f],{grp:o.g??g0()});},
     l(a,b,r,mat,o={}){A.barre(M,[cx+a[0]*s,cy+a[1]*s,h(a[2])],[cx+b[0]*s,cy+b[1]*s,h(b[2])],max(.7,r*s),typeof mat==='function'?mat:m(...mat),o.g??g0());},
     roue(x,y,zz,R,r,mat,o={}){A.roue(M,[cx+x*s,cy+y*s,h(zz)],R*s,max(.7,r*s),typeof mat==='function'?mat:m(...mat),o);},
     /** du texte, centré en (uc, vc) */

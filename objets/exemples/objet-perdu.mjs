@@ -1,0 +1,6 @@
+// L'étiquette m est attachée à la mesure 22. La ficelle de la mesure 21 est coupée : plus rien n'y mène.
+import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
+export default scene({u:[126,98],d:[52,76],h:66,n:2,suite:tenir([0,14],[1,6]),ms:180},(k,e)=>{const a=choix([-8,40],[-20,24]),b=choix([-4,-34],[8,-22]);
+ k.b(a[0]-15,a[1]-16,0,a[0]+15,a[1]+16,26,['ardoise',2.6],{face:(u,v)=>mot(k,'21',u,v,16,13,3)?['ardoise',4]:null,dessus:(u,v)=>abs(u-v)<1||abs(u+v-31)<1?['ardoise',3.4]:null});fil(k,[[a[0],a[1],26],[a[0]+1,a[1]-4,32],[a[0],a[1]-9,34+e]],.8,['lin',3]);
+ colis(k,b[0],b[1],0,34,(u,v)=>mot(k,'22',u,v,17,15,3)?['noir',0]:null,{h:28,p:30});
+ const y=b[1]+choix(8,6),z=50+e;fil(k,[[b[0],b[1],28],[b[0],b[1]+3,38],[b[0],y+6,z+6]],1,['rouge',3]);k.b(b[0]+3,y-6,z,b[0]+5.4,y+14,z+15,['jaune',2.6,JAUNE],{mou:true,face:(u,v)=>hypot(u-15,v-3.4)<1.4?['roc',1]:mot(k,'M',u,v,8,8,3)?['noir',0]:null});});

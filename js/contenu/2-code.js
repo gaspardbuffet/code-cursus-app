@@ -1,72 +1,10 @@
-// Trois projets, du plus de contrôle au plus de temps gagné.
-const echelleDesNiveaux = () => dessin(112, "De gauche à droite, du plus de contrôle au plus de temps gagné : assembleur, C++, Python.",
-  mot(2, 14, "Plus de contrôle", "debut-ligne"), mot(358, 14, "Plus de temps gagné", "fin-ligne"), fleche(358, 32, 2, 32), fleche(2, 32, 358, 32),
-  [["Assembleur", 4], ["C++", 126], ["Python", 248]].map(([n, x], i) => [trace(`M${x + 54} 32V62`), numero(x + 54, 32, i + 1), boite(x, 62, 108, 42, n)]));
-
-// La traduction, avant le lancement ou pendant.
-const deuxTraductions = () => dessin(196, "Compiler : le code est traduit en un fichier, puis ce fichier est lancé. Interpréter : le code est traduit pendant qu'il s'exécute.",
-  mot(2, 16, "Compiler", "nom debut-ligne"), boite(2, 28, 72, 48, "Code"), fleche(76, 52, 126, 52), mot(101, 42, "avant"), boite(130, 28, 104, 48, "Fichier traduit", { classe: "vif" }), fleche(236, 52, 266, 52), boite(270, 28, 88, 48, "Processeur"),
-  mot(2, 124, "Interpréter", "nom debut-ligne"), boite(2, 136, 72, 48, "Code"), fleche(76, 160, 266, 160, "r"), mot(171, 150, "traduit pendant l'exécution"), boite(270, 136, 88, 48, "Processeur"));
-
-// Un seul bytecode pour tous les systèmes.
-const bytecode = () => dessin(150, "Le code Python est traduit en bytecode, qui fonctionne sur Mac, Windows et Linux.",
-  boite(2, 50, 84, 50, "Code"), fleche(88, 75, 118, 75), boite(120, 50, 96, 50, "Bytecode", { classe: "vif" }),
-  ["Mac", "Windows", "Linux"].map((n, i) => [fleche(218, 75, 256, 24 + i * 51), boite(260, 4 + i * 51, 98, 40, n)]));
-
-// Le même nombre, deux unités.
-const deuxUnites = () => dessin(62, "Le premier logiciel écrit 100 livres-force. Le second lit 100 newtons.",
-  boite(2, 4, 144, 54, ["Écrit", "100 livres-force"]), fleche(150, 31, 210, 31, "r"), boite(214, 4, 144, 54, ["Lu", "100 newtons"], { classe: "vif" }));
-
-// Les questions d'un distributeur, de haut en bas.
-const questionsDuDistributeur = () => dessin(192, "Le distributeur vérifie le code, puis le solde. Il s'arrête à la première réponse oui. Sinon, il donne les billets.",
-  [["if", "Code faux ?", "Refus"], ["elif", "Solde trop bas ?", "Refus"]].map(([m, q, r], i) => { const y = 4 + i * 72; return [
-    mot(2, y + 27, m, "mono debut-ligne"), boite(48, y, 150, 44, q), fleche(200, y + 22, 258, y + 22), mot(228, y + 14, "oui"), boite(262, y, 96, 44, r, { classe: "eteint" }), fleche(123, y + 46, 123, y + 70), mot(144, y + 63, "non")]; }),
-  mot(2, 175, "else", "mono debut-ligne"), boite(48, 148, 150, 40, "Billets", { classe: "vif" }));
-
-// Le 366e jour : la boucle revient toujours au même point.
-const boucleDuZune = () => dessin(136, "Il reste 366 jours, donc la boucle continue. Mais aucun jour n'est retiré, donc il en reste toujours 366.",
-  boite(20, 4, 250, 48, "Il reste 366 jours : continuer"), fleche(145, 54, 145, 80), boite(20, 84, 250, 48, "Aucun jour n'est retiré"),
-  trace("M272 108H318V28H276M285 21L276 28L285 35", "r"));
-
-// Une fonction : deux valeurs entrent, une sort.
-const machineASoldes = () => dessin(96, "La fonction prix_solde reçoit 80 euros et 25 pour cent, et rend 60 euros.",
-  mot(2, 34, "80 €", "nom debut-ligne"), fleche(50, 28, 108, 38), mot(2, 76, "25 %", "nom debut-ligne"), fleche(50, 70, 108, 60),
-  boite(112, 14, 140, 68, "prix_solde", { classe: "plein" }), fleche(256, 48, 306, 48, "r"), mot(314, 54, "60 €", "nom debut-ligne"));
-
-// Les étages d'une liste : le premier porte le numéro 0.
-const immeuble = () => dessin(172, "Quatre étages numérotés de bas en haut : 0 accueil, 1 cafétéria, 2 bureaux, 3 terrasse.",
-  ["terrasse", "bureaux", "cafétéria", "accueil"].map((n, i) => [mot(78, 28 + i * 42, 3 - i, "nom fin-ligne"), boite(96, 2 + i * 42, 168, 42, n, { classe: i === 3 ? "vif" : "" })]));
-
-// Trouver Zoé : lire une liste, ou calculer l'emplacement.
-const deuxRecherches = () => { const x = (i) => 4 + i * 90; return dessin(214, "Dans une liste, le programme lit Ali, Bea, Carl, puis Zoé. Dans un dictionnaire, la clé Zoé mène directement au numéro.",
-  mot(2, 16, "Liste : lire jusqu'à trouver", "nom debut-ligne"), ["Ali", "Bea", "Carl", "Zoé"].map((n, i) => [boite(x(i), 48, 82, 38, n, { classe: i === 3 ? "vif" : "" }), i < 3 ? [trace(`M${x(i) + 41} 46Q${x(i) + 86} 14 ${x(i) + 128} 40`), trace(`M${x(i) + 117} 39L${x(i) + 129} 42L${x(i) + 126} 30`)] : ""]),
-  mot(2, 126, "Dictionnaire : aller droit au but", "nom debut-ligne"), boite(4, 144, 82, 44, ["« Zoé »", "clé"]), fleche(90, 166, 196, 166, "r"), mot(142, 157, "calcul"), boite(200, 144, 156, 44, ["06 39 98 00 12", "valeur"], { classe: "vif" })); };
-
-// Sept questions pour trouver 70 entre 1 et 100.
-const septQuestions = () => { const x = (n) => 58 + (n - 1) * 1.9; return dessin(226, "50, plus grand. 75, plus petit. 62, plus grand. 68, plus grand. 71, plus petit. 69, plus grand. 70, trouvé.",
-  [[1, 100, 50, "plus grand"], [51, 100, 75, "plus petit"], [51, 74, 62, "plus grand"], [63, 74, 68, "plus grand"], [69, 74, 71, "plus petit"], [69, 70, 69, "plus grand"], [70, 70, 70, "trouvé"]].map(([a, b, m, r], i) => { const y = 18 + i * 32; return [
-    mot(34, y + 5, `${m} ?`, "nom fin-ligne"), trace(`M${x(1)} ${y}H${x(101)}`, "pale"), `<rect class="${i === 6 ? "fond-vif" : "fond-encre"}" x="${x(a)}" y="${y - 6}" width="${Math.max(4, x(b + 1) - x(a))}" height="12"/>`, mot(358, y + 5, r, "fin-ligne")]; })); };
-
-// Un record comparé à chaque photo.
-const photoLaPlusLourde = () => dessin(92, "Photos lues : 3, 5, 2 puis 8. Record : 3, 5, 5, puis 8.",
-  mot(2, 28, "Photo lue", "debut-ligne"), mot(2, 76, "Record", "nom debut-ligne"),
-  [[3, 3, 1], [5, 5, 1], [2, 5, 0], [8, 8, 1]].map(([p, r, n], i) => [mot(130 + i * 66, 28, p), boite(102 + i * 66, 50, 56, 40, r, { classe: n ? "vif" : "" })]));
-
-// Trois façons de grandir.
-const troisCourbes = () => dessin(158, "Quand les données augmentent, le travail explose en O de n carré, monte régulièrement en O de n et reste presque plat en O de log n.",
-  trace("M10 4V144H350", "pale"), trace("M10 144Q90 138 130 8", "r"), trace("M10 144L290 44"), trace("M10 144Q60 122 310 118"),
-  mot(140, 24, "O(n²)", "nom debut-ligne"), mot(296, 42, "O(n)", "nom debut-ligne"), mot(290, 108, "O(log n)", "nom debut-ligne"));
-
-// Deux objets de la même classe, avec chacun sa batterie.
-const deuxVelos = () => dessin(78, "Le vélo 12 a une batterie à 80 pour cent, le vélo 47 a une batterie à 100 pour cent.",
-  [["a : vélo 12", 80], ["b : vélo 47", 100]].map(([n, b], i) => { const x = 2 + i * 184; return [boite(x, 4, 172, 70, ""), mot(x + 86, 28, n, "nom"), `<rect class="${i ? "fond-encre" : "fond-vif"}" x="${x + 16}" y="42" width="${0.84 * b}" height="14"/>`, trace(`M${x + 16} 42h84v14h-84Z`), mot(x + 134, 55, `${b} %`)]; }));
-
 partie({
   titre: "Le code",
   intro: "Donner des instructions à une machine, puis trouver la bonne méthode pour résoudre un problème.",
   sujets: [
     {
       id: "niveaux", titre: "Les niveaux de langage",
+      titreCadre: "Certains langages sont proches de la machine, d'autres de l'humain",
       cadre: "Un langage de programmation sert à donner des ordres à un ordinateur. Il en existe beaucoup, et tous n'ont pas la même distance à la machine. Certains nomment chaque petit geste du processeur. D'autres laissent écrire une idée entière en une ligne, et s'occupent du reste.",
       notions: [
         ["Langage machine", "", "Les instructions en 0 et en 1 que le processeur exécute."],
@@ -94,13 +32,13 @@ partie({
         },
         "L'**assembleur** donne un nom court à chaque instruction du processeur. C et Python sont des langages de **haut niveau** : une ligne peut y correspondre à de nombreuses instructions. Python est plus haut que C, car il gère aussi la mémoire à la place du programmeur.",
         { pratique: { titre: "Du plus bas au plus haut", q: "Du plus proche de la machine au plus proche de l'humain, dans quel ordre se placent ces langages ?", ordre: ["Langage machine", "Assembleur", "C", "Python"], pourquoi: "Chaque niveau cache quelques détails du précédent." } },
-        { titre: "Le contrôle et le temps ne se gagnent pas ensemble" },
+        { titre: "Plus de contrôle demande plus de temps d'écriture" },
         "Un débutant peut croire qu'un langage de bas niveau est dépassé, ou au contraire réservé aux vrais experts. Il répond surtout à une contrainte. Quand la mémoire est très petite, il permet de choisir la place de chaque valeur.",
         "Un langage de bas niveau donne ce contrôle. Un langage de haut niveau fait gagner du temps à la personne qui écrit, mais ses programmes demandent souvent plus de mémoire et de calcul.",
         { cas: { titre: "Le code des missions Apollo", texte: "Sur une photo de 1969, l'ingénieure Margaret Hamilton se tient à côté d'une pile de papier aussi haute qu'elle. C'est le code de guidage des missions vers la Lune, écrit avec son équipe au MIT.\n\nL'ordinateur de bord avait environ 4 000 octets de mémoire modifiable. Une grande partie du code demande donc un petit geste par ligne, comme prendre un nombre ou l'ajouter à un autre." } },
         {
           exemple: {
-            moule: "figure", titre: "Trois projets, trois niveaux", vue: echelleDesNiveaux(),
+            moule: "figure", titre: "Trois projets, trois niveaux", vue: image("echelle-niveaux", "Trois marches, trois projets : une fusée en assembleur, une manette de jeu en C++, des photos en Python."),
             etapes: [
               "**L'ordinateur de bord d'Apollo.** La mémoire manque, donc chaque octet est compté.",
               "**Un moteur de jeu vidéo.** Il prépare souvent 60 images par seconde. C++ permet de gérer la mémoire de près avec un code plus lisible que l'assembleur.",
@@ -110,6 +48,7 @@ partie({
         },
         { pratique: { titre: "Un script pour demain", ...qcm("Il faut renommer 300 fichiers avant demain matin. Quel choix est le plus raisonnable ?", ["Python, rapide à écrire", "L'assembleur, rapide à exécuter", "Le langage machine, sans traduction"], "Le calcul prendra peu de temps dans tous les cas. C'est le temps d'écriture qui manque.") } },
       ],
+      titreRetenir: "Chaque niveau de langage échange du contrôle contre du temps",
       retenir: "Un processeur n'exécute que du **langage machine**, fait de 0 et de 1 et presque illisible pour un humain. D'autres langages ont donc été créés, et un programme les traduit pour la machine.\n\nCertains restent proches du processeur, comme l'**assembleur**, qui donne un nom à chacune de ses instructions. Ils permettent de contrôler la mémoire et la vitesse. Les langages de **haut niveau**, comme Python, prennent ces détails en charge et font gagner du temps à la personne qui écrit.\n\nLe choix dépend de la contrainte principale du projet. Un petit appareil a très peu de mémoire, donc son programme doit la contrôler de près. Pour trier des photos sur un ordinateur, écrire vite compte davantage.",
       quiz: [
         qcm("Un fabricant livre un processeur neuf, sans aucun logiciel. Quel langage peut-il exécuter tel quel ?", ["Son propre langage machine", "Le Python", "L'assembleur, avec ses mots courts"], "Même l'assembleur doit être traduit en bits. Cette traduction est presque mot à mot."),
@@ -126,6 +65,7 @@ partie({
     },
     {
       id: "traduction", titre: "De mon code à la machine",
+      titreCadre: "Le processeur ne lit pas le code écrit par une personne",
       cadre: "Le code écrit par une personne est un texte. Le processeur, lui, n'exécute que du langage machine, fait de 0 et de 1. Entre les deux, un programme doit traduire. Selon les langages, cette traduction a lieu avant le lancement, pendant l'exécution, ou en deux fois.",
       notions: [
         ["Compilateur", "", "Il traduit tout le code avant le lancement."],
@@ -135,13 +75,13 @@ partie({
       ],
       question: "Comment un texte lisible devient-il des instructions que le processeur peut exécuter ?",
       recit: [
-        { titre: "Un programme traduit les autres programmes" },
+        { titre: "Un programme traduit le code pour le processeur" },
         "Entre le texte et le processeur, il y a un traducteur, et ce traducteur est lui-même un programme. Il lit le code, vérifie qu'il est bien écrit, puis en tire des instructions pour la machine.",
         "Un débutant pense parfois que l'ordinateur « comprend » les mots `print` ou `if`. Il n'en est rien : ces mots n'ont de sens que pour le traducteur. Celui-ci peut intervenir avant le lancement ou pendant l'exécution.",
         { cas: { titre: "L'idée de Grace Hopper", texte: "Au début des années 1950, les programmes sont de longues suites de nombres. Grace Hopper propose que l'ordinateur en prépare lui-même une partie. « On me disait que les ordinateurs ne savaient faire que de l'arithmétique », raconte-t-elle plus tard.\n\nSon programme, A-0, date de 1952. Il est l'un des ancêtres des traducteurs actuels." } },
         { titre: "La traduction a lieu avant ou pendant l'exécution" },
         "Un **compilateur** traduit tout le code avant le lancement et produit un fichier en langage machine. Ce fichier s'exécute ensuite sans le compilateur. Un **interpréteur** ne livre pas de fichier à lancer. Il lit le code et effectue les actions demandées au fur et à mesure.",
-        { exemple: { moule: "figure", titre: "Deux chemins vers le processeur", vue: deuxTraductions() } },
+        { exemple: { moule: "figure", titre: "C est traduit avant le lancement, Python pendant l'exécution", vue: image("compiler-interpreter", "Une ligne marque le lancement. Le code en C est traduit avant cette ligne, le code en Python après.") } },
         "Une erreur dans le code montre bien la différence. Ici, la troisième ligne utilise un nom, `prenom`, qui n'a été défini nulle part.",
         {
           exemple: {
@@ -157,10 +97,11 @@ partie({
         { titre: "Un code intermédiaire fonctionne sur plusieurs systèmes" },
         "Un fichier compilé vise un type de processeur et un système. Un programme compilé pour Windows ne démarre pas tel quel sur un Mac. L'interpréteur évite ce problème, puisque chaque système a le sien. En revanche, analyser le texte à chaque instruction serait lent.",
         "Python combine les deux méthodes. Il traduit d'abord le programme en **bytecode**, un code intermédiaire plus rapide à lire que le texte et qui ne vise aucun processeur précis. Un programme adapté à chaque système, la **machine virtuelle**, exécute ensuite ce bytecode.",
-        { exemple: { moule: "figure", titre: "Une traduction, trois systèmes", vue: bytecode() } },
+        { exemple: { moule: "figure", titre: "Une seule traduction sert à trois systèmes", vue: image("bytecode", "Un programme Python est traduit une fois en bytecode. Ce bloc sert ensuite à trois ordinateurs, Mac, Windows et Linux.") } },
         "Java suit un principe proche. « Compilé » et « interprété » décrivent donc deux façons de traduire, et un même langage peut utiliser les deux.",
         { pratique: { titre: "Changer d'ordinateur", ...qcm("Le même fichier Python fonctionne sur Mac et sur Windows. Pourquoi ?", ["Chaque système a sa propre version de Python", "Les processeurs récents lisent directement le Python", "Le fichier contient deux versions du code"], "L'interpréteur est adapté à chaque système. Le fichier du programme peut donc rester identique.") } },
       ],
+      titreRetenir: "Un programme traduit le code, avant le lancement ou pendant l'exécution",
       retenir: "Un processeur n'exécute que du **langage machine**, des instructions faites de 0 et de 1. Un autre programme doit donc traduire le code écrit par une personne.\n\nUn **compilateur** traduit tout le code avant le lancement et produit un fichier prêt à être exécuté, pour un type d'ordinateur donné. Un **interpréteur** ne produit pas ce fichier. Il lit le code et effectue les actions au fur et à mesure.\n\nPython combine les deux méthodes. Il traduit d'abord le code dans une forme intermédiaire, le **bytecode**, puis un programme adapté à chaque système l'exécute. Le même code peut ainsi fonctionner sur Mac, Windows ou Linux.",
       quiz: [
         qcm("Un programme compilé pour Windows ne démarre pas sur un Mac. Quelle est la solution habituelle ?", ["Compiler le même code pour le Mac", "Renommer le fichier avant de le copier", "Traduire les textes affichés à l'écran"], "Le fichier contient des instructions prévues pour un autre système. Le code d'origine peut être traduit une seconde fois."),
@@ -177,6 +118,7 @@ partie({
     },
     {
       id: "usages", titre: "À chaque langage son usage",
+      titreCadre: "Une application réunit souvent plusieurs langages",
       cadre: "Une application utilise souvent plusieurs langages de programmation. Chacun a été créé pour un travail, comme décrire une page ou interroger des données. Les connaître tous n'est pas nécessaire. Il faut surtout savoir à quoi sert chaque famille, et ce qui guide le choix.",
       notions: [
         ["HTML", "« HyperText Markup Language »", "Il décrit le contenu d'une page."],
@@ -191,10 +133,10 @@ partie({
         "HTML décrit bien une page, mais il n'a pas d'instruction pour calculer une moyenne. SQL interroge des données et ne sait pas dessiner un bouton. Un langage est plus à l'aise dans le travail pour lequel il a été conçu.",
         "Un débutant cherche souvent « le meilleur langage ». La question utile est plus précise : le meilleur pour quel travail, et à quel endroit ?",
         { cas: { titre: "Le bouton « Acheter »", texte: "Un doigt touche le bouton « Acheter » d'une boutique en ligne. La théière rejoint le panier, et la commande est enregistrée.\n\nUn langage a placé le bouton dans la page et un autre lui a donné sa couleur. Un troisième a réagi au toucher, puis le dernier a enregistré la commande." } },
-        { titre: "Un seul bouton peut utiliser quatre langages" },
+        { titre: "Une même page réunit plusieurs langages" },
         {
           exemple: {
-            moule: "pas", titre: "Le bouton « Acheter »",
+            moule: "pas", titre: "Quatre langages pour un bouton",
             etapes: [
               { dit: "**HTML** dit ce que contient la page : un bouton, avec le mot « Acheter ».", vue: codeVue("<button>Acheter</button>") + `<div class="page"><button type="button">Acheter</button></div>` },
               { dit: "**CSS** décrit son apparence, sans toucher au contenu.", vue: codeVue("button {\n  background: crimson;\n  color: white;\n  border-radius: 20px;\n}") + `<div class="page"><button type="button" style="background:crimson;color:#fff;border:0;border-radius:20px;padding:.6rem 1.3rem">Acheter</button></div>` },
@@ -231,6 +173,7 @@ partie({
         "La partie suivante présente dix langages, un par étape, avec le problème que chacun a voulu résoudre. SQL a la sienne dans la partie sur les données.",
         { pratique: { titre: "Dans le navigateur", ...qcm("Sur un site web, un menu doit s'ouvrir quand une personne touche une icône. Quel langage est le plus naturel ?", ["JavaScript", "SQL", "Python"], "Les navigateurs exécutent directement JavaScript. SQL interroge des bases de données.") } },
       ],
+      titreRetenir: "Chaque langage sert au travail pour lequel il a été conçu",
       retenir: "Chaque langage est à l'aise dans le travail pour lequel il a été conçu. Dans une page web, HTML décrit le contenu, CSS décrit l'apparence et JavaScript réagit aux clics. SQL sert à interroger une base de données.\n\nCes langages ne s'expriment pas de la même façon. Un langage **déclaratif**, comme SQL, décrit le résultat voulu, par exemple « les clients de Lyon ». Un langage **impératif**, comme Python, donne les étapes à suivre pour l'obtenir.\n\nPour choisir, il faut savoir où le programme va s'exécuter, quels outils existent déjà et qui devra l'entretenir. Le langage le plus rapide n'est donc pas toujours le meilleur choix.",
       quiz: [
         qcm("Un titre doit passer du noir au bleu sur un site. Quel langage faut-il modifier ?", ["CSS", "HTML", "SQL"], "CSS décrit l'apparence. HTML dit seulement que ce texte est un titre."),
@@ -247,6 +190,7 @@ partie({
     },
     {
       id: "variables", titre: "Les variables et les types",
+      titreCadre: "En mémoire, un prix et un nom ne sont que des bits",
       cadre: "Un programme manipule des valeurs, comme un prix, un nom ou une température. Dans la mémoire, ce ne sont que des bits. Le code doit donc dire comment retrouver chaque valeur et ce qu'il est permis d'en faire. Le reste, comme l'unité de mesure, n'est connu que des personnes.",
       notions: [
         ["Variable", "", "Un nom associé à une valeur."],
@@ -257,7 +201,7 @@ partie({
       ],
       question: "Comment un programme sait-il ce que représente une valeur ?",
       recit: [
-        { titre: "Le programme connaît un nom et un type" },
+        { titre: "Un programme connaît une valeur par son nom et son type" },
         "Pour une machine, 100 est un nombre, qu'il s'agisse de kilos, de mètres ou d'euros. Un débutant pense souvent que l'ordinateur « sait » de quoi il parle. Il connaît seulement ce que le code lui indique.",
         "Le code lui donne un nom, pour retrouver la valeur, et un type, pour savoir quelles opérations sont possibles. L'unité reste l'affaire des personnes qui écrivent le programme.",
         { titre: "Un nom permet de retrouver la valeur" },
@@ -288,10 +232,11 @@ partie({
         "Le type annonce que 100 est un nombre. Il ne dit pas si ce nombre compte des mètres, des euros ou des newtons. Quand deux programmes n'emploient pas la même unité, toutes les opérations restent permises et le résultat est faux.",
         { cas: { titre: "La sonde Mars Climate Orbiter", texte: "En septembre 1999, cette sonde devait survoler Mars à 226 kilomètres. Selon les calculs, elle est passée à 57 kilomètres. Le contact a été perdu.\n\nSur Terre, un logiciel donnait l'effet des moteurs dans une unité fondée sur la livre-force. Un autre lisait ces nombres comme s'ils étaient fondés sur le newton. Aucun message d'erreur n'est apparu." } },
         "Voici le même malentendu avec une force de 100.",
-        { exemple: { moule: "figure", titre: "Un nombre juste, mal compris", vue: deuxUnites() } },
+        { exemple: { moule: "figure", titre: "Le même nombre, deux forces différentes", vue: image("deux-unites", "Deux poids marqués 100. En livres-force, il est bien plus lourd qu'en newtons."), dit: "Le premier logiciel écrit 100 livres-force. Le second lit 100 newtons." } },
         "Une livre-force vaut environ 4,45 newtons, donc le second logiciel aurait dû lire 445. L'effet des moteurs était sous-estimé plus de quatre fois. L'écart s'est accumulé pendant le voyage.",
         "Un nom de variable peut rendre l'unité visible. Une personne qui compte en livres-force a une chance de remarquer le problème si elle lit `poussee_newtons`. Le nom `poussee` l'oblige à deviner.",
       ],
+      titreRetenir: "Un nom et un type disent au programme quoi faire d'une valeur",
       retenir: "Un programme ne sait pas ce qu'une valeur représente. Il connaît seulement ce que le code lui indique, un nom et un type.\n\nUne **variable** est un nom associé à une valeur, pour la retrouver et la modifier. Le **type** indique la nature de cette valeur, comme un nombre ou un texte, et donc les opérations possibles. Deux nombres, 2 et 3, s'additionnent et donnent 5. Deux textes, « 2 » et « 3 », se mettent bout à bout et donnent « 23 ».\n\nEn général, le type ne dit rien de l'unité. Une sonde a été perdue près de Mars parce qu'un logiciel a confondu livres-force et newtons. Un nom précis, comme `poussee_newtons`, aide à éviter cette erreur.",
       quiz: [
         qcm("Qu'affiche ce programme ?", ["7", "3", "10"], "`b` reçoit la valeur qu'avait `a` à ce moment-là, 7. Changer `a` ensuite ne modifie pas `b`.", "a = 7\nb = a\na = 3\nprint(b)"),
@@ -309,6 +254,7 @@ partie({
     },
     {
       id: "conditions", titre: "Les conditions",
+      titreCadre: "Les choix d'un programme sont écrits à l'avance",
       cadre: "Un programme ne fait pas la même chose dans toutes les situations. Il ouvre un compte si le mot de passe est juste, et affiche un refus sinon. Ces choix sont écrits à l'avance, sous forme de questions auxquelles la machine répond par vrai ou faux.",
       notions: [
         ["Condition", "", "Une question dont la réponse est vraie ou fausse."],
@@ -336,7 +282,7 @@ partie({
         { pratique: { titre: "Suivre le bon chemin", ...qcm("Qu'affiche ce programme ?", ["Veste", "Manteau", "Manteau, puis Veste"], "`12 < 10` est faux. Python ignore la première partie et exécute celle de `else`.", "temperature = 12\n\nif temperature < 10:\n    print(\"Manteau\")\nelse:\n    print(\"Veste\")") } },
         { titre: "Le mot elif ajoute d'autres questions" },
         "Le distributeur vérifie aussi le code de la carte. Le mot `elif`, contraction de « else if », ajoute autant de cas que nécessaire. Python pose les questions de haut en bas et s'arrête à la première réponse vraie.",
-        { exemple: { moule: "figure", titre: "Deux questions avant les billets", vue: questionsDuDistributeur() } },
+        { exemple: { moule: "figure", titre: "Deux questions avant les billets", vue: image("questions-distributeur", "Deux portiques avant les billets : le code, puis le solde. Chacun peut arrêter la carte."), dit: "Le premier contrôle porte sur le code, le second sur le solde. Les billets sortent si la carte passe les deux." } },
         "L'ordre des questions change le résultat. Une personne qui se trompe de code n'apprend rien sur le solde, car la seconde question n'est pas posée.",
         { pratique: { titre: "L'ordre compte", ...qcm("Une note de 18 devrait afficher « Excellent ». Pourquoi ce programme affiche-t-il « Réussi » ?", ["La première condition vraie arrête les questions", "Le nombre 18 n'est pas supérieur à 16", "Python choisit la dernière ligne"], "`18 >= 10` est déjà vrai. La condition la plus exigeante doit être posée en premier.", "if note >= 10:\n    print(\"Réussi\")\nelif note >= 16:\n    print(\"Excellent\")") } },
         { titre: "Les mots and et or réunissent deux questions" },
@@ -352,6 +298,7 @@ partie({
         "En français, « et » peut tromper. « La réduction s'applique aux étudiants et aux retraités » concerne deux groupes. Une personne appartient à l'un ou à l'autre, donc le programme utilise `or`.",
         { pratique: { titre: "Écrire la règle", ...qcm("L'entrée est gratuite pour les enfants et les étudiants. Quelle condition convient ?", ["`enfant or etudiant`", "`enfant and etudiant`", "`not etudiant`"], "Appartenir à l'un des deux groupes donne droit à la gratuité. Avec `and`, il faudrait appartenir aux deux.") } },
       ],
+      titreRetenir: "Une condition vraie ou fausse décide du chemin à suivre",
       retenir: "Un programme ne juge pas une situation. Il pose une question dont la réponse est vraie ou fausse, une **condition**, puis il suit le chemin que quelqu'un a écrit pour cette réponse.\n\nEn Python, `if` veut dire « si », `elif` « sinon, si » et `else` « sinon ». Quand il y a plusieurs questions, Python les pose de haut en bas et s'arrête à la première réponse vraie. Leur ordre peut donc changer le résultat.\n\nDeux questions peuvent être réunies. Avec `and`, les deux réponses doivent être vraies, comme le bon code et un solde assez élevé. Avec `or`, une seule réponse vraie permet de continuer.",
       quiz: [
         qcm("Un musée est gratuit pour les moins de 18 ans. Une visiteuse a exactement 18 ans. Que vaut `age < 18` ?", ["Faux", "Vrai", "Une erreur"], "`<` veut dire « strictement inférieur ». Pour inclure 18, il faudrait écrire `<=`."),
@@ -369,6 +316,7 @@ partie({
     },
     {
       id: "boucles", titre: "Les boucles",
+      titreCadre: "Répéter une action demande aussi de prévoir l'arrêt",
       cadre: "Un ordinateur répète la même action des millions de fois sans se fatiguer. Écrire cette action autant de fois serait impossible. Les langages permettent donc de l'écrire une seule fois, puis d'indiquer quand la refaire. Toute la difficulté est de prévoir l'arrêt.",
       notions: [
         ["Boucle", "", "Un bloc de code que le programme répète."],
@@ -406,10 +354,11 @@ partie({
         "Chaque tour doit rapprocher la boucle de sa fin. Si rien ne change pendant un tour, la condition garde la même valeur et le tour suivant sera identique. C'est une **boucle infinie**. Le programme travaille sans arrêt et n'avance plus.",
         { cas: { titre: "Des milliers de baladeurs bloqués", texte: "Le 31 décembre 2008, des milliers de Zune, un baladeur vendu par Microsoft, restent figés sur l'image de démarrage. Un petit morceau de code y calcule la date, et ce jour est le 366ᵉ de l'année.\n\nL'appareil refait le même calcul sans en sortir. Il redevient utilisable le lendemain, une fois la batterie vidée puis rechargée." } },
         "Le programme montré plus haut ignore les années bissextiles. Celui du Zune en tenait compte. Pour une année de 366 jours, il ne retirait ces jours que s'il en restait plus de 366. Le 31 décembre 2008, il en restait exactement 366.",
-        { exemple: { moule: "figure", titre: "Le tour qui ne change rien", vue: boucleDuZune() } },
+        { exemple: { moule: "figure", titre: "Le tour qui ne change rien", vue: image("tour-sans-fin", "Un hamster court dans sa roue. Le calendrier reste bloqué à 366 jours."), dit: "Il reste 366 jours, donc la boucle continue. Aucun jour n'est retiré, donc il en reste toujours 366." } },
         "Rien n'a changé pendant ce tour, donc il recommence. Une longue boucle n'est pas forcément infinie. Il faut vérifier que chaque tour la fait avancer, y compris dans un cas rare comme le dernier jour d'une année bissextile.",
         { pratique: { titre: "Trouver l'oubli", ...qcm("Pourquoi ce compte à rebours ne s'arrête-t-il pas ?", ["`n` augmente au lieu de diminuer", "`print` n'accepte pas les nombres", "La condition est fausse dès le début"], "Le programme affiche 5, 6, 7 et ainsi de suite. Il faut écrire `n = n - 1`.", "n = 5\nwhile n > 0:\n    print(n)\n    n = n + 1") } },
       ],
+      titreRetenir: "Une boucle répète un bloc jusqu'à une fin prévue",
       retenir: "Une **boucle** répète un bloc de code écrit une seule fois. Chaque passage dans ce bloc s'appelle un tour.\n\nLa boucle `for` fait un tour pour chaque élément d'une liste, par exemple chaque morceau de musique, et s'arrête après le dernier. La boucle `while` recommence tant qu'une condition est vraie, par exemple tant qu'il reste plus de 365 jours à compter.\n\nAvec `while`, chaque tour doit rapprocher la condition du moment où elle sera fausse. Sinon, la boucle tourne sans fin et le programme se bloque. En 2008, une erreur de ce genre a figé pendant une journée des milliers de baladeurs Zune.",
       quiz: [
         qcm("Un programme envoie un message à chaque personne d'une liste de contacts. Quelle boucle convient le mieux ?", ["`for`", "`while`", "Aucune, il faut un `if`"], "La liste est connue, donc `for` fait un tour par contact. `if` choisit un chemin sans répéter."),
@@ -427,6 +376,7 @@ partie({
     },
     {
       id: "fonctions", titre: "Les fonctions",
+      titreCadre: "Recopier un calcul oblige à le corriger partout",
       cadre: "Un même calcul sert souvent à plusieurs endroits d'un programme. Le recopier fonctionne jusqu'au jour où il faut le corriger partout. Les langages permettent donc de lui donner un nom et de l'utiliser autant de fois que nécessaire. Il peut même servir à d'autres programmes.",
       notions: [
         ["Fonction", "", "Un morceau de code qui porte un nom."],
@@ -437,12 +387,12 @@ partie({
       ],
       question: "Comment réutiliser un morceau de programme au lieu de le réécrire ?",
       recit: [
-        { titre: "Un calcul peut porter un nom" },
+        { titre: "Une fonction donne un nom à un calcul" },
         "Recopier un calcul fonctionne tant qu'il ne change pas. Le jour où il faut le corriger, chaque copie doit être retrouvée. Les langages actuels permettent d'écrire le calcul une fois, puis de l'utiliser par son nom. C'est une **fonction**.",
         "Une fonction reçoit des valeurs, fait son travail et rend souvent un résultat. Une caisse de magasin en a besoin tous les jours, par exemple pour calculer un prix soldé.",
         { titre: "Une fonction s'écrit une fois et s'appelle souvent" },
         "Le calcul d'un prix soldé reste le même d'un article à l'autre. Seuls le prix et la remise changent. Ces deux valeurs sont les **paramètres** de la fonction. Le mot `return` indique le résultat qu'elle rend.",
-        { exemple: { moule: "figure", titre: "Une veste à 80 €, remise de 25 %", vue: codeVue("def prix_solde(prix, remise):\n    baisse = prix * remise / 100\n    return prix - baisse\n\nprix_solde(80, 25)") + machineASoldes() } },
+        { exemple: { moule: "figure", titre: "Une veste à 80 €, remise de 25 %", vue: codeVue("def prix_solde(prix, remise):\n    baisse = prix * remise / 100\n    return prix - baisse\n\nprix_solde(80, 25)") + image("machine-a-soldes", "Une machine reçoit deux étiquettes, 80 € et 25 %, et rend une étiquette à 60 €.") } },
         "Les trois premières lignes préparent la fonction sans rien calculer, ce qui surprend souvent. C'est l'**appel**, `prix_solde(80, 25)`, qui lance le calcul. Il donne 80 à `prix` et 25 à `remise`. Pour un pull à 40 € soldé de 10 %, `prix_solde(40, 10)` rend 36.",
         "Le mot `return` compte aussi. Sans lui, la fonction calcule bien la baisse, mais ne transmet pas le résultat. Python rend alors `None`, une valeur qui signifie « rien ».",
         { pratique: { titre: "Suivre un appel", ...qcm("Qu'affiche ce programme ?", ["10", "5", "double(5)"], "La fonction reçoit 5, rend 5 × 2, et `print` affiche ce résultat.", "def double(n):\n    return n * 2\n\nprint(double(5))") } },
@@ -465,6 +415,7 @@ partie({
         "Pour utiliser `sqrt`, il faut connaître son nom, ses paramètres et son résultat. La méthode de calcul reste à l'intérieur de la bibliothèque. Contrairement à la bande de papier, rien n'est recopié dans le programme.",
         { pratique: { titre: "Bien nommer", ...qcm("Quel nom convient à une fonction qui vérifie si une adresse e-mail est valide ?", ["`email_est_valide`", "`fonction_numero_2`", "`faire_email_et_autres`"], "Le nom annonce la question posée. La réponse sera vraie ou fausse.") } },
       ],
+      titreRetenir: "Une fonction s'écrit une fois et sert partout",
       retenir: "Une **fonction** est un morceau de code qui porte un nom. Elle est écrite une seule fois, puis utilisée par ce nom autant de fois que nécessaire.\n\nElle reçoit des valeurs, ses **paramètres**, et rend un résultat grâce au mot `return`. Une fonction qui calcule un prix soldé reçoit par exemple 80 € et une remise de 25 %, et rend 60 €. Elle ne s'exécute que lorsqu'elle est appelée.\n\nQuand la règle change, une seule correction met à jour tous les résultats. Un code recopié obligerait à corriger chaque copie. Un ensemble de fonctions écrites pour être partagées s'appelle une **bibliothèque**.",
       quiz: [
         qcm("Un programme définit une fonction `saluer`, mais ne l'appelle nulle part. Que fait-elle ?", ["Rien, elle attend un appel", "Elle s'exécute une fois au démarrage", "Elle provoque une erreur"], "`def` prépare la fonction. Son contenu s'exécute au moment d'un appel."),
@@ -482,6 +433,7 @@ partie({
     },
     {
       id: "listes", titre: "Les listes et les dictionnaires",
+      titreCadre: "Plusieurs valeurs peuvent se ranger sous un seul nom",
       cadre: "Un programme garde rarement une seule valeur. Il suit les morceaux d'une playlist, les contacts d'un téléphone ou les produits d'un magasin. Ces valeurs se rangent ensemble, sous un seul nom. Il faut alors choisir comment en retrouver une, par sa place ou par son nom.",
       notions: [
         ["Liste", "", "Des valeurs gardées dans l'ordre."],
@@ -491,26 +443,27 @@ partie({
       ],
       question: "Comment ranger plusieurs valeurs pour les retrouver sans erreur ?",
       recit: [
-        { titre: "Deux rangements répondent à deux questions" },
+        { titre: "Une valeur se retrouve par sa place ou par son nom" },
         "Créer une variable par valeur devient pénible dès qu'il y en a beaucoup. Il vaut mieux les réunir sous un seul nom, puis choisir comment en retrouver une.",
         "Deux questions sont possibles. « Qu'y a-t-il au premier étage ? » porte sur une place. « Quel est le numéro de Zoé ? » porte sur un nom. La liste sert à la première question et le dictionnaire à la seconde.",
         { titre: "La liste retrouve une valeur par sa place" },
         "Une **liste** garde des valeurs dans l'ordre, comme les étages d'un immeuble. Chacune a un numéro, son **indice**. Il commence à 0, car il compte les pas à faire depuis le début. Il faut zéro pas pour atteindre la première valeur et un pas pour la deuxième.",
         { cas: { titre: "Le premier étage", texte: "Une visiteuse américaine cherche la cafétéria, au premier étage. Chez elle, le premier étage est au niveau de la rue. Elle appuie donc sur 0 et arrive à l'accueil.\n\nEn France, le niveau de la rue est le rez-de-chaussée, souvent noté 0. De nombreux langages numérotent leurs listes comme cet ascenseur." } },
-        { exemple: { moule: "figure", titre: "Une liste de quatre étages", vue: immeuble() } },
+        { exemple: { moule: "figure", titre: "Une liste de quatre étages", vue: image("immeuble", "Un petit immeuble de quatre niveaux, numérotés de 0 à 3 : l'accueil est au zéro.") + codeVue('etages = [\n  "accueil", "cafétéria",\n  "bureaux", "terrasse"\n]') } },
         "`etages[1]` donne donc « cafétéria », le deuxième élément. Avec quatre valeurs, le dernier indice est 3. Demander `etages[4]` arrête le programme avec une erreur, `IndexError`. Cet écart d'une unité est un piège très courant.",
         "Python accepte aussi `etages[-1]` pour le dernier élément. Une liste peut grandir : après `etages.append(\"toit\")`, l'indice 4 existe.",
         { pratique: { titre: "Le deuxième élément", ...qcm("Qu'affiche ce programme ?", ["thé", "café", "eau"], "« café » porte l'indice 0 et « thé » l'indice 1.", "boissons = [\"café\", \"thé\", \"eau\"]\nprint(boissons[1])") } },
         { titre: "Le dictionnaire retrouve une valeur par son nom" },
         "Dans un répertoire téléphonique, personne ne sait que Zoé est le contact numéro 212. Avec une liste sans ordre particulier, le programme lirait les noms un par un jusqu'au bon.",
         "Un **dictionnaire** associe chaque nom, sa **clé**, à une valeur. Python calcule un emplacement à partir de la clé, puis va directement à cet endroit.",
-        { exemple: { moule: "figure", titre: "Deux recherches du numéro de Zoé", vue: deuxRecherches() + codeVue('numeros = {\n  "Zoé": "06 39 98 00 12"\n}\n\nnumeros["Zoé"]') } },
+        { exemple: { moule: "figure", titre: "Deux recherches du numéro de Zoé", vue: image("deux-recherches", "À gauche, une liste lue nom après nom. À droite, un tiroir marqué Zoé, ouvert du premier coup.") + codeVue('numeros = {\n  "Zoé": "06 39 98 00 12"\n}\n\nnumeros["Zoé"]'), dit: "La liste est lue nom par nom, de Ali à Zoé. Le dictionnaire ouvre directement le bon tiroir." } },
         "Avec quatre contacts, l'écart ne se voit pas. Avec un million, la liste peut demander un million de lectures. Le dictionnaire en demande en général une ou quelques-unes.",
         { pratique: { titre: "Lire une fiche", ...qcm("Comment obtenir l'âge de Zoé ?", ['`fiche["age"]`', "`fiche[1]`", '`fiche["31"]`'], "La valeur se demande par sa clé. Ce dictionnaire n'a pas de clé `1`.", 'fiche = {"nom": "Zoé", "age": 31}') } },
-        { titre: "La question posée guide le choix" },
+        { titre: "La façon de chercher guide le choix du rangement" },
         "Pour savoir quel élément vient après un autre, une liste convient. Pour savoir quelle valeur correspond à un nom, un dictionnaire convient mieux.",
         "Les deux peuvent s'emboîter. Une playlist est une liste, car l'ordre des morceaux compte. Chaque morceau peut y être un dictionnaire, avec son titre, son artiste et sa durée.",
       ],
+      titreRetenir: "Une liste cherche par la place, un dictionnaire par le nom",
       retenir: "Une liste et un dictionnaire gardent plusieurs valeurs sous un seul nom. Le choix dépend de la façon de les retrouver, par leur place ou par leur nom.\n\nUne **liste** garde les valeurs dans l'ordre. Chacune a un numéro, l'**indice**, qui commence à 0. Dans une liste de quatre éléments, le premier porte donc le numéro 0 et le dernier le numéro 3.\n\nUn **dictionnaire** associe une valeur à un nom, sa **clé**. Le nom « Zoé » mène par exemple à son numéro de téléphone. Python va directement à la bonne valeur, alors qu'il pourrait devoir lire toute une liste. La liste convient quand l'ordre compte, et le dictionnaire quand la recherche se fait par nom.",
       quiz: [
         qcm("Une course compte 10 concurrents, rangés dans une liste par ordre d'arrivée. Quel indice a le dernier ?", ["9", "10", "1"], "Le premier porte l'indice 0, donc le dixième porte l'indice 9."),
@@ -528,6 +481,7 @@ partie({
     },
     {
       id: "classes", titre: "Les classes et les objets",
+      titreCadre: "Des choses semblables changent chacune de leur côté",
       cadre: "Beaucoup de programmes suivent des choses semblables, comme des vélos, des comptes ou des ennemis dans un jeu. Elles se décrivent de la même façon, mais chacune change de son côté. Il faut donc écrire la description une seule fois et garder les valeurs de chacune à part.",
       notions: [
         ["Classe", "", "La description commune à une sorte de chose."],
@@ -537,7 +491,7 @@ partie({
       ],
       question: "Comment représenter des choses semblables qui changent chacune de leur côté ?",
       recit: [
-        { titre: "Un modèle décrit, des objets existent" },
+        { titre: "Une même description sert à créer plusieurs objets" },
         "Les vélos d'un service de location ont tous un numéro et une batterie, et tous peuvent rouler. Le programme écrit cette description une seule fois, dans une **classe**. Il crée ensuite les vélos à partir d'elle. Chaque vélo créé est un **objet**.",
         "La classe ressemble à un emporte-pièce. Il donne la même forme à tous les biscuits, et chacun reçoit ensuite son propre glaçage. La comparaison a une limite. L'emporte-pièce ne fournit que la forme, alors que la classe contient aussi le code qui fait rouler les vélos.",
         "L'idée vient de Simula, un langage conçu à Oslo dans les années 1960 pour simuler des situations réelles. C++, Java, Python et beaucoup d'autres langages l'ont reprise.",
@@ -559,7 +513,7 @@ partie({
         { cas: { titre: "Deux vélos à la même station", texte: "Deux vélos électriques sortent de la même usine et portent les numéros 12 et 47. Ce matin, le vélo 12 a parcouru 10 kilomètres, et le vélo 47 n'a pas bougé.\n\nLeur description est la même. Le programme du service, imaginaire, garde pourtant une batterie pour chacun." } },
         {
           exemple: {
-            moule: "figure", titre: "Le trajet du vélo 12", vue: codeVue("a = Velo(12)\nb = Velo(47)\na.rouler(10)") + deuxVelos(),
+            moule: "figure", titre: "Seule la batterie du vélo 12 descend", vue: codeVue("a = Velo(12)\nb = Velo(47)\na.rouler(10)") + image("deux-velos", "Deux vélos et leurs batteries. Celle du vélo 12 descend à 80 %, celle du vélo 47 reste à 100 %."),
           },
         },
         "Le point relie un objet à ce qu'il contient. `a.rouler(10)` demande au vélo 12 de parcourir 10 kilomètres, et sa batterie descend à 80 %. La batterie du vélo 47 reste pleine. Les deux objets partagent la même description, mais pas les mêmes valeurs.",
@@ -574,6 +528,7 @@ partie({
         "`station.prets()` compte les vélos dont la batterie dépasse 20 %. La personne qui écrit cette ligne n'a pas besoin de savoir comment une batterie se vide, car ce calcul reste dans la classe `Velo`.",
         { pratique: { titre: "Où ranger l'action ?", ...qcm("Le service veut pouvoir recharger un vélo. Où écrire cette action ?", ["Dans une méthode de la classe `Velo`", "Dans une fonction recopiée pour chaque vélo", "Dans un attribut de la station"], "L'action modifie la batterie d'un vélo. Écrite dans la classe, elle existe pour tous les vélos.") } },
       ],
+      titreRetenir: "Une classe décrit, et chaque objet garde ses propres valeurs",
       retenir: "Une **classe** décrit une sorte de chose, par exemple un vélo en libre-service. Un **objet** est une chose précise, créée à partir de cette description, comme le vélo 12 ou le vélo 47.\n\nLa classe réunit des valeurs, les **attributs**, comme le numéro et la batterie, et des actions, les **méthodes**, comme rouler. Une méthode est une fonction rangée dans une classe.\n\nChaque objet garde ses propres valeurs. Quand le vélo 12 roule, sa batterie baisse et celle du vélo 47 ne change pas. Un objet peut aussi en contenir d'autres, comme une station qui contient plusieurs vélos.",
       quiz: [
         qcm("Un jeu affiche cinquante ennemis du même genre, avec des points de vie différents. Combien de classes faut-il au minimum ?", ["Une", "Cinquante", "Cinquante et une"], "Une seule description permet de créer cinquante objets, qui gardent chacun leurs points de vie."),
@@ -590,6 +545,7 @@ partie({
     },
     {
       id: "algorithmes", titre: "Les algorithmes",
+      titreCadre: "Deux méthodes justes ne demandent pas le même travail",
       cadre: "Un même problème a souvent plusieurs solutions justes. Pour trouver un nom dans une liste triée, un programme peut tout lire ou commencer par le milieu. Les deux méthodes donnent la bonne réponse, mais l'une demande beaucoup plus de travail. Cet écart grandit avec la quantité de données.",
       notions: [
         ["Algorithme", "d'après le nom du savant Al-Khwarizmi", "Une méthode faite d'étapes précises, qui se termine."],
@@ -606,13 +562,13 @@ partie({
         "Pour trouver un nombre secret, il est possible de proposer toujours celui du milieu. Si la réponse est « plus petit » ou « plus grand », la moitié des possibilités disparaît.",
         { cas: { titre: "Deviner un nombre", texte: "« Je pense à un nombre entre 1 et 1 000 000. — 500 000 ? — Plus petit. — 250 000 ? — Plus grand. » Le nombre est trouvé en vingt questions au maximum.\n\nUne autre joueuse essaie 1, puis 2, puis 3. Elle trouvera aussi, peut-être après un million de questions." } },
         "Voici une partie plus courte, entre 1 et 100, quand le nombre secret est 70.",
-        { exemple: { moule: "figure", titre: "Sept questions pour trouver 70", vue: septQuestions(), dit: "Chaque barre montre les nombres encore possibles." } },
+        { exemple: { moule: "figure", titre: "Chaque question élimine la moitié des nombres", vue: image("sept-questions", "Sept rangées, de 1 à 100. À chaque question, 50, 75, 62, 68, 71, 69 puis 70, la bande des nombres possibles raccourcit.") } },
         "Entre 1 et 100, sept questions sont le maximum. Cette méthode s'appelle la **recherche dichotomique**, ce qui veut dire « coupée en deux ».",
         "Elle exige des données triées. Dans un dictionnaire, l'ordre alphabétique permet d'écarter la moitié des pages. Dans un livre aux pages mélangées, ouvrir au milieu n'apprendrait rien.",
         { pratique: { titre: "Combien de coupes ?", ...qcm("Il reste 8 nombres possibles. Combien de coupes en deux faut-il pour n'en garder qu'un ?", ["3", "4", "7"], "Il en reste 4, puis 2, puis 1, soit trois coupes. Sept serait le nombre d'éliminations une par une.") } },
         { titre: "Des données sans ordre se lisent en entier" },
         "Couper en deux ne marche plus quand rien n'est trié. Pour trouver la photo la plus lourde d'un téléphone, le programme doit lire chaque taille. Il garde en mémoire un record et le compare à la photo suivante.",
-        { exemple: { moule: "figure", titre: "La photo la plus lourde", vue: photoLaPlusLourde() } },
+        { exemple: { moule: "figure", titre: "Le record suit la photo la plus lourde", vue: image("photo-la-plus-lourde", "Quatre photos, de 3, 5, 2 et 8 mégaoctets. Le ruban du record passe de l'une à l'autre et reste sur la plus lourde.") } },
         "À la fin, le record est la réponse, 8 Mo. Le programme n'a jamais vu les quatre tailles ensemble. Pour quatre millions de photos, la méthode serait la même, avec quatre millions de lectures.",
         { pratique: { titre: "Écrire une méthode", q: "Un programme calcule la moyenne de plusieurs notes. Dans quel ordre procède-t-il ?", ordre: ["Il met le total à zéro", "Il ajoute chaque note au total", "Il divise le total par le nombre de notes", "Il affiche le résultat"], pourquoi: "Le total doit exister avant de recevoir les notes, et la division attend que toutes soient ajoutées." } },
         { titre: "La complexité mesure la croissance du travail" },
@@ -620,13 +576,14 @@ partie({
         "Couper en deux s'écrit `O(log n)`, et tout lire s'écrit `O(n)`. Pour trouver des photos en double, comparer chacune à toutes les autres s'écrit `O(n²)`.",
         {
           exemple: {
-            moule: "figure", titre: "Le travail quand les données augmentent",
-            vue: troisCourbes(),
+            moule: "figure", titre: "Avec plus de données, O(n²) explose",
+            vue: image("trois-courbes", "Trois rangées de piles de feuilles quand les données augmentent. En O(log n) elles restent basses, en O(n) elles montent, en O(n²) elles explosent."),
           },
         },
         "Avec dix photos, l'écart ne se voit pas. Avec un million, la première méthode demande une vingtaine d'étapes et la deuxième un million. La troisième en demande environ mille milliards. À un milliard d'étapes par seconde, cela fait plus d'un quart d'heure.",
         { pratique: { titre: "Doubler les données", ...qcm("Une méthode en `O(n²)` prend 1 seconde. Combien de temps environ prendra-t-elle avec deux fois plus de données ?", ["4 secondes", "2 secondes", "1 seconde"], "Deux fois plus de données donnent 2 × 2 = 4 fois plus de travail.") } },
       ],
+      titreRetenir: "Une bonne méthode reste rapide quand les données augmentent",
       retenir: "Un **algorithme** est une méthode faite d'étapes précises, qui se termine. Une bonne méthode donne le bon résultat et demande un travail raisonnable, même avec beaucoup de données.\n\nPour trouver un nombre secret entre 1 et un million, essayer chaque nombre peut demander un million de questions. Proposer celui du milieu en demande vingt au maximum, car chaque réponse élimine la moitié des possibilités. Cette méthode exige des données triées.\n\nLa **complexité** décrit comment le travail augmente avec la quantité de données. Elle permet de comparer deux méthodes sans dépendre de la vitesse d'un ordinateur.",
       quiz: [
         qcm("Une liste triée passe de 1 000 à 2 000 noms. Combien d'étapes de plus demande la recherche dichotomique ?", ["Environ une", "Environ mille", "Deux fois plus"], "Une coupe supplémentaire ramène la liste à 1 000 noms."),
@@ -644,6 +601,7 @@ partie({
     },
     {
       id: "erreurs", titre: "Les erreurs et les tests",
+      titreCadre: "Une erreur arrête le programme ou fausse son résultat",
       cadre: "Presque tous les programmes contiennent un jour une erreur. Certaines l'arrêtent et affichent un message. D'autres passent inaperçues, car le programme continue avec un résultat faux. Il existe un outil pour chaque situation : le message d'erreur dans le premier cas, le test dans le second.",
       notions: [
         ["Bug", "« insecte » en anglais", "Une erreur dans un programme."],
@@ -683,12 +641,13 @@ partie({
         "Les deux premiers tests passent et ne révèlent rien. Le troisième vise la limite, là où la règle change. « À partir de 50 » inclut 50, donc la condition doit utiliser `>=`.",
         "Les erreurs se cachent souvent à ces endroits. Un panier vide ou un nombre négatif méritent aussi un test.",
         { pratique: { titre: "Le cas oublié", ...qcm("Une fonction calcule la moyenne d'une liste de notes. Quel test a le plus de chances de révéler un problème ?", ["Une liste vide", "Une liste de trois notes", "Une liste de vingt notes"], "La moyenne divise par le nombre de notes. Avec une liste vide, ce serait une division par zéro.") } },
-        { titre: "Un test conservé surveille la suite" },
+        { titre: "Un test conservé signale le retour d'une erreur" },
         "Une fois la ligne corrigée, les tests restent utiles. Ils sont gardés dans un fichier et relancés à chaque modification du programme.",
         { exemple: { moule: "figure", titre: "Les mêmes tests, gardés dans un fichier", vue: codeVue("assert livraison(80) == 0\nassert livraison(20) == 5\nassert livraison(50) == 0"), dit: "`assert` veut dire « vérifier que ». Si une ligne devient fausse, Python s'arrête et la désigne." } },
         "Dans six mois, quelqu'un réécrira peut-être cette fonction et remettra `>` par mégarde. Le troisième test échouera avant qu'une autre cliente reçoive une facture fausse.",
         "Des tests réussis ne prouvent pas que tout est juste. Ils prouvent que les cas essayés donnent le résultat attendu.",
       ],
+      titreRetenir: "Un message situe l'erreur, et un test l'empêche de revenir",
       retenir: "Quand un programme s'arrête à cause d'une erreur, il affiche un message. En Python, ce message s'appelle une **trace**. Sa dernière partie donne la raison, et les lignes au-dessus indiquent l'endroit.\n\nUn programme peut aussi continuer avec un résultat faux. Pour le découvrir, un **test** compare le résultat obtenu au résultat attendu. Les erreurs se cachent souvent aux limites. Si la livraison est gratuite à partir de 50 €, il faut essayer un panier de 50 € exactement.\n\nUne fois l'erreur corrigée, le test est gardé et relancé à chaque modification. Si l'erreur revient, il échoue et la signale.",
       quiz: [
         qcm("Un programme se termine sans message d'erreur. Son résultat est-il forcément juste ?", ["Non, la règle écrite peut être fausse", "Oui, Python l'a vérifié", "Oui, s'il a déjà servi plusieurs fois"], "Python détecte ce qu'il ne peut pas exécuter. Il ne connaît pas le résultat voulu."),

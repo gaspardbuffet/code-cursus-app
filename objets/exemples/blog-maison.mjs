@@ -1,0 +1,8 @@
+// Le portable qui héberge le blog est fermé pour la nuit : le téléphone du visiteur n'affiche rien.
+import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
+const OK=false;
+export default scene({u:[128,98],d:52,h:64,n:3,suite:tenir([0,6],[1,6],[2,6]),ms:170},(k,e)=>{const y=choix(42,32),Y=choix(-34,-26);tel(k,2,y,(u,v,W,H)=>{if(!OK)return ic(k,'croix',u,v,W/2,H*.4,13)?['blanc',5,0xffffff]:lignes(k,u,v,W*.22,H*.72,W*.56,2,4)?['blanc',4,0xd8c0c0]:['rouge',2.6,0xe04030];if(v<5)return ['corail',1.4,0xd0466a];if(v<H*.5)return hypot(u-W*.7,v-13)<3?['jaune',3,JAUNE]:v>H*.38+2*sin(u*.4)?['vert',2,0x3fae7e]:['mer',5,0x8cd8e0];return lignes(k,u,v,3,H*.58,W-6,4,4.4)?['ardoise',3]:['blanc',5,JOUR];},{w:32,h:54});
+ const a=y-18;if(OK){serveur(k,0,Y+choix(14,11),e,{w:choix(26,21),p:26,h:60});serveur(k,0,Y-choix(14,11),e+2,{w:choix(26,21),p:26,h:60});fil(k,[[6,a,1.4],[6,Y+choix(27,21),1.4]],1.6,['vert',2.6,VERT]);}
+ else{portable(k,-4,Y,null,{w:choix(54,46),ferme:true});const m=(a+Y+24)/2;fil(k,[[6,a,1.4],[6,m+5,1.4]],1.6,['ardoise',3]);fil(k,[[6,m-4,1.4],[6,Y+choix(27,23),1.4]],1.6,['ardoise',3]);
+  // la lune : le portable dort
+  const z=22+e;k.l([-6,Y-8,5],[-6,Y-8,z],.8,['acier',3]);k.b(-7,Y-19,z,-5,Y+3,z+20,['bal',1],{face:(u,v)=>hypot(u-11,v-10)<7&&hypot(u-14,v-8)>6?['jaune',3,JAUNE]:null});}});

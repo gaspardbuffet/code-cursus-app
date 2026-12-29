@@ -1,61 +1,5 @@
 const cesar = (t, n) => t.replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 + n) % 26) + 65));
 
-// Les dossiers de Léa, en arbre.
-const dossiersDeLea = () => dessin(124, "Le dossier lea contient deux dossiers, photos et recettes, et un fichier, notes.txt.",
-  boite(120, 4, 120, 42, "lea", { classe: "plein" }), trace("M180 46V78M60 78V62H300V78"),
-  boite(6, 78, 108, 42, "photos", { classe: "plein" }), boite(126, 78, 108, 42, "recettes", { classe: "plein" }), boite(246, 78, 108, 42, "notes.txt"));
-
-// Trois commandes reliées : la liste raccourcit à chaque passage.
-const troisCommandes = () => dessin(158, "ls donne cinq fichiers, grep n'en garde que trois, wc en donne le nombre : 3.",
-  boite(2, 28, 98, 126, ""), boite(130, 28, 98, 126, ""), boite(258, 28, 98, 126, "", { classe: "vif" }), mot(51, 16, "ls", "mono fort"), mot(179, 16, 'grep ".jpg"', "mono"), mot(307, 16, "wc -l", "mono fort"),
-  ["01.jpg", "02.jpg", "03.jpg", "facture.pdf", "notes.txt"].map((n, i) => mot(51, 50 + i * 23, n)), ["01.jpg", "02.jpg", "03.jpg"].map((n, i) => mot(179, 50 + i * 23, n)), mot(307, 98, "3", "nom"),
-  fleche(102, 91, 128, 91, "r"), fleche(230, 91, 256, 91, "r"));
-
-// Trois versions d'un même rapport.
-const troisCommits = () => dessin(56, "Trois versions enregistrées l'une après l'autre.",
-  trace("M60 28H300"), [60, 180, 300].map((x, i) => numero(x, 28, i + 1)));
-
-// Une branche qui part de la version principale, puis la rejoint.
-const brancheEtFusion = () => dessin(150, "Deux commits sur la version principale. Une branche part du deuxième, avance, puis rejoint la version principale, qui a reçu une correction entre-temps.",
-  mot(2, 16, "Version principale", "debut-ligne"), trace("M30 46H330"), trace("M110 46Q128 108 158 108H222Q262 108 326 52", "r"),
-  `<circle class="fond-encre" cx="30" cy="46" r="8"/>`, numero(110, 46, 1), `<circle class="fond-vif" cx="158" cy="108" r="8"/><circle class="fond-vif" cx="222" cy="108" r="8"/>`, numero(190, 108, 2), numero(222, 46, 3), numero(330, 46, 4), mot(190, 142, "Branche « conclusion »"));
-
-// Ce qui tient dans une semaine, et ce qui attendra.
-const semaineDeTravail = () => dessin(166, "Cette semaine : la liste partagée et le rappel du vendredi. Plus tard : la messagerie, la carte et les comptes.",
-  mot(86, 16, "Cette semaine", "nom"), mot(274, 16, "Plus tard"),
-  ["Liste partagée", "Rappel"].map((n, i) => boite(2, 28 + i * 47, 168, 40, n, { classe: "vif" })), ["Messagerie", "Carte", "Comptes"].map((n, i) => boite(190, 28 + i * 47, 168, 40, n, { classe: "eteint" })));
-
-// Construire, faire essayer, observer, puis recommencer.
-const cycleDeProjet = () => dessin(92, "Construire, faire essayer, observer, puis recommencer.",
-  ["Construire", "Faire essayer", "Observer"].map((n, i) => [boite(2 + i * 126, 4, 104, 46, n), i < 2 ? fleche(108 + i * 126, 27, 124 + i * 126, 27) : ""]), trace("M306 52V80H54V56M47 65L54 56L61 65", "r"));
-
-// Un mot de passe réutilisé ouvre les comptes en chaîne.
-const comptesEnChaine = () => dessin(58, "Un site de recettes est piraté, puis la messagerie, puis tous les autres comptes.",
-  ["Site piraté", "Messagerie", "Autres comptes"].map((n, i) => [boite([2, 122, 242][i], 4, [96, 96, 116][i], 50, n, { classe: i ? "vif" : "" }), i < 2 ? fleche([100, 220][i], 29, [119, 239][i], 29, "r") : ""]));
-
-// Le même blog, sur un ordinateur portable ou chez un hébergeur.
-const lieuDuBlog = (heberge) => dessin(58, heberge ? "Les visiteurs atteignent les machines de l'hébergeur, toujours allumées." : "Les visiteurs n'atteignent pas l'ordinateur portable, qui est en veille.",
-  boite(2, 4, 104, 50, "Visiteurs"), heberge ? fleche(110, 29, 194, 29, "r") : [trace("M110 29H142"), croix(156, 29)], boite(198, 4, 160, 50, heberge ? ["Hébergeur", "toujours allumé"] : ["Portable", "en veille"], { classe: heberge ? "vif" : "eteint" }));
-
-// Le parcours d'un changement, jusqu'aux visiteurs ou jusqu'au test qui échoue.
-const parcours = (reussi) => dessin(58, reussi ? "Le code passe les tests, puis il est publié." : "Le test échoue. La publication n'a pas lieu.",
-  boite(2, 4, 84, 50, "Code"), fleche(88, 29, 118, 29), boite(122, 4, 100, 50, ["Tests", reussi ? "réussis" : "échec"], { classe: reussi ? "" : "vif" }), reussi ? fleche(224, 29, 250, 29, "r") : croix(238, 29), boite(254, 4, 104, 50, "Publication", { classe: reussi ? "vif" : "eteint" }));
-
-// Une bibliothèque en installe d'autres.
-const arbreDeDependances = () => dessin(204, "Le site utilise fiches-pdf, qui utilise polices et images. Images utilise compression.",
-  boite(100, 4, 160, 38, "Site", { classe: "plein" }), trace("M180 42V56"), boite(100, 58, 160, 38, "fiches-pdf", { classe: "vif" }), trace("M180 96V104M82 112V104H278V112"),
-  boite(12, 112, 140, 38, "polices"), boite(208, 112, 140, 38, "images"), trace("M278 150V164"), boite(208, 164, 140, 38, "compression"));
-
-// La recette produit une image, l'image lance des conteneurs.
-const recetteImageConteneur = () => dessin(112, "La recette produit une image. L'image lance deux conteneurs.",
-  boite(2, 32, 92, 46, "Recette"), fleche(96, 55, 126, 55), boite(130, 32, 92, 46, "Image", { classe: "plein" }), fleche(224, 48, 250, 30, "r"), fleche(224, 62, 250, 80, "r"),
-  boite(254, 4, 104, 46, "Conteneur", { classe: "vif" }), boite(254, 60, 104, 46, "Conteneur", { classe: "vif" }));
-
-// Le chemin d'un changement dans une équipe.
-const cheminDuChangement = () => dessin(136, "Ticket, branche, pull request, relecture, fusion, mise en ligne.",
-  [["Ticket", 2, 4], ["Branche", 128, 4], ["Pull request", 254, 4], ["Relecture", 254, 84], ["Fusion", 128, 84], ["En ligne", 2, 84]].map(([n, x, y], i) => boite(x, y, 104, 48, n, { classe: i === 3 ? "vif" : "" })),
-  fleche(108, 28, 125, 28), fleche(234, 28, 251, 28), fleche(306, 54, 306, 81), fleche(252, 108, 235, 108), fleche(126, 108, 109, 108));
-
 // Un commentaire de relecture.
 const grandAvis = (t) => `<p class="note">« ${ligne(t)} »</p>`;
 
@@ -65,6 +9,7 @@ partie({
   sujets: [
     {
       id: "terminal", titre: "Le terminal",
+      titreCadre: "Un ordinateur se commande aussi par écrit",
       cadre: "Les fenêtres et les boutons ne sont qu'une façon de commander un ordinateur. Une autre, plus ancienne, consiste à écrire des ordres dans un terminal. Elle demande de connaître quelques mots. En échange, une seule ligne peut traiter des milliers de fichiers, et elle se garde pour plus tard.",
       notions: [
         ["Terminal", "", "Le programme qui reçoit des ordres écrits."],
@@ -83,7 +28,7 @@ partie({
         "Le terminal est toujours placé dans un dossier, même s'il ne le montre pas clairement. Beaucoup d'erreurs de débutant viennent de là. Il vaut mieux commencer par vérifier où il se trouve. Le signe `$` précède ce que la personne tape.",
         {
           exemple: {
-            moule: "pas", titre: "Les dossiers de Léa", vue: dossiersDeLea(),
+            moule: "pas", titre: "Les dossiers de Léa", vue: image("dossiers-lea", "Un grand dossier LEA. Il contient deux dossiers, photos et recettes, et un fichier de notes."),
             etapes: [
               { dit: "`pwd` donne le dossier actuel.", vue: codeVue("$ pwd\n/home/lea") },
               { dit: "`ls` liste ce qu'il contient.", vue: codeVue("$ ls\nnotes.txt  photos  recettes") },
@@ -96,15 +41,16 @@ partie({
         { pratique: { titre: "Suivre le trajet", ...qcm("Le point de départ est `/home/lea`. Quel est le dossier à l'arrivée ?", ["/home/lea/recettes", "/home/lea/photos/recettes", "/home/recettes"], "`cd photos` entre, `cd ..` ressort, puis `cd recettes` entre dans l'autre dossier.", "cd photos\ncd ..\ncd recettes") } },
         { titre: "Les commandes se relient entre elles" },
         "Une commande fait souvent une petite tâche. Le signe `|`, appelé **pipe**, donne le résultat d'une commande à la suivante. Léa veut compter ses photos dans un dossier où tout est mélangé.",
-        { exemple: { moule: "figure", titre: "Compter les photos", vue: codeVue('$ ls | grep ".jpg" | wc -l\n3') + troisCommandes() } },
+        { exemple: { moule: "figure", titre: "Compter les photos", vue: codeVue('$ ls | grep ".jpg" | wc -l\n3') + image("trois-commandes", "Une chaîne de trois machines : LS sort cinq fichiers, GREP n'en laisse passer que trois, WC affiche 3.") } },
         "`ls` liste les fichiers, `grep` garde les lignes qui contiennent « .jpg », et `wc -l` compte les lignes restantes. Avec cinq fichiers, compter à l'œil va aussi vite. Avec trois mille, la commande est la même.",
-        { titre: "Une boucle renomme toutes les photos" },
+        { titre: "Une boucle répète une commande sur chaque fichier" },
         "Une commande peut aussi être répétée pour chaque fichier d'un dossier. Trois lignes renomment alors toutes les photos.",
         { exemple: { moule: "figure", titre: "Les photos de Corse", vue: codeVue('for f in *.jpg; do\n  mv "$f" "corse-$f"\ndone') + tableau(["Avant", "Après"], [["01.jpg", "corse-01.jpg"], ["02.jpg", "corse-02.jpg"], ["03.jpg", "corse-03.jpg"]]) } },
         "`*.jpg` désigne les fichiers dont le nom se termine par « .jpg ». Pour chacun, `mv` remplace l'ancien nom par le même, précédé de « corse- ».",
         "Cette efficacité demande de la prudence. Beaucoup de commandes agissent sans demander de confirmation. `rm`, qui supprime des fichiers, ne passe pas par la corbeille.",
         { pratique: { titre: "Avant d'appuyer sur Entrée", ...qcm("Un site inconnu conseille de coller une longue commande dans le terminal. Que faire ?", ["Comprendre chaque morceau avant de la lancer", "La lancer, car le terminal bloque les dangers", "La lancer deux fois pour vérifier"], "Le terminal exécute ce qui lui est demandé, même si la commande efface des fichiers.") } },
       ],
+      titreRetenir: "Une commande traite des milliers de fichiers et peut resservir",
       retenir: "Le **terminal** permet de donner des ordres à l'ordinateur en tapant du texte. Une **commande** peut agir sur des milliers de fichiers et se relancer à l'identique. Une fenêtre reste pratique pour agir sur quelques éléments visibles.\n\nLe terminal travaille dans un dossier précis. `pwd` affiche ce dossier, `ls` montre son contenu et `cd` permet d'en changer. Le signe `|` relie deux commandes. La seconde reçoit alors le résultat de la première.\n\nBeaucoup de commandes agissent sans demander de confirmation, même pour effacer un fichier. Il faut donc comprendre une commande avant de la lancer.",
       quiz: [
         qcm("Léa tape `cd photos`, et rien ne s'affiche. Que s'est-il probablement passé ?", ["La commande a réussi", "La commande a échoué", "Le terminal attend une confirmation"], "Beaucoup de commandes restent silencieuses quand tout va bien."),
@@ -122,6 +68,7 @@ partie({
     },
     {
       id: "git", titre: "Git",
+      titreCadre: "Un projet change tous les jours, entre plusieurs mains",
       cadre: "Un projet change tous les jours, et plusieurs personnes y travaillent. Il faut pouvoir retrouver une ancienne version, savoir qui a changé quoi, et réunir le travail de chacun. Git, créé en 2005 par Linus Torvalds pour les équipes de Linux, est l'outil le plus courant pour cela.",
       notions: [
         ["Git", "", "L'outil qui garde l'historique d'un dossier."],
@@ -140,7 +87,7 @@ partie({
         "Une version enregistrée s'appelle un **commit**. Elle garde l'état des fichiers suivis à ce moment-là, avec un message. Voici l'historique du rapport, puis ce que Git montre du dernier commit.",
         {
           exemple: {
-            moule: "figure", titre: "L'historique d'un rapport", vue: troisCommits(),
+            moule: "figure", titre: "L'historique d'un rapport", vue: image("trois-commits", "Trois versions du rapport, épinglées dans l'ordre sur un même fil. La dernière corrige une ligne."),
             etapes: ["Écrire l'introduction", "Ajouter les ventes de mars", "Corriger le total, un magasin manquait"],
             suite: codeVue("- Total des ventes : 1 200 €\n+ Total des ventes : 1 250 €"),
           },
@@ -151,7 +98,7 @@ partie({
         "Inès veut écrire une autre conclusion sans gêner Paul. Elle crée une **branche**, une ligne de travail séparée qui part de la version principale.",
         {
           exemple: {
-            moule: "figure", titre: "Une autre conclusion", vue: brancheEtFusion(),
+            moule: "figure", titre: "Une autre conclusion", vue: image("branche-fusion", "Une voie bleue continue tout droit. Une voie rouge s'en écarte, fait deux arrêts, puis la rejoint."),
             etapes: [
               "Inès crée une branche à partir de la dernière version.",
               "Elle y essaie une nouvelle conclusion, en deux commits.",
@@ -168,6 +115,7 @@ partie({
         "Git fonctionne sur un ordinateur, même sans connexion. Pour partager leurs commits, Inès et Paul placent une copie du projet chez un hébergeur comme GitHub. Les deux noms se ressemblent, mais Git est l'outil et GitHub un service en ligne qui l'utilise.",
         { pratique: { titre: "Fusionner sans conflit", ...qcm("Inès a changé le titre du rapport, Paul a changé la dernière page. Que fait Git au moment de fusionner ?", ["Il réunit les deux changements", "Il signale un conflit entre les deux", "Il garde seulement le plus récent"], "Les deux changements touchent des lignes éloignées. Git n'a pas besoin de choisir.") } },
       ],
+      titreRetenir: "Git garde chaque version et réunit le travail de chacun",
       retenir: "**Git** est un outil qui garde les versions d'un projet, sans multiplier les copies de fichiers. Chaque version enregistrée s'appelle un **commit** et contient un message qui explique le changement. Il est possible de revenir à une version précédente.\n\nPour travailler à plusieurs, chaque personne peut créer une **branche**, une ligne de travail séparée de la version principale. Quand le travail est prêt, une **fusion** réunit les deux.\n\nSi deux personnes ont modifié la même ligne, Git signale un **conflit** et attend que l'une d'elles choisisse. GitHub est un service en ligne qui héberge des projets Git et facilite les échanges.",
       quiz: [
         qcm("Une correction enregistrée hier était une erreur. Que permet l'historique de Git ?", ["Retrouver la version précédente", "Savoir à l'avance quelle version est juste", "Effacer le nom de son auteur"], "Chaque commit garde l'état des fichiers suivis. Il est possible d'y revenir."),
@@ -185,6 +133,7 @@ partie({
     },
     {
       id: "projet", titre: "Le projet",
+      titreCadre: "Tout construire avant de montrer coûte des mois",
       cadre: "Un projet commence souvent par une grande idée, avec beaucoup d'écrans et de fonctions. Tout construire avant de montrer un résultat prend des mois, sans garantie que le résultat serve. Les équipes procèdent plutôt par petites versions, essayées par de vraies personnes.",
       notions: [
         ["Besoin", "", "Un problème vécu par une personne, dans une situation précise."],
@@ -213,15 +162,16 @@ partie({
         { pratique: { titre: "Reconnaître un besoin", ...qcm("Quelle phrase décrit un besoin ?", ["Des parents oublient les dates de cantine", "Il faut une application avec des notifications", "Le site doit utiliser une IA"], "Les deux autres imposent déjà une solution, sans dire à quel problème elle répond.") } },
         { titre: "La première version rend un seul service" },
         "Le besoin sert à trier les idées. La plus petite version qui permet d'apprendre auprès de vraies personnes s'appelle un **MVP**, pour « produit minimum viable ». L'équipe se donne une semaine.",
-        { exemple: { moule: "figure", titre: "Deux idées maintenant, trois plus tard", vue: semaineDeTravail() } },
+        { exemple: { moule: "figure", titre: "Deux idées maintenant, trois plus tard", vue: image("semaine-de-travail", "Un tableau en deux colonnes : deux cartes pour cette semaine, trois cartes mises de côté pour plus tard.") } },
         "Une liste partagée et un rappel le vendredi répondent au besoin. Le MVP n'est pas une version bâclée. Il fait peu de choses, mais ces choses fonctionnent. Les trois autres idées attendent, car leur utilité reste une supposition.",
         { cas: { titre: "Les débuts de Tetris", texte: "À Moscou, au milieu des années 1980, Alexeï Pajitnov dispose d'un ordinateur sans affichage graphique. Il dessine ses blocs avec des crochets et des espaces.\n\nLes pièces tombent et s'emboîtent, donc le jeu peut déjà être essayé, sans aucun décor." } },
-        { titre: "Chaque essai prépare le suivant" },
+        { titre: "Chaque essai décide de la version suivante" },
         "Le premier samedi, les fruits sont là. Plusieurs bénévoles n'ont pourtant pas vu le rappel, envoyé par e-mail. La version suivante l'enverra par SMS. Personne n'a réclamé la messagerie, donc l'équipe garde ce temps pour autre chose.",
-        { exemple: { moule: "figure", titre: "Le tour de la semaine", vue: cycleDeProjet() } },
+        { exemple: { moule: "figure", titre: "Construire, faire essayer, observer, recommencer", vue: image("cycle-projet", "Construire, faire essayer, observer : trois étapes posées sur un cercle de flèches, sans fin.") } },
         "Chaque tour part de ce que le précédent a montré. Une mauvaise direction coûte alors une semaine de travail, au lieu de plusieurs mois.",
         { pratique: { titre: "Quoi montrer d'abord ?", ...qcm("Une équipe a trois mois pour créer un site de covoiturage. Que montrer au bout de deux semaines ?", ["Un trajet à proposer et à réserver", "Toutes les pages, sans bouton actif", "Rien, pour garder la surprise"], "Un seul trajet complet permet déjà de voir comment les personnes s'en servent.") } },
       ],
+      titreRetenir: "Un petit premier pas utile montre quoi construire ensuite",
       retenir: "Un projet part d'un **besoin**, c'est-à-dire un problème vécu par une personne dans une situation précise. « Il nous faut une application » est déjà une solution. « Les bénévoles ne savent pas qui apporte quoi » décrit un problème.\n\nL'équipe construit ensuite la plus petite version qui permet d'apprendre, appelée **MVP**. Elle fait peu de choses, mais elle fonctionne. Les autres idées attendent.\n\nDes personnes concernées l'essaient tôt. Leur usage montre ce qui manque et ce qui ne sert pas. Une mauvaise direction coûte alors une semaine de travail, au lieu de plusieurs mois.",
       quiz: [
         qcm("Un ami demande « une application pour ma cave à vin ». Quelle première question aide le plus ?", ["Quel problème rencontre-t-il ?", "Quel langage préfère-t-il ?", "Quelle couleur veut-il pour l'icône ?"], "La réponse révélera le besoin, comme éviter un doublon ou savoir quelle bouteille ouvrir."),
@@ -238,6 +188,7 @@ partie({
     },
     {
       id: "securite", titre: "La sécurité",
+      titreCadre: "Les attaques visent les mêmes points faibles partout",
       cadre: "Un compte ou un ordinateur peut être attaqué sans que personne ne vise son propriétaire. Des programmes essaient les mêmes points faibles sur des millions de machines. La protection repose donc surtout sur quelques habitudes, et sur des outils qui aident à les garder.",
       notions: [
         ["Rançongiciel", "« ransomware »", "Un logiciel qui bloque des fichiers contre de l'argent."],
@@ -251,7 +202,7 @@ partie({
         { titre: "Quelques habitudes arrêtent les attaques courantes" },
         "Beaucoup de personnes pensent que leurs comptes n'intéressent personne. La plupart des attaques ne choisissent pourtant pas leur victime. Elles essaient le même point faible sur des millions de machines et profitent de celles qui cèdent.",
         "Quatre habitudes réduisent fortement le risque : installer les mises à jour, garder une copie des fichiers, utiliser des mots de passe différents et se méfier des messages pressants.",
-        { titre: "Les mises à jour ferment des portes connues" },
+        { titre: "Les mises à jour corrigent des failles connues" },
         "Un logiciel qui bloque des fichiers contre de l'argent s'appelle un **rançongiciel**. Il peut passer d'une machine à l'autre grâce à une faille, c'est-à-dire une erreur qui permet une attaque. Une mise à jour corrige cette erreur.",
         "Une correction publiée renseigne aussi les attaquants sur l'endroit où chercher. Attendre plusieurs semaines pour l'installer augmente donc le risque.",
         { cas: { titre: "Les hôpitaux et WannaCry", texte: "Le 12 mai 2017, des hôpitaux anglais ne peuvent plus ouvrir leurs dossiers. Le rançongiciel WannaCry touche plus de 300 000 ordinateurs dans le monde. Il profite d'une faille de Windows que Microsoft avait corrigée le 14 mars.\n\nLes ordinateurs mis à jour résistaient à cette attaque. Les hôpitaux n'avaient pas été choisis pour leurs secrets." } },
@@ -267,7 +218,7 @@ partie({
           },
         },
         "Ce calcul vaut pour des lettres tirées au hasard. « azertyuiop » ou un prénom suivi d'une date seront essayés parmi les premiers. Un mot de passe doit aussi être différent sur chaque site.",
-        { exemple: { moule: "figure", titre: "Le même mot de passe partout", vue: comptesEnChaine() } },
+        { exemple: { moule: "figure", titre: "Un seul mot de passe volé ouvre trois comptes", vue: image("comptes-en-chaine", "Trois comptes, trois cadenas et une seule clé, qui les ouvre l'un après l'autre.") } },
         "La messagerie est la plus précieuse, car elle reçoit les liens « mot de passe oublié ». Un **gestionnaire de mots de passe** en crée un différent pour chaque site et les retient. La **double authentification** demande une seconde preuve, comme un code affiché sur le téléphone.",
         { titre: "Un message pressant peut être un piège" },
         "L'**hameçonnage** imite un service de confiance pour obtenir un code ou un numéro de carte. Il contourne ainsi les meilleurs mots de passe. Ce message réunit trois signes fréquents.",
@@ -294,6 +245,7 @@ partie({
         "Les téléphones récents chiffrent en général leur contenu. Leur code de déverrouillage protège la clé, donc un code comme 0000 affaiblit la protection.",
         { pratique: { titre: "Le téléphone oublié", ...qcm("Un téléphone verrouillé et chiffré est volé. Que protège le chiffrement ?", ["Le contenu, tant que le code reste inconnu", "Le téléphone, qui devient impossible à revendre", "La batterie contre l'usure"], "Le voleur a l'appareil, mais les données restent illisibles sans la clé.") } },
       ],
+      titreRetenir: "Quelques habitudes et des outils protègent des attaques courantes",
       retenir: "La plupart des attaques cherchent les mêmes points faibles sur des millions de machines. Installer vite les mises à jour en ferme une partie. Garder une copie débranchée des fichiers permet de les retrouver après une panne ou une attaque.\n\nChaque compte a besoin d'un mot de passe long, tiré au hasard et différent des autres. Un **gestionnaire de mots de passe** les retient. La **double authentification** ajoute une preuve, comme un code sur le téléphone.\n\nUn message qui presse d'agir peut être un **hameçonnage**. Il vaut mieux ouvrir soi-même le site officiel. Enfin, le **chiffrement** rend le contenu d'un téléphone volé illisible sans son code.",
       quiz: [
         qcm("Une personne utilise le même mot de passe, très compliqué, sur vingt sites. L'un d'eux est piraté. Que risque-t-elle ?", ["L'accès à ses dix-neuf autres comptes", "Rien, le mot de passe est compliqué", "Seulement le compte du site piraté"], "Les voleurs essaient les mêmes identifiants ailleurs. Un mot de passe différent par site limite le vol."),
@@ -311,6 +263,7 @@ partie({
     },
     {
       id: "environnement", titre: "Les bibliothèques et les conteneurs",
+      titreCadre: "Un logiciel dépend de code écrit par d'autres",
       cadre: "Un logiciel est rarement écrit en entier par une seule équipe. Il s'appuie sur du code partagé par d'autres, et sur les outils installés sur la machine. Si l'un de ces éléments change ou manque, le projet peut cesser de fonctionner. Il faut donc noter ce dont il dépend.",
       notions: [
         ["Dépendance", "", "Du code écrit par d'autres, dont un projet a besoin."],
@@ -326,10 +279,10 @@ partie({
         "Le projet peut en revanche noter précisément ce qu'il utilise, le garder à part des autres projets et, si nécessaire, l'emporter avec lui.",
         { titre: "Une bibliothèque peut en installer d'autres" },
         "Un site de recettes imaginaire veut créer des fiches en PDF. Une bibliothèque sait déjà le faire. Un **gestionnaire de paquets**, comme `pip` pour Python ou `npm` pour JavaScript, la télécharge avec ce dont elle a besoin.",
-        { exemple: { moule: "figure", titre: "Une demande, quatre installations", vue: arbreDeDependances(), dit: "Les noms sont inventés pour l'exemple." } },
+        { exemple: { moule: "figure", titre: "Une demande, quatre installations", vue: image("dependances", "Un site posé sur quatre blocs : fiches-pdf, qui repose sur polices et images. Images repose sur compression."), dit: "Les noms sont inventés pour l'exemple." } },
         "Une seule bibliothèque a été demandée, et quatre sont installées. Leur code s'exécute avec celui du site. Avant d'ajouter une dépendance, il est donc utile de regarder qui l'entretient et de quand date sa dernière version.",
         { cas: { titre: "Onze lignes de code disparaissent", texte: "Le 22 mars 2016, l'auteur de left-pad retire ce petit programme du site où il était partagé. Il ne contient que onze lignes, qui ajoutent des caractères au début d'un texte.\n\nDes milliers de projets ne s'installent plus. Ils utilisaient un outil, qui en utilisait un autre, qui avait besoin de left-pad. Environ deux heures plus tard, il est remis en ligne." } },
-        { titre: "Une liste fixe les versions" },
+        { titre: "Une liste fixe la version de chaque bibliothèque" },
         "Une bibliothèque change avec le temps. La version de l'an prochain peut se comporter autrement. Le projet garde donc une liste dans un fichier livré avec le code. En Python, il s'appelle souvent `requirements.txt`.",
         {
           exemple: {
@@ -345,11 +298,11 @@ partie({
         "Un ancien projet a besoin de la version 1 d'une bibliothèque, et un nouveau de la version 2. Installées au même endroit, l'une remplacerait l'autre. Un **environnement virtuel** est un dossier réservé aux bibliothèques d'un seul projet Python.",
         { exemple: { moule: "figure", titre: "Préparer un projet Python", vue: codeVue("$ python3 -m venv .venv\n$ source .venv/bin/activate\n(.venv) $ pip install \\\n    -r requirements.txt"), etapes: ["Créer le dossier `.venv`, réservé à ce projet.", "L'activer. Le nom entre parenthèses rappelle qu'il est en service.", "Installer tout ce que contient la liste. Le signe `\\` prolonge la commande à la ligne suivante."] } },
         { pratique: { titre: "La nouvelle collègue", q: "Une collègue reprend le projet sur son ordinateur. Dans quel ordre procède-t-elle ?", ordre: ["Elle copie le projet avec sa liste", "Elle crée un environnement virtuel", "Elle y installe les bibliothèques de la liste", "Elle lance les tests"], pourquoi: "Les tests viennent en dernier : ils montrent que tout est bien en place." } },
-        { titre: "Un conteneur emporte aussi le système" },
+        { titre: "Un conteneur emporte aussi les outils du programme" },
         "La liste ne dit rien de Python lui-même, ni des outils installés autour. Un **conteneur** fait tourner le programme avec ses propres fichiers, ses bibliothèques et ses outils. Docker, publié en 2013, a rendu cette méthode courante.",
         {
           exemple: {
-            moule: "figure", titre: "Une recette, une image, des conteneurs", vue: codeVue("FROM python:3.13\nCOPY . /site\nWORKDIR /site\nRUN pip install \\\n    -r requirements.txt\nCMD python site.py") + recetteImageConteneur(),
+            moule: "figure", titre: "Une recette, une image, des conteneurs", vue: codeVue("FROM python:3.13\nCOPY . /site\nWORKDIR /site\nRUN pip install \\\n    -r requirements.txt\nCMD python site.py") + image("recette-image-conteneurs", "Une recette donne une image, comme un moule. De cette image sortent deux conteneurs identiques, en marche."),
             etapes: [
               "La recette, un fichier nommé `Dockerfile`, part d'un système où Python 3.13 est installé, y copie le projet, puis installe la liste.",
               "Elle produit une image, un paquet complet qui ne change plus.",
@@ -360,6 +313,7 @@ partie({
         "L'image garde aussi une copie des bibliothèques. Une fois construite, elle ne dépend plus du site qui les partageait. Un conteneur reste plus léger qu'un ordinateur virtuel complet, car il utilise le noyau du système déjà en marche.",
         { pratique: { titre: "Image ou conteneur ?", ...qcm("Une affluence soudaine oblige à faire tourner le site en trois exemplaires. Que faut-il ?", ["Lancer trois conteneurs de la même image", "Écrire trois recettes", "Modifier l'image pendant qu'elle tourne"], "L'image ne change pas. Elle peut servir à lancer plusieurs conteneurs.") } },
       ],
+      titreRetenir: "Des versions notées et un espace à part gardent le projet installable",
       retenir: "Un logiciel utilise souvent du code écrit par d'autres. Ce sont ses **dépendances**. Si l'une d'elles change ou disparaît, le projet peut cesser de s'installer.\n\nLe projet garde donc une liste de ses bibliothèques, avec leur version exacte. En Python, un **environnement virtuel** les installe dans un dossier réservé à ce projet, pour ne pas les mélanger avec celles d'un autre.\n\nUn **conteneur** fait tourner le programme avec les fichiers et les outils dont il a besoin. Il est lancé à partir d'une image, un paquet qui ne change plus. Le programme se comporte ainsi de façon très semblable d'un ordinateur à l'autre.",
       quiz: [
         qcm("Un site n'a demandé qu'une bibliothèque, mais une autre, inconnue, provoque une panne. Comment est-ce possible ?", ["La première dépendait de la seconde", "Le site a été copié par erreur", "Python installe toujours deux bibliothèques"], "Une dépendance peut avoir ses propres dépendances, installées avec elle."),
@@ -376,6 +330,7 @@ partie({
     },
     {
       id: "en-ligne", titre: "La mise en ligne",
+      titreCadre: "Une application sur un portable ne sert qu'à son auteur",
       cadre: "Une application écrite sur un ordinateur portable ne fonctionne que pour son auteur. Pour que d'autres l'utilisent, elle doit tourner sur une machine toujours allumée, reliée à Internet et préparée pour elle. Il faut ensuite pouvoir la modifier sans interrompre le service.",
       notions: [
         ["Hébergeur", "", "L'entreprise qui garde des machines allumées et reliées à Internet."],
@@ -396,14 +351,14 @@ partie({
           exemple: {
             moule: "cas", titre: "Le même blog, à deux endroits",
             cas: [
-              { nom: "Sur l'ordinateur portable", vue: lieuDuBlog(false), dit: "La machine est en veille, donc le blog est injoignable." },
-              { nom: "Chez un hébergeur", vue: lieuDuBlog(true), dit: "Les machines restent allumées. Si le blog tourne sur plusieurs d'entre elles, l'une peut remplacer l'autre." },
+              { nom: "Sur l'ordinateur portable", vue: image("blog-maison", "Le portable qui héberge le blog est fermé pour la nuit : le téléphone du visiteur n'affiche rien."), dit: "La machine est en veille, donc le blog est injoignable." },
+              { nom: "Chez un hébergeur", vue: image("blog-hebergeur", "Le blog est chez un hébergeur, sur des machines toujours allumées : le téléphone du visiteur l'affiche."), dit: "Les machines restent allumées. Si le blog tourne sur plusieurs d'entre elles, l'une peut remplacer l'autre." },
             ],
           },
         },
         "Aucun hébergeur ne supprime toutes les pannes. Il réduit leur nombre et leur durée, avec plusieurs machines et des personnes chargées de les surveiller.",
         { pratique: { titre: "Le nuage", ...qcm("Des photos sont « dans le cloud ». Où se trouvent-elles ?", ["Sur les machines d'un fournisseur", "Dans l'air, entre les antennes", "Uniquement dans le téléphone"], "Le cloud désigne des ordinateurs bien réels, installés dans des centres de données.") } },
-        { titre: "Les mêmes outils doivent être présents" },
+        { titre: "L'hébergeur doit avoir les mêmes outils" },
         "Une fois copié chez l'hébergeur, le blog refuse de démarrer. Le code est identique, mais ce qui l'entoure a changé.",
         { exemple: { moule: "table", titre: "Le portable et l'hébergeur", tete: ["", "Portable", "Hébergeur"], lignes: [["Code du blog", "identique", "identique"], ["Version de Python", "3.13", "**3.9**"], ["Bibliothèque d'images", "installée", "**absente**"]] } },
         "Voilà pourquoi un programme peut marcher « chez moi » et nulle part ailleurs. L'autrice livre donc la liste des bibliothèques avec leurs versions. Elle peut aussi utiliser un **conteneur**, qui fait tourner le programme avec ses propres outils.",
@@ -413,8 +368,8 @@ partie({
           exemple: {
             moule: "cas", titre: "Deux changements, un seul parcours",
             cas: [
-              { nom: "Un changement correct", vue: parcours(true), dit: "La nouvelle version remplace l'ancienne." },
-              { nom: "Un changement qui casse le blog", vue: parcours(false), dit: "Le parcours s'arrête. L'ancienne version reste en ligne, et les visiteurs ne remarquent rien." },
+              { nom: "Un changement correct", vue: image("tests-reussis", "Les tests sont verts, la barrière est levée : le colis part vers le site publié."), dit: "La nouvelle version remplace l'ancienne." },
+              { nom: "Un changement qui casse le blog", vue: image("tests-echoues", "Un test échoue, la barrière reste baissée : le colis ne part pas."), dit: "Le parcours s'arrête. L'ancienne version reste en ligne, et les visiteurs ne remarquent rien." },
             ],
           },
         },
@@ -422,6 +377,7 @@ partie({
         "L'autrice garde aussi la version précédente. Si la nouvelle pose un problème, elle peut y revenir en quelques minutes, puis chercher la cause.",
         { pratique: { titre: "La panne du soir", ...qcm("Juste après une mise à jour, plus personne ne peut payer. Quel premier geste est raisonnable ?", ["Revenir à la version précédente", "Chercher la cause pendant deux jours", "Ajouter une nouvelle fonction"], "Rétablir le service passe en premier. La cause se cherche ensuite.") } },
       ],
+      titreRetenir: "Des machines toujours allumées et des tests gardent l'application disponible",
       retenir: "Mettre une application en ligne consiste à la placer sur des machines allumées et reliées à Internet en permanence. C'est ce qui s'appelle l'**héberger**. Un fournisseur de **cloud** loue ces machines à la demande.\n\nCes machines ont besoin des mêmes outils, dans les bonnes versions, que l'ordinateur où l'application a été écrite. Sans eux, un programme qui marchait peut refuser de démarrer.\n\nAvant une mise à jour, des tests se lancent automatiquement. S'ils échouent, rien n'est publié. S'ils réussissent, la nouvelle version est mise en ligne et surveillée. La version précédente est gardée, pour pouvoir y revenir en cas de problème.",
       quiz: [
         qcm("Un site marche sur l'ordinateur de son autrice, mais pas chez l'hébergeur. Le code est identique. Que vérifier d'abord ?", ["Les versions des outils", "Le nombre de visiteurs", "Les couleurs de la page"], "La différence vient souvent de ce qui entoure le code, comme la version de Python."),
@@ -438,6 +394,7 @@ partie({
     },
     {
       id: "equipe", titre: "Le travail en équipe",
+      titreCadre: "Personne ne connaît tout un grand projet",
       cadre: "Un développeur travaille souvent sur du code écrit par d'autres. Personne ne connaît tout un grand projet. Les équipes ont donc des habitudes communes pour décider d'un changement, le proposer et le vérifier avant qu'il rejoigne le logiciel.",
       notions: [
         ["Ticket", "« issue »", "Une demande écrite, qui dit ce qui est attendu."],
@@ -447,11 +404,11 @@ partie({
       ],
       question: "Comment modifier un logiciel écrit par d'autres sans le casser ?",
       recit: [
-        { titre: "Comprendre, changer peu et faire relire" },
+        { titre: "Un changement sûr est compris, petit et relu" },
         "Modifier un logiciel ne demande pas de tout connaître. Il faut comprendre la partie concernée, faire un petit changement et le montrer à une autre personne avant qu'il soit accepté.",
         "Un débutant pense parfois qu'une question montre un manque de niveau. Dans une équipe, elle évite souvent plusieurs heures d'erreur. Une bonne question dit aussi ce qui a déjà été essayé.",
         { cas: { titre: "Le premier jour de Sami", texte: "Sami rejoint l'équipe d'un site de recettes imaginaire. Le projet contient des centaines de fichiers écrits par des personnes qu'il connaît à peine. Il doit ajouter un bouton pour supprimer une recette.\n\nLe bouton lui-même demande peu de travail. Il faut surtout trouver où l'ajouter, sans rien casser au passage." } },
-        { titre: "Une fonction proche sert de guide" },
+        { titre: "Une fonction semblable sert de guide dans le code" },
         "Un grand projet contient souvent une fonction semblable à celle qu'il faut écrire. La lire donne un modèle à suivre.",
         {
           exemple: {
@@ -465,7 +422,7 @@ partie({
           },
         },
         "La fonction « modifier une recette » ressemble à ce que Sami doit écrire. Elle lui montre où placer le bouton, comment parler au serveur et comment les tests sont rangés.",
-        { titre: "Une demande écrite fixe l'objectif" },
+        { titre: "Un ticket fixe l'objectif du changement" },
         "Le travail part d'une demande écrite, appelée **ticket**. Elle dit ce qui est attendu, pour qui, et comment savoir que c'est terminé. « Ajouter une suppression » laisse beaucoup de questions ouvertes. « Une personne peut supprimer ses propres recettes, après une confirmation » se vérifie.",
         { pratique: { titre: "Un ticket utile", ...qcm("Quel ticket permet de commencer tout de suite ?", ["Le total est faux quand le même article est ajouté deux fois", "Le panier ne marche pas du tout, c'est très urgent", "Améliorer le panier"], "Il décrit la situation et le problème. Les deux autres obligent à poser des questions.") } },
         { titre: "La pull request montre le changement" },
@@ -476,13 +433,14 @@ partie({
           },
         },
         "Les tests passaient, car Sami n'avait pas prévu ce cas. Il ajoute la vérification, ainsi qu'un test qui essaie de supprimer la recette d'une autre personne. Inès approuve, puis le changement rejoint la version principale.",
-        { exemple: { moule: "figure", titre: "Du ticket à la mise en ligne", vue: cheminDuChangement() } },
+        { exemple: { moule: "figure", titre: "Du ticket à la mise en ligne", vue: image("chemin-du-changement", "Six cases, comme au jeu de l'oie : ticket, branche, demande, relecture, fusion, mise en ligne."), dit: "Le changement passe par le ticket, la branche, la pull request, la relecture, la fusion, puis la mise en ligne." } },
         "Une relecture porte sur le code, pas sur la personne qui l'a écrit. Elle pose des questions, explique ses raisons et signale aussi ce qui est réussi.",
         { titre: "Un petit changement se relit mieux" },
         "Un oubli se remarque plus vite dans vingt lignes que dans deux mille. Un grand changement se découpe donc en plusieurs pull requests, avec un seul but pour chacune.",
         "La relecture a une limite. Fin 2011, un ajout au logiciel OpenSSL a été relu, puis accepté avec une erreur. Annoncée en avril 2014 sous le nom de Heartbleed, elle permettait de lire une partie de la mémoire de nombreux serveurs. Une équipe combine donc la relecture, les tests et la surveillance.",
         { pratique: { titre: "Deux changements à la fois", ...qcm("En ajoutant un bouton, Sami trouve une faute dans une autre page. Que faire ?", ["La corriger dans une autre pull request", "La corriger dans la même, sans le dire", "L'ignorer, puisque ce n'est pas son code"], "Deux petites demandes se relisent mieux, et chacune peut être annulée sans l'autre.") } },
       ],
+      titreRetenir: "Un changement petit, expliqué et relu limite les erreurs",
       retenir: "Pour modifier un logiciel écrit par d'autres, il faut comprendre la partie concernée. Lire sa présentation, le lancer et suivre une fonction proche donnent un bon point de départ. Les tests montrent ce que le code doit faire.\n\nLe travail part d'une demande écrite, le **ticket**. Le changement se fait sur une branche, puis il est présenté dans une **pull request**. Une autre personne relit les lignes modifiées avant de les accepter.\n\nUn petit changement se relit mieux qu'un grand. La **relecture** ne trouve pas toutes les erreurs. Elle s'ajoute aux tests et à la surveillance, sans les remplacer.",
       quiz: [
         qcm("Une nouvelle développeuse lance les tests avant de toucher au code. Pourquoi est-ce utile ?", ["Elle saura si une erreur existait déjà", "Elle rendra le programme plus rapide", "Elle effacera les anciennes erreurs"], "Si un test échoue ensuite, elle regardera d'abord ses propres changements."),

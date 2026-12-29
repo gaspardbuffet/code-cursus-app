@@ -1,29 +1,10 @@
-// Deux commandes, reliées à leurs clientes par un numéro.
-const deuxTables = () => { const y = (i) => 28 + i * 52; return dessin(122, "La théière porte le numéro 3 : Léa Martin, de Lille. La lampe porte le numéro 1 : Léa Martin, de Lyon.",
-  mot(2, 14, "Commandes", "nom debut-ligne"), mot(200, 14, "Clients", "nom debut-ligne"),
-  [["Théière", 3], ["Lampe", 1]].map(([a, n], i) => [boite(2, y(i), 82, 38, a), boite(84, y(i), 36, 38, n, { classe: "plein" })]),
-  [[1, "Léa, Lyon"], [3, "Léa, Lille"]].map(([n, v], i) => [boite(200, y(i), 36, 38, n, { classe: "plein" }), boite(236, y(i), 122, 38, v)]),
-  fleche(123, 47, 197, 95, "r"), fleche(123, 99, 197, 51)); };
-
-// Une commande en deux étapes, coupée au milieu.
-const commandeCoupee = (transaction) => dessin(62, transaction ? "La panne arrive avant la création de la commande. Le paiement est annulé." : "Le paiement est enregistré, puis la panne arrive. La commande n'existe pas.",
-  boite(2, 4, 130, 54, ["Paiement", transaction ? "annulé" : "enregistré"], { classe: transaction ? "eteint" : "" }), croix(180, 22), mot(180, 52, "panne"), boite(228, 4, 130, 54, ["Commande", "absente"], { classe: "eteint" }));
-
-// Les parts regroupées par personne, puis comptées.
-const partsRegroupees = () => dessin(118, "Inès, 3 parts. Sami, 2 parts. Jade, 1 part.",
-  [["Inès", 3], ["Sami", 2], ["Jade", 1]].map(([n, k], i) => { const y = 4 + i * 38; return [mot(60, y + 22, n, "nom debut-ligne"), Array.from({ length: k }, (_, j) => boite(130 + j * 40, y + 2, 36, 30, [], { classe: "plein" })), mot(290, y + 23, k, "nom")]; }));
-
-// Le quartier de Soho, en plan simplifié : une marque rouge par décès, un bloc pour la pompe.
-const planDeSoho = () => { const p = [[150, 78], [163, 96], [176, 76], [190, 98], [204, 78], [168, 62], [186, 58], [214, 96], [138, 96], [196, 114], [174, 116], [156, 116], [222, 74], [148, 60], [206, 60], [128, 78], [232, 100], [182, 128], [60, 40], [300, 130], [84, 134], [290, 48]];
-  return dessin(170, "Plan simplifié d'un quartier. Les marques rouges, une par décès, se serrent autour d'une pompe à eau.",
-    trace("M4 88H356M110 4V166M250 4V166", "pale"), p.map(([x, y]) => `<rect class="fond-vif" x="${x - 3}" y="${y - 6}" width="6" height="12"/>`), `<rect class="fond-encre" x="168" y="76" width="25" height="25"/>`); };
-
 partie({
   titre: "Les données",
   intro: "Ranger l'information, la retrouver, puis en tirer quelque chose sans se tromper.",
   sujets: [
     {
       id: "bases", titre: "Les bases de données",
+      titreCadre: "Des milliers d'informations changent sans cesse",
       cadre: "Une boutique, une école ou une banque garde des informations sur des milliers de personnes. Elles changent souvent, et plusieurs programmes les lisent en même temps. Une base de données les range en tables et fait respecter des règles, pour éviter les confusions et les pertes.",
       notions: [
         ["Base de données", "BDD, ou DB, « database »", "Des informations organisées, protégées par des règles."],
@@ -47,7 +28,7 @@ partie({
         { titre: "Un numéro relie deux tables" },
         "Il reste à dire à qui appartient chaque commande. Recopier le nom ramènerait la même confusion. Recopier l'adresse obligerait à la corriger partout en cas de déménagement.",
         "La table des commandes contient donc le numéro de la cliente. Une colonne qui renvoie à la clé d'une autre table s'appelle une **clé étrangère**.",
-        { exemple: { moule: "figure", titre: "De la commande à la bonne cliente", vue: deuxTables() } },
+        { exemple: { moule: "figure", titre: "De la commande à la bonne cliente", vue: image("deux-tables", "Un fil relie chaque commande à sa cliente : la lampe à Léa de Lyon, la théière à Léa de Lille."), dit: "La lampe porte le numéro 1, celui de Léa Martin, de Lyon. La théière porte le numéro 3, celui de Léa Martin, de Lille." } },
         "La théière porte le numéro 3, qui mène à Lille. Si cette cliente déménage, sa ville est corrigée à un seul endroit pour toutes ses commandes.",
         { pratique: { titre: "Une adresse change", ...qcm("Léa Martin, de Lille, a passé 40 commandes et déménage. Combien de lignes faut-il corriger ?", ["Une", "40", "41"], "La ville est écrite une seule fois, dans la table des clients. Les commandes ne contiennent que son numéro.") } },
         { titre: "Une transaction réussit en entier ou s'annule" },
@@ -56,14 +37,15 @@ partie({
           exemple: {
             moule: "cas", titre: "Une panne pendant la commande",
             cas: [
-              { nom: "Étapes séparées", vue: commandeCoupee(false), dit: "Le paiement est noté, mais la commande n'existe pas. Personne n'enverra la théière." },
-              { nom: "Étapes réunies dans une transaction", vue: commandeCoupee(true), dit: "La base annule aussi le paiement noté. La commande est à refaire, et les tables restent justes." },
+              { nom: "Étapes séparées", vue: image("commande-coupee", "Le paiement est accepté, puis le câble est coupé : la place du colis reste vide."), dit: "Le paiement est noté, mais la commande n'existe pas. Personne n'enverra la théière." },
+              { nom: "Étapes réunies dans une transaction", vue: image("commande-annulee", "Même panne, mais le paiement est annulé lui aussi : un écran barré, et toujours pas de colis."), dit: "La base annule aussi le paiement noté. La commande est à refaire, et les tables restent justes." },
             ],
           },
         },
         "Une **transaction** regroupe des modifications qui n'ont de sens qu'ensemble. Elle n'empêche pas la panne. Elle garantit que la base ne garde pas une moitié de commande.",
         { pratique: { titre: "Repérer le besoin", ...qcm("Quelle opération a le plus besoin d'une transaction ?", ["Déplacer 50 € d'un compte à un autre", "Afficher la liste des films de la semaine", "Compter les visiteurs du jour"], "Le retrait et le dépôt vont ensemble. Si l'un réussit sans l'autre, 50 € disparaissent ou apparaissent.") } },
       ],
+      titreRetenir: "Des clés et des transactions gardent des données justes",
       retenir: "Une **base de données** range les informations selon des règles, souvent dans des tables. Chaque ligne a un numéro unique, sa **clé primaire**. Deux clientes qui portent le même nom restent donc distinctes.\n\nPour relier une commande à une cliente, la base y inscrit son numéro. Cette colonne est une **clé étrangère**. L'adresse reste écrite à un seul endroit, donc un déménagement ne demande qu'une correction.\n\nUne **transaction** réunit des modifications qui vont ensemble, comme noter un paiement et créer la commande. Si une panne survient au milieu, la base annule l'ensemble. Elle ne garde donc pas une opération à moitié faite.",
       quiz: [
         qcm("Un club inscrit deux joueurs nommés Paul Durand, nés le même jour. Comment les distinguer à coup sûr ?", ["Par la clé primaire de chaque ligne", "Par leur nom et leur date de naissance", "Par l'ordre alphabétique de leur prénom"], "La clé est unique dans la table. Deux personnes peuvent partager toutes les autres informations."),
@@ -81,6 +63,7 @@ partie({
     },
     {
       id: "sql", titre: "SQL",
+      titreCadre: "Personne ne peut lire des millions de lignes une par une",
       cadre: "Une base de données peut contenir des millions de lignes. Personne ne les lit une par une. SQL est le langage qui sert à lui poser des questions, comme « quels clients habitent Lyon ? ». La plupart des bases organisées en tables le comprennent, avec de petites différences.",
       notions: [
         ["SQL", "« Structured Query Language », langage de requête structuré", "Le langage qui interroge les tables."],
@@ -119,10 +102,11 @@ partie({
         { pratique: { titre: "La bonne règle", ...qcm("La table `livres` contient `auteur_id`. La table `auteurs` contient `id` et `nom`. Quelle règle les relie ?", ["`livres.auteur_id = auteurs.id`", "`livres.id = auteurs.id`", "`livres.auteur_id = auteurs.nom`"], "La clé étrangère du livre correspond à la clé primaire de l'auteur. Le nom de la table, placé devant, évite de confondre les deux `id`.") } },
         { titre: "Les mots GROUP BY rassemblent les lignes" },
         "Une longue liste se lit mal quand il faut un total par personne. `GROUP BY` rassemble les lignes qui ont la même valeur, puis `COUNT(*)` compte les lignes de chaque groupe.",
-        { exemple: { moule: "figure", titre: "Combien de parts chacun ?", vue: codeVue("SELECT nom, COUNT(*)\nFROM parts\nJOIN collegues\n  ON collegue_id = id\nGROUP BY nom;") + partsRegroupees() } },
+        { exemple: { moule: "figure", titre: "Un total par personne", vue: codeVue("SELECT nom, COUNT(*)\nFROM parts\nJOIN collegues\n  ON collegue_id = id\nGROUP BY nom;") + image("parts-par-personne", "Trois assiettes et leurs parts de gâteau : trois pour Inès, deux pour Sami, une pour Jade.") } },
         "Six lignes en donnent trois, une par personne. Le détail des gâteaux n'apparaît plus, et le total de chacun se lit d'un coup d'œil.",
         { pratique: { titre: "Compléter la requête", ...qcm("Il faut connaître le nombre de clients par ville. Quelle fin convient ?", ["`GROUP BY ville`", "`WHERE ville`", "`ORDER BY ville`"], "`ORDER BY` trierait les lignes sans les rassembler.", "SELECT ville, COUNT(*)\nFROM clients\n…") } },
       ],
+      titreRetenir: "Une requête SQL décrit la réponse, et la base la trouve",
       retenir: "**SQL** est un langage qui sert à interroger une base de données, où les informations sont rangées dans des tables. Une question s'appelle une **requête**. Elle décrit la réponse attendue, et la base choisit comment la trouver.\n\nDans une requête, `SELECT` indique les colonnes à afficher, `FROM` la table à lire et `WHERE` les conditions à remplir. Par exemple, ces trois mots permettent de demander le nom des collègues du deuxième étage.\n\n`JOIN` réunit deux tables le temps d'une question, par exemple pour afficher un nom à la place d'un numéro. `GROUP BY` rassemble les lignes qui ont une valeur commune, pour les compter ou en calculer le total.",
       quiz: [
         qcm("Une table contient 500 ventes faites dans 4 magasins. Combien de lignes donne un `GROUP BY magasin` ?", ["4", "500", "125"], "Le résultat contient une ligne par groupe, quel que soit le nombre de ventes."),
@@ -140,6 +124,7 @@ partie({
     },
     {
       id: "analyse", titre: "L'analyse",
+      titreCadre: "Des données ne disent rien d'elles-mêmes",
       cadre: "Des données accumulées ne disent rien d'elles-mêmes. Il faut les résumer, les dessiner, puis chercher ce qui explique le résultat. À chaque étape, un calcul exact peut mener à une conclusion fausse. Quelques vérifications simples évitent les pièges les plus fréquents.",
       notions: [
         ["Moyenne", "", "Le total partagé à parts égales."],
@@ -149,23 +134,24 @@ partie({
       ],
       question: "Comment tirer une conclusion de données sans leur faire dire ce qui n'y est pas ?",
       recit: [
-        { titre: "Chaque étape peut éclairer ou tromper" },
+        { titre: "Un calcul exact peut mener à une conclusion fausse" },
         "Une longue liste ne montre rien d'un coup d'œil. Il faut la résumer, la représenter, puis chercher une cause. Un calcul exact peut pourtant mener à une conclusion fausse, si le résumé cache l'essentiel ou si une autre cause a été oubliée.",
         { titre: "La médiane résiste aux valeurs extrêmes" },
         "Le résumé le plus courant est la **moyenne**, le total partagé à parts égales. Une seule valeur très haute la déplace beaucoup. La **médiane** est la valeur du milieu, une fois les données triées.",
         "Voici cinq salaires. Le dernier est celui d'une personne beaucoup mieux payée que les autres.",
         {
           exemple: {
-            moule: "curseurs", titre: "Un salaire tire la moyenne",
+            moule: "curseurs", titre: "Un seul salaire très haut tire la moyenne",
+            planche: { nom: "cinq-salaires", vues: 21, vue: ({ s }) => (s - 2600) / 5000, texte: "Cinq piles de billets. Quatre sont basses, la dernière est haute. Une barre rouge marque la moyenne, une pile jaune la médiane." },
             etat: { s: 52600 },
-            reglages: [{ nom: "Cinquième salaire", cle: "s", min: 2600, max: 102600, pas: 1000, format: (v) => nombre(v) + " €" }],
-            vue: ({ s }) => { const l = [1800, 2000, 2200, 2400, s], m = Math.round(l.reduce((a, b) => a + b) / 5); return puces(l.map((x) => nombre(x) + " €"), [2]) + barres([["Moyenne", m / 220, nombre(m) + " €"], ["Médiane", 10, "2 200 €"]]) + `<p class="note">${l.filter((x) => x < m).length} personnes sur 5 gagnent moins que la moyenne.</p>`; },
+            reglages: [{ nom: "Cinquième salaire", cle: "s", min: 2600, max: 102600, pas: 5000, format: (v) => nombre(v) + " €" }],
+            vue: ({ s }) => { const l = [1800, 2000, 2200, 2400, s], m = Math.round(l.reduce((a, b) => a + b) / 5); return `<p class="note">La moyenne est de ${nombre(m)} €, la médiane de 2 200 €. ${l.filter((x) => x < m).length} personnes sur 5 gagnent moins que la moyenne.</p>`; },
           },
         },
         "La moyenne suit le cinquième salaire, tandis que la médiane reste à 2 200 €. Les deux calculs sont exacts. Pour décrire une personne ordinaire de ce groupe, la médiane convient mieux.",
         "Il faut aussi savoir qui a été compté. Des salaires relevés à la sortie d'une banque d'affaires ne décrivent pas toute la ville. Ce défaut s'appelle un **biais de sélection**.",
         { pratique: { titre: "Le prix des maisons", ...qcm("Une rue compte neuf maisons modestes et un château. Quel nombre décrit le mieux le prix d'une maison ordinaire ?", ["La médiane", "La moyenne", "Le prix le plus élevé"], "Le château tire la moyenne vers le haut. La médiane reste parmi les maisons modestes.") } },
-        { titre: "Un graphique montre l'endroit ou l'écart" },
+        { titre: "Un graphique révèle un détail ou exagère un écart" },
         "Un résumé efface souvent une information utile, comme un lieu ou une date. Un graphique bien choisi la garde, et fait apparaître ce qu'une liste cachait.",
         { cas: { titre: "Le plan du choléra", texte: "En 1854, le choléra frappe Soho, à Londres. Le docteur John Snow marque chaque décès sur un plan, à l'adresse de la victime. Les marques se serrent autour de la pompe à eau de Broad Street.\n\nLa plupart des médecins accusaient alors le mauvais air. Le plan attire l'attention sur l'eau. Sur ce dessin simplifié, les positions des décès sont inventées." } },
         "Un graphique peut aussi exagérer un écart, surtout par son échelle. Voici deux dessins des mêmes ventes, 96 puis 100.",
@@ -179,12 +165,13 @@ partie({
           },
         },
         "Aucun chiffre n'est faux. Des barres qui ne partent pas de zéro grossissent les écarts. L'échelle doit donc être lue avant la longueur des barres.",
-        { titre: "Un lien ne prouve pas une cause" },
+        { titre: "Une corrélation ne prouve pas une cause" },
         "Deux choses qui varient ensemble forment une **corrélation**. Elle ne prouve pas que l'une cause l'autre. À Soho, les décès et la pompe vont ensemble, mais l'air pourrait aussi être plus mauvais dans cette rue. Il faut écarter les autres explications pour parler d'une cause.",
         "John Snow a donc examiné les exceptions. Les ouvriers d'une brasserie voisine respiraient le même air, mais ils recevaient de la bière et ne buvaient pas l'eau de cette pompe. Aucun cas de choléra n'a été signalé parmi eux. L'eau explique mieux cette différence que l'air.",
         "Le même raisonnement sert ailleurs. Les ventes de glaces et les coups de soleil augmentent ensemble. La glace ne brûle pas la peau, car le beau temps provoque les deux.",
         { pratique: { titre: "Chercher l'autre cause", ...qcm("Les villes qui ont le plus de pompiers ont aussi le plus d'incendies. Quelle explication est la plus probable ?", ["Une grande ville a plus des deux", "Les pompiers provoquent des incendies", "Les incendies attirent les habitants"], "La taille de la ville influence les deux nombres.") } },
       ],
+      titreRetenir: "Une conclusion solide vérifie le résumé, l'échelle et la cause",
       retenir: "Analyser des données consiste à les résumer, à les représenter, puis à vérifier la cause supposée. Chacune de ces étapes peut mener à une conclusion fausse, même avec des calculs exacts.\n\nLa **moyenne** se déplace beaucoup à cause d'une seule valeur très haute. La **médiane**, la valeur du milieu, décrit souvent mieux un cas ordinaire. Il faut aussi savoir qui a été compté et lire l'échelle d'un graphique avant ses barres.\n\nUne **corrélation** montre que deux choses varient ensemble, sans prouver que l'une cause l'autre. Les ventes de glaces et les coups de soleil augmentent en même temps à cause du beau temps. Avant de conclure, il faut chercher et écarter les autres explications.",
       quiz: [
         qcm("Cinq loyers valent 500, 520, 540, 560 et 3 000 €. Quel nombre décrit le mieux un loyer ordinaire ?", ["540 €", "1 024 €", "1 750 €"], "540 € est la médiane. La moyenne, 1 024 €, est tirée vers le haut par le dernier loyer."),

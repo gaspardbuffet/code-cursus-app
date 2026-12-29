@@ -1,6 +1,6 @@
 # Guide de rédaction
 
-Statut : approuvé le 28 décembre 2026, puis complété le même jour par la cohérence et par l'ouverture en deux temps, le cadre et les notions. Les 49 étapes ont été écrites ou réécrites avec lui.
+Statut : approuvé le 28 décembre 2026, complété le même jour par la cohérence et par l'ouverture en deux temps, puis le 29 décembre par la page lue comme un tout et par les titres qui résument. Les 49 étapes ont été écrites ou réécrites avec lui.
 
 Le lecteur est un adulte curieux qui débute. Il lit sur son téléphone, seul, sans personne à qui poser une question. Le texte doit donc suffire.
 
@@ -26,22 +26,58 @@ Cinq lignes, écrites avant la première phrase. Tant qu'elles ne sont pas clair
 4. **L'exemple** : la situation qui illustre l'idée, et l'image qui la montre.
 5. **Les mots nouveaux** : cinq au plus. Au-delà, l'étape contient deux sujets, ou des mots inutiles.
 
+## Une page, un tout
+
+Une page se lit du début à la fin, comme un seul texte. Elle suit une seule idée, de l'ouverture à la conclusion.
+
+- **Rien ne se lit à part.** Chaque section part de ce que la précédente vient d'établir. Une section qui peut changer de place sans gêner la lecture n'est pas à la bonne place, ou n'appartient pas à la page.
+- **La fin répond au début.** Le titre de la conclusion répond à la question de l'étape, avec les mêmes mots.
+- **Tout compte.** L'exemple, l'image, la pratique et la conclusion servent la même idée que les paragraphes.
+
+## Les titres
+
+- **Un titre résume sa partie.** Il dit ce que la partie apprend, pas ce dont elle parle. Test : le titre reste vrai et utile une fois sorti de la page.
+- **Les titres suffisent.** Lus seuls, de haut en bas, ils donnent le raisonnement complet, de la situation de départ à la réponse.
+- **Il nomme son sujet.** « Le langage est resté petit » oblige à chercher de quel langage il s'agit. « Go garde peu de mots et de règles » se comprend seul.
+- **Il parle du concept, pas de l'exemple.** L'exemple a son propre titre.
+- **Pas de titre d'interface.** « Le cadre », « Les notions » ou « À retenir » nomment une case de la page et n'apprennent rien. Une phrase liée au contenu les remplace. Une petite icône ou une carte légère suffit à montrer le rôle du bloc.
+
+| Avant | Après | Pourquoi |
+|---|---|---|
+| « La réponse tient dans l'assemblage des signes » | « Chaque bit ajouté double les possibilités » | Le premier annonce une réponse sans la donner. |
+| « Une commande de pain mobilise sept métiers » | « Une seule fonction peut demander sept métiers » | Le premier résume l'exemple. |
+| « À retenir » | « Des 0 et des 1 suffisent, avec une règle pour les lire » | Le second répond à la question de l'étape. |
+
 ## Ouvrir l'étape
 
 Chaque page s'ouvre comme une pièce de théâtre : le lecteur sait où il est et qui joue avant que l'action commence.
 
-- **Le cadre** situe le sujet : où il se trouve, à quoi il sert, quel problème il règle. Il ne raconte pas d'anecdote.
-- **Les notions** présentent trois à cinq mots, chacun avec son rôle en une phrase. Un sigle y est développé, un mot anglais y est traduit.
+- **Le cadre** situe le sujet : où il se trouve, à quoi il sert, quel problème il règle. Il ne raconte pas d'anecdote. Son titre dit la situation de départ.
+- **Les notions**, dans une carte jaune sans titre, présentent trois à cinq mots, chacun avec son rôle en une phrase. Un sigle y est développé, un mot anglais y est traduit.
 - **La question** porte sur le concept, jamais sur l'exemple. Elle se comprend juste après le cadre.
 
 ## Placer l'exemple
 
 - **Le concept porte la page, l'exemple l'illustre.** Test : si l'exemple disparaît, l'explication reste complète.
 - **L'exemple arrive après l'idée qu'il montre.** Une histoire étonnante mais à côté du sujet fait moins bien apprendre [1]. Il est court, avec son titre, son image et une phrase qui le relie à l'idée.
+- **Il reste discret.** Il sert le propos et n'en est jamais la charnière : aucun titre de section, aucune transition ne repose sur lui. Même règle pour une métaphore.
+- **Il peut revenir.** Le même exemple peut suivre toute la page, pour que le lecteur garde un repère. Il revient alors en une phrase, après la règle.
 - **Il a toujours une image**, qui montre la situation elle-même.
-- **Il ne tire pas la suite.** Un paragraphe peut y revenir pour appliquer une règle déjà expliquée. Il ne raconte pas ce qui arrive ensuite aux personnages.
-- **Une suite de causes.** Chaque section répond à une question laissée par la précédente. Les titres, lus seuls, donnent le plan du concept.
+- **Il ne tire pas la suite.** Un paragraphe ne raconte pas ce qui arrive ensuite aux personnages.
+- **Une suite de causes.** Chaque section répond à une question laissée par la précédente.
 - **Pas de suspense sur l'explication.** La première section donne la réponse en bref, les suivantes l'expliquent.
+
+## L'image d'un exemple
+
+- **Une seule chose change à la fois.** Si le nombre de rangées et le nombre d'objets par rangée augmentent ensemble, on ne sait plus quoi regarder.
+- **Un objet dessiné se compte pour ce qu'il est.** Huit lampes dessinées sont huit lampes. Elles ne peuvent pas représenter huit cas possibles d'une seule lampe.
+- **Un nombre est un résultat.** Il se place après ce qu'il compte, et le lecteur peut le retrouver en regardant l'image.
+- **Le texte et l'illustration ne se contredisent pas.** Par exemple, le mot « jaune » ne s'écrit pas sur une boîte orange.
+- **L'image se lit de gauche à droite, comme le texte.** Ce qui donne est à gauche, ce qui reçoit est à droite, et une flèche montre le sens. Une source posée à droite passe pour le résultat.
+- **Le titre dit ce que l'image démontre**, pas ce qu'elle contient : « Une lampe de plus, deux fois plus de combinaisons », et non « Une, deux, puis trois lampes ».
+- **La légende ajoute un fait**, absent du titre, de l'image et du texte voisin. Si elle doit expliquer comment lire l'image, c'est l'image qu'il faut reprendre. Sans fait à ajouter, il n'y a pas de légende.
+
+Test : cacher la légende, puis se demander ce qu'on compte et ce qu'on conclut. Si la réponse est fausse ou hésitante, l'image est à refaire.
 
 ## Expliquer
 
@@ -96,7 +132,7 @@ Deux colonnes, pour rester précis sans devenir rigide. Le **repère** est la fo
 |---|---|---|---|
 | Titre d'étape | 1 à 4 mots | 6 mots | Le nom du sujet |
 | Description | 12 à 20 mots | 25 mots | Ce que l'étape apprend, sans promesse |
-| Titre de section | 4 à 8 mots | 10 mots | Une phrase avec un verbe, sans question ni point final |
+| Titre de section, du cadre ou de la conclusion | 4 à 9 mots | 12 mots | Une phrase avec un verbe, qui résume la partie, sans question ni point final |
 | Le cadre | 40 à 65 mots | 75 mots | Un paragraphe, sans anecdote |
 | Les notions | 4 lignes | 3 à 5 lignes | Un nom, son sigle développé, son rôle |
 | Exemple illustré | 45 à 75 mots | 90 mots | Un titre, une image, deux paragraphes |
@@ -195,6 +231,8 @@ Exemple, pour l'étape sur les boucles : « Une playlist contient 300 morceaux. 
 
 ## « À retenir »
 
+« À retenir » est le nom de travail de la conclusion, il ne s'affiche pas. À l'écran, elle est une carte bleue avec un petit éléphant, et son titre répond à la question de l'étape.
+
 Trois courts paragraphes, compréhensibles sans avoir lu la page. Le premier nomme le sujet et le définit. Il ne commence pas comme une réponse, car la question n'est plus visible à cet endroit. Un exemple de la page n'y est cité que s'il est réexpliqué. Chaque mot technique y est expliqué de nouveau, avec un exemple. Ici, la répétition est voulue.
 
 ## Exemples pris dans nos textes
@@ -249,7 +287,11 @@ Dans cet ordre, car corriger une phrase ne sert à rien si le plan change.
 - [ ] Chaque fait a une source lue, ou il est annoncé comme inventé
 - [ ] Le cadre et les notions se comprennent sans l'exemple, et les sigles sont développés
 - [ ] L'exemple suit l'idée qu'il illustre, il a une image, et l'explication tient sans lui
+- [ ] L'image se comprend sans sa légende, et on n'y compte rien de faux
 - [ ] La première section répond à la question
+- [ ] Les titres, lus seuls, donnent le raisonnement, et chacun résume sa partie
+- [ ] Aucun titre ne repose sur l'exemple, aucun ne nomme une case de la page
+- [ ] La page se lit d'une traite, et la conclusion répond à la question du début
 - [ ] Chaque mot technique est expliqué avant d'être employé, et garde le même nom
 - [ ] Le texte, les exemples, le quiz et la légende donnent les mêmes faits et les mêmes nombres
 - [ ] Les mots du tableau « Rester cohérent » sont respectés

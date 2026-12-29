@@ -1,101 +1,62 @@
 const onde = (x) => 60 - 42 * Math.sin(x * Math.PI * 4) * (0.65 + 0.35 * Math.cos(x * Math.PI * 2));
 
-// Quatre tours de processeur. Une seule application travaille à la fois.
-const friseDuProcesseur = () => {
-  const x = (t) => 82 + 69 * t, y = [24, 74, 124];
-  return dessin(172, "Tour 1 : la musique travaille. Tour 2 : la carte. Tour 3 : les messages. Tour 4 : de nouveau la musique. Les autres sont en pause.",
-    ["Musique", "Carte", "Messages"].map((n, l) => mot(2, y[l] + 6, n, "nom debut-ligne")), [[1, 3, 0], [2, 4, 1], [3, 4, 2]].map(([a, b, l]) => trace(`M${x(a) + 6} ${y[l]}H${x(b) - 6}`, "tirets")),
-    [[0, 0], [1, 1], [2, 2], [3, 0]].map(([t, l]) => boite(x(t), y[l] - 18, 69, 36, t + 1, { classe: "vif" })), fleche(82, 160, 358, 160, "pale"), mot(2, 165, "Temps", "debut-ligne"));
-};
-
-// Les demandes d'une application s'arrêtent au système, qui en laisse passer une seule.
-const demandesAuSysteme = () => dessin(204, "La lampe de poche fait trois demandes au système. Il accepte le flash et refuse les contacts et la position.",
-  boite(2, 72, 84, 60, "Lampe"), fleche(88, 102, 128, 102), boite(130, 4, 84, 196, "Système"),
-  ["Flash", "Contacts", "Position"].map((n, i) => { const y = 34 + i * 68; return [i ? trace(`M216 ${y}H238M238 ${y - 9}V${y + 9}`) : fleche(216, y, 256, y, "r"), boite(262, y - 24, 96, 48, n, { classe: i ? "eteint" : "vif" })]; }));
-
-// Toutes les combinaisons d'une, deux et trois lampes.
-const combinaisons = () => dessin(166, "Une lampe donne 2 messages, deux lampes en donnent 4, trois lampes en donnent 8.",
-  [1, 2, 3].map((n) => { const y = n * 46 - 26; return [mot(2, y, `${n} lampe${n > 1 ? "s" : ""}`, "nom debut-ligne"), mot(2, y + 17, `${2 ** n} messages`, "petit debut-ligne"),
-    Array.from({ length: 2 ** n }, (_, c) => Array.from({ length: n }, (_, b) => `<rect class="${(c >> (n - 1 - b)) & 1 ? "lampe" : "numero"}" x="${94 + (c % 4) * 68 + b * 16}" y="${y - 4 + Math.floor(c / 4) * 28}" width="12" height="12"/>`))]; }));
-
-// Treize en décimal puis en binaire : la valeur de chaque place est au-dessus de son chiffre.
-const deuxSystemes = () => dessin(176, "Treize s'écrit 13 en décimal, soit une dizaine et trois unités. Il s'écrit 1101 en binaire, soit 8 plus 4 plus 1.",
-  [["Décimal", [10, 1], [1, 3], "10 + 3"], ["Binaire", [8, 4, 2, 1], [1, 1, 0, 1], "8 + 4 + 1"]].map(([nom, places, chiffres, somme], l) => {
-    const y = 30 + l * 92, x = (i) => 84 + (4 - places.length + i) * 48;
-    return [mot(2, y + 28, nom, "nom debut-ligne"), places.map((p, i) => [mot(x(i) + 22, y - 10, `${p}`, "petit"), boite(x(i), y, 44, 44, `${chiffres[i]}`, { classe: chiffres[i] ? "" : "eteint" })]), mot(320, y + 28, somme)];
-  }));
-
-// Les deux octets de « é », lus avec deux règles.
-const deuxLectures = () => dessin(172, "Les deux mêmes octets, lus ensemble, donnent é. Lus séparément, ils donnent deux autres caractères.",
-  boite(96, 4, 84, 40, "octet 1"), boite(180, 4, 84, 40, "octet 2"), fleche(130, 48, 92, 88), fleche(230, 48, 268, 88, "r"),
-  boite(40, 92, 92, 46, "é"), mot(86, 162, "lus ensemble"), boite(216, 92, 52, 46, "Ã", { classe: "vif" }), boite(268, 92, 52, 46, "©", { classe: "vif" }), mot(268, 162, "lus séparément"));
-
-// Enregistrer : une copie de la mémoire vive vers le stockage.
-const enregistrer = () => dessin(96, "Enregistrer copie le rapport de la mémoire vive vers le stockage. Sans courant, la mémoire vive s'efface et le stockage reste.",
-  boite(2, 4, 126, 54, "Mémoire vive"), fleche(132, 31, 228, 31, "r"), mot(180, 21, "Enregistrer", "nom"), boite(232, 4, 126, 54, "Stockage"),
-  mot(73, 84, "s'efface sans courant"), mot(295, 84, "reste sans courant"));
-
-// Trois instructions pour compter un mot de plus.
-const compterUnMot = () => dessin(118, "Le processeur lit 512 dans la mémoire vive, ajoute 1, puis écrit 513 dans la mémoire vive.",
-  boite(2, 4, 112, 110, "Mémoire vive"), boite(246, 4, 112, 110, "Processeur"), numero(302, 24, 2),
-  fleche(118, 44, 242, 44), numero(158, 24, 1), mot(196, 30, "512", "nom"), fleche(242, 98, 118, 98, "r"), numero(158, 78, 3), mot(196, 84, "513", "nom"));
-
-// Plus la mémoire est rapide, plus elle est petite.
-const niveauxDeMemoire = () => dessin(172, "Le cache est très rapide et tout petit. La mémoire vive est rapide et plus grande. Le stockage est lent et très grand.",
-  boite(100, 4, 160, 50, ["Cache", "très rapide, tout petit"]), boite(56, 61, 248, 50, ["Mémoire vive", "rapide, plus grande"]), boite(4, 118, 352, 50, ["Stockage", "lent, très grand"]));
-
 partie({
   titre: "La machine",
   intro: "Ce qui se passe sous l'écran : des 0, des 1 et des composants qui les font circuler.",
   sujets: [
     {
       id: "binaire", titre: "Le binaire",
-      cadre: "Un ordinateur garde des textes, des photos et des programmes sous forme de signaux électriques. Ses circuits de calcul n'en distinguent que deux. Toute information doit donc être écrite avec deux signes, 0 et 1. Un signe seul dit très peu de chose, mais leur nombre n'est pas limité.",
+      titreCadre: "Les circuits d'un ordinateur ne distinguent que deux signes",
+      cadre: "Un ordinateur garde des textes, des photos ou des programmes sous forme de signaux électriques. Ses circuits de calcul n'en distinguent que deux. Toute information doit donc être écrite avec deux signes, 0 et 1. Mais un seul 0 ou un seul 1 dit très peu de chose. Il faut donc en aligner beaucoup pour transmettre des informations riches.",
       notions: [
         ["Bit", "« binary digit », chiffre binaire", "Une information à deux valeurs, 0 ou 1."],
         ["Octet", "", "Un groupe de huit bits, l'unité qui mesure la taille des fichiers."],
         ["Décimal", "", "L'écriture habituelle des nombres, avec dix chiffres."],
-        ["Binaire", "", "L'écriture des nombres avec deux chiffres, 0 et 1."],
+        ["Binaire", "", "L'écriture des nombres avec deux chiffres, 0 et 1."],
       ],
-      question: "Comment tout écrire avec seulement deux signes, 0 et 1 ?",
+      question: "Comment tout écrire avec seulement deux signes, 0 et 1 ?",
       recit: [
         { titre: "Deux états suffisent pour écrire une information" },
-        "Une information qui n'a que deux valeurs possibles s'appelle un **bit**. Ses deux valeurs sont notées `0` et `1`. Aucun chiffre n'est inscrit dans la machine. Les signes 0 et 1 sont les noms donnés à deux états électriques, comme une tension basse et une tension haute.",
+        "Une information qui n'a que deux valeurs possibles s'appelle un **bit**. Ses deux valeurs sont notées `0` et `1`. Aucun chiffre n'est inscrit dans la machine. Les signes 0 et 1 sont les noms donnés à deux états électriques, comme une tension basse et une tension haute.",
         "Distinguer dix niveaux de tension serait possible, mais fragile. À la moindre perturbation, un 6 passerait pour un 7. Deux niveaux très éloignés se confondent beaucoup moins. Les circuits qui calculent n'utilisent donc que deux états.",
         { cas: { titre: "Un immeuble transformé en écran", texte: "À l'automne 2001, un club d'informatique place une lampe derrière 144 fenêtres d'un immeuble de Berlin. Un ordinateur allume ou éteint chacune d'elles. Des passants y jouent à Pong avec leur téléphone.\n\nUne fenêtre a deux états, comme un bit. Seule, elle ne montre presque rien. L'image naît de l'ensemble." } },
         { titre: "Chaque bit ajouté double les possibilités" },
-        "Une lampe éteinte ou allumée est un bit. Elle permet deux messages. Avec une deuxième lampe, chacun de ces deux messages existe en deux versions, ce qui en fait quatre. La troisième lampe double encore le total.",
-        { exemple: { moule: "figure", titre: "Une, deux, puis trois lampes", vue: combinaisons() } },
+        "Une lampe éteinte ou allumée est un bit. Elle permet deux combinaisons. Avec une deuxième lampe, chacune des deux existe en deux versions, ce qui en fait quatre. La troisième lampe double encore le total.",
+        { exemple: { moule: "figure", titre: "Une lampe de plus, deux fois plus de combinaisons", vue: image("combinaisons", "Quatre rangées de 1, 2, 3 et 4 lampes. Au bout de chacune, son nombre de combinaisons : 2, 4, 8 et 16.") } },
         "Six lampes donnent donc 64 combinaisons, en comptant celle où toutes sont éteintes. Huit bits forment un **octet**, l'unité qui sert à mesurer la taille des fichiers. Un octet permet 256 combinaisons, et deux octets en permettent 65 536.",
         { pratique: { titre: "Cinq interrupteurs", ...qcm("Un boîtier a cinq interrupteurs, chacun levé ou baissé. Combien de réglages sont possibles ?", ["32", "10", "25"], "Chaque interrupteur double le total : 2, 4, 8, 16, puis 32. Multiplier 5 par 2 oublie que les positions se combinent.") } },
         { titre: "Le décimal compte par dix, le binaire par deux" },
         "Les nombres de tous les jours s'écrivent en **décimal**, avec dix chiffres, de 0 à 9. Après 9, il n'y a plus de chiffre disponible. Il faut ouvrir une place à gauche et écrire 10, soit une dizaine et zéro unité. Chaque place vaut donc dix fois celle de sa droite : 1, 10, 100.",
-        "Le **binaire** suit la même règle avec deux chiffres seulement, 0 et 1. La place à gauche s'ouvre donc bien plus tôt. Après 1, le nombre deux s'écrit déjà `10`. Chaque place vaut donc deux fois celle de sa droite : 1, 2, 4, 8.",
-        { exemple: { moule: "figure", titre: "Le nombre treize, écrit deux fois", vue: deuxSystemes() } },
-        "Les deux écritures désignent la même quantité. Pour lire un nombre binaire, il faut additionner les places marquées `1`. Une lampe allumée peut tenir le rôle du `1`, et une lampe éteinte celui du `0`.",
+        "Le **binaire** suit la même règle avec deux chiffres seulement, 0 et 1. La place à gauche s'ouvre donc bien plus tôt. Après 1, le nombre deux s'écrit déjà `10`. Chaque place vaut donc deux fois celle de sa droite : 1, 2, 4, 8.",
+        "Pour lire un nombre binaire, il faut additionner les places marquées `1`. Ici, une lampe allumée tient le rôle du `1`, et une lampe éteinte celui du `0`. Toucher une lampe change le nombre.",
         {
           exemple: {
-            moule: "lampes", titre: "Le nombre 13, avec quatre lampes", valeurs: [8, 4, 2, 1], etat: [[1, 1, 0, 1]],
-            vue: ([l]) => { const v = [8, 4, 2, 1].filter((_, i) => l[i]); return grand(`${l.join("")} = ${v.reduce((a, b) => a + b, 0)}`, v.join(" + ") || "Toutes les lampes sont éteintes."); },
+            moule: "planche", titre: "Chaque lampe allumée ajoute sa valeur", nom: "quatre-lampes", vues: 16, etat: [1, 1, 0, 1],
+            texte: "Un compteur au-dessus de quatre lampes, qui valent 8, 4, 2 et 1. Il affiche la somme des lampes allumées.",
+            zones: [8, 4, 2, 1].map((v, i) => ({ nom: `Lampe de valeur ${v}`, x: 12.5 + 19.6 * i, y: 60 - 9.4 * i, l: 19.6, h: 32 })),
+            vue: (l) => parseInt(l.join(""), 2),
+            dit: (l) => `\`${l.join("")}\` vaut ${l.map((x, i) => x * [8, 4, 2, 1][i]).join(" + ")}, soit ${parseInt(l.join(""), 2)}.`,
           },
         },
-        "Les lampes 8, 4 et 1 sont allumées, donc 13 s'écrit `1101`. Avec quatre bits, le plus grand nombre possible est 15. Pour écrire 16, il faut une place de plus à gauche.",
+        "Le nombre treize s'écrit donc 13 en décimal et `1101` en binaire. Les deux écritures désignent la même quantité. Avec quatre bits, le plus grand nombre possible est 15. Pour écrire 16, il faut une place de plus à gauche.",
         { pratique: { titre: "Lire un autre nombre", ...qcm("Les places valent 4, 2 et 1. Que vaut `110` ?", ["6", "3", "110"], "Les places 4 et 2 sont marquées 1, donc 4 + 2 = 6. Lire « cent dix » serait appliquer la règle des dizaines.") } },
         { titre: "Une règle donne leur sens aux bits" },
-        "Les mêmes bits peuvent représenter autre chose qu'un nombre. Rangés en grille, comme les fenêtres de l'immeuble, vingt-cinq bits forment une petite mosaïque où `1` désigne un carreau clair et `0` un carreau foncé.",
+        "Les mêmes bits peuvent représenter autre chose qu'un nombre. Rangés en grille, comme les fenêtres de l'immeuble, vingt-cinq bits forment une petite mosaïque où `1` désigne un carreau rouge et `0` un carreau bleu. Toucher un carreau change son bit.",
         {
           exemple: {
-            moule: "lampes", mosaique: true, titre: "Un cœur en vingt-cinq bits",
+            moule: "mosaique", titre: "Un cœur en vingt-cinq bits",
             etat: [[0, 1, 0, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 1, 1, 0], [0, 0, 1, 0, 0]],
-            vue: (e) => codeVue(e.map((l) => l.join(" ")).join("\n")),
+            texte: "Un tableau de vingt-cinq carreaux, cinq par rangée. Les carreaux rouges portent un 1 et dessinent un cœur, les carreaux bleus portent un 0.",
+            dit: (e) => "À la suite, les bits s'écrivent `" + e.map((l) => l.join("")).join(" ") + "`.",
           },
         },
         "Rien dans ces 0 et ces 1 n'indique qu'il s'agit d'un cœur. Il faut connaître la règle de lecture, choisie à l'avance. À Berlin aussi, l'ordinateur devait savoir quelle fenêtre correspondait à chaque bit.",
       ],
-      retenir: "Un ordinateur assemble des éléments qui n'ont que deux états, notés 0 et 1. Une information à deux valeurs s'appelle un **bit**. Chaque bit ajouté double le nombre de possibilités. Huit bits, soit un **octet**, en donnent 256.\n\nL'écriture habituelle des nombres, le **décimal**, a dix chiffres. Chaque place y vaut dix fois celle de sa droite. Le **binaire** n'a que deux chiffres, donc chaque place y vaut seulement le double. Ainsi, `1101` vaut 8 + 4 + 0 + 1, c'est-à-dire 13.\n\nLes mêmes bits peuvent aussi représenter une lettre ou un dessin. Ils n'ont pas de sens par eux-mêmes : une règle de lecture, choisie à l'avance, dit comment les comprendre.",
+      titreRetenir: "Des 0 et des 1 suffisent, avec une règle pour les lire",
+      retenir: "Un ordinateur assemble des éléments qui n'ont que deux états, notés 0 et 1. Une information à deux valeurs s'appelle un **bit**. Chaque bit ajouté double le nombre de possibilités. Huit bits, soit un **octet**, en donnent 256.\n\nL'écriture habituelle des nombres, le **décimal**, a dix chiffres. Chaque place y vaut dix fois celle de sa droite. Le **binaire** n'a que deux chiffres, donc chaque place y vaut seulement le double. Ainsi, `1101` vaut 8 + 4 + 0 + 1, c'est-à-dire 13.\n\nLes mêmes bits peuvent aussi représenter une lettre ou un dessin. Ils n'ont pas de sens par eux-mêmes : une règle de lecture, choisie à l'avance, dit comment les comprendre.",
       quiz: [
         qcm("Une machine range ses pièces en deux tas, « bonne » ou « mauvaise ». Combien de bits par pièce faut-il pour noter le résultat ?", ["Un seul", "Deux", "Huit"], "Deux valeurs possibles tiennent dans un bit. Il en faudrait deux pour distinguer quatre tas."),
-        qcm("Un cadenas a trois molettes, et chacune n'a que les chiffres 0 et 1. Combien de codes sont possibles ?", ["8", "6", "9"], "Chaque molette double le total : 2, puis 4, puis 8."),
+        qcm("Un cadenas a trois molettes, et chacune n'a que les chiffres 0 et 1. Combien de codes sont possibles ?", ["8", "6", "9"], "Chaque molette double le total : 2, puis 4, puis 8."),
         qcm("Que vaut `1001` si les places valent 8, 4, 2 et 1 ?", ["9", "3", "1 001"], "Les places 8 et 1 sont marquées 1, donc 8 + 1 = 9."),
         qcm("Léo lit `011` et trouve 6. D'où vient son erreur ?", ["Il a lu les places dans le mauvais sens", "Il a compté deux fois le bit du milieu", "Il a oublié le premier bit"], "De gauche à droite, les places valent 4, 2 et 1. `011` vaut donc 2 + 1 = 3."),
         qcm("Un musée veut donner un numéro différent à 300 objets, sur huit bits. Est-ce possible ?", ["Non, il manque 44 numéros", "Oui, il restera 500 numéros libres", "Oui, si les objets sont bien triés"], "Huit bits donnent 256 combinaisons. Un neuvième bit porterait le total à 512."),
@@ -109,6 +70,7 @@ partie({
     },
     {
       id: "medias", titre: "Texte, images et sons",
+      titreCadre: "Un fichier ne contient que des nombres",
       cadre: "Un fichier ne contient ni lettres, ni couleurs, ni sons. Il contient des bits, qui se lisent comme des nombres. Pour garder un texte, une photo ou une chanson, il faut donc une règle qui les transforme en nombres. La même règle sert ensuite à les relire.",
       notions: [
         ["Encodage", "", "La règle qui relie un contenu à des nombres."],
@@ -126,7 +88,7 @@ partie({
         "Pour le texte, tout commence par une grande liste où chaque caractère reçoit un numéro. Elle s'appelle **Unicode** et couvre la plupart des écritures du monde, ainsi que les émojis. La lettre A y porte le numéro 65, et la lettre é le numéro 233.",
         "Il reste à écrire ces numéros en octets. L'encodage le plus courant sur le web s'appelle **UTF-8**. Il utilise un octet pour une lettre sans accent, et de deux à quatre octets pour les autres caractères. Le « é » de « café » en occupe deux.",
         { cas: { titre: "Un menu illisible", texte: "Sur le site d'un restaurant imaginaire, le menu propose un « cafÃ© crÃ¨me ». Le gérant a pourtant bien tapé « café crème », et son fichier s'affiche correctement sur son ordinateur.\n\nLe fichier n'est pas abîmé. Il est écrit en UTF-8, et le site le lit avec une autre règle." } },
-        { exemple: { moule: "figure", titre: "Deux octets, deux lectures", vue: deuxLectures() } },
+        { exemple: { moule: "figure", titre: "Deux octets, deux lectures", vue: image("deux-lectures", "Deux octets collés se lisent « é ». Les mêmes, séparés, se lisent « Ã » et « © ».") } },
         "Les deux octets sont les mêmes des deux côtés. Le site suit une ancienne règle, où chaque octet vaut un caractère. Il affiche donc « Ã » puis « © » à la place de « é ». Le menu redevient lisible dès que le site utilise UTF-8.",
         { pratique: { titre: "La taille d'un mot", ...qcm("Combien d'octets occupe le mot « café » en UTF-8 ?", ["5", "4", "8"], "Les lettres c, a et f prennent un octet chacune, et é en prend deux.") } },
         { titre: "Une photo est une grille de points colorés" },
@@ -159,6 +121,7 @@ partie({
         "L'octet `01000001` vaut 65. Dans un texte, c'est la lettre A. Dans une photo, c'est une lumière assez faible. Dans un son, c'est une mesure parmi des milliers. Rien dans l'octet lui-même ne permet de trancher.",
         "Un fichier annonce donc son format, souvent par la fin de son nom, comme `.txt`, `.jpg` ou `.mp3`. Une page web, elle, précise son encodage dans son code. Sur le site du restaurant, cette précision manquait, et le navigateur s'est trompé de règle.",
       ],
+      titreRetenir: "Un encodage change une lettre, une couleur ou un son en nombres",
       retenir: "Un fichier ne contient que des nombres. Un **encodage** est la règle qui transforme un texte, une image ou un son en nombres, et qui permet ensuite de les relire.\n\nDans un texte, chaque caractère a un numéro. Une photo est une grille de petits éléments, les **pixels**, dont la couleur s'écrit avec trois nombres. Le premier règle le rouge, le deuxième le vert et le troisième le bleu. Un son est mesuré des milliers de fois par seconde, et chaque mesure est un nombre.\n\nPour relire un fichier, il faut la règle qui a servi à l'écrire. Avec une autre règle, « café » s'affiche « cafÃ© », alors que le fichier est intact.",
       quiz: [
         qcm("Un e-mail affiche « Ã© » à la place de chaque « é ». Que faut-il corriger ?", ["L'encodage utilisé pour afficher le message", "Les fautes de frappe de l'auteur", "Les octets abîmés pendant l'envoi"], "Les octets sont intacts. Le logiciel les lit avec une autre règle que celle qui a servi à les écrire."),
@@ -176,6 +139,7 @@ partie({
     },
     {
       id: "processeur", titre: "Le processeur et la mémoire",
+      titreCadre: "Aucune mémoire n'est à la fois rapide, grande et durable",
       cadre: "Un ordinateur lit et modifie sans cesse des données, comme le texte d'un document ou les images d'un jeu. Une pièce calcule, et d'autres gardent ces données. Aucune mémoire n'est à la fois très rapide, très grande et durable sans électricité. Un ordinateur en réunit donc plusieurs, qui se complètent.",
       notions: [
         ["Processeur", "CPU, « central processing unit »", "Il exécute les instructions des programmes."],
@@ -192,7 +156,7 @@ partie({
         "À l'ouverture d'un document, l'ordinateur le copie du stockage vers la mémoire vive. Chaque lettre tapée modifie ensuite cette copie. La commande « Enregistrer » fait le chemin inverse, de la mémoire vive vers le stockage.",
         {
           exemple: {
-            moule: "figure", titre: "Ce que fait « Enregistrer »", vue: enregistrer(),
+            moule: "figure", titre: "Ce que fait « Enregistrer »", vue: image("enregistrer", "Le rapport passe de la mémoire vive au disque. Quand le courant se coupe, il ne reste que sur le disque."),
           },
         },
         "Tant que cette copie n'est pas faite, les derniers changements n'existent que dans la mémoire vive. Beaucoup de logiciels enregistrent donc eux-mêmes le document à intervalles réguliers.",
@@ -202,7 +166,7 @@ partie({
         "Travailler directement sur le stockage éviterait ce risque. L'ordinateur ne le fait pas, à cause du **processeur**, la pièce qui exécute les instructions des programmes. Chaque instruction est minuscule : lire une valeur, additionner, comparer ou écrire un résultat. Pour ajouter 1 au nombre de mots d'un document, il en faut trois.",
         {
           exemple: {
-            moule: "figure", titre: "Un mot de plus dans le compteur", vue: compterUnMot(),
+            moule: "figure", titre: "Un mot de plus dans le compteur", vue: image("compteur-de-mots", "La puce lit 512, ajoute 1, et range 513 dans la mémoire vive."),
             etapes: ["**Lire** le nombre de mots dans la mémoire vive : 512.", "**Ajouter** 1, à l'intérieur du processeur.", "**Écrire** le résultat, 513, dans la mémoire vive."],
           },
         },
@@ -220,10 +184,11 @@ partie({
         { titre: "Le cache rapproche les données du processeur" },
         "Trois cents opérations perdues à chaque lecture restent un coût élevé. Le processeur garde donc une copie des données récentes dans une petite mémoire placée dans la même puce, le **cache**. Si la donnée s'y trouve, l'attente devient très courte.",
         "Le cache ne peut pas tout contenir, car cette mémoire occupe beaucoup de place sur la puce et coûte cher. Les données sont donc réparties sur trois niveaux.",
-        { exemple: { moule: "figure", titre: "Trois niveaux de mémoire", vue: niveauxDeMemoire() } },
+        { exemple: { moule: "figure", titre: "Plus une mémoire est loin, plus elle est grande", vue: image("niveaux-memoire", "Du plus proche au plus loin de la puce : le cache, tout petit, la mémoire vive, plus grande, et le stockage, un grand meuble.") } },
         "Chaque niveau offre plus de place que le précédent, mais répond moins vite. Quand la mémoire vive est pleine, l'ordinateur déplace une partie de son contenu vers le stockage. Il ralentit alors nettement.",
         { pratique: { titre: "Trop d'onglets", ...qcm("Un ordinateur ralentit quand cinquante onglets et trois logiciels sont ouverts. Quelle ressource manque probablement ?", ["La mémoire vive", "Le stockage", "La taille de l'écran"], "Ce qui est ouvert occupe la mémoire vive. Une fois pleine, elle déborde sur le stockage, bien plus lent.") } },
       ],
+      titreRetenir: "Plusieurs mémoires se complètent pour aller vite sans rien perdre",
       retenir: "Un ordinateur réunit un **processeur**, qui exécute les instructions des programmes, et plusieurs mémoires, qui gardent les données.\n\nLe **stockage**, un SSD ou un disque dur, conserve les fichiers sans électricité. La **mémoire vive**, ou RAM, contient ce qui est en cours d'utilisation et s'efface quand le courant s'arrête. Enregistrer un document copie son contenu de la mémoire vive vers le stockage. Sans cette copie, une coupure de courant fait perdre les derniers changements.\n\nL'ordinateur travaille en mémoire vive, car elle répond environ mille fois plus vite qu'un SSD. Le **cache**, encore plus rapide mais très petit, garde les données récentes dans la puce du processeur.",
       quiz: [
         qcm("Un ordinateur portable s'éteint, batterie vide. Quelles données sont encore là au redémarrage ?", ["Celles du stockage", "Celles de la mémoire vive", "Celles du cache et de la mémoire vive"], "Le stockage garde ses données sans électricité. Les deux autres mémoires s'effacent."),
@@ -241,6 +206,7 @@ partie({
     },
     {
       id: "systeme", titre: "Le système d'exploitation",
+      titreCadre: "Beaucoup de programmes veulent la même machine en même temps",
       cadre: "Un téléphone a un écran, une mémoire vive et un processeur. Beaucoup de programmes veulent pourtant s'en servir au même moment. L'un d'eux a un rôle à part, car il répartit la machine entre tous les autres.",
       notions: [
         ["Système d'exploitation", "OS, « operating system »", "Le programme qui partage la machine entre les applications."],
@@ -250,7 +216,7 @@ partie({
       ],
       question: "Comment plusieurs applications partagent-elles un appareil sans se gêner ?",
       recit: [
-        { titre: "Un programme organise le partage" },
+        { titre: "Le système d'exploitation partage l'appareil entre les applications" },
         "Les applications ouvertes ont besoin du même processeur et de la même mémoire vive. Chacune a été écrite sans connaître les autres, donc aucune ne peut organiser le partage.",
         "C'est le rôle du **système d'exploitation**, un programme placé entre les applications et la machine. Windows, macOS, Linux, Android et iOS en sont. Il décide qui utilise le processeur, réserve de la mémoire à chacun et contrôle les accès.",
         { cas: { titre: "Trois applications sur un téléphone", texte: "La musique joue, la carte suit le trajet et un message arrive. Chaque application se comporte comme si elle avait le téléphone pour elle seule.\n\nLe système leur donne le processeur à tour de rôle. Il garde aussi leurs données séparées." } },
@@ -259,7 +225,7 @@ partie({
         "Le système confie le processeur à un processus pendant un temps très court, souvent quelques millisecondes. Il l'interrompt ensuite, note où il en était et passe au suivant. Grâce à cette note, le processus reprendra au bon endroit.",
         {
           exemple: {
-            moule: "figure", titre: "Quatre tours de processeur", vue: friseDuProcesseur(),
+            moule: "figure", titre: "Quatre tours de processeur", vue: image("tours-processeur", "Une seule puce, trois applications : chacune avance à son tour devant elle, les autres attendent."),
             etapes: [
               "La musique a le processeur. Elle exécute ses instructions 1 à 500 et prépare la suite du morceau.",
               "Le système l'interrompt et note 500. Il donne le processeur à la carte, qui calcule la position.",
@@ -278,10 +244,11 @@ partie({
         { titre: "Le système contrôle les fichiers et les capteurs" },
         "Il reste ce que les applications se partagent, comme les fichiers, la caméra ou la position. Une application n'y accède pas directement. Elle adresse une demande au système, qui effectue l'opération ou la refuse.",
         "La question « Autoriser l'accès aux contacts ? » apparaît quand le système attend une décision. Cette décision s'appelle une **autorisation**. Voici les demandes d'une quatrième application, une lampe de poche trop curieuse.",
-        { exemple: { moule: "figure", titre: "Trois demandes, une seule acceptée", vue: demandesAuSysteme(), dit: "Le système allume le flash pour l'application. Pour les contacts et la position, elle ne reçoit rien." } },
+        { exemple: { moule: "figure", titre: "Trois demandes, une seule acceptée", vue: image("demandes-systeme", "La lampe de poche obtient le flash. Les contacts et la position restent derrière un cadenas."), dit: "Le système allume le flash pour l'application. Pour les contacts et la position, elle ne reçoit rien." } },
         "La lampe éclaire malgré deux refus, car ni les contacts ni la position ne servent à éclairer. Une demande sans rapport avec l'usage de l'application peut être refusée.",
         { pratique: { titre: "Le trajet d'une demande", ...qcm("Une application de retouche veut ouvrir une photo. Quel chemin suit la demande ?", ["Application, système, stockage", "Application, stockage, système", "Application, processeur, écran"], "L'application demande. Le système vérifie l'autorisation, puis lit le fichier dans le stockage.") } },
       ],
+      titreRetenir: "Le système partage l'appareil et garde chaque application à sa place",
       retenir: "Un **système d'exploitation**, comme Windows, macOS, Android ou iOS, est le programme qui partage un appareil entre les applications. Elles utilisent la même machine sans se connaître entre elles.\n\nIl donne le processeur à chaque application à tour de rôle, si vite qu'elles semblent avancer en même temps. Il réserve aussi à chacune sa propre zone de mémoire. Une application en panne n'empêche donc pas les autres de continuer.\n\nIl contrôle enfin l'accès aux fichiers, à la caméra ou à la position. L'application fait une demande, et le système peut la refuser si la personne n'a pas donné son **autorisation**.",
       quiz: [
         qcm("Deux applications semblent avancer en même temps sur un processeur à un seul cœur. Que se passe-t-il vraiment ?", ["Le système alterne très vite entre elles", "Chacune utilise la moitié du processeur en continu", "La seconde attend la fermeture de la première"], "Un cœur fait avancer un seul processus à la fois. L'alternance est trop rapide pour être vue."),

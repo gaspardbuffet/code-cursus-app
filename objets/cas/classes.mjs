@@ -1,0 +1,5 @@
+// Deux vélos sortis de la même usine, à la même station : le 12 a roulé, le 47 est resté chargé.
+import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
+export default scene({u:[150,82],d:[52,90],h:[62,58],n:1,suite:[0]},(k)=>{const V=PAVE?[[2,38,'12',55,['rouge',3]],[2,-38,'47',100,['rouge',3]]]:[[-26,0,'47',100,['rouge',3]],[22,0,'12',55,['rouge',3]]];
+ for(const [x,y,n,c,r] of V){velo(k,x,y,0,r,{num:n,charge:c});k.b(x-8,y-37,0,x+4,y-33,22,['acier',3.4]);k.b(x-7,y-38,22,x+5,y-32,33,['roc',2],{face:(u,v)=>u>1&&u<5&&v>2&&v<9?(9-v<c*.07?(c<90?['jaune',2.6,JAUNE]:['vert',3,VERT]):['roc',.6]):null});}
+ for(const x of PAVE?[2]:[-26,22])k.b(x-10,PAVE?-76:-38,-2,x+8,PAVE?72:34,0,['ardoise',3]);});

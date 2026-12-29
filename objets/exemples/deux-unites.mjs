@@ -1,0 +1,5 @@
+// Deux poids marqués 100. En livres-force, il est bien plus lourd qu'en newtons.
+import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,taille,mots,bloc,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
+const poids=(k,x,y,q,L,mat,K)=>{const r=en(k,x,y,0,q);r.f(0,0,17,15,0,26,mat,{n:32});r.f(0,0,15,6,26,30,mat,{n:32});r.f(0,0,4,4,30,34,mat,{n:14});let p=null;const g=k.M.g++;for(let i=0;i<=10;i++){const a=PI*2*i/10,c=[0,5.4*cos(a),38+5.4*sin(a)];if(p)r.l(p,c,1.6,mat,{g});p=c;}
+ const w=30/q,h=22/q;r.b(15,-w/2,2,18,w/2,2+h,['blanc',4.8],{face:(u,v)=>['100',L].some((t,i)=>mot(r,t,u,v,w/2,h*(i?.74:.28),K))?['noir',0]:null});};
+export default scene({u:[108,96],d:56,h:72,n:1,suite:[0]},(k)=>{poids(k,0,choix(24,20),1.5,'LBF',['roc',2],choix(3,2));poids(k,8,choix(-32,-30),.95,'N',['mer',3],choix(3,2));});

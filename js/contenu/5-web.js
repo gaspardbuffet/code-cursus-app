@@ -1,63 +1,5 @@
-// Un message en quatre paquets : reçu dans le désordre, puis réparé.
-const quatrePaquets = () => { const m = ["", "BONN", "ES V", "ACAN", "CES"], rang = (y, titre, l, vif) => [mot(2, y, titre, "nom debut-ligne"), l.map((n, i) => boite(2 + i * 90, y + 10, 84, 50, [m[Math.abs(n)], n < 0 ? "perdu" : `n° ${n}`], { classe: n < 0 ? "eteint" : n === vif ? "vif" : "" }))];
-  return dessin(166, "À l'arrivée : paquets 2, 1 et 4, le 3 est perdu. Une fois le 3 renvoyé : 1, 2, 3, 4.",
-    rang(14, "À l'arrivée", [2, 1, 4, -3]), rang(104, "Après réparation", [1, 2, 3, 4], 3)); };
-
-// Londres est coupé, le message passe par Madrid.
-const routeCoupee = () => dessin(184, "De New York à Paris, la liaison par Londres est coupée. Les paquets passent par Madrid.",
-  trace("M48 92L180 26L312 92", "tirets"), croix(114, 59), fleche(94, 106, 134, 138, "r"), fleche(226, 138, 266, 106, "r"),
-  boite(2, 70, 92, 42, "New York"), boite(134, 4, 92, 42, "Londres", { classe: "plein" }), boite(134, 134, 92, 42, "Madrid", { classe: "vif" }), boite(266, 70, 92, 42, "Paris"));
-
-// Les trois morceaux d'une adresse web.
-const morceauxAdresse = () => dessin(112, "https : une connexion chiffrée. exemple.fr : le nom du site. /menu : la page demandée.",
-  [["https://", 2, 104, "Connexion", "chiffrée"], ["exemple.fr", 110, 132, "Nom", "du site"], ["/menu", 246, 112, "Page", "demandée"]].map(([t, x, l, a, b]) => [boite(x, 4, l, 42, ""), mot(x + l / 2, 31, t, "mono fort"), trace(`M${x + l / 2} 48V62`), mot(x + l / 2, 80, a), mot(x + l / 2, 98, b)]));
-
-// Le navigateur interroge le DNS, puis le serveur.
-const echangeWeb = () => dessin(166, "Le navigateur interroge le DNS, qui répond. Il demande ensuite la page au serveur, qui l'envoie.",
-  boite(2, 4, 104, 158, "Navigateur"), boite(254, 4, 104, 66, "DNS"), boite(254, 96, 104, 66, "Serveur"),
-  [[24, 1, 0], [52, 2, 1], [116, 3, 0], [144, 4, 1]].map(([y, n, retour]) => [retour ? fleche(250, y, 110, y, "r") : fleche(110, y, 250, y), numero(180, y, n)]));
-
-// La page en mémoire, sous forme d'arbre, avec la branche ajoutée.
-const arbreDeLaPage = () => dessin(150, "La liste ul porte deux branches li, Farine et Œufs. Une troisième, Citrons, vient d'être ajoutée.",
-  boite(130, 4, 100, 42, ["ul", "la liste"]), trace("M180 48V74M60 98V74H180M180 74V98"), trace("M180 74H300V98", "r"),
-  ["Farine", "Œufs", "Citrons"].map((n, i) => boite(8 + i * 120, 98, 104, 46, ["li", n], { classe: i === 2 ? "vif" : "" })));
-
-// Le même écran avant et après l'arrivée d'une photo. Le doigt reste au même endroit.
-const pageQuiSaute = (reserve) => {
-  const ecran = (x, titre, arrivee) => { const y = reserve || arrivee ? 88 : 34; return [mot(x + 76, 14, titre, "nom"), trace(`M${x} 24h152v160h-152Z`, "d"),
-    arrivee ? boite(x + 8, 34, 136, 48, "Photo", { classe: "plein" }) : reserve ? trace(`M${x + 8} 34h136v48h-136Z`, "tirets") : "",
-    boite(x + 8, y, 136, 40, "Annuler", { classe: !reserve && arrivee ? "vif" : "" }), boite(x + 8, y + 46, 136, 40, "Modifier", { classe: reserve || !arrivee ? "vif" : "" })]; };
-  return dessin(194, reserve ? "Avant et après l'arrivée de la photo, les boutons gardent leur place." : "Avant, « Modifier » est au milieu de l'écran. Après l'arrivée de la photo, « Annuler » a pris sa place.", ecran(4, "Avant", false), ecran(204, "Après", true)); };
-
-// L'aller et le retour d'une demande de météo.
-const allerRetour = () => dessin(84, "Le téléphone envoie une demande au serveur, qui lui répond.",
-  boite(2, 4, 110, 76, "Téléphone"), boite(248, 4, 110, 76, "Serveur"), fleche(116, 26, 244, 26), numero(180, 26, 1), fleche(244, 58, 116, 58, "r"), numero(180, 58, 2));
-
-// Un prix trafiqué, accepté ou vérifié.
-const venteDuVelo = (verifie) => dessin(verifie ? 118 : 58, verifie ? "Le prix envoyé est ignoré. Le total vient de la base de données : 400 euros." : "Le prix envoyé, 1 euro, devient le total.",
-  boite(2, 4, 150, 50, ["Prix envoyé", "1 €"], { classe: verifie ? "eteint" : "" }), verifie ? boite(2, 64, 150, 50, ["Prix de la base", "400 €"]) : "",
-  fleche(156, verifie ? 89 : 29, 224, verifie ? 89 : 29, "r"), boite(228, verifie ? 64 : 4, 130, 50, ["Total", verifie ? "400 €" : "1 €"], { classe: "vif" }));
-
-// Deux fiches fabriquées par le même composant.
-const deuxFiches = () => dessin(70, "Deux fiches de même forme : Carnet, 4 euros, et Stylo, 2 euros.",
-  boite(40, 4, 130, 62, ["Carnet", "4 €"], { classe: "plein" }), boite(190, 4, 130, 62, ["Stylo", "2 €"], { classe: "plein" }));
-
-// La page contient l'état et le transmet à deux composants.
-const arbreDeBoutique = () => dessin(146, "La page garde l'état du panier. Elle contient l'en-tête, la liste des fiches et le bouton. L'en-tête et le bouton reçoivent l'état.",
-  boite(100, 4, 160, 50, ["Page", "panier : 3"], { classe: "vif" }), fleche(140, 58, 62, 94, "r"), trace("M180 54V94"), fleche(220, 58, 298, 94, "r"),
-  boite(2, 96, 108, 46, "En-tête"), boite(126, 96, 108, 46, "Fiches"), boite(250, 96, 108, 46, "Bouton"));
-
-// Le sens de l'appel, avec une bibliothèque puis avec un framework.
-const quiAppelle = () => dessin(158, "Le code de l'équipe appelle la bibliothèque. Le framework appelle le code de l'équipe.",
-  [["Avec une bibliothèque", "Code de l'équipe", "Bibliothèque"], ["Avec un framework", "Framework", "Code de l'équipe"]].map(([t, a, b], i) => { const y = i * 84; return [mot(2, y + 14, t, "nom debut-ligne"),
-    boite(2, y + 24, 136, 46, a, { classe: i ? "" : "vif" }), fleche(142, y + 47, 218, y + 47, "r"), mot(180, y + 38, "appelle"), boite(222, y + 24, 136, 46, b, { classe: i ? "vif" : "" })]; }));
-
 // La carte d'une séance, la même dans les deux écritures.
 const carteSeance = () => `<div class="page" style="margin-top:.9rem"><div style="display:inline-block;background:#f2d5cd;color:#111;border-radius:16px;padding:20px">Séance de 20 h</div></div>`;
-
-// Les trois contrôles d'une demande.
-const troisControles = () => dessin(92, "Une demande passe le pare-feu, puis l'authentification, puis l'autorisation.",
-  [["Pare-feu", "par où ?"], ["Identité", "qui ?"], ["Droits", "quoi ?"]].map((n, i) => [boite(2 + i * 126, 32, 104, 56, n, { classe: i === 2 ? "vif" : "" }), numero(54 + i * 126, 14, i + 1), i < 2 ? fleche(108 + i * 126, 60, 125 + i * 126, 60, "r") : ""]));
 
 partie({
   titre: "Les réseaux et le web",
@@ -65,6 +7,7 @@ partie({
   sujets: [
     {
       id: "internet", titre: "Internet",
+      titreCadre: "Aucun fil direct ne relie deux ordinateurs éloignés",
       cadre: "Aucun fil direct ne relie un ordinateur de New York à un ordinateur de Paris. Entre les deux se trouvent des milliers de réseaux, tenus par des entreprises différentes. Internet est l'ensemble de ces réseaux, et les règles communes qui permettent à un message de les traverser.",
       notions: [
         ["Internet", "de l'anglais « internetwork », entre réseaux", "Des réseaux du monde entier, reliés entre eux."],
@@ -80,19 +23,20 @@ partie({
         "Deux idées l'aident à résister aux pannes. Le message est découpé en morceaux, et chaque relais choisit l'étape suivante. Un débutant imagine parfois un chemin fixé au départ, mais aucune machine ne décide de l'itinéraire complet.",
         { cas: { titre: "Une photo pendant une coupure", texte: "Une photo part de New York vers Paris. En chemin, elle traverse des machines de plusieurs pays. Un câble sous-marin vient d'être coupé, et certains morceaux de la photo se perdent.\n\nQuelques secondes plus tard, la photo s'affiche en entier. Le réseau a renvoyé les morceaux perdus et changé de route, sans rien demander à la personne." } },
         "Le réseau ARPANET, l'un des ancêtres d'Internet, a transmis son premier message en 1969, entre deux ordinateurs de Californie. Le mot prévu était « login ». Le système est tombé en panne après les deux premières lettres.",
-        { titre: "Des numéros permettent de réparer le message" },
+        { titre: "Des numéros permettent de retrouver les morceaux perdus" },
         "La photo est découpée en petits morceaux, les **paquets**. Chacun porte un numéro, qui indique sa place. Pour rendre l'exemple lisible, voici un court texte à la place de la photo.",
-        { exemple: { moule: "figure", titre: "« BONNES VACANCES » en quatre paquets", vue: quatrePaquets() } },
-        "Les paquets sont arrivés mélangés, et le numéro 3 manque. Les règles de réparation les plus courantes s'appellent **TCP**. L'ordinateur d'arrivée confirme ce qu'il reçoit. Si la confirmation d'un paquet n'arrive pas, l'expéditeur le renvoie.",
+        { exemple: { moule: "figure", titre: "« BONNES VACANCES », sans le paquet 3", vue: image("quatre-paquets", "Quatre paquets numérotés portent « BONNES VACANCES ». La place du 3 est vide, puis le paquet renvoyé vient la remplir.") } },
+        "Les paquets peuvent arriver mélangés, et leur numéro donne leur place. Ici, le 3 manque. Les règles de réparation les plus courantes s'appellent **TCP**. L'ordinateur d'arrivée confirme ce qu'il reçoit. Si la confirmation d'un paquet n'arrive pas, l'expéditeur le renvoie.",
         "Sans découpage, une seule perte obligerait à renvoyer toute la photo. Les petits paquets permettent aussi à plusieurs messages de partager le même câble.",
         { pratique: { titre: "Un appel vidéo", ...qcm("Pendant un appel vidéo, un paquet d'image se perd. Pourquoi vaut-il souvent mieux ne pas le redemander ?", ["Il arriverait trop tard pour servir", "Les images en direct n'ont pas de paquets", "Les paquets d'image ne se perdent pas"], "En direct, une image d'il y a une seconde n'est plus utile. Beaucoup d'appels utilisent UDP, des règles plus légères qui ne renvoient rien.") } },
         { titre: "Les routeurs choisissent l'étape suivante" },
         "Chaque paquet porte aussi l'**adresse IP** de la machine à atteindre, comme `203.0.113.7`. Des machines appelées **routeurs** lisent cette adresse et transmettent le paquet à un voisin mieux placé pour l'atteindre.",
         "Quand une liaison est coupée, les routeurs proches le détectent et préviennent leurs voisins. Les paquets suivants prennent une autre route, s'il en existe une.",
-        { exemple: { moule: "figure", titre: "De New York à Paris, sans passer par Londres", vue: routeCoupee() } },
+        { exemple: { moule: "figure", titre: "De New York à Paris, sans passer par Londres", vue: image("route-coupee", "Le câble de Londres est coupé. Le colis passe par Madrid pour aller de New York à Paris.") } },
         "La liaison avec Londres est coupée. Les paquets passent donc par Madrid et mettent un peu plus de temps. L'expéditeur n'a rien à faire. Un ordinateur relié par un seul câble n'aurait pas cette chance, car il n'aurait pas d'autre route.",
         { pratique: { titre: "Le rôle du routeur", ...qcm("Que lit un routeur pour savoir où envoyer un paquet ?", ["L'adresse IP de destination", "Les premiers mots du message", "Le nom de l'expéditeur"], "La destination permet de choisir l'étape suivante. Le routeur n'a pas besoin de lire la photo.") } },
       ],
+      titreRetenir: "Des morceaux numérotés passent de relais en relais, puis se réunissent",
       retenir: "Un message envoyé sur **Internet** est découpé en petits morceaux numérotés, les **paquets**. Ils passent de machine en machine jusqu'à leur destination.\n\nChaque paquet porte l'**adresse IP** de l'ordinateur à atteindre. Des machines appelées **routeurs** lisent cette adresse et choisissent l'étape suivante. Si une liaison est coupée, elles utilisent une autre route quand il en existe une.\n\nÀ l'arrivée, les numéros permettent de remettre les paquets dans l'ordre et de repérer ceux qui manquent. L'expéditeur renvoie alors les paquets perdus, sans recommencer tout le message.",
       quiz: [
         qcm("Une photo est envoyée en 500 paquets, et un seul se perd. Que renvoie l'expéditeur avec TCP ?", ["Le paquet perdu", "Les 500 paquets", "Rien, la photo garde un trou"], "Le numéro manquant montre quel paquet renvoyer."),
@@ -110,6 +54,7 @@ partie({
     },
     {
       id: "web", titre: "Le web",
+      titreCadre: "Ouvrir une page fait dialoguer plusieurs machines",
       cadre: "Le web est l'un des services qui utilisent Internet. Il relie des pages rangées sur des machines du monde entier. Pour en ouvrir une, une personne tape une adresse ou touche un lien. Plusieurs machines échangent alors des messages, souvent en moins d'une seconde.",
       notions: [
         ["URL", "« Uniform Resource Locator »", "L'adresse d'une page."],
@@ -126,15 +71,15 @@ partie({
         { cas: { titre: "Le premier serveur du web", texte: "En 1989, au CERN, près de Genève, Tim Berners-Lee veut relier les documents des chercheurs. Ils sont dispersés dans des universités et des instituts du monde entier.\n\nSa proposition est devenue le web. L'adresse, le lien et la page viennent de ce projet. L'ordinateur de son bureau en a été le premier serveur." } },
         { titre: "L'adresse indique le site et la page" },
         "L'adresse d'une page s'appelle une **URL**. Voici celle du menu d'un restaurant. Elle contient trois parties.",
-        { exemple: { moule: "figure", titre: "Une adresse en trois parties", vue: morceauxAdresse() } },
-        "La première partie dit comment communiquer, la deuxième avec quel site et la troisième quelle page demander. Le « s » de `https` indique une connexion chiffrée. Une personne qui l'intercepte ne peut pas lire son contenu.",
+        { exemple: { moule: "figure", titre: "Une adresse en trois parties", vue: image("adresse", "L'adresse https://exemple.fr/menu en trois wagons : la connexion chiffrée, le site, la page."), etapes: ["`https` indique une connexion chiffrée.", "`exemple.fr` est le nom du site.", "`/menu` est la page demandée."] } },
+        "La première partie dit comment communiquer, la deuxième avec quel site et la troisième quelle page demander. Grâce au chiffrement, une personne qui intercepte l'échange ne peut pas lire son contenu.",
         "Le navigateur signale souvent cette connexion par un cadenas. Il ne garantit pas que le site est honnête, car un site frauduleux peut aussi chiffrer ses échanges.",
         { titre: "Le DNS donne l'adresse de la machine" },
         "Les machines d'Internet se joignent par leur adresse IP. Le navigateur consulte donc le **DNS**, un annuaire qui associe le nom `exemple.fr` à cette adresse.",
         "Il peut alors s'adresser à la machine qui fournit la page, le **serveur**. Le programme qui demande, ici le navigateur, s'appelle le **client**.",
         {
           exemple: {
-            moule: "figure", titre: "Quatre messages avant l'affichage", vue: echangeWeb(),
+            moule: "figure", titre: "Quatre messages avant l'affichage", vue: image("quatre-messages", "Le navigateur demande l'adresse au DNS, la reçoit, puis demande la page au serveur, qui l'envoie."),
             etapes: [
               "Le navigateur demande au DNS l'adresse de `exemple.fr`.",
               "Le DNS la lui donne.",
@@ -151,6 +96,7 @@ partie({
         "Une erreur 404 donne donc une information utile. Un serveur a reçu la demande et y a répondu, mais il n'a pas trouvé cette page. Une erreur 500 se règle chez lui, et le visiteur peut seulement réessayer plus tard.",
         { pratique: { titre: "Qui doit agir ?", ...qcm("Un lien partagé par un ami affiche une erreur 404. Quelle première vérification est la plus utile ?", ["Relire l'adresse", "Redémarrer le serveur du site", "Changer de téléphone"], "Le serveur a répondu, mais il ne trouve pas la page demandée. Une lettre peut manquer dans l'adresse.") } },
       ],
+      titreRetenir: "Le navigateur trouve le serveur, demande la page et l'affiche",
       retenir: "Le **web** est un ensemble de pages reliées par des liens. Il utilise Internet, le réseau qui transporte aussi les e-mails et les appels.\n\nPour ouvrir une page, le navigateur lit son adresse, puis consulte le **DNS**, un annuaire qui indique l'adresse IP de la machine du site. Il demande ensuite la page à cette machine, le **serveur**, et affiche ce qu'il reçoit.\n\nLa réponse contient un code. 200 signifie que la demande a réussi, 404 que la page est introuvable et 500 que le serveur a rencontré un problème. Avec `https`, l'échange est chiffré, donc illisible en chemin. Le cadenas ne garantit pas que le site est honnête.",
       quiz: [
         qcm("Une application de messagerie fonctionne, mais aucun navigateur n'est ouvert. Utilise-t-elle Internet ?", ["Oui, Internet ne se limite pas au web", "Non, sans navigateur il n'y a pas d'Internet", "Seulement si elle affiche des pages"], "Le web est l'un des services qui utilisent Internet."),
@@ -168,6 +114,7 @@ partie({
     },
     {
       id: "page-web", titre: "La page web",
+      titreCadre: "Une page web arrive sous forme de texte",
       cadre: "Une page web arrive sous forme de texte, écrit en HTML, en CSS et en JavaScript. Le navigateur doit en faire des titres, des couleurs et des boutons. Il travaille par étapes, toujours dans le même ordre. Les connaître aide à comprendre une page lente ou un bouton qui se déplace.",
       notions: [
         ["Navigateur", "", "Le programme qui affiche les pages, comme Firefox ou Chrome."],
@@ -177,7 +124,7 @@ partie({
       ],
       question: "Que fait le navigateur pour transformer trois langages en une page affichée ?",
       recit: [
-        { titre: "Trois langages arrivent ensemble" },
+        { titre: "HTML, CSS et JavaScript ont chacun leur rôle" },
         "HTML, CSS et JavaScript ont chacun une étape dans la partie sur les langages. Voici leur rôle en quelques mots, sur la page d'une réservation de voyage.",
         {
           exemple: {
@@ -207,8 +154,8 @@ partie({
         "Il est tentant de croire qu'un programme change le fichier HTML. Il change le DOM, et le navigateur refait les étapes nécessaires. Ici, un clic ajoute des citrons à une liste de courses.",
         {
           exemple: {
-            moule: "figure", titre: "Une branche de plus",
-            vue: codeVue('const li = document\n  .createElement("li");      ①\nli.textContent = "Citrons";  ②\nliste.append(li);            ③') + arbreDeLaPage(),
+            moule: "figure", titre: "Une branche de plus dans l'arbre",
+            vue: codeVue('const li = document\n  .createElement("li");      ①\nli.textContent = "Citrons";  ②\nliste.append(li);            ③') + image("liste-de-courses", "Un arbre : la liste ul a deux branches, farine et œufs. Une troisième, citrons, vient s'y accrocher."),
             etapes: [
               "**Créer** un élément `li`. Il est vide et n'est encore nulle part dans la page.",
               "**Écrire** « Citrons » à l'intérieur.",
@@ -225,14 +172,15 @@ partie({
           exemple: {
             moule: "cas", titre: "Une photo arrive en retard",
             cas: [
-              { nom: "Sans dimensions", vue: codeVue("<img src=\"brest.jpg\">") + pageQuiSaute(false), dit: "Le doigt vise « Modifier ». Quand la photo s'affiche, « Annuler » se trouve à cet endroit." },
-              { nom: "Avec dimensions", vue: codeVue("<img src=\"brest.jpg\"\n  width=\"800\" height=\"400\">") + pageQuiSaute(true), dit: "Le navigateur connaît la forme de la photo et garde sa place. Les boutons ne bougent plus." },
+              { nom: "Sans dimensions", vue: codeVue("<img src=\"brest.jpg\">") + image("page-saute", "Un téléphone. Le doigt vise Modifier, puis la photo arrive, pousse les boutons, et Annuler se retrouve sous le doigt."), dit: "Le doigt vise « Modifier ». Quand la photo s'affiche, « Annuler » se trouve à cet endroit." },
+              { nom: "Avec dimensions", vue: codeVue("<img src=\"brest.jpg\"\n  width=\"800\" height=\"400\">") + image("page-stable", "Le même téléphone. La place de la photo est réservée : quand elle arrive, Modifier reste sous le doigt."), dit: "Le navigateur connaît la forme de la photo et garde sa place. Les boutons ne bougent plus." },
             ],
           },
         },
         "Les deux nombres donnent aussi la proportion de l'image. Si le CSS la réduit pour un téléphone, le navigateur sait encore calculer sa hauteur. La même précaution vaut pour une vidéo ou une publicité.",
         { pratique: { titre: "Corriger le saut", ...qcm("Un article descend de dix lignes quand une publicité s'affiche au-dessus. Quelle correction convient ?", ["Réserver la place de la publicité", "Écrire le texte plus gros", "Recharger la page deux fois"], "Si la hauteur est connue à l'avance, l'arrivée de la publicité ne déplace plus le texte.") } },
       ],
+      titreRetenir: "Le navigateur construit un arbre, le met en page, puis le dessine",
       retenir: "Une page web est écrite en trois langages, HTML, CSS et JavaScript, que le navigateur transforme par étapes. Il construit un arbre à partir du HTML, le **DOM**. Il trouve ensuite les règles CSS de chaque élément, calcule la **mise en page**, puis dessine les pixels.\n\nJavaScript modifie cet arbre, et le navigateur refait le travail nécessaire. Le fichier d'origine ne change pas. Une modification qui n'est pas enregistrée disparaît au rechargement.\n\nUn élément qui arrive en retard peut déplacer tout ce qui le suit. C'est un **décalage de mise en page**. Donner la largeur et la hauteur d'une image permet de réserver sa place.",
       quiz: [
         qcm("Une liste reçoit un nouvel article grâce à JavaScript, puis la page est rechargée. Que devient l'article s'il n'a pas été enregistré ?", ["Il disparaît", "Il reste affiché", "Il apparaît deux fois"], "Seule la page en mémoire avait changé. Le navigateur repart du fichier d'origine."),
@@ -250,6 +198,7 @@ partie({
     },
     {
       id: "composants", titre: "Les composants",
+      titreCadre: "La même information s'affiche à plusieurs endroits",
       cadre: "Une page moderne affiche souvent la même information à plusieurs endroits, et des dizaines de blocs qui se ressemblent. Corriger chaque endroit à la main mène vite à un oubli. Des outils comme React demandent plutôt de garder l'information une fois et de découper la page en morceaux.",
       notions: [
         ["État", "« state »", "Les informations qui changent pendant l'utilisation de la page."],
@@ -266,10 +215,11 @@ partie({
         "Les informations qui changent pendant l'utilisation forment l'**état** de la page. Ici, il tient en un nombre, la quantité de carnets dans le panier. Un carnet coûte 4 €.",
         {
           exemple: {
-            moule: "curseurs", titre: "Un nombre, trois affichages",
+            moule: "curseurs", titre: "Le panier donne son nombre à toute la page",
+            planche: { nom: "trois-affichages", vues: 9, vue: ({ n }) => n - 1, texte: "Un panier de carnets porte leur nombre. Trois flèches partent de lui vers la page : l'icône, le total et le bouton Commander." },
             etat: { n: 3 },
             reglages: [{ nom: "Carnets dans le panier", cle: "n", min: 1, max: 9 }],
-            vue: ({ n }) => tableau(["Endroit", "Affichage"], [["Icône", `**${n}**`], ["Total", `**${n * 4} €**`], ["Bouton", `Commander **${n}** article${n > 1 ? "s" : ""}`]]),
+            vue: ({ n }) => `<p class="note">Le total se calcule : ${n} × 4 € = ${n * 4} €.</p>`,
           },
         },
         "Le curseur modifie seulement ce nombre. Le total n'a pas besoin d'être gardé dans l'état, puisqu'il se calcule. Le garder à part permettrait une nouvelle contradiction.",
@@ -278,17 +228,18 @@ partie({
         "La boutique affiche beaucoup de fiches d'articles semblables. Un **composant** décrit une fiche une seule fois, avec son contenu et ses réactions. En voici un, écrit avec **React**, un outil JavaScript publié en 2013 par Facebook, aujourd'hui Meta.",
         {
           exemple: {
-            moule: "figure", titre: "Une fiche, écrite une fois", vue: codeVue("function Fiche({ nom, prix }) {\n  return (\n    <article>\n      <h2>{nom}</h2>\n      <p>{prix} €</p>\n    </article>\n  );\n}") + `<p class="etiquette">Utilisation</p>` + codeVue('<Fiche nom="Carnet" prix={4} />\n<Fiche nom="Stylo" prix={2} />') + deuxFiches(),
+            moule: "figure", titre: "Une fiche, écrite une fois", vue: codeVue("function Fiche({ nom, prix }) {\n  return (\n    <article>\n      <h2>{nom}</h2>\n      <p>{prix} €</p>\n    </article>\n  );\n}") + `<p class="etiquette">Utilisation</p>` + codeVue('<Fiche nom="Carnet" prix={4} />\n<Fiche nom="Stylo" prix={2} />') + image("deux-fiches", "Deux fiches de la même forme : un carnet à 4 euros, un stylo à 2 euros."),
           },
         },
         "Un composant React est une fonction. `nom` et `prix` sont les valeurs qu'elle reçoit, et elle rend un morceau de page. Si les fiches doivent montrer une photo, la correction se fait dans ce seul composant.",
         { titre: "Les composants se placent les uns dans les autres" },
         "La page entière est un composant qui en contient d'autres. L'état se place dans celui qui entoure tous les morceaux concernés, puis il leur est transmis.",
-        { exemple: { moule: "figure", titre: "La boutique, en composants", vue: arbreDeBoutique(), dit: "L'état du panier se trouve dans la page. L'en-tête et le bouton le reçoivent tous les deux." } },
+        { exemple: { moule: "figure", titre: "La boutique, en composants", vue: image("arbre-boutique", "La page garde l'état du panier, 3. Deux fils rouges le portent à l'en-tête et au bouton, pas aux fiches."), dit: "L'état du panier se trouve dans la page. L'en-tête et le bouton le reçoivent tous les deux." } },
         "Un clic sur « Ajouter » change l'état. React calcule le nouvel affichage, le compare au précédent, puis modifie seulement ce qui diffère dans la page. Vue et Svelte ont le même objectif, avec d'autres façons d'y parvenir.",
         "Ces outils demandent un apprentissage et des mises à jour. Pour une page qui change peu, HTML, CSS et quelques lignes de JavaScript conviennent souvent mieux.",
         { pratique: { titre: "Faut-il un composant ?", ...qcm("Quel morceau d'un site gagne le plus à devenir un composant ?", ["Une carte de recette, affichée deux cents fois", "Un texte légal, affiché sur une seule page", "Le nom du site, dans l'adresse"], "Un composant est utile quand un morceau se répète ou réagit à plusieurs actions.") } },
       ],
+      titreRetenir: "Une information gardée une seule fois reste juste partout",
       retenir: "Quand une page affiche une information à plusieurs endroits, elle doit la garder une seule fois. Cette information fait partie de l'**état**, comme le nombre d'articles d'un panier. L'icône, le total et le bouton sont calculés à partir d'elle.\n\nUn **composant** est un morceau de page réutilisable, comme la fiche d'un article. Il reçoit des valeurs, un nom et un prix par exemple, et rend le morceau à afficher. Une page est faite de composants placés les uns dans les autres.\n\n**React** est un outil JavaScript qui suit cette méthode. Quand l'état change, il met à jour les parties concernées. Une page qui change peu n'en a généralement pas besoin.",
       quiz: [
         qcm("Un jeu affiche le score en haut de l'écran et dans le menu. Combien de fois faut-il garder ce score ?", ["Une fois", "Deux fois", "Une fois par point marqué"], "Les deux affichages se calculent à partir de la même valeur, donc ils restent d'accord."),
@@ -305,6 +256,7 @@ partie({
     },
     {
       id: "frameworks", titre: "Les frameworks du web",
+      titreCadre: "Tous les sites ont des besoins communs",
       cadre: "Tous les sites ont des besoins communs, comme associer une adresse à une page ou contrôler un formulaire. Un framework apporte une solution déjà écrite, avec ses propres règles. React, Next.js, Angular et Tailwind CSS sont souvent cités ensemble, alors qu'ils n'ont pas le même rôle.",
       notions: [
         ["Framework", "« charpente », cadre de travail", "Du code déjà écrit, qui fixe la place du code de l'équipe."],
@@ -324,10 +276,10 @@ partie({
         { pratique: { titre: "Ajouter une page", ...qcm("Le cinéma veut une page à l'adresse `/tarifs`. Quel fichier faut-il créer ?", ["`app/tarifs/page.js`", "`app/page/tarifs.js`", "`tarifs/app/page.js`"], "Le dossier porte le nom de l'adresse, et le fichier garde le nom `page.js`.") } },
         { titre: "Le framework appelle le code de l'équipe" },
         "Une **bibliothèque** est un ensemble de fonctions prêtes à l'emploi, que le programme appelle quand il en a besoin. Avec un framework, l'appel va dans l'autre sens. L'équipe écrit la page des séances, puis Next.js l'exécute lui-même, par exemple quand une personne demande `/seances`.",
-        { exemple: { moule: "figure", titre: "Qui appelle qui ?", vue: quiAppelle(), dit: "En haut, le code de l'équipe garde la main. En bas, le framework décide du moment où ce code s'exécute." } },
+        { exemple: { moule: "figure", titre: "Le code appelle la bibliothèque, le framework appelle le code", vue: image("qui-appelle", "Deux lignes. Derrière, une flèche va du code vers la bibliothèque. Devant, elle va du framework vers le code.") } },
         "La boîte à formes d'un enfant donne une image de cette organisation, car chaque pièce y a sa place prévue. La comparaison a une limite. La boîte attend les pièces sans rien faire, alors qu'un framework exécute le code qu'il reçoit.",
         { pratique: { titre: "Bibliothèque ou framework ?", ...qcm("Un outil lit les fichiers d'un dossier précis et les exécute lui-même au bon moment. À quoi ressemble-t-il le plus ?", ["À un framework", "À une bibliothèque", "À un navigateur"], "L'outil fixe la place du code et décide quand l'exécuter. Une bibliothèque attend que le programme l'appelle.") } },
-        { titre: "Quatre noms désignent des rôles différents" },
+        { titre: "React, Next.js, Angular et Tailwind CSS ont des rôles différents" },
         "React, Next.js, Angular et Tailwind CSS sont souvent cités ensemble. Un débutant peut croire qu'il faut en choisir un parmi les quatre. Ils ne font pourtant pas le même travail, et plusieurs se combinent.",
         {
           exemple: {
@@ -354,10 +306,11 @@ partie({
         },
         "L'apparence se lit au même endroit que le contenu, mais la liste des classes peut devenir longue. Un composant limite ce défaut. La carte d'une séance est écrite une fois, donc ses classes aussi.",
         { pratique: { titre: "Régler une marge", ...qcm("Une unité vaut 4 pixels. Quelle classe donne une marge intérieure de 12 pixels ?", ["`p-3`", "`p-12`", "`p-4`"], "Trois unités de 4 pixels font 12 pixels. Le nombre de la classe compte des unités.") } },
-        { titre: "Les règles communes ont un coût" },
+        { titre: "Un framework demande du temps d'apprentissage et d'entretien" },
         "Il faut apprendre les règles du framework et suivre ses nouvelles versions. Il ajoute souvent du code à charger dans le navigateur. Un cinéma qui publie une seule page d'horaires peut s'en passer. Avec la réservation, les comptes et plusieurs développeurs, les règles communes font gagner plus de temps.",
         "Ces outils changent plus vite que les langages qu'ils utilisent. Un composant finit en éléments HTML, et `p-5` devient une règle CSS. Connaître HTML, CSS et JavaScript aide donc à comprendre une erreur et à passer d'un framework à un autre.",
       ],
+      titreRetenir: "Un framework apporte des solutions et demande de suivre ses règles",
       retenir: "Un **framework** apporte des réponses déjà écrites aux besoins courants d'un site, comme associer une adresse à une page. Il fixe la place du code et l'exécute au bon moment. Une **bibliothèque** laisse le programme l'appeler.\n\nReact affiche des composants. Next.js lui ajoute les adresses et la préparation des pages sur le serveur. Angular réunit ces besoins dans un seul ensemble. Tailwind CSS s'occupe de l'apparence et se combine avec les autres.\n\nLes règles communes aident une équipe à se repérer dans un grand projet. Elles demandent un apprentissage et des mises à jour. Un petit site qui change peu peut s'en passer.",
       quiz: [
         qcm("Un nouveau collègue trouve vite la page des films dans un projet qu'il découvre. Qu'est-ce qui l'a aidé ?", ["Les règles de rangement du framework", "La vitesse de son ordinateur", "Le petit nombre de pages du site"], "Le framework donne à chaque adresse une place prévue. Ces règles valent d'un projet à l'autre."),
@@ -375,6 +328,7 @@ partie({
     },
     {
       id: "serveur", titre: "Le serveur et les API",
+      titreCadre: "Une application affiche des informations qu'elle ne possède pas",
       cadre: "Une application de météo, de train ou de commerce affiche des informations qu'elle ne possède pas. Elles sont gardées ailleurs, sur une machine qui répond aux demandes. Les deux programmes ont parfois été écrits par des équipes différentes. Ils ont donc besoin d'un langage commun et de règles.",
       notions: [
         ["Serveur", "", "Le programme qui répond, ou la machine qui l'héberge."],
@@ -392,7 +346,7 @@ partie({
         "Les deux programmes suivent une **API**. Elle décrit les demandes possibles et la forme des réponses. Sur le web, ces réponses sont souvent écrites en **JSON**, un texte organisé en noms et en valeurs.",
         {
           exemple: {
-            moule: "pas", titre: "La météo de Brest", vue: allerRetour(),
+            moule: "pas", titre: "La météo de Brest", vue: image("aller-retour", "Le téléphone demande la météo, le serveur répond : l'enveloppe rouge part, la verte revient."),
             etapes: [
               { dit: "L'application envoie sa demande, avec le nom de la ville.", vue: codeVue("GET /meteo?ville=brest") },
               { dit: "Le serveur consulte ses données et répond en JSON. Les valeurs sont inventées.", vue: codeVue('{\n  "ville": "brest",\n  "temperature": 12,\n  "ciel": "pluie"\n}') },
@@ -409,8 +363,8 @@ partie({
           exemple: {
             moule: "cas", titre: "Un vélo à 1 € ?",
             cas: [
-              { nom: "Le serveur croit la demande", vue: venteDuVelo(false), dit: "Le vélo part pour 1 €, alors que la page affichait le bon prix." },
-              { nom: "Le serveur cherche le prix lui-même", vue: venteDuVelo(true), dit: "Il retient seulement le nom de l'article. Le prix vient de sa propre base de données." },
+              { nom: "Le serveur croit la demande", vue: image("vente-1", "Le vélo part pour un euro : la caisse a cru le prix envoyé."), dit: "Le vélo part pour 1 €, alors que la page affichait le bon prix." },
+              { nom: "Le serveur cherche le prix lui-même", vue: image("vente-400", "L'étiquette envoyée dit un euro, mais la caisse prend le prix de la base : 400 euros."), dit: "Il retient seulement le nom de l'article. Le prix vient de sa propre base de données." },
             ],
           },
         },
@@ -418,6 +372,7 @@ partie({
         "Pour la même raison, une clé secrète ne s'écrit pas dans le code d'une page. Ce code est envoyé à chaque visiteur, qui peut le lire.",
         { pratique: { titre: "Où vérifier ?", ...qcm("Seul l'auteur d'un message peut le supprimer. Où faut-il placer la vérification indispensable ?", ["Sur le serveur", "Dans la couleur du bouton", "Uniquement dans la page"], "Masquer le bouton améliore la page, mais une demande peut être envoyée sans passer par lui.") } },
       ],
+      titreRetenir: "Un serveur envoie les informations et vérifie chaque demande",
       retenir: "Une application reçoit souvent ses informations d'un **serveur**, une machine ou un programme qui répond à des demandes. Une application météo envoie par exemple le nom d'une ville, reçoit une température et choisit comment l'afficher.\n\nLes deux programmes suivent une **API**, qui fixe les demandes possibles et la forme des réponses. Ces réponses sont souvent écrites en **JSON**, un texte organisé en noms et en valeurs.\n\nLe serveur doit vérifier ce qu'il reçoit, car une personne peut modifier les demandes envoyées par son appareil. Si une commande indique un vélo à 1 €, il doit ignorer ce prix et utiliser celui de sa base de données.",
       quiz: [
         qcm("Deux applications très différentes affichent exactement la même météo. Quelle explication est la plus probable ?", ["Elles interrogent la même API", "Elles ont été dessinées par la même personne", "L'une lit l'écran de l'autre"], "Un même serveur peut répondre à plusieurs applications. Chacune choisit ensuite son affichage."),
@@ -435,6 +390,7 @@ partie({
     },
     {
       id: "comptes", titre: "Les comptes et les accès",
+      titreCadre: "Un site reçoit des demandes de personnes très différentes",
       cadre: "Un site ouvert à tous reçoit des demandes de personnes très différentes. Certaines sont inconnues, d'autres ont un compte, et quelques-unes administrent le site. Avant d'agir, le serveur doit savoir qui demande et ce que cette personne a le droit de faire. Ce sont deux questions distinctes.",
       notions: [
         ["Pare-feu", "« firewall »", "Il bloque les accès inutiles à une machine."],
@@ -445,10 +401,10 @@ partie({
       ],
       question: "Comment un site sait-il qui fait une demande, et s'il doit l'accepter ?",
       recit: [
-        { titre: "Trois contrôles répondent à trois questions" },
+        { titre: "Un site contrôle l'accès, l'identité et les droits" },
         "Être connecté ne donne pas tous les droits. Le site vérifie d'abord si la demande peut atteindre la machine, puis de qui elle vient. Il vérifie enfin si cette personne a le droit de faire cette action.",
         { cas: { titre: "La soupe de Karim", texte: "Sur un site de recettes imaginaire, l'adresse de la tarte de Léa finit par `/recettes/12`. Par curiosité, elle remplace 12 par 13 et arrive sur la soupe de Karim. Elle est connectée, avec le bon mot de passe.\n\nElle peut lire cette recette. Si elle demande à la supprimer, le site doit la reconnaître et refuser quand même." } },
-        { exemple: { moule: "figure", titre: "Le chemin d'une demande", vue: troisControles() } },
+        { exemple: { moule: "figure", titre: "Le chemin d'une demande", vue: image("trois-controles", "Un visiteur passe trois portes : le mur d'enceinte, le contrôle du badge, puis la porte à clé."), dit: "La demande passe le pare-feu, puis l'authentification, puis l'autorisation." } },
         { titre: "Le pare-feu ferme les accès inutiles" },
         "Un serveur fait souvent tourner plusieurs programmes. Chacun attend les demandes derrière un numéro, son port. Un **pare-feu** laisse passer certaines demandes et bloque les autres.",
         { exemple: { moule: "table", titre: "Les règles du pare-feu", tete: ["Programme", "Port", "Depuis Internet"], lignes: [["Site chiffré", "443", "**ouvert**"], ["Base de données PostgreSQL", "5432", "fermé"], ["Tout le reste", "", "fermé"]], dit: "Le site, lui, peut toujours parler à la base : la demande vient de l'intérieur." } },
@@ -475,6 +431,7 @@ partie({
         "Cacher le bouton « Supprimer » ne protège pas la soupe, car la demande peut être envoyée sans lui. Le contrôle se fait sur le serveur. Les défauts de ce type occupent la première place de la liste publiée en 2025 par l'OWASP, une organisation spécialisée dans la sécurité du web.",
         { pratique: { titre: "Quel contrôle a manqué ?", ...qcm("Un client connecté change un numéro dans l'adresse et voit la facture d'un autre. Quel contrôle a été oublié ?", ["L'autorisation", "L'authentification", "Le chiffrement"], "Le site sait qui est ce client. Il n'a pas vérifié que la facture lui appartient.") } },
       ],
+      titreRetenir: "Un site vérifie qui demande, puis ce que cette personne peut faire",
       retenir: "Un site vérifie une demande en plusieurs temps. Un **pare-feu** bloque d'abord les accès inutiles. Les visiteurs atteignent le site, mais pas directement sa base de données.\n\nL'**authentification** vérifie l'identité, par exemple avec un mot de passe. Le navigateur garde ensuite un numéro secret dans un **cookie**, pour que le serveur reconnaisse la personne à chaque page.\n\nL'**autorisation** vérifie les droits. Une personne connectée peut modifier ses recettes, mais pas celles des autres. Le serveur refait ce contrôle à chaque action, car un bouton caché n'empêche pas d'envoyer la demande.",
       quiz: [
         qcm("Une employée se connecte avec son vrai mot de passe et tente d'ouvrir les salaires. Le site refuse. Quel contrôle a agi ?", ["L'autorisation", "L'authentification", "Le pare-feu"], "Son identité est correcte. Ses droits ne couvrent pas cette page."),

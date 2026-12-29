@@ -57,24 +57,20 @@ const RETOUR = (href, nom) => `<a class="ic" href="${href}" aria-label="Retour :
 const VERS_ACCUEIL = () => RETOUR("#/", "toutes les étapes");
 const nomPartie = (s) => OBJETS_PARTIES[s.k];
 const trouver = (id) => SUJETS.find((s) => s.id === id);
-const figureVue = (source, texte) => `<figure class="image"><div class="cadre">${illustration(source)}</div><figcaption>${h(texte)}</figcaption></figure>`;
 // Le résultat du quiz reprend l'image de l'accueil. La page, elle, s'ouvre sur l'image du concept quand l'autre montre l'exemple.
 const imageEtape = (s) => `<div class="cadre heros">${illustration(s.id, LEGENDES[s.id].image)}</div>`;
 const imageOuverture = (s) => LEGENDES[s.id].cas === "image" ? `<div class="cadre heros">${illustration(`concepts/${s.id}`, LEGENDES[s.id].concept)}</div>` : imageEtape(s);
-// L'image de l'exemple : une scène faite pour lui, un dessin de cas.js, ou l'une des deux illustrations de l'étape.
+// L'image de l'exemple : une scène faite pour lui, ou l'une des deux illustrations de l'étape.
 function imageCas(s) {
-  const l = LEGENDES[s.id], scene = `cas/${s.id}`;
-  if (ILLUSTRATIONS[scene]) return `<div class="cadre">${illustration(scene, l.scene)}</div>`;
-  if (CAS[s.id]) return `<div class="scene">${CAS[s.id]}</div>`;
-  return `<div class="cadre">${illustration(l.cas === "concept" ? `concepts/${s.id}` : s.id, l[l.cas])}</div>`;
+  const l = LEGENDES[s.id], source = l.cas ? (l.cas === "concept" ? `concepts/${s.id}` : s.id) : `cas/${s.id}`;
+  return `<div class="cadre">${illustration(source, l[l.cas || "scene"])}</div>`;
 }
-// L'ouverture : le cadre, puis les notions et leur rôle, comme une distribution avant la pièce.
-const presentation = (s) => `<section class="ouverture" data-titre="Le cadre"><h2>Le cadre</h2>${passages(s.cadre)}
-        <h2>Les notions</h2><dl class="notions passage">${s.notions.map(([nom, sigle, role]) => `<div><dt>${h(nom)}${sigle ? `<small>${h(sigle)}</small>` : ""}</dt><dd>${ligne(role)}</dd></div>`).join("")}</dl></section>`;
+// L'ouverture : la situation de départ, puis les notions et leur rôle, comme une distribution avant la pièce.
+const presentation = (s) => `<section class="ouverture" data-titre="${h(s.titreCadre)}"><h2>${h(souder(s.titreCadre))}</h2>${passages(s.cadre)}
+        <div class="notions encart passage">${singe}<dl aria-label="Les notions">${s.notions.map(([nom, sigle, role]) => `<div><dt>${h(nom)}${sigle ? `<small>${h(sigle)}</small>` : ""}</dt><dd>${ligne(role)}</dd></div>`).join("")}</dl></div></section>`;
 // Le temps de lecture, à 200 mots par minute, exemples et pratiques compris.
 const duree = (s) => (s.minutes ||= Math.max(2, Math.round(JSON.stringify([s.cadre, s.notions, s.recit, s.retenir]).split(/\s+/).length / 200)));
 const temps = (n) => `${n} min`;
-const compter = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 function afficher(titre, html) {
   document.title = titre ? `${titre} · Code Cursus` : "Code Cursus";
   app.innerHTML = html;
@@ -83,21 +79,21 @@ function afficher(titre, html) {
 // Le bouton principal, à la largeur de son texte.
 const etiquette = (texte) => `<span>${h(texte)}</span>${pixels("suite", 2)}`;
 const bouton = (texte, href) => `<a class="bouton" href="${href}">${etiquette(texte)}</a>`;
-/* Le bas de page d'une étape : une carte avec le quiz, puis une ligne avec l'étape précédente et la suivante. La suivante reste verrouillée tant que le quiz n'est pas réussi. */
+/* Le bas de page d'une étape : le bouton du quiz, puis une ligne avec l'étape précédente et la suivante. La suivante reste verrouillée tant que le quiz n'est pas réussi. */
 // L'icône reste collée au dernier mot. Sur téléphone, seule la note se voit, avec sa propre icône : « Étape suivante ».
 const avecIcone = (nom, icone) => { const i = nom.lastIndexOf(" ") + 1; return `${h(nom.slice(0, i))}<span class="lie">${h(nom.slice(i))}${pixels(icone, 2)}</span>`; };
 const lienFin = (href, note, nom, classe = "") => href ? `<a class="${classe}" href="${href}"><small>${note}${classe ? pixels("suite", 2) : ""}</small><span class="nom">${classe ? avecIcone(nom, "suite") : h(nom)}</span></a>`
   : `<p class="${classe} fermee"><small>${note}${pixels("cadenas", 2)}</small><span class="nom">${avecIcone(nom, "cadenas")}<span class="cache">, à venir</span></span></p>`;
 function fin(p, s) {
-  const n = nombreRappels(p, s), fait = p.fait[s.id], note = fait || p.essais[s.id], avant = SUJETS[SUJETS.indexOf(s) - 1], apres = SUJETS[SUJETS.indexOf(s) + 1];
+  const fait = p.fait[s.id], note = fait || p.essais[s.id], avant = SUJETS[SUJETS.indexOf(s) - 1], apres = SUJETS[SUJETS.indexOf(s) + 1];
   const suite = apres ? lienFin(ouverte(p, apres) && `#/${apres.id}`, "Étape suivante", apres.titre, "suivante") : "";
-  return `<nav class="fin" aria-label="Quiz et étapes voisines"><section class="apres${fait ? " fait" : ""}"><div class="mots"><p class="doux">Quiz</p><h2>${h(LEGENDES[s.id].quiz)}</h2><p>${note ? `Meilleur score : ${note.score} sur ${note.total}` : compter(s.quiz.length, "question") + (n ? ` et ${compter(n, "rappel")}` : "")}</p></div>${bouton(note ? "Refaire le quiz" : "Faire le quiz", `#/${s.id}/quiz`)}</section>
+  return `<nav class="fin${fait ? " fait" : ""}" aria-label="Quiz et étapes voisines">${bouton(note ? `Refaire le quiz (${note.score} sur ${note.total})` : "Faire le quiz", `#/${s.id}/quiz`)}
     <div class="autres">${avant && ouverte(p, avant) ? lienFin(`#/${avant.id}`, "Étape précédente", avant.titre) : ""}${suite}</div></nav>`;
 }
 
 /* Accueil : une étape par écran, comme une couverture. On passe de l'une à l'autre du doigt, à la molette, au clavier, ou avec la progression en bas. */
 const TAGS = ["Machine", "Code", "Langages", "Données", "Réseaux", "Logiciel", "IA", "Métiers"];
-const tag = (k) => `<span class="tag" data-partie="${OBJETS_PARTIES[k]}">${TAGS[k]}</span>`;
+const tag = (k) => `<span class="tag" data-partie="${OBJETS_PARTIES[k]}">#${TAGS[k]}</span>`;
 const rang = (s) => SUJETS.indexOf(s) + 1;
 const etatBref = (p, s) => (ouverte(p, s) && { encours: ETATS.encours, lue: ETATS.lue }[etat(p, s)] || temps(duree(s)));
 const boutonEtape = (p, s) => !ouverte(p, s) ? `<button type="button" class="bouton" aria-label="À venir. Aller à la dernière étape ouverte : ${h(suivant(p).titre)}"><span>À venir</span>${pixels("cadenas", 2)}</button>` : bouton(ACTIONS[etat(p, s)], `#/${s.id}${etat(p, s) === "lue" ? "/quiz" : ""}`);
@@ -261,11 +257,11 @@ const passages = (s) => texte(s).replaceAll("<p>", '<p class="passage">');
 // Le récit : paragraphes, exemples et pratiques se suivent. Un « titre » ouvre une section.
 const recit = (suite, s) => suite.map((b, i) => glisser(s, i) + (typeof b === "string" ? passages(b)
   : b.titre ? `</section><section data-titre="${h(b.titre)}"><h2>${h(souder(b.titre))}</h2>`
-  : b.cas ? `<div class="cas-illustre passage"><h3><small>Exemple</small>${h(b.cas.titre)}</h3>${imageCas(s)}${texte(b.cas.texte)}</div>`
-  : b.exemple ? `<div class="exemple passage"><h3>${h(b.exemple.titre)}</h3>${b.exemple.consigne ? `<div class="consigne">${texte(b.exemple.consigne)}</div>` : ""}<div class="scene"></div></div>`
+  : b.cas ? `<div class="cas-illustre encart passage"><h3>${h(b.cas.titre)}</h3>${imageCas(s)}${texte(b.cas.texte)}</div>`
+  : b.exemple ? `<div class="exemple encart passage${seManipule(b.exemple) ? " manipulable" : ""}">${seManipule(b.exemple) ? main : ""}<h3>${h(b.exemple.titre)}</h3>${b.exemple.consigne ? `<div class="consigne">${texte(b.exemple.consigne)}</div>` : ""}<div class="scene"></div></div>`
   : `<div class="pratique passage"><h3>${h(b.pratique.titre)}</h3><div class="exercice"></div></div>`)).join("") + glisser(s, suite.length);
 // La seconde image d'une étape, glissée dans son récit.
-const glisser = (s, i) => { const { place, concept } = LEGENDES[s.id]; return place === i ? figureVue(`concepts/${s.id}`, concept) : ""; };
+const glisser = (s, i) => { const { place, titre, concept } = LEGENDES[s.id]; return place === i ? `<div class="exemple encart passage"><h3>${h(titre)}</h3><div class="vue"><div class="cadre">${illustration(`concepts/${s.id}`, concept)}</div></div></div>` : ""; };
 function sujet(s) {
   const p = lire(), pos = p.lu[s.id], reprendre = etat(p, s) === "encours";
   afficher(s.titre, `${tete(`${h(s.titre)}<small>${rang(s)}/${SUJETS.length}</small>`, VERS_ACCUEIL(), true)}<div class="ecran lecon page-cours">
@@ -277,7 +273,7 @@ function sujet(s) {
         </section>${presentation(s)}
       <section data-titre="${h(s.titre)}"><p class="question passage">${ligne(souder(s.question))}</p>
         ${recit(s.recit, s)}</section>
-      <section data-titre="À retenir"><h2>À retenir</h2><div class="retenir">${passages(s.retenir)}</div>
+      <section data-titre="${h(s.titreRetenir)}"><div class="retenir encart">${elephant}<h2>${h(souder(s.titreRetenir))}</h2>${passages(s.retenir)}</div>
         <details><summary>${pixels("chevron")}Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
     </main>
     ${fin(p, s)}</div>`);
@@ -285,6 +281,8 @@ function sujet(s) {
   const scenes = app.querySelectorAll(".exemple .scene"), exercices = app.querySelectorAll(".exercice");
   s.recit.filter((b) => b.exemple).forEach(({ exemple: x }, i) => MOULES[x.moule](scenes[i], x));
   s.recit.filter((b) => b.pratique).forEach(({ pratique: q }, i) => PRATIQUES[q.ordre ? "ordre" : q.lignes ? "ligne" : "choix"](exercices[i], q));
+  // Les exemples viennent d'apporter leurs images.
+  monterObjets();
 
   const blocs = [...app.querySelectorAll(".passage")];
   lecture = { s, blocs, i: 0, fini: !!pos?.fini };
@@ -305,7 +303,7 @@ function suivre() {
   avancer();
   const reste = racine.scrollHeight - innerHeight;
   lecture.i = scrollY < 60 ? 0 : Math.max(0, lecture.blocs.findLastIndex((b) => b.getBoundingClientRect().top <= innerHeight * 0.32));
-  // La lecture est finie quand la carte du bas apparaît.
+  // La lecture est finie quand le bouton du quiz apparaît.
   if (reste > 0 && app.querySelector(".fin").getBoundingClientRect().top < innerHeight - 60) lecture.fini = true;
   clearTimeout(lecture.minuteur);
   lecture.minuteur = setTimeout(retenir, 250);
