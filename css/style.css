@@ -60,7 +60,6 @@ body { min-height: 100dvh; background: var(--fond); color: var(--encre); font: 4
 h1 { font: 900 2.8rem/1 var(--titre); letter-spacing: -0.04em; }
 h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
-h1, h2, h3, p, dd { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
@@ -245,7 +244,7 @@ button.ic { margin-right: -8.5px; }
 .passage { margin: 0 -14px 6px; padding: 5px 14px; border-radius: var(--r); transition: background-color 1.2s; }
 .passage.marque { background-color: var(--marque); transition: none; }
 /* La question qui ouvre l'étape, en exergue entre deux filets. */
-.question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.6rem; font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; text-wrap: pretty; }
+.question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.6rem; font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; }
 /* Dans une page, une carte garde la largeur du texte : elle ne touche pas les bords de l'écran. */
 .encart.passage, .retenir { margin-inline: 0; padding: 20px 18px; background: none; }
 .encart.marque { --contour: var(--vif); }
@@ -400,7 +399,7 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .bulle code { background: var(--fond); }
 .origine { margin-top: 8px; color: var(--doux); font-size: 0.9375rem; }
 .quiz main { min-width: 0; }
-.quiz .consigne { font-size: 1.6rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; margin: 8px 0 24px; text-wrap: pretty; }
+.quiz .consigne { font-size: 1.6rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; margin: 8px 0 24px; }
 /* Le résultat remplit l'écran : le titre au centre, les deux boutons en bas, toujours visibles. */
 .resultat { display: flex; flex-direction: column; min-height: calc(100vh - 56px - env(safe-area-inset-top)); min-height: calc(100dvh - 56px - env(safe-area-inset-top)); padding-bottom: 0; }
 .resultat main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
