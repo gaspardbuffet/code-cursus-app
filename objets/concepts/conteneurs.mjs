@@ -1,2 +1,2 @@
 import {zoom} from './pieces.mjs';import {PIECES} from './pieces-logiciel.mjs';import {choix} from '../atelier.mjs';
-export default zoom('logiciel',PIECES['environnement'],{});
+export default zoom('logiciel',PIECES['conteneurs'],{});
