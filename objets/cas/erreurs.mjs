@@ -1,0 +1,7 @@
+// Le colis annonce la livraison gratuite, mais le ticket de caisse compte 5 euros de trop.
+import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
+export default scene({u:[112,94],d:62,h:78,n:4,suite:tenir([0,2],[1,2],[2,2],[3,16]),debut:6,ms:150},(k,e)=>{
+ const y=choix(28,22);colis(k,-4,y,0,44,(u,v,a,h)=>v>10&&v<30&&u>4&&u<a-4?(mot(k,'LIVRAISON',u,v,a/2,16,1)||mot(k,'GRATUITE',u,v,a/2,24,1)?['blanc',5,0xffffff]:['vert',1.6,0x3fae7e]):null,{h:38,p:36});
+ const t=en(k,2,choix(-28,-24),0,1),h=[14,28,42,56][e];t.r(-13,-18,0,13,18,16,3,['roc',2]);t.b(-6,-14,16,6,14,17,['roc',.6]);
+ t.b(-1,-12.6,17,1,12.6,17+h,['blanc',5],{mou:true,face:(u,v)=>{v+=0;const b=(n)=>mot(t,n[0],u,v,n[1],n[2],n[3]??1);if(b(['TICKET',12.6,6]))return ['ardoise',1.6];if(b(['50',18,16]))return ['noir',0];if(u>3&&u<10&&abs(v-16)<.8)return ['ardoise',3];if(b(['+5',18,25]))return ['rouge',2,0xe04030];if(u>3&&u<10&&abs(v-25)<.8)return ['ardoise',3];if(abs(v-31)<.5&&u>3&&u<22)return ['ardoise',2];if(b(['55€',12.8,40,max(1,floor(t.s*1.25))]))return ['rouge',2,0xe04030];return ['blanc',5,JOUR];}});
+ t.b(12.6,-8,5,13.6,2,9,['vert',2.6,VERT]);});

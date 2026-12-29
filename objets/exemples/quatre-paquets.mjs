@@ -1,0 +1,7 @@
+// Quatre paquets numérotés portent « BONNES VACANCES ». La place du 3 est vide, puis le paquet renvoyé vient la remplir.
+import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,taille,mots,bloc,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
+const M=['BONN','ES V','ACAN','CES'];
+export default scene({u:[136,98],d:40,h:[52,60],n:4,suite:tenir([0,14],[1,1],[2,1],[3,14]),ms:150},(k,e)=>{const p=choix(33,24),a=choix(29,22),h=choix(26,24);
+ k.b(-14,-p*2-1,0,14,p*2+1,8,['noyer',3],{dessus:(u,v)=>{const i=floor((u-1)/p),q=u-1-i*p;return i===2&&e<3&&q>1.5&&q<p-1.5&&v>2.5&&v<25.5&&(q<3||q>p-3||v<4||v>24)?['rouge',2.8,ROUGE]:null;},face:(u,v)=>{const i=floor((u-1)/p);return i===2&&e<3&&mot(k,'3',u,v,1+p*2.5,4.2,1)?['rouge',3,ROUGE]:null;}});
+ for(let i=0;i<4;i++){const y=p*1.5-i*p,r=i===2;if(r&&!e)continue;k.b(-11,y-a/2,8+(r?[0,16,7,0][e]:0),11,y+a/2,8+h+(r?[0,16,7,0][e]:0),r?['rouge',2.8,ROUGE]:['sable',2.6],{dessus:(u)=>abs(u-a/2)<1.6?['sable',4]:null,
+  face:(u,v)=>mot(k,String(i+1),u,v,a/2,h*.3,choix(3,2))?(r?['blanc',5,0xffffff]:['rouge',2.6,0xe04030]):v>h*.56&&v<h*.92&&u>1.5&&u<a-1.5?(mot(k,M[i],u,v,a/2,h*.74,taille(k,a-4,4,2))?['noir',0]:['blanc',4.8]):null});}});

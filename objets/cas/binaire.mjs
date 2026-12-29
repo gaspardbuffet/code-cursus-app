@@ -1,0 +1,12 @@
+// Le Haus des Lehrers, à Berlin, en 2001 : 18 fenêtres sur 8 étages servent d'écran. Un cœur, puis une partie de Pong. D'après la photo de Gaspard.
+import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
+const C=choix(8,7),R=choix(10,9),L=18*C+4,HP=8,HV=choix(20,14),HF=choix(16,14),Z=HP+HV+HF,HT=Z+8*R+4,D=choix(40,34);
+const COEUR=['....###...###.....','...#####.#####....','..#############...','..#############...','...###########....','....#########.....','......#####.......','........#.........'];
+const balle=[[8,4],[10,3],[12,2],[14,3],[12,4],[10,5],[8,6],[6,5],[4,4],[6,3]],pong=(b)=>(i,j)=>{const [x,y]=balle[b],g=min(5,max(0,(x<9?y:4)-1)),d=min(5,max(0,(x>=9?y:4)-1));return i===x&&j===y||i===0&&j>=g&&j<g+3||i===17&&j>=d&&j<d+3;};
+export default scene({u:[300,150],d:145,h:[128,122],max:1,n:11,suite:[...Array(18).fill(0),...balle.flatMap((_,i)=>[i+1,i+1]),...balle.flatMap((_,i)=>[i+1,i+1])],ms:170},(k,e)=>{
+ const on=e?pong(e-1):(i,j)=>COEUR[j][i]==='#';
+ for(let i=0;i<choix(10,9);i++){k.b(D/2-5,-L/2+3+i*(L-9)/choix(9,8),0,D/2-2,-L/2+6+i*(L-9)/choix(9,8),HP,['acier',3.4]);}k.b(-D/2+4,-L/2+8,0,D/2-12,L/2-8,HP,['roc',.8]);
+ k.b(-D/2,-L/2,HP,D/2,L/2,HP+HV,['roc',1.4],{face:(u,v)=>v<1.4||mod(v,HV/2)<1.4||mod(u,C/2+1)<1?['roc',.8]:hash(floor(u/(C/2+1)),floor(v/(HV/2)))>.3?['cable',2.4,0xffa850]:['cuivre',2,0x9a5a30]});
+ k.b(-D/2-2,-L/2-2,Z-HF,D/2+2,L/2+2,Z,['lin',2.6],{face:(u,v)=>{if(v<1||v>HF-1.5)return ['lin',3];const a=floor(u/3),b=floor(v/3),q=hash(a,b,2),d=hypot(u-L*.45,v-HF/2);return d<HF*.42?(d<HF*.2?['jaune',2.6]:['rouge',2]):q<.25?['mer',3]:q<.45?['cuivre',2]:q<.6?['jaune',2]:q<.75?['vert',1.6]:['lin',2.4];}});
+ k.b(-D/2,-L/2,Z,D/2,L/2,HT,['bal',1.6],{face(u,v){const i=floor((u-2)/C),j=floor((v-2)/R),a=mod(u-2,C),b=mod(v-2,R);if(i<0||i>17||j<0||j>7||a<1.2||b<1.6)return ['bal',1];return on(i,j)?(b<3?['jaune',2.2,0xffc860]:['jaune',3.4,0xffeaa0]):['bal',.3,0x141a38];},cote:(u,v)=>mod(v-2,R)<1.6?['bal',.6]:null,dessus:(u,v)=>u<3||v<3||u>L-3||v>D-3?['bal',2.6]:['bal',2]});
+ k.b(-D/2+6,-L*.36,HT,D/2-14,-L*.16,HT+4,['bal',2]);k.b(-D/2+6,L*.16,HT,D/2-14,L*.36,HT+4,['bal',2]);});

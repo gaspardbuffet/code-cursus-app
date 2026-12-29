@@ -57,11 +57,10 @@
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; background: var(--fond); color: var(--encre); font: 400 1.0625rem/1.55 var(--corps); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { text-wrap: balance; }
 h1 { font: 900 2.8rem/1 var(--titre); letter-spacing: -0.04em; }
 h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
-p { text-wrap: pretty; }
+h1, h2, h3, p, dd { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
@@ -97,18 +96,18 @@ button.ic { margin-right: -8.5px; }
 .description { max-width: 40em; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
 .description + .doux { margin: 10px 0 26px; }
 .heros { margin: 14px 0 22px; }
+/* En tête d'une étape, l'image respire : de l'air sous la barre, un peu plus avant le titre. */
+.texte > .heros { margin: 32px 0 44px; }
 
 /* Les images. --z : la plus grande taille voulue d'un pixel du dessin, arrondie dans js/images.js. */
 .illustration { display: block; max-width: none; image-rendering: pixelated; --z: 1.5; }
 .illustration.lisse { image-rendering: auto; }
 .cadre { display: grid; justify-items: center; min-width: 0; }
-/* L'image glissée dans le récit, avec sa légende. */
-.image { margin: 34px 0; }
-.image figcaption { max-width: 36em; margin: 12px auto 0; color: var(--doux); font-size: 0.9375rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+.vue .cadre, .cas .cadre { margin-block: 6px 14px; }
 /* Le bouton principal : à la largeur de son texte, aligné à gauche avec lui. */
 .bouton { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; width: fit-content; max-width: 100%; height: 56px; padding: 0 26px; border: 0; background: none; color: var(--sur-vif); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 /* Son ombre, puis sa face : la même forme, aux coins arrondis en pixels. À l'appui, la face et le texte recouvrent l'ombre. Le bouton lui-même ne bouge pas : un clic sur le bord n'est jamais perdu. */
-.bouton::before, .bouton::after, .carte::before, .apres::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 calc(3 * var(--p)), var(--p) calc(3 * var(--p)), var(--p) var(--p), calc(3 * var(--p)) var(--p), calc(3 * var(--p)) 0, calc(100% - 3 * var(--p)) 0, calc(100% - 3 * var(--p)) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(3 * var(--p)), 100% calc(3 * var(--p)), 100% calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) 100%, calc(3 * var(--p)) 100%, calc(3 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - 3 * var(--p)), 0 calc(100% - 3 * var(--p))); }
+.bouton::before, .bouton::after, .carte::before, .encart::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 calc(3 * var(--p)), var(--p) calc(3 * var(--p)), var(--p) var(--p), calc(3 * var(--p)) var(--p), calc(3 * var(--p)) 0, calc(100% - 3 * var(--p)) 0, calc(100% - 3 * var(--p)) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(3 * var(--p)), 100% calc(3 * var(--p)), 100% calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - 3 * var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) calc(100% - var(--p)), calc(100% - 3 * var(--p)) 100%, calc(3 * var(--p)) 100%, calc(3 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - 3 * var(--p)), 0 calc(100% - 3 * var(--p))); }
 .bouton::before { background: var(--ombre); translate: calc(2 * var(--p)) calc(2 * var(--p)); }
 /* La face, et sa fine bordure intérieure : trois rectangles centrés laissent voir un pixel plus clair tout autour, coins compris. */
 .bouton::after { color: var(--vif); background: linear-gradient(currentColor 0 0) center / calc(100% - 6 * var(--p)) calc(100% - 2 * var(--p)) no-repeat, linear-gradient(currentColor 0 0) center / calc(100% - 4 * var(--p)) calc(100% - 4 * var(--p)) no-repeat, linear-gradient(currentColor 0 0) center / calc(100% - 2 * var(--p)) calc(100% - 6 * var(--p)) no-repeat, linear-gradient(var(--lisere) 0 0), linear-gradient(currentColor 0 0); transition: color 0.2s, translate 0.14s ease-out; }
@@ -124,14 +123,9 @@ button.ic { margin-right: -8.5px; }
 /* Dans le quiz, il a la largeur des réponses. */
 .suite-quiz .bouton { width: 100%; margin-top: 20px; }
 .lecon { padding-bottom: 40px; }
-/* La fin d'une étape : une carte neutre pour avancer, puis une ligne avec les étapes voisines. */
+/* La fin d'une étape : le bouton du quiz sur toute la largeur, puis une ligne avec les étapes voisines. */
 .fin { margin-top: 36px; }
-.apres { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: end; gap: 20px 32px; margin-inline: -16px; padding: 20px 16px 24px; }
-@media (min-width: 720px) { .apres { margin-inline: -28px; padding: 26px 28px 30px; } }
-.apres::before { --p: 4px; background: var(--bloc); }
-.apres .mots { flex: 1 1 300px; min-width: 0; line-height: 1.45; }
-.apres h2 { margin: 4px 0 8px -1px; font: 900 clamp(1.8rem, 8.6vw, 2.3rem)/1 var(--titre); letter-spacing: -0.04em; }
-.apres .bouton { margin-left: auto; }
+.fin .bouton { width: 100%; }
 .autres { display: flex; justify-content: space-between; gap: 24px; margin-top: 12px; }
 .autres a { display: block; padding: 10px 0; line-height: 1.3; }
 .autres small { display: block; margin-bottom: 2px; white-space: nowrap; }
@@ -169,7 +163,11 @@ button.ic { margin-right: -8.5px; }
 /* Une carte, à la couleur de son thème, avec les coins en pixels du bouton. Les bords des voisines dépassent. */
 .cartes li { flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; view-timeline: --passage inline; }
 .carte { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100%; padding: 0 20px 22px; overflow: hidden; cursor: pointer; }
-.carte::before { --p: 4px; background: color-mix(in srgb, var(--dessus) 15%, var(--fond)); }
+/* Les cartes ont les pixels du bouton : un fond léger, et un contour d'un seul pixel. */
+.carte, .encart { --face: var(--fond); --contour: color-mix(in srgb, var(--dessus) 42%, var(--fond)); }
+.carte { --face: color-mix(in srgb, var(--dessus) 10%, var(--fond)); }
+.carte::before, .encart::before { background: linear-gradient(var(--face) 0 0) center / calc(100% - 6 * var(--p)) calc(100% - 2 * var(--p)) no-repeat, linear-gradient(var(--face) 0 0) center / calc(100% - 4 * var(--p)) calc(100% - 4 * var(--p)) no-repeat, linear-gradient(var(--face) 0 0) center / calc(100% - 2 * var(--p)) calc(100% - 6 * var(--p)) no-repeat, var(--contour); }
+.encart { position: relative; isolation: isolate; }
 .carte > * { min-width: 0; }
 /* Une carte qui s'éloigne recule et s'estompe, au rythme du doigt : celle du centre se détache. Son cadre, lui, ne bouge pas : c'est sur lui que la rangée se cale. */
 @supports (animation-timeline: view()) {
@@ -188,11 +186,11 @@ button.ic { margin-right: -8.5px; }
 
 /* À faire : l'image est imprimée d'une seule encre, celle de son thème. Validée : elle a toutes ses couleurs, une étiquette, et un bouton qui n'est plus rouge. */
 .avenir .illustration, .manque .heros .illustration { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); }
-.fait .carte::before { background: color-mix(in srgb, var(--dessus) 34%, var(--fond)); }
+.fait .carte { --face: color-mix(in srgb, var(--dessus) 24%, var(--fond)); --contour: var(--dessus); }
 .validee { position: absolute; top: 18px; left: 20px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 10px; background: var(--cote); color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
 .fait .cadre { margin-top: 52px; }
 .fait small { color: var(--encre); }
-.apres.fait .bouton { --ombre: var(--pale); }
+.fin.fait .bouton { --ombre: var(--pale); }
 .fait .bouton { --vif: var(--encre); --survol: var(--encre); --appui: var(--encre); --sur-vif: var(--fond); --ombre: var(--dessus); }
 /* Verrouillée : le bouton est à plat, sans ombre ni appui. Toute la carte ramène à la dernière étape ouverte. */
 .avenir .bouton { --ombre: transparent; --lisere: var(--vif); --vif: color-mix(in srgb, var(--encre) 11%, color-mix(in srgb, var(--dessus) 15%, var(--fond))); --survol: var(--vif); --appui: var(--vif); color: var(--encre); }
@@ -247,14 +245,49 @@ button.ic { margin-right: -8.5px; }
 .passage { margin: 0 -14px 6px; padding: 5px 14px; border-radius: var(--r); transition: background-color 1.2s; }
 .passage.marque { background-color: var(--marque); transition: none; }
 /* La question qui ouvre l'étape, en exergue entre deux filets. */
-.question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.6rem; font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; text-wrap: balance; }
-.exemple { margin: 24px 0; padding: 20px 16px; background-color: var(--bloc); }
-.exemple.marque { background-color: var(--marque); }
+.question { --filet: linear-gradient(var(--trait), var(--trait)); margin-block: 36px; padding-block: 26px 28px; border-radius: 0; background: var(--filet) 14px 0 / calc(100% - 28px) 1px no-repeat, var(--filet) 14px 100% / calc(100% - 28px) 1px no-repeat; font-size: 1.6rem; font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; text-wrap: pretty; }
+/* Dans une page, une carte garde la largeur du texte : elle ne touche pas les bords de l'écran. */
+.encart.passage, .retenir { margin-inline: 0; padding: 20px 18px; background: none; }
+.encart.marque { --contour: var(--vif); }
+/* Une illustration ou un exemple : une carte neutre. Seules deux cartes sont teintées, et de la même façon dans toutes les étapes : les notions en jaune, « À retenir » en bleu. */
+.exemple, .cas-illustre { --contour: var(--trait); --face: var(--bloc); margin-block: 24px; }
+/* La situation de départ et les notions, avant la question. */
+.texte .ouverture h2 { margin: 34px 0 8px; }
+.encart.notions { margin-block: 76px 0; padding-block: 6px; }
+.notions { --accent: #f2b82e; }
+.retenir { --accent: #5b86d8; }
+.notions, .retenir { --face: color-mix(in srgb, var(--accent) 12%, var(--fond)); --contour: color-mix(in srgb, var(--accent) 50%, var(--fond)); }
+.notions dl > div { padding: 13px 0; }
+.notions dl > div + div { border-top: 1px solid color-mix(in srgb, var(--accent) 34%, var(--fond)); }
+.notions dt { font-weight: 600; }
+.notions dt small { display: block; font-weight: 400; }
+.notions dd { margin: 3px 0 0; line-height: 1.4; }
+/* L'exemple : une image, puis son histoire. */
+.cas-illustre .cadre { margin: 20px 0; }
+.cas-illustre p + p { margin-top: 0.7em; }
 .consigne { line-height: 1.45; margin: 4px 0 18px; }
-.exemple h3 + .scene { margin-top: 16px; }
+.exemple h3 + :is(.scene, .vue) { margin-top: 16px; }
 .consigne p + p { margin-top: 0.6em; }
 .pratique { margin-top: 30px; margin-bottom: 0; }
-.retenir .passage { font-size: 1.3rem; line-height: 1.38; letter-spacing: -0.01em; }
+/* La conclusion : une carte bleue, et un éléphant posé sur son bord. */
+.retenir { margin-top: 92px; padding-bottom: 14px; }
+.texte .retenir h2 { margin: 4px 0 12px; }
+.retenir .passage { margin: 0 0 6px; padding-inline: 0; }
+.animal { position: absolute; right: 22px; bottom: calc(100% - var(--p)); width: 72px; height: 48px; shape-rendering: crispEdges; }
+.animal .corps { fill: var(--corps); }
+.animal .sombre { fill: var(--sombre); }
+.animal .oeil { fill: #0d0d0e; }
+.animal .clair { fill: var(--clair); }
+.singe { --corps: #9a6240; --sombre: #633a26; --clair: #f0c795; }
+.elephant { --corps: #5b86d8; --sombre: #2b4c97; --clair: #fff; }
+/* La main du pointeur : elle dit qu'un exemple se manipule. Au clic, elle monte d'un seul pixel et un éclat paraît au bout du doigt, deux fois, puis elle se repose. Un mouvement plus ample ferait penser au défilement. */
+.main { top: 14px; right: 18px; bottom: auto; width: 24px; height: 30px; --clair: #fff; --sombre: #fff; animation: monter 4s step-end infinite; }
+.main .oeil { fill: #6b6b70; }
+.main .eclat { fill: var(--doux); animation: cliquer 4s step-end infinite; }
+@keyframes monter { 0%, 12% { transform: translateY(-2px); } 6%, 18%, 100% { transform: none; } }
+@keyframes cliquer { 0%, 12% { opacity: 1; } 6%, 18%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .main, .main .eclat { animation: none; } }
+.manipulable h3 { padding-right: 40px; }
 details { margin: 22px 0 16px; color: var(--doux); }
 summary { display: flex; align-items: center; gap: 14px; width: fit-content; cursor: pointer; padding: 10px 0; }
 summary::-webkit-details-marker { display: none; }
@@ -263,8 +296,9 @@ summary .points { color: var(--encre); transition: transform 0.14s ease-out; }
 details a { display: inline-block; min-width: 24px; transition: color 0.15s; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Exemples */
-.exemple :not(pre) > code { background: var(--fond); }
+.encart :not(pre) > code { background: var(--fond); }
 .vue[aria-live] { min-height: 72px; }
+.cadre + .vue[aria-live] { min-height: 0; }
 .note { margin-top: 12px; line-height: 1.5; }
 .etiquette { font-size: 0.9375rem; color: var(--doux); margin: 14px 0 6px; }
 .grand { font: 900 clamp(1.8rem, 8.5vw, 2.7rem)/1.1 var(--titre); letter-spacing: -0.03em; }
@@ -312,39 +346,6 @@ tr.on td { font-weight: 600; }
 [data-partie="ia"] { --teinte: 214deg; --force: 2.6; --dessus: #9d83ea; --cote: #57429f; }
 [data-partie="metiers"] { --teinte: 0deg; --force: 1.8; --dessus: #dca43c; --cote: #85560f; }
 
-/* Les dessins des exemples, voir js/dessins.js */
-.scene svg { display: block; width: 100%; height: auto; font-family: var(--corps); }
-.scene .figure { max-width: 480px; margin-inline: auto; }
-.figure path { fill: none; stroke: var(--encre); stroke-width: 1.5; }
-.figure .d { fill: var(--fond); stroke: var(--cote); }
-.figure .dessus { fill: var(--dessus); stroke: var(--cote); }
-.figure .cote { fill: var(--cote); stroke: var(--cote); }
-.figure .bloc path { stroke-width: 1; stroke-linejoin: round; }
-.figure .trait { stroke-width: 3; }
-.figure .pointe { fill: var(--encre); stroke: none; }
-.figure .trait.r { stroke-width: 3; }
-.figure .pointe.r { fill: var(--vif); stroke: none; }
-.figure .r { stroke: var(--vif); stroke-width: 2; }
-.figure .pale, .figure .tirets { stroke: var(--pale); }
-.figure .tirets { stroke-dasharray: 4 4; }
-.figure .vif .dessus { fill: #ff8264; stroke: #9c1f0b; }
-.figure .vif .cote { fill: #b32a12; stroke: #9c1f0b; }
-.figure .vif .d { stroke: #9c1f0b; }
-.figure .plein .d { fill: color-mix(in srgb, var(--dessus) 28%, var(--fond)); }
-.figure .fond-vif { fill: var(--vif); stroke: none; }
-.figure .fond-encre { fill: var(--encre); stroke: none; }
-.figure .numero { fill: var(--fond); stroke: var(--encre); stroke-width: 1.5; }
-.figure .plein.vif .d { fill: #d42d12; }
-.figure .lampe { fill: #ffd860; stroke: #b5790c; }
-.figure .eteint path { fill: none; stroke: var(--pale); stroke-dasharray: 4 4; }
-.figure text { font-size: 14px; font-weight: 500; fill: var(--encre); text-anchor: middle; }
-.figure :is(.nom, .fort) { font-weight: 600; }
-.figure .petit { font-size: 12.5px; fill: var(--doux); }
-.figure .eteint text { fill: var(--doux); }
-.figure .mono { font-family: var(--mono); font-size: 13px; }
-.figure .debut-ligne { text-anchor: start; }
-.figure .fin-ligne { text-anchor: end; }
-
 /* Un déroulé et ses étapes, plusieurs cas côte à côte */
 .etapes { counter-reset: etape; display: grid; gap: 18px; }
 .vue + .etapes { margin-top: 18px; gap: 12px; }
@@ -355,25 +356,22 @@ tr.on td { font-weight: 600; }
 .cas > div { min-width: 0; }
 .cas > div > * + * { margin-top: 10px; }
 .cas p { line-height: 1.45; }
-:is(.code, .page, .etapes, .defile) + :is(.code, .page, .note, .defile, .figure, .etapes), .defile + .etiquette { margin-top: 14px; }
+:is(.code, .page, .etapes, .defile) + :is(.code, .page, .note, .defile, .cadre, .etapes), .defile + .etiquette { margin-top: 14px; }
 
 .reglages { display: grid; gap: 12px; margin-top: 18px; }
 .reglage label { display: grid; grid-template-columns: 1fr auto; gap: 3px; }
 .reglage output { font-weight: 600; font-variant-numeric: tabular-nums; }
 input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-color: var(--encre); }
-.lampes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 60px)); justify-content: center; gap: 10px; margin-bottom: 18px; }
-.lampes button { background: none; border: 0; padding: 0; }
-.lampes i { display: block; aspect-ratio: 1; background: var(--fond); box-shadow: inset 0 0 0 2px var(--pale), 0 7px var(--pale); }
-.lampes:not(.mosaique) { row-gap: 16px; }
-.lampes:not(.mosaique) small { margin-top: 14px; }
-.lampes small { display: block; margin-top: 6px; font-size: 1rem; }
-.lampes [aria-pressed="true"] i { background: #ffd860; box-shadow: inset 0 0 0 2px #b5790c, 0 7px #b5790c; }
-.mosaique { grid-template-columns: repeat(var(--n), minmax(0, 48px)); gap: 4px; }
-/* Un carreau foncé vaut 0, un carreau clair vaut 1, dans les deux thèmes. */
-/* Les chiffres reprennent la forme de la grille, centrés dessous. */
-.mosaique ~ .vue .code { text-align: center; word-spacing: 0.45em; }
-.mosaique i { background: #2b2a33; box-shadow: inset 0 0 0 2px var(--pale); }
-.mosaique [aria-pressed="true"] i { background: #ffffff; box-shadow: inset 0 0 0 2px var(--pale); }
+/* Une planche : les vues sont empilées dans l'image, et une seule se montre. */
+.planche { position: relative; }
+.planche img { object-fit: cover; object-position: 0 0; }
+.planche button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.planche button:focus-visible { outline-offset: -2px; }
+.cadre:has(> .planche) + .note { text-align: center; }
+/* La mosaïque : la vue allumée couvre la vue éteinte, et chaque bouton prend la forme penchée de son carreau. */
+.mosaique img + img { position: absolute; inset: 0 auto auto 0; object-position: 0 100%; }
+.mosaique button { clip-path: polygon(0 33.2%, 100% 0, 100% 66.8%, 0 100%); }
+.mosaique button:focus-visible { outline: 0; background: rgb(255 255 255 / 0.35); }
 
 /* Pratique et quiz */
 .reponses, .lignes { display: grid; gap: 8px; }
@@ -402,7 +400,7 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
 .bulle code { background: var(--fond); }
 .origine { margin-top: 8px; color: var(--doux); font-size: 0.9375rem; }
 .quiz main { min-width: 0; }
-.quiz .consigne { font-size: 1.6rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; margin: 8px 0 24px; text-wrap: balance; }
+.quiz .consigne { font-size: 1.6rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; margin: 8px 0 24px; text-wrap: pretty; }
 /* Le résultat remplit l'écran : le titre au centre, les deux boutons en bas, toujours visibles. */
 .resultat { display: flex; flex-direction: column; min-height: calc(100vh - 56px - env(safe-area-inset-top)); min-height: calc(100dvh - 56px - env(safe-area-inset-top)); padding-bottom: 0; }
 .resultat main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -430,10 +428,14 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; height: 34px; accent-col
   .page-cours h1 { font-size: 3.6rem; margin-bottom: 16px; }
   .page-cours { line-height: 1.6; }
   .description { font-size: 1.4375rem; }
+  .texte > .heros { margin: 48px 0 60px; }
   .texte h2 { font-size: 1.8rem; margin-top: 60px; }
   .question { margin-block: 46px; padding-block: 32px 36px; font-size: 2.1rem; }
-  .retenir .passage { font-size: 1.45rem; }
-  .exemple { padding: 26px 28px; margin-inline: -14px; }
+  .notions dl > div { display: grid; grid-template-columns: 13em 1fr; gap: 0 24px; }
+  .notions dd { margin: 0; }
+  .encart.passage, .retenir { padding: 26px 28px; }
+  .main { top: 20px; right: 28px; }
+  .encart.notions { padding-block: 10px; }
   .quiz main { padding-top: 28px; }
   .quiz .consigne { font-size: 2.1rem; margin-bottom: 28px; }
   .quiz .reponses button { min-height: 68px; padding: 12px 20px; grid-template-columns: 34px 1fr auto; }

@@ -2,6 +2,21 @@
 // source : le nom du fichier sans son format ni son thème. texte : ce qu'elle montre, ou rien si une légende le dit déjà.
 const illustration = (source, texte = "") => `<img class="illustration" data-source="${source}" alt="${h(texte)}">`;
 
+// L'image d'un exemple, dans un contenu. nom : celui de son fichier dans objets/exemples/. texte : ce qu'elle montre.
+const image = (nom, texte) => `<div class="cadre">${illustration(`exemples/${nom}`, texte)}</div>`;
+
+// Les deux petits animaux, posés sur le bord des cartes : un singe curieux pour les notions, un éléphant pour la mémoire. Une lettre par couleur.
+const animal = (nom, dessin) => {
+  const lignes = dessin.split("|");
+  return `<svg class="animal ${nom}" viewBox="0 0 ${lignes[0].length} ${lignes.length}" aria-hidden="true">${lignes.flatMap((l, y) => [...l].map((c, x) => (c === "." ? "" : `<path class="${{ "#": "corps", s: "sombre", k: "oeil", w: "clair", r: "eclat" }[c]}" d="M${x} ${y}h1v1h-1z"/>`))).join("")}</svg>`;
+};
+const singe = animal("singe", "...########.......|..##########......|.###ww##ww###.....|s##wwwwwwww##s....|ss#wkwwwwkw#ss....|s##wwwwwwww##s.##.|..#wwwsswww#..#..#|..##wwwwww##.....#|...########......#|..###wwww###....##|.##.#wwww#.#####..|.ss.sss.sss.ss....");
+const elephant = animal("elephant", "....####..........|...######.######..|..##ss###########.|..#ksss##########.|.##wssss#########s|.#.wsss##########s|##..ss###########s|#....############s|#....############.|##...###...###....|.....###...###....|.....sss...sss....");
+
+// La main du pointeur, au bout du titre d'un exemple qui se manipule.
+const main = animal("main", "...rr.......|r..rr..r....|.r....r.....|...kk.......|..kwwk......|..kwwk......|..kwwkkk....|..kwwkwwkkk.|kkkwwkwwkwwk|kwkwwwwwwwwk|kwwwwwwwwwsk|.kwwwwwwwwsk|.kswwwwwwwsk|..kwwwwwwsk.|..kkkkkkkkk.");
+const seManipule = (x) => ["curseurs", "planche", "mosaique"].includes(x.moule) || !!x.reagir;
+
 // Une image reste fixe si l'appareil demande moins d'animations.
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const TOILES = new Map();
@@ -22,7 +37,8 @@ function charger(el, source, format, w, h) {
   const adresse = `images/${source}-${format}-${document.documentElement.className === "dark" ? "nuit" : "jour"}.png`, voulue = adresse + calme.matches;
   if (el.dataset.vue === voulue) return;
   el.dataset.vue = voulue;
-  if (!calme.matches) { el.src = adresse; return; }
+  // Une planche ne bouge pas seule : elle garde toutes ses vues.
+  if (!calme.matches || el.closest(".planche")) { el.src = adresse; return; }
   const image = new Image();
   image.onload = () => {
     if (el.dataset.vue !== voulue) return;

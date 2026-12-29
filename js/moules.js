@@ -1,10 +1,13 @@
 // Les moules : des formes d'exemple réutilisables. L'histoire vient des contenus.
 const MOULES = {
-  // Les curseurs : changer une valeur, le résultat suit.
+  // Les curseurs : changer une valeur, le résultat suit. Avec une planche, l'illustration change aussi de vue.
   curseurs(el, s) {
     const etat = { ...s.etat };
-    el.innerHTML = `<div class="vue" aria-live="polite"></div><div class="reglages"></div>`;
-    const vue = el.querySelector(".vue"), montrer = () => { vue.innerHTML = s.vue(etat); };
+    el.innerHTML = (s.planche ? `<div class="cadre"><div class="planche">${illustration(`exemples/${s.planche.nom}`, s.planche.texte)}</div></div>` : "") + `<div class="vue" aria-live="polite"></div><div class="reglages"></div>`;
+    const vue = el.querySelector(".vue"), montrer = () => {
+      vue.innerHTML = s.vue(etat);
+      if (s.planche) el.querySelector("img").style.objectPosition = `0 ${s.planche.vue(etat) / (s.planche.vues - 1) * 100}%`;
+    };
     for (const r of s.reglages) {
       const bloc = document.createElement("div"), val = (v) => (r.format ? r.format(v) : v);
       bloc.className = "reglage";
@@ -20,21 +23,48 @@ const MOULES = {
     montrer();
   },
 
-  // Les lampes : des lampes ou une mosaïque à modifier.
-  lampes(el, s) {
-    const etat = s.etat.map((l) => [...l]);
-    el.innerHTML = `<div class="lampes ${s.mosaique ? "mosaique" : ""}" style="--n:${etat[0].length}">${etat.map((l, y) => l.map((v, x) =>
-      `<button type="button" data-y="${y}" data-x="${x}" aria-pressed="${!!v}" aria-label="${s.valeurs ? "Lampe de valeur " + s.valeurs[x] : `Carreau ${x + 1}, rangée ${y + 1}`}"><i></i>${s.valeurs ? `<small>${s.valeurs[x]}</small>` : ""}</button>`).join("")).join("")}</div><div class="vue" aria-live="polite"></div>`;
-    const vue = el.querySelector(".vue");
-    el.querySelector(".lampes").addEventListener("click", (e) => {
+  // La mosaïque : un tableau illustré de cinq carreaux sur cinq, à toucher un par un.
+  // Le dessin a deux vues, tout éteint et tout allumé. La seconde est posée sur la première, découpée aux carreaux allumés.
+  mosaique(el, s) {
+    // La grille dans le dessin, en pour cent : son coin en haut à gauche, un pas vers la droite (qui monte aussi), un pas vers le bas.
+    const etat = s.etat.map((l) => [...l]), X = 14, Y = 35.3, L = 16.5, M = 5.58, H = 11.22, cases = etat.flatMap((l, y) => l.map((_, x) => [x, y]));
+    const coin = (x, y) => `${X + L * x}% ${Y - M * x + H * y}%`;
+    el.innerHTML = `<div class="cadre"><div class="planche mosaique">${illustration("exemples/mosaique", s.texte)}${illustration("exemples/mosaique")}${cases.map(([x, y]) =>
+      `<button type="button" data-x="${x}" data-y="${y}" aria-label="Carreau ${x + 1}, rangée ${y + 1}" style="left:${X + L * x}%;top:${Y - M * (x + 1) + H * y}%;width:${L}%;height:${H + M}%"></button>`).join("")}</div></div><p class="note" aria-live="polite"></p>`;
+    const allumee = el.querySelectorAll("img")[1];
+    const montrer = () => {
+      const contours = cases.filter(([x, y]) => etat[y][x]).flatMap(([x, y]) => ["0 0", coin(x, y), coin(x + 1, y), coin(x + 1, y + 1), coin(x, y + 1), coin(x, y), "0 0"]);
+      allumee.style.clipPath = `polygon(${contours.join(",") || "0 0"})`;
+      el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", !!etat[b.dataset.y][b.dataset.x]));
+      el.querySelector(".note").innerHTML = ligne(s.dit(etat));
+    };
+    el.querySelector(".mosaique").addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       const l = etat[b.dataset.y], x = b.dataset.x;
       l[x] = l[x] ? 0 : 1;
-      b.setAttribute("aria-pressed", !!l[x]);
-      vue.innerHTML = s.vue(etat);
+      montrer();
     });
-    vue.innerHTML = s.vue(etat);
+    montrer();
+  },
+
+  // La planche : une illustration dont on touche les objets. Toutes ses vues sont dans un seul fichier, de haut en bas.
+  // zones : la place des objets, en pour cent de l'image. vue : le numéro de la vue pour un état.
+  planche(el, s) {
+    const etat = [...s.etat];
+    el.innerHTML = `<div class="cadre"><div class="planche">${illustration(`exemples/${s.nom}`, s.texte)}${s.zones.map((z, i) => `<button type="button" data-i="${i}" aria-label="${h(z.nom)}" style="left:${z.x}%;top:${z.y}%;width:${z.l}%;height:${z.h}%"></button>`).join("")}</div></div><p class="note" aria-live="polite"></p>`;
+    const montrer = () => {
+      el.querySelector("img").style.objectPosition = `0 ${s.vue(etat) / (s.vues - 1) * 100}%`;
+      el.querySelectorAll(".planche button").forEach((b, i) => b.setAttribute("aria-pressed", !!etat[i]));
+      el.querySelector(".note").innerHTML = ligne(s.dit(etat));
+    };
+    el.querySelector(".planche").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      etat[b.dataset.i] = etat[b.dataset.i] ? 0 : 1;
+      montrer();
+    });
+    montrer();
   },
 
   // Les étapes : tout le déroulé d'un coup, une explication par étape.

@@ -22,19 +22,19 @@ Les huit parties n'ont pas de page : elles donnent un tag et une couleur à leur
 
 La tête de page est la même partout : elle colle en haut, et son texte et ses icônes s'alignent sur le contenu. Sur l'accueil, elle prend toute la largeur de la page. Son bouton passe du thème de l'appareil au jour, puis à la nuit. Pendant la lecture et le quiz, son filet suit l'avancée.
 
-Le bouton principal a la largeur de son texte. Dans le quiz, il a celle des réponses. Sur une carte, il est toujours en bas à droite. Pendant la lecture, il attend à la fin du texte.
+Le bouton principal a la largeur de son texte. Dans le quiz, il a celle des réponses. À la fin d'une étape, il prend toute la largeur de la page. Sur une carte, il est toujours en bas à droite. Pendant la lecture, il attend à la fin du texte.
 
 ### Le bas de page
 
-Une carte, en aplat neutre, porte le quiz et un titre tiré de ses questions. Une ligne, dessous, porte l'étape précédente à gauche et la suivante à droite. Sur téléphone, cette ligne ne donne pas leur nom.
+Un bouton sur toute la largeur ouvre le quiz, sans titre ni carte. Une ligne, dessous, porte l'étape précédente à gauche et la suivante à droite. Sur téléphone, cette ligne ne donne pas leur nom.
 
-| État | La carte | L'étape suivante |
+| État | Le bouton | L'étape suivante |
 |---|---|---|
-| Quiz pas encore réussi | Le nombre de questions, ou le meilleur score, et « Faire le quiz » ou « Refaire le quiz » en rouge | Verrouillée, avec un cadenas |
-| Étape validée | Le meilleur score, « Refaire le quiz » sans rouge | Ouverte, avec une flèche |
-| Dernière étape validée | Le meilleur score, « Refaire le quiz » | Rien : la flèche du haut ramène à l'accueil |
+| Quiz pas encore réussi | « Faire le quiz », ou « Refaire le quiz (4 sur 6) » avec le meilleur score, en rouge | Verrouillée, avec un cadenas |
+| Étape validée | « Refaire le quiz » avec le meilleur score, sans rouge | Ouverte, avec une flèche |
+| Dernière étape validée | « Refaire le quiz » avec le meilleur score | Rien : la flèche du haut ramène à l'accueil |
 
-Le résultat d'un quiz n'a pas cette carte. Le titre « Étape validée » est au centre, avec un lien pour refaire le quiz. En bas, « Relire l'étape » est à gauche et « Étape suivante » à droite, toujours visibles. Si une question a été manquée, le titre donne le score, l'image reste d'une seule encre et « Refaire le quiz » prend la place de « Étape suivante ». Le score se lit ensuite en bas de l'étape.
+Le résultat d'un quiz n'a pas ce bouton. Le titre « Étape validée » est au centre, avec un lien pour refaire le quiz. En bas, « Relire l'étape » est à gauche et « Étape suivante » à droite, toujours visibles. Si une question a été manquée, le titre donne le score, l'image reste d'une seule encre et « Refaire le quiz » prend la place de « Étape suivante ». Le score se lit ensuite en bas de l'étape.
 
 Les étapes s'ouvrent dans l'ordre. Sur l'accueil, une étape reste désactivée tant que les précédentes ne sont pas validées : sa carte se consulte, son bouton est gris et dit « À venir ». Un clic sur cette carte ramène à la dernière étape ouverte. Son adresse mène à la carte. Une étape validée reste toujours ouverte.
 
@@ -42,15 +42,16 @@ Les étapes s'ouvrent dans l'ordre. Sur l'accueil, une étape reste désactivée
 
 Une seule colonne, toujours dans cet ordre :
 
-1. **L'image** : elle montre le cas raconté dans l'introduction.
+1. **L'image** : elle montre le concept, ou le sujet de l'étape.
 2. **Le titre**, puis une phrase qui dit ce que l'étape apprend, et le temps de lecture.
-3. **L'introduction** : deux paragraphes qui racontent une situation, en phrases complètes, et montrent ce qu'elle a d'étonnant. Les faits sont vrais et sourcés, ou annoncés comme imaginaires.
-4. **La question** : elle découle de l'introduction. C'est une phrase mise en exergue entre deux filets, et non un titre.
-5. **Le récit** : un texte continu, avec ses exemples, ses pratiques et, dans 30 étapes, une seconde illustration légendée, qui montre l'idée elle-même.
-6. **À retenir** : la réponse complète à la question. Elle se comprend sans avoir lu la page.
-7. **Le quiz** : 5 ou 6 questions, une par notion importante, et deux `rappels`, posés plus tard dans le quiz d'autres étapes.
+3. **L'ouverture** : un titre qui dit la situation de départ (`titreCadre`), puis un paragraphe qui situe le sujet et le problème à résoudre, sans anecdote.
+4. **Les notions** : une carte jaune sans titre, où se tient un petit singe brun. Trois à cinq mots y sont présentés avec leur rôle, comme la distribution d'une pièce de théâtre. Les sigles y sont développés.
+5. **La question** : une phrase sur le concept, mise en exergue entre deux filets.
+6. **Le récit** : il explique le concept, avec ses figures et ses pratiques. **L'exemple** y arrive après l'idée qu'il illustre. Il a toujours une image et son propre fond. Dans certaines étapes, une seconde illustration légendée montre l'idée elle-même.
+7. **La conclusion** : une carte bleue avec un petit éléphant, dont le titre répond à la question (`titreRetenir`). Le résumé (`retenir`) est autoportant, et sa première phrase nomme et définit le sujet.
+8. **Le quiz** : 5 ou 6 questions, une par notion importante, et deux `rappels`, posés plus tard dans le quiz d'autres étapes.
 
-Dans le code, `recit` est une liste où se suivent des paragraphes, `{ titre }`, `{ exemple }` et `{ pratique }`. La phrase de description, le titre du quiz, les légendes et la place de la seconde illustration sont dans `js/legendes.js`.
+Dans le code, `recit` est une liste où se suivent des paragraphes, `{ titre }`, `{ cas }` (l'exemple illustré, un par étape), `{ exemple }` (une figure) et `{ pratique }`. `notions` contient des listes `[nom, sigle ou traduction, rôle]`. La phrase de description, les légendes et la place de la seconde illustration sont dans `js/legendes.js`.
 
 ## Écrire un contenu
 
@@ -59,8 +60,9 @@ Les règles de rédaction sont dans [docs/guide-redaction.md](docs/guide-redacti
 - Le texte annonce l'exemple, puis le commente.
 - Un exemple explique, sans mode d'emploi : pas de « Avancer », « Choisir » ou « Observer ». La consigne ne donne qu'un fait nécessaire.
 - Un déroulé ou une comparaison se voit d'un coup. Pas de Suivant / Précédent, ni de bouton qui cache un texte.
+- Un exemple qui se manipule porte une petite main de pointeur blanche au bout de son titre. Un éclat clignote au bout du doigt, comme un clic. Elle remplace un mode d'emploi.
 - Un curseur ne se justifie que si bouger la valeur apprend quelque chose.
-- Un exemple se regarde avant de se lire. S'il n'est pas déjà visuel (couleur, courbe, page web), un schéma en blocs montre le mécanisme. Le code et les tableaux de données restent tels quels quand ils sont le sujet.
+- Un exemple se regarde avant de se lire. S'il n'est pas déjà visuel (couleur, courbe, page web), une illustration en pixel art montre le mécanisme. Le code et les tableaux de données restent tels quels quand ils sont le sujet.
 - Dans le code, la bonne réponse d'une question s'écrit en premier. L'application mélange l'ordre.
 
 ## Les moules
@@ -69,16 +71,13 @@ Un moule est une forme d'exemple réutilisable, dans `js/moules.js`. Le contenu 
 
 | Moule | Ce qu'il permet |
 |---|---|
-| `figure` | un dessin, du code ou un tableau, avec des explications numérotées |
+| `figure` | une image, du code ou un tableau, avec des explications numérotées |
 | `cas` | plusieurs cas montrés ensemble, chacun avec son nom |
 | `pas` | toutes les étapes d'un déroulé, expliquées une à une |
 | `table` | un tableau simple |
-| `curseurs`, `lampes` | changer une valeur et voir le résultat |
+| `curseurs`, `mosaique` | changer une valeur et voir le résultat, sur une illustration si `planche` est donné aux curseurs |
+| `planche` | toucher les objets d'une illustration, qui change de vue |
 | `page` | du code web et son rendu réel |
-
-## Les dessins des exemples
-
-`js/dessins.js` fournit les outils : `dessin`, `boite`, `fleche`, `mot`, `trace`, `numero`, `croix`. Le cadre fait 360 de large. Un dessin montre une seule idée, avec le moins d'éléments possible : ce que le texte dit déjà n'y est pas répété. `boite` dessine un bloc à la couleur de la partie, comme dans les illustrations. Le rouge marque ce qu'il faut suivre, les pointillés ce qui est absent ou arrêté. Le dessin d'une étape s'écrit en haut de son fichier de contenu, et sa description sert aux lecteurs d'écran.
 
 ## Les fichiers
 
@@ -88,7 +87,6 @@ Un moule est une forme d'exemple réutilisable, dans `js/moules.js`. Le contenu 
 - `js/legendes.js` : la description de chaque étape, les légendes et les textes de remplacement des images
 - `js/images.js` : affiche les images, choisit le format et le thème
 - `js/moules.js` : les formes d'exemples et les exercices
-- `js/dessins.js` : les outils de dessin des exemples
 - `js/app.js` : les écrans, la position de lecture, la progression, le thème
 - `js/outils.js` : les fonctions partagées
 - `css/style.css` : l'apparence, thèmes clair et sombre
@@ -108,6 +106,8 @@ Les icônes sont dans `icons/`. `favicon.svg` montre deux accolades sans fond, d
 L'objet est seul : aucun sol, aucune plaque. Tout ce qui est montré se touche, se chevauche ou est relié, pour former un seul bloc. Un accessoire qui reste à l'écart est retiré.
 
 `objets/concepts/` contient la seconde image, sous le même nom que la première : la commande dessine les deux. Les objets de ces images sont dans les fichiers `pieces`, un par partie.
+
+`objets/cas/` contient l'image de l'exemple illustré d'une étape. `objets/exemples/` contient celles des autres exemples, appelées dans les textes par `image("nom", "description")`. Leurs objets communs (téléphone, serveur, colis, cadenas…) sont dans `objets/pieces-objets.mjs`. Pour redessiner une seule de ces images : `node objets/generer.mjs exemples/immeuble`.
 
 Sans nom, la commande redessine tout en une minute environ. Aucune dépendance n'est nécessaire. Pour regarder une scène sans toucher à l'application (demande ffmpeg) :
 
