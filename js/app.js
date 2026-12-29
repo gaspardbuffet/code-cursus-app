@@ -7,11 +7,15 @@ const OBJETS_PARTIES = ["machine", "code", "langages", "donnees", "reseaux", "lo
 const ACTIONS = { lire: "Commencer", encours: "Reprendre", lue: "Faire le quiz", validee: "Relire" };
 const ETATS = { encours: "En cours", lue: "Quiz à faire", validee: "Validée" };
 
-/* Progression : fait = quiz réussis, dans l'ordre, lu = où la lecture s'est arrêtée, et la part déjà vue, rappels = les questions déjà revues, et celles à revoir, essais = le meilleur score d'un quiz pas encore réussi. */
+/* Progression : fait = quiz terminés, dans l'ordre, avec leur meilleur score, lu = où la lecture s'est arrêtée, et la part déjà vue, rappels = les questions déjà revues, et celles à revoir. */
 ["code-cursus-progress-v1", "code-cursus-pause"].forEach((c) => localStorage.removeItem(c));
 function lire() {
-  const vide = { fait: {}, lu: {}, rappels: {}, essais: {} };
-  try { return { ...vide, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { return vide; }
+  const vide = { fait: {}, lu: {}, rappels: {} };
+  try {
+    // Avant, un quiz terminé avec des erreurs restait à part, dans « essais ». Il compte maintenant comme fait.
+    const { essais, ...p } = { ...vide, ...JSON.parse(localStorage.getItem(CLE)) };
+    return { ...p, fait: { ...p.fait, ...essais } };
+  } catch { return vide; }
 }
 function ecrire(changer) {
   const p = lire();
@@ -79,15 +83,15 @@ function afficher(titre, html) {
 // Le bouton principal, à la largeur de son texte.
 const etiquette = (texte) => `<span>${h(texte)}</span>${pixels("suite", 2)}`;
 const bouton = (texte, href) => `<a class="bouton" href="${href}">${etiquette(texte)}</a>`;
-/* Le bas de page d'une étape : le bouton du quiz, puis une ligne avec l'étape précédente et la suivante. La suivante reste verrouillée tant que le quiz n'est pas réussi. */
+/* Le bas de page d'une étape : le bouton du quiz, puis une ligne avec l'étape précédente et la suivante. La suivante reste verrouillée tant que le quiz n'est pas terminé. */
 // L'icône reste collée au dernier mot. Sur téléphone, seule la note se voit, avec sa propre icône : « Étape suivante ».
 const avecIcone = (nom, icone) => { const i = nom.lastIndexOf(" ") + 1; return `${h(nom.slice(0, i))}<span class="lie">${h(nom.slice(i))}${pixels(icone, 2)}</span>`; };
 const lienFin = (href, note, nom, classe = "") => href ? `<a class="${classe}" href="${href}"><small>${note}${classe ? pixels("suite", 2) : ""}</small><span class="nom">${classe ? avecIcone(nom, "suite") : h(nom)}</span></a>`
   : `<p class="${classe} fermee"><small>${note}${pixels("cadenas", 2)}</small><span class="nom">${avecIcone(nom, "cadenas")}<span class="cache">, à venir</span></span></p>`;
 function fin(p, s) {
-  const fait = p.fait[s.id], note = fait || p.essais[s.id], avant = SUJETS[SUJETS.indexOf(s) - 1], apres = SUJETS[SUJETS.indexOf(s) + 1];
+  const fait = p.fait[s.id], avant = SUJETS[SUJETS.indexOf(s) - 1], apres = SUJETS[SUJETS.indexOf(s) + 1];
   const suite = apres ? lienFin(ouverte(p, apres) && `#/${apres.id}`, "Étape suivante", apres.titre, "suivante") : "";
-  return `<nav class="fin${fait ? " fait" : ""}" aria-label="Quiz et étapes voisines">${bouton(note ? `Refaire le quiz (${note.score} sur ${note.total})` : "Faire le quiz", `#/${s.id}/quiz`)}
+  return `<nav class="fin${fait ? " fait" : ""}" aria-label="Quiz et étapes voisines">${bouton(fait ? `Refaire le quiz (${fait.score} sur ${fait.total})` : "Faire le quiz", `#/${s.id}/quiz`)}
     <div class="autres">${avant && ouverte(p, avant) ? lienFin(`#/${avant.id}`, "Étape précédente", avant.titre) : ""}${suite}</div></nav>`;
 }
 
@@ -373,21 +377,21 @@ function quiz(s) {
   };
   poser();
 }
-/* Le résultat. L'étape n'est validée que si toutes ses questions ont été réussies du premier coup, dans le même quiz. Les rappels ne comptent pas. Une étape déjà validée le reste. */
+/* Le résultat. Un quiz terminé valide l'étape, quel que soit le score. Le score compte les questions réussies du premier coup, sans les rappels. */
 function resultat(s, notes, rappels) {
   const score = notes.filter(Boolean).length, total = s.quiz.length;
-  const valide = score === total || !!lire().fait[s.id];
   ecrire((p) => {
-    const note = { score: Math.max(score, (p.fait[s.id] || p.essais[s.id])?.score || 0), total };
-    if (valide) { p.fait[s.id] = note; delete p.lu[s.id]; delete p.essais[s.id]; } else p.essais[s.id] = note;
+    p.fait[s.id] = { score: Math.max(score, p.fait[s.id]?.score || 0), total };
+    delete p.lu[s.id];
   });
   const apres = SUJETS[SUJETS.indexOf(s) + 1];
   const manquees = [...s.quiz.filter((_, i) => !notes[i]).map((q) => ({ q, t: s })), ...rappels.filter((r) => !r.juste)];
-  afficher(`${s.titre}, ${valide ? "étape validée" : "quiz à refaire"}`, `${tete(h(s.titre), VERS_ACCUEIL())}<div class="ecran quiz resultat${valide ? "" : " manque"} page-cours" data-partie="${nomPartie(s)}">
-      <main>${imageEtape(s)}<p class="doux">${h(s.titre)}</p><h1 tabindex="-1">${valide ? "Étape validée" : `${score} sur ${total}`}</h1>
-        ${valide ? `<p class="refaire"><a class="lien" href="#/${s.id}/quiz">Refaire le quiz</a></p>` : "<p>Il faut un sans-faute pour valider l'étape.</p>"}
+  afficher(`${s.titre}, étape validée`, `${tete(h(s.titre), VERS_ACCUEIL())}<div class="ecran quiz resultat page-cours" data-partie="${nomPartie(s)}">
+      <main>${imageEtape(s)}<p class="doux">${h(s.titre)}</p><h1 tabindex="-1">Étape validée</h1>
+        <p>${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total}</p>
+        <p class="refaire"><a class="lien" href="#/${s.id}/quiz">Refaire le quiz</a></p>
         ${manquees.length ? `<section class="revoir"><h2>À revoir</h2>${manquees.map(({ q, t }) => `<div><strong>${ligne(q.q)}</strong>${texte(q.pourquoi)}${t === s ? "" : `<a class="lien" href="#/${t.id}">Relire « ${h(t.titre)} »</a>`}</div>`).join("")}</section>` : ""}</main>
-      <nav class="sortie" aria-label="Après le quiz"><a class="bouton discret" href="#/${s.id}"><span>Relire l'étape</span></a>${!valide ? bouton("Refaire le quiz", `#/${s.id}/quiz`) : apres ? bouton("Étape suivante", `#/${apres.id}`) : ""}</nav></div>`);
+      <nav class="sortie" aria-label="Après le quiz"><a class="bouton discret" href="#/${s.id}"><span>Relire l'étape</span></a>${apres ? bouton("Étape suivante", `#/${apres.id}`) : ""}</nav></div>`);
   app.querySelector("h1").focus({ preventScroll: true });
 }
 

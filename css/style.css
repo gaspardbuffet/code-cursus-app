@@ -185,7 +185,7 @@ button.ic { margin-right: -8.5px; }
 .agir p { display: grid; line-height: 1.35; }
 
 /* À faire : l'image est imprimée d'une seule encre, celle de son thème. Validée : elle a toutes ses couleurs, une étiquette, et un bouton qui n'est plus rouge. */
-.avenir .illustration, .manque .heros .illustration { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); }
+.avenir .illustration { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); }
 .fait .carte { --face: color-mix(in srgb, var(--dessus) 24%, var(--fond)); --contour: var(--dessus); }
 .validee { position: absolute; top: 18px; left: 20px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 10px; background: var(--cote); color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
 .fait .cadre { margin-top: 52px; }
@@ -197,7 +197,7 @@ button.ic { margin-right: -8.5px; }
 .avenir .bouton::after, .avenir .bouton > *, .avenir .carte:hover .bouton .points { translate: none; transform: none; }
 .avenir .bouton:focus-visible { outline-color: var(--encre); }
 /* Au résultat du quiz, l'image prend ses couleurs. */
-.resultat:not(.manque) .heros .illustration { animation: colorer 1.4s 0.3s ease-out backwards; }
+.resultat .heros .illustration { animation: colorer 1.4s 0.3s ease-out backwards; }
 @keyframes colorer { from { filter: grayscale(1) contrast(0.8) brightness(1.12) sepia(1) hue-rotate(var(--teinte)) saturate(var(--force)); } to { filter: grayscale(0) contrast(1) brightness(1) sepia(0) hue-rotate(var(--teinte)) saturate(1); } }
 
 /* La progression : un bloc par étape, d'un bord à l'autre de l'écran. Couleur pleine, l'étape est validée. Le bloc le plus haut est celle qu'on regarde : il garde sa couleur. */

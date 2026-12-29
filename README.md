@@ -14,9 +14,9 @@ Puis ouvrir http://localhost:8000. Il n'y a ni installation ni compilation.
 
 ## Le parcours
 
-1. **Accueil** : une carte par étape, à la couleur de son thème. Le passage de l'une à l'autre se fait en glissant, à la molette, avec les flèches du clavier, ou avec la progression en bas de l'écran, absente sur téléphone : un bloc par étape, plein une fois l'étape validée. Une étape à faire a une image d'une seule encre, celle de son thème. Son quiz réussi lui donne toutes ses couleurs et l'étiquette « Validée ». L'accueil s'ouvre sur l'étape à suivre, ou sur celle qui vient d'être quittée.
-2. **Étape** : une seule page à faire défiler. L'étape suivante s'ouvre depuis le bas de page une fois le quiz réussi. Son titre reste en haut, au-dessus d'un filet qui suit la part lue. La position est gardée : au retour, le passage est surligné un instant.
-3. **Quiz** : les questions seules, sans image. Il commence par des rappels, des questions sur des étapes déjà validées : aucun au premier quiz, un aux deux suivants, puis deux. Ils comptent à part. Une question manquée revient à la fin. L'étape est validée seulement si toutes ses questions ont été réussies du premier coup, dans le même quiz.
+1. **Accueil** : une carte par étape, à la couleur de son thème. Le passage de l'une à l'autre se fait en glissant, à la molette, avec les flèches du clavier, ou avec la progression en bas de l'écran, absente sur téléphone : un bloc par étape, plein une fois l'étape validée. Une étape à faire a une image d'une seule encre, celle de son thème. Son quiz terminé lui donne toutes ses couleurs et l'étiquette « Validée ». L'accueil s'ouvre sur l'étape à suivre, ou sur celle qui vient d'être quittée.
+2. **Étape** : une seule page à faire défiler. L'étape suivante s'ouvre depuis le bas de page une fois le quiz terminé. Son titre reste en haut, au-dessus d'un filet qui suit la part lue. La position est gardée : au retour, le passage est surligné un instant.
+3. **Quiz** : les questions seules, sans image. Il commence par des rappels, des questions sur des étapes déjà validées : aucun au premier quiz, un aux deux suivants, puis deux. Ils comptent à part. Une question manquée revient à la fin. L'étape est validée dès que le quiz est terminé, quel que soit le score. Le score compte les questions réussies du premier coup.
 
 Les huit parties n'ont pas de page : elles donnent un tag et une couleur à leurs étapes.
 
@@ -30,11 +30,11 @@ Un bouton sur toute la largeur ouvre le quiz, sans titre ni carte. Une ligne, de
 
 | État | Le bouton | L'étape suivante |
 |---|---|---|
-| Quiz pas encore réussi | « Faire le quiz », ou « Refaire le quiz (4 sur 6) » avec le meilleur score, en rouge | Verrouillée, avec un cadenas |
-| Étape validée | « Refaire le quiz » avec le meilleur score, sans rouge | Ouverte, avec une flèche |
+| Quiz pas encore terminé | « Faire le quiz », en rouge | Verrouillée, avec un cadenas |
+| Étape validée | « Refaire le quiz (4 sur 6) » avec le meilleur score, sans rouge | Ouverte, avec une flèche |
 | Dernière étape validée | « Refaire le quiz » avec le meilleur score | Rien : la flèche du haut ramène à l'accueil |
 
-Le résultat d'un quiz n'a pas ce bouton. Le titre « Étape validée » est au centre, avec un lien pour refaire le quiz. En bas, « Relire l'étape » est à gauche et « Étape suivante » à droite, toujours visibles. Si une question a été manquée, le titre donne le score, l'image reste d'une seule encre et « Refaire le quiz » prend la place de « Étape suivante ». Le score se lit ensuite en bas de l'étape.
+Le résultat d'un quiz n'a pas ce bouton. Le titre « Étape validée » est au centre, avec le score et un lien pour refaire le quiz. En bas, « Relire l'étape » est à gauche et « Étape suivante » à droite, toujours visibles. Les questions manquées sont expliquées sous le score. Le meilleur score se lit ensuite en bas de l'étape.
 
 Les étapes s'ouvrent dans l'ordre. Sur l'accueil, une étape reste désactivée tant que les précédentes ne sont pas validées : sa carte se consulte, son bouton est gris et dit « À venir ». Un clic sur cette carte ramène à la dernière étape ouverte. Son adresse mène à la carte. Une étape validée reste toujours ouverte.
 
