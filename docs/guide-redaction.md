@@ -231,7 +231,7 @@ Exemple, pour l'étape sur les boucles : « Une playlist contient 300 morceaux. 
 
 ## « À retenir »
 
-« À retenir » est le nom de travail de la conclusion, il ne s'affiche pas. À l'écran, elle est une carte bleue avec un petit éléphant, et son titre répond à la question de l'étape.
+« À retenir » est le nom de travail de la conclusion, il ne s'affiche pas. À l'écran, elle est une carte bleue avec un petit singe, et son titre répond à la question de l'étape.
 
 Trois courts paragraphes, compréhensibles sans avoir lu la page. Le premier nomme le sujet et le définit. Il ne commence pas comme une réponse, car la question n'est plus visible à cet endroit. Un exemple de la page n'y est cité que s'il est réexpliqué. Chaque mot technique y est expliqué de nouveau, avec un exemple. Ici, la répétition est voulue.
 

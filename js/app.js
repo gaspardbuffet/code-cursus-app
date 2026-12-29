@@ -4,7 +4,7 @@ const SUJETS = COURS.flatMap((p, k) => p.sujets.map((s, i) => ({ ...s, k, i })))
 // Le nom de chaque partie dans les images, dans l'ordre du parcours.
 const OBJETS_PARTIES = ["machine", "code", "langages", "donnees", "reseaux", "logiciel", "ia", "metiers"];
 // Les mêmes mots partout pour ouvrir une étape, selon son état.
-const ACTIONS = { lire: "Commencer", encours: "Reprendre", lue: "Faire le quiz", validee: "Relire" };
+const ACTIONS = { lire: "Commencer", encours: "Reprendre", lue: "Reprendre", validee: "Relire" };
 const ETATS = { encours: "En cours", lue: "Quiz à faire", validee: "Validée" };
 
 /* Progression : fait = quiz terminés, dans l'ordre, avec leur meilleur score, lu = où la lecture s'est arrêtée, et la part déjà vue, rappels = les questions déjà revues, et celles à revoir. */
@@ -62,8 +62,10 @@ const VERS_ACCUEIL = () => RETOUR("#/", "toutes les étapes");
 const nomPartie = (s) => OBJETS_PARTIES[s.k];
 const trouver = (id) => SUJETS.find((s) => s.id === id);
 // Le résultat du quiz reprend l'image de l'accueil. La page, elle, s'ouvre sur l'image du concept quand l'autre montre l'exemple.
+// En tête d'une étape, l'image est posée sur un fond de toute la largeur, à sa couleur (js/fonds.js).
+const surFond = (source, texte) => `<div class="cadre heros" style="--jour:${FONDS[source][0]};--nuit:${FONDS[source][1]}">${illustration(source, texte)}</div>`;
 const imageEtape = (s) => `<div class="cadre heros">${illustration(s.id, LEGENDES[s.id].image)}</div>`;
-const imageOuverture = (s) => LEGENDES[s.id].cas === "image" ? `<div class="cadre heros">${illustration(`concepts/${s.id}`, LEGENDES[s.id].concept)}</div>` : imageEtape(s);
+const imageOuverture = (s) => LEGENDES[s.id].cas === "image" ? surFond(`concepts/${s.id}`, LEGENDES[s.id].concept) : surFond(s.id, LEGENDES[s.id].image);
 // L'image de l'exemple : une scène faite pour lui, ou l'une des deux illustrations de l'étape.
 function imageCas(s) {
   const l = LEGENDES[s.id], source = l.cas ? (l.cas === "concept" ? `concepts/${s.id}` : s.id) : `cas/${s.id}`;
@@ -71,7 +73,7 @@ function imageCas(s) {
 }
 // L'ouverture : la situation de départ, puis les notions et leur rôle, comme une distribution avant la pièce.
 const presentation = (s) => `<section class="ouverture" data-titre="${h(s.titreCadre)}"><h2>${h(souder(s.titreCadre))}</h2>${passages(s.cadre)}
-        <div class="notions encart passage">${singe}<dl aria-label="Les notions">${s.notions.map(([nom, sigle, role]) => `<div><dt>${h(nom)}${sigle ? `<small>${h(sigle)}</small>` : ""}</dt><dd>${ligne(role)}</dd></div>`).join("")}</dl></div></section>`;
+        <div class="notions encart passage">${singe(rang(s) - 1, ["gauche", "assis", "guette", "droite", "salue", "mains", "bord"][rang(s) % 7])}<dl aria-label="Les notions">${s.notions.map(([nom, sigle, role]) => `<div><dt>${h(nom)}${sigle ? `<small>${h(sigle)}</small>` : ""}</dt><dd>${ligne(role)}</dd></div>`).join("")}</dl></div></section>`;
 // Le temps de lecture, à 200 mots par minute, exemples et pratiques compris.
 const duree = (s) => (s.minutes ||= Math.max(2, Math.round(JSON.stringify([s.cadre, s.notions, s.recit, s.retenir]).split(/\s+/).length / 200)));
 const temps = (n) => `${n} min`;
@@ -100,7 +102,7 @@ const TAGS = ["Machine", "Code", "Langages", "Données", "Réseaux", "Logiciel",
 const tag = (k) => `<span class="tag" data-partie="${OBJETS_PARTIES[k]}">#${TAGS[k]}</span>`;
 const rang = (s) => SUJETS.indexOf(s) + 1;
 const etatBref = (p, s) => (ouverte(p, s) && { encours: ETATS.encours, lue: ETATS.lue }[etat(p, s)] || temps(duree(s)));
-const boutonEtape = (p, s) => !ouverte(p, s) ? `<button type="button" class="bouton" aria-label="À venir. Aller à la dernière étape ouverte : ${h(suivant(p).titre)}"><span>À venir</span>${pixels("cadenas", 2)}</button>` : bouton(ACTIONS[etat(p, s)], `#/${s.id}${etat(p, s) === "lue" ? "/quiz" : ""}`);
+const boutonEtape = (p, s) => !ouverte(p, s) ? `<button type="button" class="bouton" aria-label="À venir. Aller à la dernière étape ouverte : ${h(suivant(p).titre)}"><span>À venir</span>${pixels("cadenas", 2)}</button>` : bouton(ACTIONS[etat(p, s)], `#/${s.id}`);
 function bilan(p) {
   const n = SUJETS.filter((s) => p.fait[s.id]).length;
   return `${n} sur ${SUJETS.length}<span class="mot"> ${n > 1 ? "validées" : "validée"}</span>`;
@@ -267,7 +269,7 @@ const recit = (suite, s) => suite.map((b, i) => glisser(s, i) + (typeof b === "s
 // La seconde image d'une étape, glissée dans son récit.
 const glisser = (s, i) => { const { place, titre, concept } = LEGENDES[s.id]; return place === i ? `<div class="exemple encart passage"><h3>${h(titre)}</h3><div class="vue"><div class="cadre">${illustration(`concepts/${s.id}`, concept)}</div></div></div>` : ""; };
 function sujet(s) {
-  const p = lire(), pos = p.lu[s.id], reprendre = etat(p, s) === "encours";
+  const p = lire(), pos = p.lu[s.id], reprendre = ["encours", "lue"].includes(etat(p, s)) && pos.i > 0;
   afficher(s.titre, `${tete(`${h(s.titre)}<small>${rang(s)}/${SUJETS.length}</small>`, VERS_ACCUEIL(), true)}<div class="ecran lecon page-cours">
     <main class="texte">${imageOuverture(s)}
       <section data-titre="${h(s.titre)}"><h1 tabindex="-1">${h(s.titre)}</h1>
@@ -277,7 +279,7 @@ function sujet(s) {
         </section>${presentation(s)}
       <section data-titre="${h(s.titre)}"><p class="question passage">${ligne(souder(s.question))}</p>
         ${recit(s.recit, s)}</section>
-      <section data-titre="${h(s.titreRetenir)}"><div class="retenir encart">${elephant}<h2>${h(souder(s.titreRetenir))}</h2>${passages(s.retenir)}</div>
+      <section data-titre="${h(s.titreRetenir)}"><div class="retenir encart">${singe(rang(s), ["droite", "lit", "queue", "bord", "envers", "guette", "pense", "dessous"][rang(s) % 8])}<h2>${h(souder(s.titreRetenir))}</h2>${passages(s.retenir)}</div>
         <details><summary>${pixels("chevron")}Sources</summary><ul>${s.sources.map(([nom, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(nom)}</a></li>`).join("")}</ul></details></section>
     </main>
     ${fin(p, s)}</div>`);
@@ -321,6 +323,7 @@ function retenir() {
 window.addEventListener("scroll", suivre, { passive: true });
 // « Refaire le quiz », depuis son résultat : l'adresse est déjà la bonne, il faut seulement recommencer.
 app.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a?.hash && a.hash === location.hash && !a.target) { e.preventDefault(); router(); } });
+app.addEventListener("click", (e) => { const a = singeTouche(e); if (a) jouer(a); });
 window.addEventListener("pagehide", retenir);
 
 /* Rappels : chaque quiz commence par des questions sur des étapes déjà validées. Aucune au premier, une aux deux suivants, puis deux.
@@ -363,7 +366,7 @@ function quiz(s) {
       else if (!reprise) notes[n] = juste;
       if (!juste) file.push({ q, n, rappel, reprise: true });
       suivreQuiz();
-      if (rappel) app.querySelector(".bulle").insertAdjacentHTML("beforeend", `<p class="origine">Question tirée de l'étape « ${h(rappel.t.titre)} ».</p>`);
+      if (rappel) app.querySelector(".bulle").insertAdjacentHTML("beforeend", `<p class="origine">Question tirée de l'étape « ${h(rappel.t.titre)} ».</p>`);
       const zone = app.querySelector(".suite-quiz");
       zone.innerHTML = `<button type="button" class="bouton">${etiquette(file.length ? "Question suivante" : "Voir le résultat")}</button>`;
       zone.firstChild.addEventListener("click", () => { file.length ? poser() : resultat(s, notes, rappels); window.scrollTo(0, 0); });
@@ -390,8 +393,8 @@ function resultat(s, notes, rappels) {
       <main>${imageEtape(s)}<p class="doux">${h(s.titre)}</p><h1 tabindex="-1">Étape validée</h1>
         <p>${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total}</p>
         <p class="refaire"><a class="lien" href="#/${s.id}/quiz">Refaire le quiz</a></p>
-        ${manquees.length ? `<section class="revoir"><h2>À revoir</h2>${manquees.map(({ q, t }) => `<div><strong>${ligne(q.q)}</strong>${texte(q.pourquoi)}${t === s ? "" : `<a class="lien" href="#/${t.id}">Relire « ${h(t.titre)} »</a>`}</div>`).join("")}</section>` : ""}</main>
-      <nav class="sortie" aria-label="Après le quiz"><a class="bouton discret" href="#/${s.id}"><span>Relire l'étape</span></a>${apres ? bouton("Étape suivante", `#/${apres.id}`) : ""}</nav></div>`);
+        ${manquees.length ? `<section class="revoir"><h2>À revoir</h2>${manquees.map(({ q, t }) => `<div><strong>${ligne(q.q)}</strong>${texte(q.pourquoi)}${t === s ? "" : `<a class="lien" href="#/${t.id}">Relire « ${h(t.titre)} »</a>`}</div>`).join("")}</section>` : ""}</main>
+      <nav class="sortie" aria-label="Après le quiz"><a class="bouton discret" href="#/${s.id}"><span>Relire</span></a>${apres ? bouton("Étape suivante", `#/${apres.id}`) : ""}</nav></div>`);
   app.querySelector("h1").focus({ preventScroll: true });
 }
 

@@ -40,4 +40,5 @@ else{const debut=Date.now(),voulus=process.argv.slice(2),noms=fs.readdirSync(pat
   if(rate){console.error(rate,'image(s) en échec : rien n’est écrit dans js/');process.exit(1);}
   const tete='// Fichier généré par « node objets/generer.mjs » : ne pas le modifier à la main.\n',ordre=(o,L)=>Object.fromEntries(L.filter(n=>o?.[n]).map(n=>[n,o[n]]));
   fs.writeFileSync(F1,`${tete}// La taille, en pixels, des formats de chaque illustration. L'objet d'une partie n'a que le cube.\nconst ILLUSTRATIONS = {\n${Object.entries(ordre(T,[...PARTIES.map(n=>'parties/'+n),...noms,...concepts.map(n=>'concepts/'+n),...autres.map(a=>a.join('/'))])).map(([n,o])=>`  ${JSON.stringify(n)}: { ${o.pave?`pave: ${JSON.stringify(o.pave)}, `:''}cube: ${JSON.stringify(o.cube)} },`).join('\n')}\n};\n`);
-  console.log(`${taches.length} dessins, ${Math.round(poids/1024)} Ko d'images, ${((Date.now()-debut)/1000).toFixed(1)} s`);}
+  console.log(`${taches.length} dessins, ${Math.round(poids/1024)} Ko d'images, ${((Date.now()-debut)/1000).toFixed(1)} s`);
+  await import('./fonds.mjs');}
