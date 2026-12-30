@@ -1,0 +1,64 @@
+<div data-definition>
+<p>An algorithm is a finite sequence of precise, unambiguous instructions that solves a whole class of problems. It starts from data, transforms it step by step, and stops with a result.</p>
+<p>The method does not depend on who applies it: a person can follow it with paper and pencil, and a computer can run it once it has been translated into a <button data-carte="programme">program</button>.</p>
+</div>
+<section>
+<h3>From clay tablets to computers</h3>
+<p>Algorithms existed long before their name. A Sumerian clay tablet from around 2500 BC already describes a method for division. Around 300 BC, <button data-carte="euclide">Euclid</button> explained how to find the greatest common divisor of two numbers.</p>
+<p>The word “algorithm” itself comes from the name of a mathematician from Baghdad, <button data-carte="al-khwarizmi">Al-Khwarizmi</button>. In the 9th century, he wrote a treatise on <button data-carte="chiffres-indo-arabes">Indian numerals</button>, the ancestors of today's digits. The book was translated into Latin in the 12th century, and his name became <i lang="la">Algoritmi</i>. In English, “algorism” first meant calculating with these numerals. The “th” came later, under the influence of the Greek <i lang="el-Latn">arithmos</i>, “number”.</p>
+<p>In the 19th century, the algorithm met the machine. In 1843, <button data-carte="ada-lovelace">Ada Lovelace</button> published the steps of a calculation designed for <button data-carte="charles-babbage">Charles Babbage</button>'s machine, which was never built. This text is often considered the first computer program.</p>
+<p>In 1936, Alonzo Church and <button data-carte="alan-turing">Alan Turing</button> each defined what a method of calculation can do. They also showed that some problems have no algorithm to solve them.</p>
+</section>
+<section>
+<h3>Simple actions, a correct and quick answer</h3>
+<p>Any algorithm can be written with three types of action. Sequence means following the steps in order. Choice means doing a step only if a <button data-carte="condition">condition</button> is true. Repetition means doing a step again until a planned stop: this is a <button data-carte="boucle">loop</button>.</p>
+<p>A good algorithm is first of all correct: it stops with the right answer in every expected case, even the rarest.</p>
+<p>It is also efficient: it takes little time, and little memory to hold its data during the calculation. Two correct algorithms can be very unequal here, and the gap widens as the data grows. <button data-carte="complexite">Complexity</button> measures this gap.</p>
+<p>For some problems, finding the exact answer would take too long. The algorithm then looks for a good enough answer, found quickly.</p>
+</section>
+<section>
+<h3>The algorithms behind everyday actions</h3>
+<h4>Finding the largest number in a list</h4>
+<p>The algorithm receives a list: 12, 45, 7 and 31. It reads the numbers one by one, keeping the largest one seen so far. At the end, it answers 45.</p>
+<div class="dessin"><div><p><b>In steps</b></p><ol>
+<li>Keep the first number.</li>
+<li>Look at the next number. If it is larger than the number kept, keep it instead.</li>
+<li>Repeat step 2 until the end of the list.</li>
+<li>Give the number kept.</li>
+</ol></div><div><p><b>In <button data-carte="python">Python</button></b></p><pre><code>def find_largest(numbers):
+    largest = numbers[0]
+    for number in numbers[1:]:
+        if number &gt; largest:
+            largest = number
+    return largest
+
+find_largest([12, 45, 7, 31])  # 45</code></pre></div></div>
+<p>In the code, <code>largest</code> is the number kept, <code>for</code> repeats and <code>if</code> chooses. The list can hold four numbers or a million, the steps stay the same.</p>
+<h4>Finding the fastest route</h4>
+<p>A map app receives a start, a destination and the travel time of each road. The algorithm compares the possible <button data-carte="plus-court-chemin">paths</button>. It answers with the one that takes the least time in total.</p>
+<h4>Choosing the order of a news feed</h4>
+<p>Instagram receives recent posts, and what each person has already liked or commented on. The <button data-carte="systeme-de-recommandation">recommendation</button> algorithm estimates what they are most likely to enjoy. It places those posts at the top, at the risk of always showing the same thing.</p>
+</section>
+<section>
+<h3>Key points</h3>
+<p>An algorithm is a finite sequence of precise instructions that starts from data and stops with a result. Humans have used them since Antiquity, long before the word appeared, taken from the name of Al-Khwarizmi. Three types of action are enough: sequence, choice and repetition. A good algorithm gives the right answer, and quickly. It can find a route as well as choose the order of a news feed.</p>
+</section>
+<section>
+<h3>See also</h3>
+<ul data-voir="programme tri recherche-dichotomique complexite"></ul>
+</section>
+<details class="sources"><summary>Sources</summary><ul>
+<li><a href="https://fr.wikipedia.org/wiki/Algorithme">Wikipedia, “Algorithme” (in French)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Algorithm">Wikipedia, “Algorithm”</a></li>
+<li><a href="https://dictionnaire-academie.fr/article/A9A1163">Dictionnaire de l'Académie française, “Algorithme” (in French)</a></li>
+<li><a href="https://www.larousse.fr/dictionnaires/francais/algorithme/2238">Larousse, “Algorithme” (in French)</a></li>
+<li><a href="https://plato.stanford.edu/entries/church-turing/">Stanford Encyclopedia of Philosophy, “The Church-Turing Thesis”</a></li>
+<li><a href="https://www.cnrtl.fr/etymologie/algorithme">Trésor de la langue française, etymology of “algorithme” (in French)</a></li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/">MacTutor, “Al-Khwarizmi”</a></li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/">MacTutor, “Ada Lovelace”</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Note_G">Wikipedia, “Note G”</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm">Wikipedia, “Dijkstra's algorithm”</a></li>
+<li><a href="https://about.instagram.com/blog/announcements/instagram-ranking-explained">Instagram, “Instagram Ranking Explained”</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/Bulle_de_filtres">Wikipedia, “Bulle de filtres” (in French)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Filter_bubble">Wikipedia, “Filter bubble”</a></li>
+</ul></details>

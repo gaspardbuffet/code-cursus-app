@@ -1,5 +1,0 @@
-// Un site posé sur quatre blocs : fiches-pdf, qui repose sur polices et images. Images repose sur compression.
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,taille,mots,bloc,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-export default scene({u:[126,104],d:44,h:[84,86],n:1,suite:[0]},(k)=>{const w=choix(62,51),b=['blanc',5,0xffffff];
- bloc(k,0,-w/2,0,w,16,32,'COMPRESSION',['rouge',2.8,ROUGE],b,2);bloc(k,0,w/2,0,w,32,32,'POLICES',['jaune',2.6,JAUNE],['noir',0],2);bloc(k,0,-w/2,16,w,16,32,'IMAGES',['jaune',2.2,0xe8b040],['noir',0],2);bloc(k,0,0,32,w*1.3,16,32,'FICHES-PDF',['mer',3.6],b,2);
- const q=en(k,0,0,48,1);moniteur(q,0,0,(u,v,W,H)=>v<4?['ardoise',2,0x596083]:mot(k,'SITE',u,v,W/2,H*.56,choix(3,2))?['noir',0]:['blanc',5,JOUR],{w:42,h:28,pied:5});});

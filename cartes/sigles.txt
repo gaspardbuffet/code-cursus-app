@@ -1,0 +1,141 @@
+CPU||Central Processing Unit
+RAM||Random Access Memory
+SSD||Solid State Drive
+GPU||Graphics Processing Unit
+NPU||Neural Processing Unit
+TPU||Tensor Processing Unit
+USB||Universal Serial Bus
+ARM|Acorn RISC Machine, puis Advanced RISC Machines|Acorn RISC Machine, later Advanced RISC Machines
+UTF||Unicode Transformation Format
+RVB|Rouge, vert, bleu|Red, green, blue
+RGB|Rouge, vert, bleu|Red, green, blue
+macOS=OS||Operating System
+iOS=OS||Operating System
+GUI||Graphical User Interface
+CLI||Command-Line Interface
+ARPANET||Advanced Research Projects Agency Network
+TCP||Transmission Control Protocol
+IP||Internet Protocol
+UDP||User Datagram Protocol
+DNS||Domain Name System
+FAI|Fournisseur d'accès à internet|Internet Service Provider
+ISP||Internet Service Provider
+4G|Quatrième génération|Fourth generation
+5G|Cinquième génération|Fifth generation
+VPN||Virtual Private Network
+P2P||Peer-to-Peer
+URL||Uniform Resource Locator
+HTTP||HyperText Transfer Protocol
+HTTPS||HyperText Transfer Protocol Secure
+DOM||Document Object Model
+SEO||Search Engine Optimization
+W3C||World Wide Web Consortium
+PWA||Progressive Web App
+CMS||Content Management System
+RSS||Really Simple Syndication
+SDK||Software Development Kit
+IDE||Integrated Development Environment
+COBOL||Common Business-Oriented Language
+Bash||Bourne-Again Shell
+HTML||HyperText Markup Language
+CSS||Cascading Style Sheets
+SQL||Structured Query Language
+PostgreSQL=SQL||Structured Query Language
+MySQL=SQL||Structured Query Language
+SQLite=SQL||Structured Query Language
+NoSQL||Not only SQL (Structured Query Language)
+GraphQL||Graph Query Language
+PHP|Hypertext Preprocessor (le premier P reprend le mot PHP)|Hypertext Preprocessor (the first P stands for PHP itself)
+JSON||JavaScript Object Notation
+YAML|YAML Ain't Markup Language (le Y reprend le mot YAML)|YAML Ain't Markup Language (the Y stands for YAML itself)
+XML||Extensible Markup Language
+SPA||Single-Page Application
+API||Application Programming Interface
+REST||Representational State Transfer
+MVC||Model, View, Controller
+CAP||Consistency, Availability, Partition tolerance
+CRUD||Create, read, update, delete
+ORM||Object-Relational Mapping
+ETL||Extract, Transform, Load
+TDD||Test-Driven Development
+CI||Continuous Integration
+CD|Continuous Delivery ou Continuous Deployment|Continuous Delivery or Continuous Deployment
+IaaS||Infrastructure as a Service
+PaaS||Platform as a Service
+SaaS||Software as a Service
+AWS||Amazon Web Services
+CDN||Content Delivery Network
+SLA||Service Level Agreement
+SSH||Secure Shell
+OAuth||Open Authorization
+JWT||JSON Web Token
+XSS||Cross-Site Scripting
+CORS||Cross-Origin Resource Sharing
+DDoS||Distributed Denial of Service
+RGPD|Règlement général sur la protection des données|General Data Protection Regulation
+GDPR||General Data Protection Regulation
+NLP||Natural Language Processing
+LLM||Large Language Model
+RLHF||Reinforcement Learning from Human Feedback
+RAG||Retrieval-Augmented Generation
+MCP||Model Context Protocol
+ChatGPT=GPT||Generative Pre-trained Transformer
+AGI||Artificial General Intelligence
+UI||User Interface
+UX||User Experience
+MVP||Minimum Viable Product
+PRD||Product Requirements Document
+KPI||Key Performance Indicator
+OKR||Objectives and Key Results
+QA||Quality Assurance
+SRE||Site Reliability Engineering
+CTO||Chief Technology Officer
+ENIAC||Electronic Numerical Integrator and Computer
+CERN|Conseil européen pour la recherche nucléaire|Conseil européen pour la recherche nucléaire (European Council for Nuclear Research)
+DARPA||Defense Advanced Research Projects Agency
+PARC||Palo Alto Research Center
+P|Temps polynomial|Polynomial time
+NP|Temps polynomial non déterministe|Nondeterministic polynomial time
+GPS||Global Positioning System
+Laser||Light Amplification by Stimulated Emission of Radiation
+Lidar||Light Detection and Ranging
+ADN|Acide désoxyribonucléique|Deoxyribonucleic acid
+DNA||Deoxyribonucleic acid
+CRISPR||Clustered Regularly Interspaced Short Palindromic Repeats
+IoT||Internet of Things
+PID|Proportionnel, intégral, dérivé|Proportional, Integral, Derivative
+SLAM||Simultaneous Localization and Mapping
+ROS||Robot Operating System
+FPS||Frames Per Second
+QR||Quick Response
+NFC||Near-Field Communication
+SVG||Scalable Vector Graphics
+Captcha||Completely Automated Public Turing test to tell Computers and Humans Apart
+MLOps||Machine Learning Operations
+MongoDB=DB||Database
+IBM||International Business Machines
+GNU||GNU's Not Unix
+PC||Personal Computer
+RICE||Reach, Impact, Confidence, Effort
+CAC||Customer Acquisition Cost
+LTV||Lifetime Value
+RACI||Responsible, Accountable, Consulted, Informed
+ROI||Return on Investment
+CPO||Chief Product Officer
+SWOT||Strengths, Weaknesses, Opportunities, Threats
+BCG||Boston Consulting Group
+BATNA||Best Alternative to a Negotiated Agreement
+PDCA||Plan, Do, Check, Act
+OODA||Observe, Orient, Decide, Act
+CEO||Chief Executive Officer
+EBITDA||Earnings Before Interest, Taxes, Depreciation and Amortization
+BFR|Besoin en fonds de roulement|Working capital requirement
+VAN|Valeur actuelle nette|Net Present Value
+NPV||Net Present Value
+IPO||Initial Public Offering
+B2B||Business to Business
+B2C||Business to Consumer
+CMJN|Cyan, magenta, jaune, noir|Cyan, magenta, yellow, black
+CMYK||Cyan, magenta, yellow, black (key)
+SUS||System Usability Scale
+NPS||Net Promoter Score

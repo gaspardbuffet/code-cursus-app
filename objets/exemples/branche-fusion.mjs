@@ -1,7 +1,0 @@
-// Une voie bleue continue tout droit. Une voie rouge s'en écarte, fait deux arrêts, puis la rejoint.
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-export default scene({u:[148,102],d:[74,82],h:40,n:8,suite:Array.from({length:8},(_,i)=>i===7?[7,7,7,7,7]:[i,i]).flat(),debut:8,ms:180},(k,e)=>{const L=choix(70,48),X=-16,R=18,B=['mer',4,BLEU],C=['rouge',3,ROUGE],a=choix(34,24),b=choix(-44,-32);
- const voie=(P,m)=>fil(k,P,2.6,m);voie([[X,L,3],[X,-L,3]],B);const c=[[X,a,3],[R-6,a-choix(16,12),3],[R,a-choix(24,17),3],[R,b+choix(20,14),3],[R-6,b+choix(12,8),3],[X,b,3]];voie(c,C);
- const st=(x,y,m,t)=>{k.f(x,y,8,8,0,5,['blanc',4.8],{n:22});k.f(x,y,5,5,5,8,m,{n:18});};st(X,L-6,B);st(X,a,B);st(X,-choix(6,4),B);st(X,b,['vert',2.6,VERT]);st(R,a-choix(28,19),C);st(R,b+choix(24,16),C);
- // Inès sur la branche, Paul sur la voie principale
- const T=[[X,a],[2,a-choix(8,6)],[R,a-choix(28,19)],[R,0+choix(-4,-3)],[R,b+choix(24,16)],[2,b+choix(7,5)],[X,b],[X,b]][e],pion=(x,y,m)=>{k.f(x,y,5,2.6,8,18,m,{n:14});k.o(x,y,21,4,m);};pion(...T,C);if(hypot(T[0]-X,T[1]+choix(6,4))>4)pion(X,-choix(6,4),['bal',3]);});

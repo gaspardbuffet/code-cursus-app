@@ -1,10 +1,9 @@
-// Réseau d'abord, cache en secours : la dernière version en ligne, et tout le cursus hors connexion.
-const CACHE = "code-cursus-resolution-52";
-importScripts("js/illustrations.js");
-const IMAGES = Object.entries(ILLUSTRATIONS).flatMap(([id, formats]) => Object.keys(formats).flatMap((f) => ["jour", "nuit"].map((t) => `images/${id}-${f}-${t}.png`)));
-const FICHIERS = ["./", "index.html", "css/style.css", "polices/figtree-latin.woff2", "polices/figtree-latin-ext.woff2", "polices/jersey-10-latin.woff2", "polices/jersey-10-latin-ext.woff2", "js/outils.js", "js/illustrations.js", "js/fonds.js", "js/legendes.js", "js/images.js", "js/moules.js", "js/app.js",
-  "js/contenu/1-machine.js", "js/contenu/2-code.js", "js/contenu/3-langages.js", "js/contenu/4-donnees.js", "js/contenu/5-web.js", "js/contenu/6-logiciel.js", "js/contenu/7-ia.js", "js/contenu/8-metiers.js",
-  "manifest.webmanifest", "icons/favicon.svg", "icons/app-192.png", "icons/app-512.png", "icons/app-ronde-512.png", ...IMAGES];
+// Réseau d'abord, cache en secours : la dernière version en ligne, et toutes les cartes hors connexion.
+// Changer ce nom à chaque mise en ligne : l'ancien cache est alors effacé.
+const CACHE = "code-cursus-cartes-1";
+const FICHIERS = ["./", "index.html", "css/app.css", "css/carte.css", "polices/figtree-latin.woff2", "polices/figtree-latin-ext.woff2",
+  "js/app.js", "js/carte.js", "js/familles.js", "js/langue.js", "js/memoire.js", "donnees/cartes.json",
+  "manifest.webmanifest", "icons/favicon.svg", "icons/app-192.png", "icons/app-512.png", "icons/app-ronde-512.png"];
 
 // Huit fichiers à la fois, avec de nouveaux essais : l'hébergeur refuse parfois une demande quand elles arrivent toutes ensemble.
 // Ce qui est déjà gardé n'est pas redemandé si l'installation doit reprendre à la visite suivante.
@@ -18,7 +17,9 @@ async function garder(c, f) {
   }
 }
 async function installer() {
-  const c = await caches.open(CACHE), file = [...FICHIERS];
+  const c = await caches.open(CACHE);
+  const { developpees } = await (await fetch("donnees/cartes.json", { cache: "reload" })).json();
+  const file = [...FICHIERS, ...developpees.flatMap((id) => ["fr", "en"].map((l) => `cartes/developpees/${id}.${l}.html`))];
   await Promise.all(Array.from({ length: 8 }, async () => { while (file.length) await garder(c, file.shift()); }));
 }
 self.addEventListener("install", (e) => e.waitUntil(installer().then(() => self.skipWaiting())));

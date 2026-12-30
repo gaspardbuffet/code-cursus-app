@@ -1,0 +1,1114 @@
+Ordinateur|Une machine qui suit un programme pour transformer des informations.|matériel, histoire|Computer|A machine that follows a program to transform information.
+CPU|Le processeur, la pièce qui exécute les instructions une petite étape à la fois.|matériel|CPU|The processor, the part that runs instructions one tiny step at a time.
+Cœur|Une unité de calcul du processeur ; plusieurs cœurs travaillent en même temps.|matériel|Core|One computing unit of a processor; several cores work at once.
+Horloge|Le battement régulier qui donne son rythme au processeur.|matériel, électronique|Clock|The steady beat that sets the processor's pace.
+RAM|La mémoire vive, rapide, où se trouve ce qui sert maintenant ; elle se vide sans courant.|matériel|RAM|The fast memory for whatever is in use now; it empties without power.
+Cache du processeur|Une très petite mémoire, très rapide, collée aux cœurs.|matériel|CPU cache|A very small, very fast memory right next to the cores.
+Stockage|Ce qui garde les fichiers même quand la machine est éteinte.|matériel|Storage|What keeps files even when the machine is off.
+Disque dur|Des plateaux aimantés qui tournent sous une tête de lecture.|matériel, histoire|Hard drive|Magnetic platters spinning under a read head.
+SSD|Un stockage sans pièce mobile, bien plus rapide que le disque dur.|matériel|SSD|Storage with no moving parts, much faster than a hard drive.
+GPU|La puce de la carte graphique, qui fait des milliers de calculs simples en parallèle.|matériel, IA, jeu|GPU|The graphics card's chip, which does thousands of simple calculations in parallel.
+NPU|Une puce conçue pour les calculs de l'IA, souvent dans un téléphone ou un portable.|matériel, IA|NPU|A chip designed for AI calculations, often in a phone or laptop.
+TPU|La puce que Google a conçue pour ses calculs d'IA.|matériel, IA|TPU|The chip Google designed for its AI calculations.
+Carte mère|La plaque qui relie toutes les pièces de l'ordinateur.|matériel|Motherboard|The board that connects all the parts of a computer.
+Alimentation|La pièce qui convertit le courant de la prise pour les composants.|matériel, électronique|Power supply|The part that converts wall power for the components.
+Batterie|Une réserve d'énergie chimique qui devient du courant.|matériel, science|Battery|A store of chemical energy that becomes electric current.
+Bus|Un chemin partagé par lequel les pièces échangent leurs données.|matériel|Bus|A shared path the parts use to exchange data.
+USB|Une prise commune qui a remplacé des dizaines de prises différentes.|matériel|USB|One common connector that replaced dozens of different ones.
+Périphérique|Un appareil relié à l'ordinateur, comme un clavier ou une imprimante.|matériel|Peripheral|A device connected to a computer, like a keyboard or a printer.
+Écran|Une grille de points lumineux dont chaque couleur est calculée.|matériel, design|Screen|A grid of glowing dots, each with its own computed color.
+Écran tactile|Un écran qui repère la charge électrique du doigt.|matériel, design|Touchscreen|A screen that detects the electric charge of a finger.
+Souris|L'objet qui a permis de montrer les choses au lieu de les taper.|matériel, design, histoire|Mouse|The object that let us point at things instead of typing them.
+Capteur|Un composant qui transforme une grandeur du monde en signal.|matériel, robotique|Sensor|A component that turns a quantity from the world into a signal.
+Smartphone|Un ordinateur de poche relié en permanence au réseau.|matériel, histoire|Smartphone|A pocket computer that is always connected to the network.
+Supercalculateur|Des milliers de machines réunies pour un seul énorme calcul.|matériel, science|Supercomputer|Thousands of machines joined for one huge calculation.
+Ordinateur quantique|Une machine qui calcule avec les propriétés des particules.|matériel, science|Quantum computer|A machine that computes with the properties of particles.
+Refroidissement|Évacuer la chaleur que produit tout calcul.|matériel, infra|Cooling|Removing the heat that all computing produces.
+Électricité|Un déplacement de charges, à la base de toute l'électronique.|science, électronique|Electricity|A movement of charges, the basis of all electronics.
+Circuit|Un chemin fermé où le courant circule et agit.|électronique|Circuit|A closed path where current flows and does work.
+Tension|La différence de potentiel qui pousse les charges dans un circuit, en volts.|électronique, science|Voltage|The difference in potential that pushes charges through a circuit, in volts.
+Courant|La quantité de charges qui passe chaque seconde, en ampères.|électronique, science|Current|The amount of charge that passes each second, in amperes.
+Résistance|Ce qui freine le passage du courant, en ohms.|électronique, science|Resistance|What slows the flow of current, in ohms.
+Semi-conducteur|Un matériau qui laisse passer le courant ou non, selon la commande.|électronique, science|Semiconductor|A material that lets current through or not, on command.
+Silicium|L'élément tiré du sable dont on fait les puces.|électronique, science|Silicon|The element taken from sand that chips are made of.
+Transistor|Un minuscule interrupteur commandé par l'électricité.|électronique, histoire|Transistor|A tiny switch controlled by electricity.
+Porte logique|Quelques transistors qui répondent à une question simple, comme « A et B ? ».|électronique, maths|Logic gate|A few transistors that answer a simple question, like "A and B?"
+Puce|Un circuit intégré : des milliards de transistors gravés sur un morceau de silicium.|électronique, matériel|Chip|An integrated circuit: billions of transistors etched on one piece of silicon.
+Gravure d'une puce|Dessiner des circuits avec de la lumière, à l'échelle de quelques atomes.|électronique, science|Chip lithography|Drawing circuits with light, at the scale of a few atoms.
+Loi de Moore|Le constat que le nombre de transistors par puce doublait tous les deux ans environ.|électronique, histoire|Moore's law|The observation that transistors per chip doubled about every two years.
+x86|La famille de processeurs lancée par Intel, courante dans les PC et les serveurs.|matériel|x86|The processor family started by Intel, common in PCs and servers.
+ARM|Une famille de processeurs économes, présente dans presque tous les téléphones.|matériel|ARM|A family of low-power processors, found in almost every phone.
+Bit|La plus petite information possible : 0 ou 1.|code, maths|Bit|The smallest possible piece of information: 0 or 1.
+Octet|Un groupe de huit bits, l'unité qui mesure les fichiers.|code, maths|Byte|A group of eight bits, the unit used to measure files.
+Base de numération|Le nombre de chiffres différents qu'on utilise avant de changer de colonne.|maths, code, histoire|Number base|How many different digits you use before moving to the next column.
+Décimal|Notre façon d'écrire les nombres avec dix chiffres, de 0 à 9.|maths, histoire|Decimal|Our way of writing numbers with ten digits, from 0 to 9.
+Binaire|La façon d'écrire les nombres avec seulement 0 et 1.|maths, code|Binary|Writing numbers with only 0 and 1.
+Hexadécimal|Une écriture en base 16, utilisée pour les couleurs du web.|maths, code, design|Hexadecimal|Base-16 notation, used for colors on the web.
+Unicode|Le catalogue qui donne un numéro à chaque caractère, emojis compris.|code, web|Unicode|The catalog that gives every character a number, emoji included.
+UTF-8|La façon la plus courante d'écrire les caractères Unicode en octets.|code, web|UTF-8|The most common way to write Unicode characters as bytes.
+Échantillonnage|Mesurer un son ou une image à intervalles réguliers pour en faire des nombres.|science, code|Sampling|Measuring sound or an image at regular intervals to turn it into numbers.
+Compression|Réduire la taille d'un fichier, avec ou sans perte.|code, maths|Compression|Making a file smaller, with or without loss.
+Codec|Le programme qui compresse puis relit une vidéo ou un son.|code|Codec|The program that compresses and then plays back video or sound.
+Métadonnées|Des données qui décrivent d'autres données, comme la date d'une photo.|données|Metadata|Data that describes other data, like the date of a photo.
+Système d'exploitation|Le logiciel qui partage la machine entre tous les programmes.|système|Operating system|The software that shares the machine among all programs.
+Noyau|Le kernel, cœur du système, seul à parler directement au matériel.|système|Kernel|The heart of the system, the only part that talks directly to the hardware.
+Unix|Le système des années 1970 dont descendent macOS et l'inspiration de Linux.|système, histoire|Unix|The 1970s system that macOS descends from and that inspired Linux.
+Linux|Le système libre qui fait tourner la plupart des serveurs.|système, histoire|Linux|The free system that runs most servers.
+Windows|Le système de Microsoft, le plus répandu sur les ordinateurs de bureau.|système, histoire|Windows|Microsoft's system, the most common on desktop computers.
+macOS|Le système des ordinateurs d'Apple, bâti sur une base Unix.|système|macOS|The system of Apple's computers, built on a Unix base.
+iOS|Le système de l'iPhone.|système, produit|iOS|The system of the iPhone.
+Android|Le système mobile le plus utilisé, construit sur Linux.|système|Android|The most used mobile system, built on Linux.
+Fichier|Un ensemble de données enregistré sous un nom.|système|File|A set of data saved under a name.
+Dossier|Un endroit nommé qui range des fichiers et d'autres dossiers.|système|Folder|A named place that holds files and other folders.
+Chemin|L'adresse d'un fichier dans l'arbre des dossiers.|système, code|Path|The address of a file in the tree of folders.
+Processus|Un programme en train de tourner.|système|Process|A program while it is running.
+Thread|Un fil d'instructions qui avance en parallèle dans un processus.|système, code|Thread|A sequence of instructions running in parallel within a process.
+Mémoire virtuelle|L'illusion que chaque programme a toute la mémoire pour lui.|système|Virtual memory|The illusion that each program has all the memory to itself.
+Permissions|Les règles qui disent qui peut lire, modifier ou lancer un fichier.|système, sécurité|Permissions|The rules for who can read, change or run a file.
+Pilote|Le driver, un programme qui apprend au système à utiliser un matériel.|système, matériel|Driver|The program that teaches the system to use a piece of hardware.
+Firmware|Le logiciel installé dans un appareil pour le faire démarrer et fonctionner.|système, matériel|Firmware|The software installed in a device to start it and make it work.
+GUI|L'interface graphique : fenêtres, icônes et boutons à la place des commandes écrites.|système, design, histoire|GUI|Windows, icons and buttons in place of typed commands.
+Terminal|Une fenêtre où l'on commande la machine par écrit.|système, outil|Terminal|A window where you control the machine in writing.
+Shell|Le programme qui comprend les commandes tapées dans le terminal.|système, outil|Shell|The program that understands the commands typed in the terminal.
+CLI|La ligne de commande : un outil qui s'utilise en tapant du texte.|système, outil|CLI|The command line: a tool you use by typing text.
+Tâche planifiée|Une commande que la machine lance seule à heure fixe, souvent avec l'outil cron.|système, infra|Scheduled task|A command the machine runs by itself at a set time, often with the tool cron.
+Émulateur|Un logiciel qui imite une autre machine.|système, jeu|Emulator|Software that imitates another machine.
+Réseau|Des machines reliées qui échangent des messages.|réseau|Network|Connected machines that exchange messages.
+Internet|Le réseau qui relie presque tous les réseaux du monde.|réseau, histoire|Internet|The network that connects almost all the networks in the world.
+ARPANET|Le réseau de recherche américain de 1969, ancêtre d'internet.|réseau, histoire|ARPANET|The 1969 American research network, ancestor of the internet.
+Paquet|Un petit morceau de message qui voyage seul sur le réseau.|réseau|Packet|A small piece of a message that travels alone across the network.
+Protocole|Des règles communes pour que deux machines se comprennent.|réseau|Protocol|Shared rules that let two machines understand each other.
+TCP|Le protocole qui vérifie que tous les paquets arrivent, dans le bon ordre.|réseau, histoire|TCP|The protocol that checks that all packets arrive, in the right order.
+IP|Le protocole qui conduit chaque paquet jusqu'à la bonne adresse.|réseau, histoire|IP|The protocol that takes each packet to the right address.
+UDP|Un envoi sans vérification, rapide, utile aux appels et aux jeux.|réseau, jeu|UDP|Sending without checking: fast, useful for calls and games.
+Adresse IP|Le numéro qui permet de joindre une machine.|réseau|IP address|The number used to reach a machine.
+Port|Le numéro qui désigne un programme précis sur une machine.|réseau|Port|The number that points to one specific program on a machine.
+Nom de domaine|Le nom facile à retenir d'un site.|réseau, web|Domain name|A site's easy-to-remember name.
+DNS|L'annuaire qui traduit un nom de domaine en adresse IP.|réseau, web|DNS|The directory that turns a domain name into an IP address.
+Routeur|L'appareil qui choisit la route de chaque paquet.|réseau, matériel|Router|The device that chooses the route for each packet.
+Modem|L'appareil qui traduit entre la ligne du fournisseur et ton réseau.|réseau, matériel|Modem|The device that translates between your provider's line and your network.
+Wi-Fi|Un réseau local par ondes radio.|réseau, science|Wi-Fi|A local network over radio waves.
+Bluetooth|Une liaison radio de courte portée entre deux appareils.|réseau|Bluetooth|A short-range radio link between two devices.
+Réseau mobile|Des antennes, en 4G ou 5G, qui se passent le relais quand tu te déplaces.|réseau|Mobile network|Antennas, on 4G or 5G, that hand you over to each other as you move.
+Fibre optique|Un fil de verre où les données voyagent en lumière.|réseau, science|Fiber optics|A glass thread where data travels as light.
+Câble sous-marin|Les câbles au fond des mers qui portent l'essentiel du trafic entre continents.|réseau, histoire|Undersea cable|The seabed cables that carry most traffic between continents.
+Satellite|Un relais en orbite pour communiquer ou se localiser.|réseau, science|Satellite|An orbiting relay for communication or positioning.
+FAI|L'entreprise qui relie ta maison à internet.|réseau|ISP|The company that connects your home to the internet.
+Bande passante|La quantité de données qui peut passer en une seconde.|réseau|Bandwidth|How much data can go through in one second.
+Latence|Le temps d'attente avant qu'une réponse commence à arriver.|réseau, jeu|Latency|The wait before a response starts to arrive.
+VPN|Un tunnel chiffré vers un autre réseau.|réseau, sécurité|VPN|An encrypted tunnel to another network.
+Proxy|Un intermédiaire qui fait des demandes à la place d'un autre.|réseau, infra|Proxy|A go-between that makes requests on behalf of another.
+P2P|Le pair à pair : des machines qui échangent directement, sans serveur central.|réseau|P2P|Machines that exchange directly, with no central server.
+Courriel|Comment un message passe d'un serveur de messagerie à un autre.|réseau, histoire|Email|How a message passes from one mail server to another.
+World Wide Web|Les pages reliées par des liens, inventées au CERN en 1989.|web, histoire|World Wide Web|Pages connected by links, invented at CERN in 1989.
+Hypertexte|Un texte qui mène à d'autres textes par des liens.|web, histoire|Hypertext|Text that leads to other texts through links.
+Client|Le programme qui demande quelque chose à un serveur.|web, infra|Client|The program that asks a server for something.
+Serveur|Une machine ou un programme qui attend des demandes et y répond.|web, infra, matériel|Server|A machine or program that waits for requests and answers them.
+Navigateur|Le logiciel qui va chercher les pages web et les dessine.|web|Browser|The software that fetches web pages and draws them.
+Moteur de rendu|La partie du navigateur qui transforme le code en page visible.|web|Rendering engine|The part of the browser that turns code into a visible page.
+URL|L'adresse complète d'une page ou d'un fichier.|web|URL|The full address of a page or a file.
+HTTP|Les règles de dialogue entre un navigateur et un serveur.|web, réseau|HTTP|The rules of conversation between a browser and a server.
+HTTPS|La version chiffrée de HTTP, celle du cadenas.|web, sécurité|HTTPS|The encrypted version of HTTP, the one with the padlock.
+Requête|Le message par lequel un client demande quelque chose.|web|Request|The message a client sends to ask for something.
+Réponse|Le message que le serveur renvoie, avec un code et souvent un contenu.|web|Response|The message the server sends back, with a code and often some content.
+Code de statut|Un numéro, comme 200 ou 404, qui résume une réponse.|web|Status code|A number, like 200 or 404, that sums up a response.
+Site statique|Un site dont les pages sont prêtes d'avance.|web|Static site|A site whose pages are made in advance.
+Site dynamique|Un site dont les pages sont fabriquées à chaque demande.|web|Dynamic site|A site whose pages are built on each request.
+DOM|La page vue par le navigateur, comme un arbre d'éléments modifiables.|web, code|DOM|The page as the browser sees it: a tree of elements that can change.
+Cookie|Un petit texte qu'un site fait garder à ton navigateur.|web, sécurité|Cookie|A small text that a site asks your browser to keep.
+Session|Ce qui permet à un site de te reconnaître d'une page à l'autre.|web, sécurité|Session|What lets a site recognize you from one page to the next.
+Stockage local|L'espace où un site garde des données dans ton navigateur.|web, données|Local storage|The space where a site keeps data in your browser.
+Cache|Une copie gardée tout près pour répondre plus vite.|web, infra|Cache|A copy kept close by to answer faster.
+Moteur de recherche|Un service qui parcourt le web, le classe et répond à une question.|web, histoire|Search engine|A service that crawls the web, ranks it and answers a question.
+SEO|Le référencement : aider les moteurs de recherche à comprendre et montrer une page.|web, produit|SEO|Helping search engines understand and show a page.
+Standard du web|Une règle commune, souvent écrite au W3C, qui fait marcher une page partout.|web, histoire|Web standard|A shared rule, often written at the W3C, that makes a page work everywhere.
+PWA|Un site qui s'installe et peut marcher hors connexion.|web|PWA|A site that can be installed and can work offline.
+CMS|Un outil pour publier un site sans écrire de code.|web, outil|CMS|A tool for publishing a site without writing code.
+RSS|Un flux qui prévient d'une nouvelle publication.|web|RSS|A feed that tells you when something new is published.
+Performance web|Ce qui rend une page rapide à s'afficher et à répondre.|web, design|Web performance|What makes a page quick to show and to respond.
+WebSocket|Une liaison qui reste ouverte pour échanger en temps réel.|web, réseau|WebSocket|A connection that stays open for real-time exchange.
+WebAssembly|Un format qui fait tourner des programmes rapides dans le navigateur.|web, code|WebAssembly|A format that runs fast programs inside the browser.
+Algorithme|Une suite d'étapes précises qui mène à un résultat.|code, maths, histoire|Algorithm|A series of precise steps that leads to a result.
+Programme|Un texte d'instructions qu'une machine peut suivre.|code|Program|A text of instructions that a machine can follow.
+Code source|Le texte écrit par les humains avant sa traduction pour la machine.|code|Source code|The text people write before it is translated for the machine.
+Langage de programmation|Une langue aux règles strictes pour écrire des programmes.|code, langage|Programming language|A language with strict rules for writing programs.
+Syntaxe|Les règles de grammaire d'un langage.|code, langage|Syntax|The grammar rules of a language.
+Variable|Un nom donné à une valeur pour la réutiliser.|code|Variable|A name given to a value so it can be reused.
+Type|La nature d'une valeur : nombre, texte, vrai ou faux.|code|Type|The nature of a value: number, text, true or false.
+Opérateur|Un signe qui calcule ou compare deux valeurs.|code|Operator|A sign that calculates or compares two values.
+Booléen|Une valeur qui ne peut être que vraie ou fausse.|code, maths|Boolean|A value that can only be true or false.
+Condition|Un choix entre deux chemins selon une réponse.|code|Condition|A choice between two paths depending on an answer.
+Boucle|Une action répétée jusqu'à un arrêt prévu.|code|Loop|An action repeated until a planned stop.
+Fonction|Un morceau de code nommé, qu'on peut appeler autant qu'on veut.|code|Function|A named piece of code you can call as often as you like.
+Paramètre|Une valeur que l'on donne à une fonction.|code|Parameter|A value you give to a function.
+Valeur de retour|Le résultat que rend une fonction.|code|Return value|The result a function gives back.
+Portée|La zone du code où une variable existe.|code|Scope|The area of the code where a variable exists.
+Tableau|Une liste de valeurs rangées dans un ordre.|code|Array|A list of values kept in order.
+Dictionnaire|Des valeurs qu'on retrouve chacune par sa clé.|code, données|Dictionary|Values you each find by their key.
+Structure de données|Une façon de ranger des informations pour les retrouver vite.|code|Data structure|A way of arranging information to find it quickly.
+Pile|Une liste où le dernier arrivé sort le premier, comme des assiettes empilées.|code|Stack|A list where the last in is the first out, like stacked plates.
+File|Une liste où le premier arrivé sort le premier, comme à la caisse.|code|Queue|A list where the first in is the first out, like a line at the till.
+Arbre|Des éléments rangés en branches, comme des dossiers.|code, maths|Tree|Elements arranged in branches, like folders.
+Graphe|Des points reliés entre eux, comme une carte ou un réseau d'amis.|code, maths|Graph|Points linked together, like a map or a network of friends.
+Classe|Le modèle d'après lequel un programme fabrique des objets.|code|Class|The model a program uses to make objects.
+Objet|Un élément de programme qui réunit des données et des actions.|code|Object|A program element that brings together data and actions.
+Programmation orientée objet|Organiser un programme en objets qui ont leurs données et leurs actions.|code, histoire|Object-oriented programming|Organizing a program into objects with their own data and actions.
+Programmation fonctionnelle|Écrire un programme comme un enchaînement de fonctions.|code, maths|Functional programming|Writing a program as a chain of functions.
+Récursivité|Une fonction qui s'appelle elle-même pour un problème plus petit.|code, maths|Recursion|A function that calls itself to solve a smaller problem.
+Abstraction|Cacher les détails pour ne manipuler que l'idée utile.|code, design|Abstraction|Hiding the details to work only with the useful idea.
+Complexité|Comment le travail grandit avec les données, noté avec un grand O.|code, maths|Complexity|How the work grows with the data, written in big O notation.
+Recherche dichotomique|Trouver vite en éliminant la moitié à chaque essai.|code, maths|Binary search|Finding fast by ruling out half on each try.
+Tri|Mettre des éléments en ordre, avec des méthodes plus ou moins rapides.|code|Sorting|Putting things in order, with faster or slower methods.
+Plus court chemin|Trouver la meilleure route dans un graphe, comme un GPS.|code, maths, jeu|Shortest path|Finding the best route in a graph, like a GPS.
+Hachage|Réduire une donnée à une empreinte courte, impossible à inverser en pratique.|code, sécurité|Hashing|Reducing data to a short fingerprint that cannot be reversed in practice.
+Événement|Un signal, comme un clic, auquel le programme réagit.|code, web|Event|A signal, like a click, that the program reacts to.
+Asynchrone|Lancer une tâche et continuer sans attendre sa fin.|code, web|Asynchronous|Starting a task and carrying on without waiting for it to finish.
+Concurrence|Plusieurs tâches qui avancent sur la même période.|code, système|Concurrency|Several tasks making progress over the same period.
+État|Tout ce qu'un programme retient à un instant donné.|code, web, design|State|Everything a program remembers at a given moment.
+Machine à états|Un système qui passe d'une situation connue à une autre selon des règles.|code, jeu, robotique, design|State machine|A system that moves from one known situation to another by rules.
+Expression régulière|Un motif pour chercher une forme de texte.|code, outil|Regular expression|A pattern for finding a certain shape of text.
+Code machine|Les nombres que le processeur exécute directement.|code, matériel|Machine code|The numbers the processor runs directly.
+Compilateur|Il traduit tout le programme avant de le lancer.|code|Compiler|It translates the whole program before running it.
+Interpréteur|Il lit et exécute le programme au fur et à mesure.|code|Interpreter|It reads and runs the program as it goes.
+Runtime|L'environnement dont un programme a besoin pour tourner.|code|Runtime|What a program needs around it in order to run.
+Ramasse-miettes|Le mécanisme qui libère seul la mémoire devenue inutile.|code|Garbage collector|The mechanism that frees unused memory by itself.
+Typage statique|Vérifier les types avant de lancer le programme.|code, langage|Static typing|Checking types before the program runs.
+Typage dynamique|Vérifier les types pendant que le programme tourne.|code, langage|Dynamic typing|Checking types while the program runs.
+Bug|Un comportement qui n'est pas celui qu'on voulait.|code, histoire|Bug|Behavior that is not what we wanted.
+Débogage|Chercher méthodiquement la cause d'un bug.|code, méthode|Debugging|Looking methodically for the cause of a bug.
+Message d'erreur|Ce que le programme dit quand il échoue, et comment le lire.|code|Error message|What a program says when it fails, and how to read it.
+Exception|Une erreur que le programme peut attraper et traiter.|code|Exception|An error that the program can catch and handle.
+Commentaire|Une note pour les humains, ignorée par la machine.|code|Comment|A note for people, ignored by the machine.
+Bibliothèque|Du code déjà écrit que ton programme appelle.|code|Library|Code already written that your program calls.
+Framework|Une structure prête qui appelle ton code au bon moment.|code, web|Framework|A ready-made structure that calls your code at the right time.
+Dépendance|Un code extérieur sans lequel ton projet ne marche pas.|code, sécurité|Dependency|Outside code that your project cannot work without.
+Gestionnaire de paquets|L'outil, comme npm, qui installe et met à jour les dépendances.|code, outil|Package manager|The tool, like npm, that installs and updates dependencies.
+SDK|Un ensemble d'outils pour construire sur une plateforme.|code, outil|SDK|A set of tools for building on a platform.
+Patron de conception|Une solution connue à un problème de code fréquent.|code, architecture|Design pattern|A known solution to a common coding problem.
+Pseudo-code|Un programme écrit en langage courant pour réfléchir.|code, méthode|Pseudocode|A program written in everyday language to think it through.
+IDE|L'éditeur de code : le logiciel où l'on écrit, cherche et corrige.|code, outil|IDE|The code editor: the software where you write, search and fix code.
+Linter|Un outil qui signale les erreurs et les maladresses dans le code.|code, outil|Linter|A tool that flags mistakes and awkward code.
+Formateur|Un outil qui met le code en page toujours de la même façon.|code, outil|Formatter|A tool that always lays out code the same way.
+Refactorisation|Réorganiser le code sans changer ce qu'il fait.|code, méthode|Refactoring|Reorganizing code without changing what it does.
+Assembleur|Un langage à peine plus lisible que le code machine.|langage, histoire|Assembly|A language barely more readable than machine code.
+Fortran|Le premier langage de haut niveau largement utilisé, pour la science.|langage, histoire, science|Fortran|The first widely used high-level language, made for science.
+COBOL|Un langage de gestion de 1959, encore présent dans les banques.|langage, histoire|COBOL|A 1959 business language, still found in banks.
+C|Le langage né avec Unix, proche de la mémoire et partout dans les systèmes.|langage, système, histoire|C|The language born with Unix, close to memory and present in most systems.
+C++|C avec des objets, pour les jeux et les logiciels exigeants.|langage, jeu, robotique|C++|C with objects, for games and demanding software.
+C#|Le langage de Microsoft, aussi celui du moteur de jeu Unity.|langage, jeu|C#|Microsoft's language, also used by the Unity game engine.
+Java|Un langage dont les programmes tournent sur beaucoup de machines différentes.|langage|Java|A language whose programs run on many different machines.
+JavaScript|Le langage qui fait réagir les pages web.|langage, web|JavaScript|The language that makes web pages react.
+TypeScript|JavaScript avec des types vérifiés avant de lancer le code.|langage, web|TypeScript|JavaScript with types checked before the code runs.
+Python|Un langage facile à lire, très présent en données et en IA.|langage, données, IA|Python|An easy-to-read language, very common in data and AI.
+HTML|Le langage qui décrit le contenu d'une page web.|langage, web|HTML|The language that describes the content of a web page.
+CSS|Le langage qui décrit l'apparence d'une page web.|langage, web, design|CSS|The language that describes the look of a web page.
+SQL|Le langage qui interroge les bases de données.|langage, données|SQL|The language used to query databases.
+PHP|Un langage côté serveur, qui fait tourner WordPress.|langage, web|PHP|A server-side language, the one that runs WordPress.
+Ruby|Un langage pensé pour le plaisir de coder, connu pour Rails.|langage, web|Ruby|A language designed for the joy of coding, known for Rails.
+Go|Un langage simple créé chez Google pour les serveurs.|langage, infra|Go|A simple language created at Google for servers.
+Rust|Un langage rapide qui empêche beaucoup d'erreurs de mémoire.|langage, système|Rust|A fast language that prevents many memory errors.
+Swift|Le langage des applications Apple.|langage|Swift|The language of Apple apps.
+Kotlin|Le langage principal des applications Android.|langage|Kotlin|The main language of Android apps.
+Bash|Le langage des commandes enchaînées dans un terminal.|langage, système|Bash|The language of chained commands in a terminal.
+Lisp|Un langage de 1958 qui a marqué les débuts de l'IA.|langage, histoire, IA|Lisp|A 1958 language that marked the early days of AI.
+Haskell|Un langage fonctionnel proche des mathématiques.|langage, maths|Haskell|A functional language close to mathematics.
+Markdown|Une écriture légère pour mettre un texte en forme.|langage, outil, IA|Markdown|A light notation for formatting text.
+JSON|Un format de texte simple pour échanger des données.|langage, données, web|JSON|A simple text format for exchanging data.
+YAML|Un format lisible, fréquent dans les fichiers de réglages.|langage, infra|YAML|A readable format, common in settings files.
+XML|Un format à balises, plus ancien, encore courant en entreprise.|langage, données|XML|An older tag-based format, still common in companies.
+Front-end|La partie d'une application que l'utilisateur voit et touche.|web, code|Front end|The part of an application that users see and touch.
+Back-end|La partie qui travaille sur le serveur, hors de la vue.|web, code|Back end|The part that works on the server, out of sight.
+Full-stack|Travailler à la fois sur le front-end et le back-end.|web, métier|Full stack|Working on both the front end and the back end.
+Composant|Un morceau d'interface réutilisable, comme un bouton ou une carte.|web, design, code|Component|A reusable piece of interface, like a button or a card.
+React|La bibliothèque qui a popularisé les interfaces en composants.|web, outil|React|The library that made component-based interfaces popular.
+Vue|Un framework libre pour construire des interfaces en composants.|web, outil|Vue|An open source framework for building interfaces from components.
+Angular|Le framework d'interface de Google, complet et très structuré.|web, outil|Angular|Google's interface framework, complete and highly structured.
+Svelte|Un framework qui transforme les composants en code léger avant la mise en ligne.|web, outil|Svelte|A framework that turns components into light code before they go online.
+Next.js|Un framework complet bâti autour de React.|web, outil|Next.js|A complete framework built around React.
+Tailwind|Un framework CSS qui met le style directement dans le HTML.|web, design, outil|Tailwind|A CSS framework that puts styles directly in the HTML.
+Node.js|Ce qui permet à JavaScript de tourner sur un serveur.|web, outil|Node.js|What lets JavaScript run on a server.
+Rendu côté serveur|Fabriquer la page sur le serveur avant de l'envoyer.|web, architecture|Server-side rendering|Building the page on the server before sending it.
+Rendu côté client|Fabriquer la page dans le navigateur, avec JavaScript.|web, architecture|Client-side rendering|Building the page in the browser, with JavaScript.
+SPA|Un site qui change de contenu sans recharger la page.|web, architecture|SPA|A site that changes content without reloading the page.
+Outil de build|L'outil, comme Vite, qui assemble et allège les fichiers avant la mise en ligne.|web, outil|Build tool|The tool, like Vite, that assembles and slims down files before they go online.
+Application native|Une application écrite pour un système précis.|code, produit|Native app|An application written for one specific system.
+Application multiplateforme|Un seul code pour plusieurs systèmes, comme avec React Native ou Flutter.|code, produit|Cross-platform app|One codebase for several systems, as with React Native or Flutter.
+API|La liste des demandes qu'un logiciel accepte d'un autre.|web, architecture|API|The list of requests one piece of software accepts from another.
+REST|Un style d'API où chaque chose a son adresse.|web, architecture|REST|A style of API where each thing has its own address.
+GraphQL|Une API où l'on demande exactement les champs voulus.|web, architecture|GraphQL|An API where you ask for exactly the fields you want.
+Webhook|Un service qui prévient le tien quand quelque chose arrive.|web, architecture|Webhook|A service that notifies yours when something happens.
+Clé d'API|Le code secret qui identifie ton application auprès d'un service.|web, sécurité|API key|The secret code that identifies your application to a service.
+Rate limit|La limite de débit : le nombre de demandes autorisées sur une durée.|web, architecture|Rate limit|How many requests are allowed over a period.
+Architecture logicielle|Les grandes décisions qui organisent un système.|architecture|Software architecture|The big decisions that organize a system.
+Monolithe|Une application construite et déployée en un seul bloc.|architecture|Monolith|An application built and deployed as a single block.
+Microservices|Une application découpée en petits services indépendants.|architecture|Microservices|An application split into small independent services.
+Architecture orientée événements|Des services qui réagissent à des annonces au lieu de s'appeler.|architecture|Event-driven architecture|Services that react to announcements instead of calling each other.
+File de messages|Une file où un service dépose du travail pour un autre.|architecture, infra|Message queue|A line where one service leaves work for another.
+Couplage|À quel point changer une partie oblige à changer les autres.|architecture, code|Coupling|How much changing one part forces you to change the others.
+MVC|Séparer les données, l'affichage et ce qui les relie.|architecture, code|MVC|Separating the data, the display and what connects them.
+Middleware|Une étape glissée entre la demande et la réponse.|architecture, web|Middleware|A step placed between the request and the response.
+Système distribué|Plusieurs machines qui se comportent comme une seule.|architecture, infra|Distributed system|Several machines that behave like one.
+Théorème CAP|Pourquoi un système réparti doit choisir quand le réseau se coupe.|architecture, données, maths|CAP theorem|Why a distributed system must choose when the network splits.
+Décentralisation|Se passer d'une autorité unique, et ce que cela coûte.|architecture, réseau|Decentralization|Doing without a single authority, and what that costs.
+Consensus|Comment plusieurs machines s'accordent sur une même version.|architecture, données|Consensus|How several machines agree on one version.
+Problème des généraux byzantins|S'accorder quand certains participants mentent.|architecture, maths, histoire|Byzantine generals problem|Reaching agreement when some participants lie.
+Idempotence|Répéter une demande sans changer le résultat, utile pour un paiement.|architecture, maths|Idempotence|Repeating a request without changing the result, useful for payments.
+Diagramme d'architecture|Un dessin des parties d'un système et de leurs échanges.|architecture, design|Architecture diagram|A drawing of a system's parts and how they talk.
+Base de données|Un logiciel qui garde, cherche et protège des informations.|données|Database|Software that keeps, searches and protects information.
+Base relationnelle|Des tables reliées entre elles par des identifiants.|données|Relational database|Tables linked to each other by identifiers.
+Table|Des données du même genre rangées en lignes et en colonnes.|données|Table|Data of the same kind arranged in rows and columns.
+Clé primaire|L'identifiant unique d'une ligne dans une table.|données|Primary key|The unique identifier of a row in a table.
+Clé étrangère|Une valeur qui renvoie vers une ligne d'une autre table.|données|Foreign key|A value that points to a row in another table.
+Schéma|Le plan qui dit quelles données existent et sous quelle forme.|données|Schema|The plan that says what data exists and in what form.
+Jointure|Réunir des informations de plusieurs tables.|données|Join|Bringing together information from several tables.
+Index|Un raccourci qui évite de lire toute la table.|données|Index|A shortcut that avoids reading the whole table.
+Transaction|Des changements qui réussissent tous ou s'annulent tous.|données|Transaction|Changes that all succeed or are all undone.
+Normalisation|Ranger chaque information à un seul endroit.|données|Normalization|Keeping each piece of information in only one place.
+NoSQL|Des bases qui ne rangent pas tout en tables.|données|NoSQL|Databases that do not put everything in tables.
+PostgreSQL|Une base relationnelle libre, réputée pour sa solidité et ses fonctions avancées.|données, outil|PostgreSQL|An open source relational database, known for its reliability and advanced features.
+MySQL|Une base relationnelle libre, très répandue sur le web.|données, outil|MySQL|An open source relational database, very common on the web.
+MongoDB|Une base NoSQL qui range des documents plutôt que des lignes.|données, outil|MongoDB|A NoSQL database that stores documents rather than rows.
+SQLite|Une base entière dans un seul fichier, présente dans chaque téléphone.|données, outil|SQLite|A whole database in a single file, found in every phone.
+Redis|Une base gardée en mémoire vive, souvent utilisée comme cache.|données, outil|Redis|A database kept in memory, often used as a cache.
+CRUD|Créer, lire, modifier, supprimer : les quatre gestes sur une donnée.|données, web|CRUD|Create, read, update, delete: the four things you do to data.
+ORM|Un outil qui manipule la base depuis le langage du projet.|données, code|ORM|A tool that works with the database from the project's own language.
+Migration|Changer la structure d'une base sans perdre les données.|données|Migration|Changing a database's structure without losing data.
+Sauvegarde|Une copie à part, testée, pour repartir après une perte.|données, sécurité|Backup|A separate, tested copy to start again after a loss.
+Réplication|Garder la même base sur plusieurs machines.|données, infra|Replication|Keeping the same database on several machines.
+Sharding|Le partitionnement : répartir une base trop grande entre plusieurs machines.|données, infra|Sharding|Splitting a database that is too big across several machines.
+Arbre de Merkle|Vérifier beaucoup de données avec une seule empreinte, comme le fait Git.|données, code, sécurité|Merkle tree|Checking a lot of data with a single fingerprint, as Git does.
+Base vectorielle|Une base qui retrouve ce qui a un sens proche.|données, IA|Vector database|A database that finds things with a similar meaning.
+Temps réel|Des données qui se mettent à jour sous tes yeux.|données, web|Real time|Data that updates before your eyes.
+Donnée|Une information enregistrée qu'on peut traiter.|données|Data|Recorded information that can be processed.
+Données structurées|Des données rangées dans des cases prévues, comme un tableau.|données|Structured data|Data arranged in set fields, like a table.
+Données non structurées|Des données sans cases prévues : textes, images ou sons.|données|Unstructured data|Data with no set fields: texts, images or sounds.
+Jeu de données|Un ensemble de données réunies pour une étude ou un modèle.|données, IA|Dataset|A set of data gathered for a study or a model.
+Nettoyage des données|Corriger les erreurs, trous et doublons avant d'analyser.|données|Data cleaning|Fixing errors, gaps and duplicates before analysis.
+ETL|La chaîne qui prend les données, les transforme et les range.|données, infra|ETL|The pipeline that takes data, reshapes it and puts it away.
+Entrepôt de données|Une base conçue pour l'analyse, à part de l'application.|données, infra|Data warehouse|A database designed for analysis, separate from the application.
+Big data|Des données trop nombreuses pour une seule machine.|données, histoire|Big data|Data too large for a single machine.
+Notebook|Un document qui mélange texte, code et résultats.|données, outil|Notebook|A document that mixes text, code and results.
+Tableur|L'outil qui a mis le calcul à la portée de tous.|données, outil, histoire|Spreadsheet|The tool that put calculation within everyone's reach.
+Visualisation de données|Choisir une forme pour faire voir ce que disent les chiffres.|données, design|Data visualization|Choosing a form that shows what the numbers say.
+Tableau de bord|Les mesures importantes réunies sur un écran.|données, design, produit|Dashboard|The measures that matter, together on one screen.
+Test A/B|Comparer deux versions auprès de deux groupes tirés au hasard.|données, produit, design, statistiques, recherche|A/B test|Comparing two versions with two randomly chosen groups.
+Clustering|Former des groupes d'éléments qui se ressemblent.|données, IA|Clustering|Forming groups of similar items.
+Biais|Un écart systématique qui fausse une mesure ou un modèle.|données, IA, design|Bias|A systematic gap that distorts a measure or a model.
+Système de recommandation|Proposer ce qui pourrait plaire d'après les goûts passés.|données, IA, produit|Recommendation system|Suggesting what might please, based on past tastes.
+Git|L'outil qui garde l'histoire de chaque changement d'un projet.|outil, code, histoire|Git|The tool that keeps the history of every change in a project.
+Dépôt|Le repository, le dossier d'un projet avec toute son histoire.|outil, code|Repository|A project's folder with its whole history.
+Commit|Une étape enregistrée, avec un message qui l'explique.|outil, code|Commit|A recorded step, with a message that explains it.
+Branche|Une copie de travail parallèle pour essayer sans risque.|outil, code|Branch|A parallel working copy for trying things safely.
+Fork|Une copie d'un projet qui suit ensuite son propre chemin.|outil, code|Fork|A copy of a project that then goes its own way.
+Fusion|Réunir le travail de deux branches.|outil, code|Merge|Joining the work of two branches.
+Conflit|Deux branches ont changé la même ligne, et il faut choisir.|outil, code|Conflict|Two branches changed the same line, and you must choose.
+Pull request|Une proposition de changement, relue avant d'être acceptée.|outil, méthode|Pull request|A proposed change, reviewed before it is accepted.
+GitHub|La plateforme la plus connue pour partager et relire du code Git.|outil, méthode, infra|GitHub|The best-known platform for sharing and reviewing Git code.
+GitLab|Une plateforme Git qu'une équipe peut installer sur ses propres serveurs.|outil, méthode, infra|GitLab|A Git platform a team can install on its own servers.
+Revue de code|Un autre regard sur un changement avant qu'il soit adopté.|méthode, code|Code review|A second look at a change before it is adopted.
+Test unitaire|Vérifier automatiquement une petite partie du code.|code, méthode|Unit test|Automatically checking a small part of the code.
+Test d'intégration|Vérifier que plusieurs parties marchent ensemble.|code, méthode|Integration test|Checking that several parts work together.
+Test de bout en bout|Un robot qui utilise l'application comme une personne.|code, méthode|End-to-end test|A robot that uses the application like a person would.
+Test de régression|S'assurer que ce qui marchait marche encore.|code, méthode|Regression test|Making sure that what worked still works.
+TDD|Écrire le test avant le code.|code, méthode|TDD|Writing the test before the code.
+CI|L'intégration continue : tester chaque changement dès qu'il rejoint le code commun.|infra, méthode|CI|Testing each change as soon as it joins the shared code.
+CD|La livraison continue : préparer ou mettre en ligne chaque version automatiquement.|infra, méthode|CD|Preparing or releasing each version automatically.
+Déploiement|Installer une version là où les utilisateurs s'en servent.|infra|Deployment|Installing a version where users can use it.
+Boutique d'applications|Le passage, avec ses règles, vers les téléphones.|infra, produit, histoire|App store|The gateway to phones, with its own rules.
+Environnement|Développement, préproduction ou production : un lieu pour chaque usage.|infra|Environment|Development, staging or production: one place for each use.
+Variable d'environnement|Un réglage donné au programme de l'extérieur.|infra, sécurité|Environment variable|A setting given to the program from outside.
+Feature flag|Un interrupteur qui active une nouveauté sans redéployer.|infra, produit|Feature flag|Turning on something new without redeploying.
+Rollback|Revenir vite à la version précédente.|infra|Rollback|Going back quickly to the previous version.
+Versionnage sémantique|Ce que disent les trois chiffres d'une version comme 2.4.1.|code, méthode|Semantic versioning|What the three numbers in a version like 2.4.1 mean.
+Hébergement|Louer la place et la machine où tourne un site.|infra, web|Hosting|Renting the space and the machine where a site runs.
+Infrastructure|Tout ce qui fait tourner une application sans se voir.|infra|Infrastructure|Everything that runs an application without being seen.
+Centre de données|Un bâtiment rempli de serveurs, de câbles et de climatisation.|infra, matériel|Data center|A building full of servers, cables and cooling.
+Cloud|Louer des machines à la demande, chez quelqu'un d'autre.|infra, histoire|Cloud|Renting machines on demand from someone else.
+IaaS|Louer des machines, et s'occuper soi-même de tout ce qui tourne dessus.|infra, produit|IaaS|Renting machines, and looking after everything that runs on them.
+PaaS|Louer une plateforme où l'on dépose seulement son code.|infra, produit|PaaS|Renting a platform where you only drop off your code.
+SaaS|Louer un logiciel fini, utilisé en ligne.|infra, produit|SaaS|Renting finished software, used online.
+AWS|Le cloud d'Amazon, le premier à s'être imposé.|infra, outil|AWS|Amazon's cloud, the first to become widely used.
+Azure|Le cloud de Microsoft.|infra, outil|Azure|Microsoft's cloud.
+Google Cloud|Le cloud de Google.|infra, outil|Google Cloud|Google's cloud.
+Vercel|Une plateforme qui met un site en ligne depuis son dépôt, par les créateurs de Next.js.|infra, outil|Vercel|A platform that puts a site online from its repository, by the makers of Next.js.
+Netlify|Une plateforme qui met un site en ligne depuis son dépôt.|infra, outil|Netlify|A platform that puts a site online from its repository.
+Machine virtuelle|Un ordinateur simulé dans un autre.|infra, système|Virtual machine|A computer simulated inside another.
+Conteneur|Une application emballée avec tout ce qu'il lui faut.|infra|Container|An application packed with everything it needs.
+Docker|L'outil qui a popularisé les conteneurs.|infra, outil, histoire|Docker|The tool that made containers popular.
+Kubernetes|Le chef d'orchestre de très nombreux conteneurs.|infra, outil|Kubernetes|The conductor for very large numbers of containers.
+Serverless|Du code qui tourne à la demande, sans gérer de serveur.|infra|Serverless|Code that runs on demand, with no server to manage.
+CDN|Des copies d'un site réparties dans le monde, près des visiteurs.|infra, web|CDN|Copies of a site spread around the world, close to visitors.
+Edge computing|Calculer près de l'utilisateur plutôt que dans un centre lointain.|infra|Edge computing|Computing near the user rather than in a distant center.
+Serveur web|Le logiciel, comme Nginx, qui reçoit les demandes et les distribue.|infra, web, outil|Web server|The software, like Nginx, that receives requests and hands them out.
+Répartiteur de charge|Il partage les demandes entre plusieurs serveurs.|infra|Load balancer|It shares requests among several servers.
+Montée en charge|Tenir quand les utilisateurs arrivent en nombre.|infra, architecture|Scaling|Holding up when users arrive in large numbers.
+Redondance|Avoir un double pour survivre à une panne.|infra|Redundancy|Having a spare to survive a failure.
+SLA|Le niveau de service promis, comme 99,9 % de disponibilité.|infra, produit|SLA|The promised level of service, such as 99.9% uptime.
+Infrastructure as code|Décrire ses serveurs dans des fichiers, avec un outil comme Terraform.|infra, code, outil|Infrastructure as code|Describing servers in files, with a tool like Terraform.
+Logs|Les journaux où les programmes notent leur activité.|infra, code|Logs|What programs write about their activity.
+Observabilité|Comprendre l'état d'un système par ce qu'il montre.|infra|Observability|Understanding a system's state from what it shows.
+Incident|Une panne ou un problème qui touche les utilisateurs.|infra, méthode|Incident|An outage or problem that affects users.
+Post-mortem|Le récit d'une panne, écrit pour en tirer les leçons sans accuser.|infra, méthode, management|Post-mortem|The account of an outage, written to learn from it without blame.
+SSH|Prendre la main sur une machine distante, de façon chiffrée.|infra, sécurité, outil|SSH|Taking control of a remote machine over an encrypted link.
+Sécurité informatique|Protéger la confidentialité, l'exactitude et l'accès aux données.|sécurité|Computer security|Protecting the confidentiality, accuracy and availability of data.
+Mot de passe|Pourquoi sa longueur compte et comment un site doit le garder.|sécurité|Password|Why its length matters and how a site should store it.
+Gestionnaire de mots de passe|Un coffre qui crée et retient un mot de passe par site.|sécurité, outil|Password manager|A vault that creates and remembers one password per site.
+Double authentification|Demander une seconde preuve en plus du mot de passe.|sécurité, design|Two-factor authentication|Asking for a second proof on top of the password.
+Passkey|Une clé d'accès : se connecter avec son appareil, sans mot de passe.|sécurité, design|Passkey|Signing in with your device, without a password.
+Authentification|Vérifier qui tu es.|sécurité|Authentication|Checking who you are.
+Autorisation|Vérifier ce que tu as le droit de faire.|sécurité|Authorization|Checking what you are allowed to do.
+OAuth|Le mécanisme de « Se connecter avec Google ».|sécurité, web|OAuth|The mechanism behind "Sign in with Google".
+JWT|Un jeton d'accès, sorte de laissez-passer envoyé à chaque demande.|sécurité, web|JWT|An access token, a kind of pass sent with each request.
+Cryptographie|L'art de protéger et de prouver par le calcul.|sécurité, maths, histoire|Cryptography|The art of protecting and proving through calculation.
+Chiffrement|Rendre un message illisible sans la clé.|sécurité, maths|Encryption|Making a message unreadable without the key.
+Clé publique|Une clé que l'on donne à tous pour recevoir des messages chiffrés ou vérifier une signature.|sécurité, maths|Public key|A key you give everyone to receive encrypted messages or check a signature.
+Clé privée|Une clé que l'on garde secrète pour déchiffrer ou signer.|sécurité, maths|Private key|A key you keep secret to decrypt or sign.
+Chiffrement de bout en bout|Seuls les deux correspondants peuvent lire le message.|sécurité|End-to-end encryption|Only the two people talking can read the message.
+Signature numérique|Prouver l'auteur d'un message et qu'il n'a pas changé.|sécurité|Digital signature|Proving who wrote a message and that it has not changed.
+Preuve à divulgation nulle|Prouver qu'on sait sans révéler ce qu'on sait.|sécurité, maths|Zero-knowledge proof|Proving you know without revealing what you know.
+Certificat|La pièce d'identité d'un site, vérifiée par un tiers.|sécurité, web|Certificate|A site's identity card, checked by a third party.
+Enigma|La machine de chiffrement allemande dont le code a été cassé.|sécurité, histoire, maths|Enigma|The German cipher machine whose code was broken.
+Phishing|L'hameçonnage : se faire passer pour quelqu'un afin d'obtenir un secret.|sécurité, design|Phishing|Pretending to be someone else to obtain a secret.
+Ingénierie sociale|Tromper une personne plutôt qu'une machine.|sécurité|Social engineering|Fooling a person rather than a machine.
+Logiciel malveillant|Virus, ver, cheval de Troie : des programmes faits pour nuire.|sécurité, histoire|Malware|Viruses, worms, Trojan horses: programs made to do harm.
+Rançongiciel|Un programme qui verrouille les fichiers et réclame de l'argent.|sécurité|Ransomware|A program that locks files and demands money.
+Injection SQL|Glisser une commande dans un champ de formulaire.|sécurité, données|SQL injection|Slipping a command into a form field.
+XSS|Faire exécuter son code dans la page vue par un autre.|sécurité, web|XSS|Getting your code to run in a page someone else is viewing.
+CORS|La règle du navigateur sur les demandes entre sites différents.|sécurité, web|CORS|The browser's rule on requests between different sites.
+DDoS|Une attaque qui noie un site sous les demandes.|sécurité, réseau|DDoS|An attack that drowns a site in requests.
+Faille zero-day|Une faille exploitée avant d'avoir un correctif.|sécurité|Zero-day vulnerability|A flaw exploited before a fix exists.
+Pare-feu|Un filtre qui décide ce qui entre et sort d'un réseau.|sécurité, réseau|Firewall|A filter that decides what enters and leaves a network.
+Moindre privilège|Ne donner que les droits nécessaires.|sécurité, méthode|Least privilege|Giving only the rights that are needed.
+Gestion des secrets|Garder clés et mots de passe hors du code.|sécurité, infra|Secrets management|Keeping keys and passwords out of the code.
+Test d'intrusion|Attaquer un système avec l'accord de son propriétaire.|sécurité, métier|Penetration test|Attacking a system with its owner's consent.
+RGPD|Les règles européennes qui protègent les données personnelles.|sécurité, produit, données|GDPR|The European rules that protect personal data.
+Intelligence artificielle|Faire accomplir à une machine des tâches qui semblent demander de l'intelligence.|IA, histoire|Artificial intelligence|Getting a machine to do tasks that seem to need intelligence.
+Test de Turing|Une machine peut-elle se faire passer pour un humain à l'écrit ?|IA, histoire|Turing test|Can a machine pass for a human in writing?
+Hiver de l'IA|Une période où les promesses déçues ont coupé les budgets.|IA, histoire|AI winter|A period when broken promises cut the funding.
+Apprentissage automatique|Trouver les règles dans des exemples au lieu de les écrire.|IA, données|Machine learning|Finding the rules in examples instead of writing them.
+Apprentissage supervisé|Apprendre à partir d'exemples dont on connaît la réponse.|IA|Supervised learning|Learning from examples whose answer is known.
+Apprentissage non supervisé|Chercher une structure dans des exemples sans réponse.|IA|Unsupervised learning|Looking for structure in examples with no answer.
+Apprentissage par renforcement|Apprendre par essais, avec des récompenses.|IA, robotique, jeu|Reinforcement learning|Learning by trial and error, with rewards.
+Modèle|Le résultat de l'apprentissage, qu'on interroge ensuite.|IA|Model|The result of training, which you then query.
+Paramètre de modèle|Un poids, l'un des nombres réglés pendant l'entraînement.|IA, maths|Model parameter|A weight, one of the numbers adjusted during training.
+Entraînement|Régler peu à peu un modèle pour réduire ses erreurs.|IA|Training|Adjusting a model little by little to reduce its errors.
+Inférence|Utiliser un modèle déjà entraîné.|IA, infra|Inference|Using a model that is already trained.
+Réseau de neurones|Des couches de calculs simples, inspirées de loin par le cerveau.|IA, maths, science|Neural network|Layers of simple calculations, loosely inspired by the brain.
+Perceptron|Le neurone artificiel des années 1950, ancêtre des réseaux actuels.|IA, histoire|Perceptron|The artificial neuron of the 1950s, ancestor of today's networks.
+Apprentissage profond|Des réseaux de neurones à nombreuses couches.|IA|Deep learning|Neural networks with many layers.
+Descente de gradient|Avancer pas à pas dans la direction qui réduit l'erreur.|IA, maths|Gradient descent|Moving step by step in the direction that reduces the error.
+Rétropropagation|Calculer la part de chaque poids dans l'erreur.|IA, maths|Backpropagation|Working out each weight's share of the error.
+Surapprentissage|Apprendre les exemples par cœur et échouer sur du nouveau.|IA, données|Overfitting|Learning the examples by heart and failing on new ones.
+Données d'entraînement|Les exemples dont un modèle apprend.|IA, données|Training data|The examples a model learns from.
+Données de test|Les exemples mis de côté pour vérifier ce que le modèle a appris.|IA, données|Test data|The examples set aside to check what the model has learned.
+Précision|La part de bonnes réponses parmi tout ce qu'un modèle a signalé.|IA, données|Precision|The share of correct answers among everything a model flagged.
+Rappel|La part de ce qu'il fallait trouver qu'un modèle a bien trouvée.|IA, données|Recall|The share of what should be found that a model did find.
+Vision par ordinateur|Faire reconnaître à une machine ce que montre une image.|IA, robotique|Computer vision|Getting a machine to recognize what an image shows.
+Reconnaissance vocale|Transformer la voix en texte.|IA|Speech recognition|Turning voice into text.
+Synthèse vocale|Transformer un texte en voix.|IA|Speech synthesis|Turning text into voice.
+Deep Blue|L'ordinateur d'IBM qui bat le champion d'échecs Garry Kasparov en 1997.|IA, jeu, histoire|Deep Blue|The IBM computer that beat chess champion Garry Kasparov in 1997.
+AlphaGo|Le programme de DeepMind qui bat le champion de go Lee Sedol en 2016.|IA, jeu, histoire|AlphaGo|The DeepMind program that beat Go champion Lee Sedol in 2016.
+AlphaFold|L'IA qui prédit la forme des protéines.|IA, science|AlphaFold|The AI that predicts the shape of proteins.
+NLP|Le traitement du langage : faire travailler une machine sur les langues humaines.|IA|NLP|Getting a machine to work with human languages.
+LLM|Un modèle qui prédit la suite d'un texte, token après token.|IA|LLM|A model that predicts how a text continues, token after token.
+Token|Le morceau de texte que lit et écrit un LLM.|IA|Token|The piece of text that an LLM reads and writes.
+Embedding|Un texte ou une image changés en nombres qui en gardent le sens.|IA, maths|Embedding|A text or image turned into numbers that keep its meaning.
+Attention|Le mécanisme qui pèse l'importance de chaque mot pour un autre.|IA|Attention|The mechanism that weighs how much each word matters to another.
+Transformer|L'architecture de 2017 derrière les LLM.|IA, histoire|Transformer|The 2017 architecture behind LLMs.
+Modèle de fondation|Un grand modèle général, base de nombreux usages.|IA|Foundation model|A large general model, the base for many uses.
+RLHF|Régler un modèle d'après les préférences de personnes.|IA|RLHF|Tuning a model to people's preferences.
+Température|Le réglage qui rend les réponses plus stables ou plus variées.|IA|Temperature|The setting that makes answers steadier or more varied.
+Fenêtre de contexte|Tout ce qu'un modèle peut prendre en compte à la fois.|IA|Context window|Everything a model can take into account at once.
+Hallucination|Une réponse fausse, donnée avec assurance.|IA|Hallucination|A wrong answer, given with confidence.
+Prompt|La demande écrite adressée à un modèle.|IA, méthode|Prompt|The written request given to a model.
+Prompt système|Les consignes générales données avant la conversation.|IA, produit|System prompt|The general instructions given before the conversation.
+Ingénierie du contexte|Choisir ce que le modèle voit pour bien répondre.|IA, méthode|Context engineering|Choosing what the model sees so it answers well.
+Few-shot|Montrer quelques exemples dans le prompt pour obtenir la même forme.|IA, méthode|Few-shot|Showing a few examples in the prompt to get the same form.
+Raisonnement par étapes|Laisser le modèle travailler par étapes avant de répondre.|IA|Step-by-step reasoning|Letting the model work in steps before it answers.
+Sortie structurée|Obtenir une réponse dans un format utilisable par du code.|IA, code|Structured output|Getting an answer in a format that code can use.
+RAG|Chercher des documents utiles avant de générer la réponse.|IA, données|RAG|Looking up useful documents before generating the answer.
+Fine-tuning|Poursuivre l'entraînement d'un modèle pour un usage précis.|IA|Fine-tuning|Continuing a model's training for a specific use.
+Distillation|Entraîner un petit modèle à imiter un grand.|IA|Distillation|Training a small model to imitate a large one.
+Quantification|Alléger un modèle en arrondissant ses nombres.|IA, maths|Quantization|Making a model lighter by rounding its numbers.
+Modèle ouvert|Un modèle que l'on peut télécharger et faire tourner soi-même.|IA, produit|Open model|A model you can download and run yourself.
+Modèle fermé|Un modèle que l'on utilise seulement par le service de son créateur.|IA, produit|Closed model|A model you can only use through its maker's service.
+Modèle local|Faire tourner un modèle sur sa propre machine.|IA, matériel|Local model|Running a model on your own machine.
+Modèle multimodal|Un modèle qui traite texte, image et son.|IA|Multimodal model|A model that handles text, images and sound.
+Modèle de diffusion|Créer une image en retirant du bruit peu à peu.|IA, design|Diffusion model|Creating an image by removing noise little by little.
+Appel d'outils|Un modèle qui demande à un programme d'agir pour lui.|IA, code|Tool use|A model asking a program to act on its behalf.
+Agent|Un modèle qui enchaîne des actions pour atteindre un but.|IA|Agent|A model that chains actions to reach a goal.
+MCP|Une prise commune entre les assistants et les logiciels.|IA, outil|MCP|A common connector between assistants and software.
+Skill|Des instructions réutilisables qu'un agent charge au besoin.|IA, outil|Skill|Reusable instructions that an agent loads when needed.
+Sous-agent|Un agent à qui un autre confie une partie du travail.|IA|Subagent|An agent that another one gives part of the work to.
+Mémoire d'un assistant|Ce qu'il retrouve d'une conversation à l'autre.|IA, design|Assistant memory|What it recalls from one conversation to the next.
+Evals|Les évaluations qui mesurent la qualité des réponses sur des cas choisis.|IA, méthode, produit|Evals|Tests that measure the quality of answers on chosen cases.
+Benchmark|Une épreuve commune pour comparer des modèles ou des machines.|IA, matériel|Benchmark|A shared test for comparing models or machines.
+Injection de prompt|Cacher des ordres dans un contenu que lit l'IA.|IA, sécurité|Prompt injection|Hiding orders in content that the AI reads.
+Garde-fous|Les limites posées autour de ce qu'une IA peut dire ou faire.|IA, sécurité, produit|Guardrails|The limits set around what an AI can say or do.
+Humain dans la boucle|Garder une personne aux moments qui comptent.|IA, design|Human in the loop|Keeping a person at the moments that matter.
+Coût d'un modèle|Ce que coûte chaque réponse, le plus souvent compté en tokens.|IA, produit|Model cost|What each answer costs, most often counted in tokens.
+Claude|L'assistant et les modèles d'Anthropic.|IA, outil|Claude|Anthropic's assistant and models.
+Gemini|L'assistant et les modèles de Google.|IA, outil|Gemini|Google's assistant and models.
+Hugging Face|Le site où l'on partage des modèles ouverts et des jeux de données.|IA, données, outil|Hugging Face|The site where people share open models and datasets.
+Assistant de code|Un LLM qui lit, écrit et modifie un projet avec toi.|IA, outil, code|Coding assistant|An LLM that reads, writes and edits a project with you.
+Vibe coding|Construire en décrivant, sans vraiment lire le code.|IA, méthode, histoire|Vibe coding|Building by describing, without really reading the code.
+Spécification|Décrire précisément ce qu'on veut avant de construire.|méthode, IA, produit|Specification|Describing precisely what you want before building.
+Interprétabilité|Chercher ce qui se passe à l'intérieur d'un modèle.|IA, science|Interpretability|Finding out what goes on inside a model.
+Alignement d'un modèle|Faire en sorte qu'une IA suive nos intentions.|IA|Model alignment|Making sure an AI follows our intentions.
+AGI|L'idée d'une IA capable de presque toutes les tâches humaines.|IA|AGI|The idea of an AI able to do almost any human task.
+Empreinte de l'IA|L'électricité, l'eau et le matériel que demandent les modèles.|IA, science, infra|AI's footprint|The electricity, water and hardware that models require.
+Droit d'auteur|Le droit d'un créateur sur son œuvre, que l'IA remet en question.|IA, design|Copyright|A creator's right over their work, which AI is putting to the test.
+Composition|La façon de placer les éléments pour former un tout.|graphisme, design|Composition|The way elements are placed to form a whole.
+Hiérarchie visuelle|Guider le regard par la taille, le contraste et l'espace.|graphisme, design|Visual hierarchy|Guiding the eye with size, contrast and space.
+Alignement|Placer des éléments sur une même ligne, visible ou non.|graphisme, web|Alignment|Placing elements along a shared line, visible or not.
+Espacement|La distance entre les éléments, qui montre ce qui va ensemble.|graphisme, web|Spacing|The distance between elements, which shows what belongs together.
+Espace blanc|Le vide laissé autour des éléments pour les faire respirer.|graphisme|White space|The empty room left around elements to let them breathe.
+Padding|L'espace entre le contenu d'un élément et son bord.|graphisme, web|Padding|The space between an element's content and its edge.
+Grille|La structure invisible qui aligne une page.|graphisme, design, web|Grid|The invisible structure that aligns a page.
+Principes de la Gestalt|Comment l'œil regroupe ce qu'il voit.|graphisme, design, science|Gestalt principles|How the eye groups what it sees.
+Symétrie|Deux côtés qui se répondent comme dans un miroir.|graphisme, maths, géométrie|Symmetry|Two sides that mirror each other.
+Proportion|Le rapport de taille entre les parties d'un ensemble.|graphisme, maths, géométrie|Proportion|How the sizes of the parts of a whole relate.
+Ratio d'aspect|Le rapport entre la largeur et la hauteur, comme 16:9.|graphisme, web, géométrie|Aspect ratio|The relation between width and height, such as 16:9.
+Radius|L'arrondi des coins d'un élément.|graphisme, web|Radius|The rounding of an element's corners.
+Bordure|Le trait qui entoure un élément.|graphisme, web|Border|The line around an element.
+Ombre portée|Une ombre dessinée sous un élément pour le détacher du fond.|graphisme, web|Drop shadow|A shadow drawn under an element to lift it off the background.
+Opacité|Le degré auquel un élément cache ce qui est derrière lui.|graphisme, web|Opacity|How much an element hides what is behind it.
+Dégradé|Un passage progressif d'une couleur à une autre.|graphisme, web|Gradient|A gradual shift from one color to another.
+Courbe de Bézier|Une courbe réglée par quelques points, à la base du dessin vectoriel.|graphisme, maths, code, géométrie|Bézier curve|A curve set by a few points, the basis of vector drawing.
+Icône|Un petit dessin simple qui représente une action ou un objet.|graphisme, design|Icon|A small, simple drawing that stands for an action or an object.
+Illustration|Une image dessinée pour expliquer, raconter ou créer une ambiance.|graphisme|Illustration|An image drawn to explain, tell a story or set a mood.
+Logo|Le signe qui permet de reconnaître une marque.|graphisme, marketing|Logo|The sign by which a brand is recognized.
+Identité visuelle|Le logo, les couleurs, les lettres et les images d'une marque.|graphisme, marketing|Visual identity|A brand's logo, colors, lettering and images.
+Teinte|La famille d'une couleur : rouge, bleu, vert…|graphisme, science|Hue|The family of a color: red, blue, green…
+Saturation|L'intensité d'une couleur, du gris au plus vif.|graphisme, science|Saturation|The strength of a color, from gray to most vivid.
+Luminosité|La clarté d'une couleur, du noir au blanc.|graphisme, science|Lightness|How light a color is, from black to white.
+Palette|Les couleurs choisies pour aller ensemble dans un projet.|graphisme, design|Palette|The colors chosen to work together in a project.
+Contraste|L'écart de clarté qui rend un texte lisible.|graphisme, design, science|Contrast|The difference in lightness that makes text readable.
+RVB|Trois lumières mélangées qui suffisent à presque toutes les couleurs.|graphisme, design, science|RGB|Three mixed lights that make almost every color.
+CMJN|Les quatre encres mélangées pour imprimer en couleurs.|graphisme|CMYK|The four inks mixed to print in color.
+Typographie|L'art de choisir et disposer les lettres.|graphisme, design, histoire|Typography|The art of choosing and arranging letters.
+Police de caractères|Un ensemble de lettres, chiffres et signes dessinés dans le même style.|graphisme|Typeface|A set of letters, numbers and signs drawn in the same style.
+Serif|Une police dont les lettres ont de petites pattes au bout des traits.|graphisme, histoire|Serif|A typeface whose letters have small feet at the ends of the strokes.
+Sans serif|Une police dont les lettres n'ont pas de pattes au bout des traits.|graphisme|Sans serif|A typeface whose letters have no feet at the ends of the strokes.
+Monospace|Une police où chaque caractère a la même largeur, courante pour le code.|graphisme, code|Monospace|A typeface where every character has the same width, common for code.
+Graisse|L'épaisseur des traits d'une police, de fine à très grasse.|graphisme|Font weight|How thick a typeface's strokes are, from thin to very bold.
+Interlignage|La distance entre deux lignes de texte.|graphisme, web|Line height|The distance between two lines of text.
+Interlettrage|L'espace ajouté ou retiré entre toutes les lettres d'un texte.|graphisme, web|Letter spacing|The space added or removed between all the letters of a text.
+Pixel|Le plus petit point d'une image numérique.|graphisme, design, code|Pixel|The smallest dot in a digital image.
+Résolution|Le nombre de points qui composent une image ou un écran.|graphisme, matériel|Resolution|The number of dots that make up an image or a screen.
+Image matricielle|Une image faite de points, qui devient floue quand on l'agrandit.|graphisme, design, code|Raster image|An image made of dots, which blurs when you enlarge it.
+Image vectorielle|Une image décrite par des formes, nette à toutes les tailles.|graphisme, design, code|Vector image|An image described by shapes, sharp at every size.
+Skeuomorphisme|Imiter un objet réel, comme un carnet en cuir, dans une interface.|graphisme, histoire|Skeuomorphism|Imitating a real object, such as a leather notebook, in an interface.
+Flat design|Un style sans relief ni texture, fait d'aplats de couleur.|graphisme, histoire|Flat design|A style with no depth or texture, made of flat areas of color.
+UI|L'interface : ce que l'utilisateur voit et touche.|design|UI|The interface: what the user sees and touches.
+UX|Tout ce que vit une personne avec un produit.|design, produit|UX|Everything a person goes through with a product.
+Design system|Des composants et des règles partagés par une équipe.|design, code|Design system|Components and rules shared by a team.
+Design token|Une décision de design, comme une couleur, rangée sous un nom.|design, code|Design token|A design decision, like a color, stored under a name.
+Affordance|Ce qui, dans un objet, suggère comment l'utiliser.|design, science|Affordance|What in an object suggests how to use it.
+Heuristiques de Nielsen|Dix principes pour repérer les défauts d'une interface.|design, méthode, recherche|Nielsen's heuristics|Ten principles for spotting an interface's flaws.
+Loi de Fitts|Une cible grande et proche s'atteint plus vite.|design, science, maths|Fitts's law|A large, nearby target is reached faster.
+Loi de Hick|Plus il y a de choix, plus on met de temps à décider.|design, science|Hick's law|The more choices there are, the longer it takes to decide.
+Charge cognitive|L'effort mental que demande une tâche.|design, science|Cognitive load|The mental effort a task requires.
+Design responsive|Une page qui s'adapte à la taille de l'écran.|design, web|Responsive design|A page that adapts to the size of the screen.
+Accessibilité|Un produit utilisable par tous, handicap compris.|design, web|Accessibility|A product everyone can use, including people with disabilities.
+Lecteur d'écran|Un logiciel qui lit l'interface à voix haute.|design, web, outil|Screen reader|Software that reads the interface aloud.
+Architecture de l'information|Ranger et nommer pour qu'on trouve.|design, web|Information architecture|Organizing and naming things so they can be found.
+Wireframe|Un croquis de l'écran, sans décoration.|design, méthode|Wireframe|A sketch of the screen, without decoration.
+Prototype|Une version à essayer avant de construire la vraie.|design, produit, méthode|Prototype|A version to try before building the real one.
+Handoff|Transmettre un design au développement pour qu'il soit construit fidèlement.|design, méthode|Handoff|Passing a design on to developers so it is built faithfully.
+Microinteraction|Une petite réponse de l'interface à un geste.|design, web|Microinteraction|A small response from the interface to a gesture.
+Animation|Un changement montré dans la durée, pour guider ou donner vie.|design, web|Animation|A change shown over time, to guide or bring to life.
+Courbe d'accélération|La façon dont une animation démarre, accélère et ralentit.|design, web, maths|Easing|The way an animation starts, speeds up and slows down.
+Mode sombre|Une palette pensée pour un fond foncé.|design, web|Dark mode|A palette designed for a dark background.
+État vide|Ce qu'un écran montre quand il n'a encore rien à afficher.|design, produit|Empty state|What a screen shows when it has nothing to display yet.
+État d'erreur|Ce qu'un écran montre quand quelque chose a échoué.|design, produit|Error state|What a screen shows when something has failed.
+État de chargement|Ce qu'un écran montre pendant l'attente.|design, produit|Loading state|What a screen shows during the wait.
+UX writing|Les textes d'interface qui guident dans un produit.|design, produit|UX writing|The interface text that guides people through a product.
+Internationalisation|Préparer un produit à d'autres langues et usages.|design, code, produit|Internationalization|Preparing a product for other languages and customs.
+Dark pattern|Une interface trompeuse, qui pousse à agir contre son intérêt.|design, produit|Dark pattern|A deceptive interface that pushes people to act against their interest.
+Critique de design|Une séance où l'équipe commente un design selon son but.|design, méthode, management|Design critique|A session where the team comments on a design against its goal.
+Interface conversationnelle|Utiliser un produit en lui parlant ou en lui écrivant.|design, IA|Conversational interface|Using a product by talking or writing to it.
+Design d'un produit d'IA|Concevoir avec des réponses incertaines et variables.|design, IA, produit|AI product design|Designing with uncertain, variable answers.
+Recherche utilisateur|Étudier les gens et leurs besoins pour décider sur des faits.|recherche, design, produit|User research|Studying people and their needs in order to decide from facts.
+Question de recherche|Ce que l'on veut apprendre, écrit avant de choisir une méthode.|recherche, méthode|Research question|What you want to learn, written down before choosing a method.
+Hypothèse|Une réponse supposée, que l'on cherche à vérifier.|recherche, science, produit|Hypothesis|A supposed answer that you set out to check.
+Recherche exploratoire|Chercher à découvrir des besoins, avant d'avoir une solution.|recherche, produit|Generative research|Looking for needs to discover, before having a solution.
+Recherche évaluative|Vérifier si une solution marche pour les gens.|recherche, design|Evaluative research|Checking whether a solution works for people.
+Recherche qualitative|Comprendre le pourquoi, avec peu de personnes et beaucoup de détails.|recherche|Qualitative research|Understanding why, with few people and a lot of detail.
+Recherche quantitative|Mesurer combien, avec beaucoup de personnes et des chiffres.|recherche, statistiques|Quantitative research|Measuring how much, with many people and numbers.
+Recherche documentaire|Lire ce qui existe déjà avant d'aller interroger des gens.|recherche|Desk research|Reading what already exists before going to question people.
+Analyse concurrentielle|Étudier les produits des autres pour repérer leurs choix et leurs manques.|recherche, marketing, produit|Competitive analysis|Studying other products to spot their choices and their gaps.
+Recrutement de participants|Trouver des personnes qui ressemblent vraiment aux utilisateurs visés.|recherche|Participant recruitment|Finding people who truly resemble the users you have in mind.
+Consentement éclairé|L'accord d'une personne qui sait ce qu'on étudie et ce qu'on garde.|recherche, sécurité|Informed consent|The agreement of a person who knows what is studied and what is kept.
+Entretien utilisateur|Écouter ce que les gens font vraiment.|recherche, design, produit, méthode|User interview|Listening to what people really do.
+Guide d'entretien|La liste des sujets et des questions préparés avant un entretien.|recherche|Interview guide|The list of topics and questions prepared before an interview.
+Question ouverte|Une question qui invite à raconter, au lieu de répondre oui ou non.|recherche|Open question|A question that invites a story instead of a yes or no.
+Question orientée|Une question qui souffle déjà la réponse attendue.|recherche|Leading question|A question that already hints at the expected answer.
+Observation de terrain|Regarder les gens agir là où ils vivent ou travaillent.|recherche, design|Field study|Watching people act where they live or work.
+Étude de journal|Demander aux participants de noter leur expérience pendant plusieurs jours.|recherche|Diary study|Asking participants to note down their experience over several days.
+Focus group|Une discussion guidée avec plusieurs personnes à la fois.|recherche, marketing|Focus group|A guided discussion with several people at once.
+Questionnaire|Une même liste de questions posée à beaucoup de personnes.|recherche, statistiques|Questionnaire|The same list of questions put to many people.
+Échelle de Likert|Une réponse graduée, de « pas du tout d'accord » à « tout à fait d'accord ».|recherche, statistiques|Likert scale|A graded answer, from "strongly disagree" to "strongly agree".
+Test utilisateur|Regarder une personne utiliser le produit, sans l'aider.|recherche, design, produit, méthode|User testing|Watching someone use the product, without helping.
+Pensée à voix haute|Demander à la personne de dire ce qu'elle pense pendant qu'elle agit.|recherche, design|Think-aloud protocol|Asking a person to say what they are thinking as they act.
+Test non modéré|Un test que la personne passe seule, sans chercheur à ses côtés.|recherche, design|Unmoderated test|A test a person takes alone, with no researcher beside them.
+Test des cinq secondes|Montrer un écran cinq secondes, puis demander ce qui en reste.|recherche, design|Five-second test|Showing a screen for five seconds, then asking what people remember.
+Tri de cartes|Faire ranger des notions aux utilisateurs pour trouver un plan logique.|recherche, design, méthode|Card sorting|Having users group ideas to find a logical structure.
+Tree testing|Vérifier qu'on trouve une information dans un menu, sans montrer le design.|recherche, design|Tree testing|Checking that people can find information in a menu, without showing the design.
+Évaluation heuristique|Des experts examinent une interface d'après une liste de principes.|recherche, design|Heuristic evaluation|Experts examine an interface against a list of principles.
+Eye tracking|Suivre le regard pour savoir ce qui est vu, et dans quel ordre.|recherche, design, science|Eye tracking|Following the gaze to learn what is seen, and in what order.
+Carte de chaleur|Une image colorée selon les zones les plus cliquées ou regardées.|recherche, données, design|Heatmap|An image colored by the areas people click or look at most.
+Enregistrement de session|Revoir le parcours d'un visiteur, écran par écran.|recherche, données, sécurité|Session recording|Replaying a visitor's path, screen by screen.
+Taux de réussite|La part des personnes qui arrivent au bout d'une tâche.|recherche, données|Success rate|The share of people who complete a task.
+SUS|Dix questions qui donnent une note de facilité d'usage sur 100.|recherche, design|SUS|Ten questions that give an ease-of-use score out of 100.
+NPS|Une note tirée d'une seule question : recommanderais-tu ce produit ?|recherche, produit, marketing|NPS|A score drawn from a single question: would you recommend this product?
+Verbatim|Les mots exacts d'une personne, sans les reformuler.|recherche|Verbatim quote|A person's exact words, without rephrasing them.
+Diagramme d'affinités|Regrouper des notes qui se ressemblent pour faire apparaître des thèmes.|recherche, méthode|Affinity diagram|Grouping similar notes so that themes appear.
+Triangulation|Croiser plusieurs sources ou méthodes avant de conclure.|recherche, science|Triangulation|Comparing several sources or methods before concluding.
+Saturation des données|Le moment où de nouveaux entretiens n'apprennent presque plus rien.|recherche|Data saturation|The point where new interviews teach you almost nothing more.
+Insight|Une compréhension nouvelle qui change une décision.|recherche, produit|Insight|A new understanding that changes a decision.
+Persona|Un portrait type d'utilisateur, utile ou caricatural.|recherche, design, produit|Persona|A typical user's portrait, useful or a caricature.
+Carte d'empathie|Un résumé de ce qu'une personne dit, pense, fait et ressent.|recherche, design|Empathy map|A summary of what a person says, thinks, does and feels.
+Parcours utilisateur|Les étapes d'une personne vers son but.|recherche, design, produit|User journey|A person's steps toward their goal.
+Arbre des opportunités|Un schéma qui relie un but, des besoins observés et des solutions possibles.|recherche, produit|Opportunity solution tree|A diagram linking a goal, observed needs and possible solutions.
+Recherche continue|Parler à des utilisateurs chaque semaine, et non une fois par projet.|recherche, produit|Continuous discovery|Talking to users every week, and not once per project.
+Utilisateur synthétique|Une IA qui joue le rôle d'un utilisateur, sans la vie d'une vraie personne.|recherche, IA|Synthetic user|An AI playing the part of a user, without a real person's life.
+Biais de confirmation|Retenir surtout ce qui confirme ce que l'on croyait déjà.|recherche, science|Confirmation bias|Remembering mostly what confirms what you already believed.
+Biais de désirabilité|Donner la réponse qui fait bonne figure plutôt que la vraie.|recherche, science|Social desirability bias|Giving the answer that looks good rather than the true one.
+Effet Hawthorne|Changer de comportement parce que l'on se sait observé.|recherche, science, histoire|Hawthorne effect|Changing how you behave because you know you are being watched.
+Produit numérique|Un logiciel conçu pour répondre à un besoin, puis amélioré.|produit|Digital product|Software designed to meet a need, then improved.
+Trio produit|Un product manager, un designer et un développeur qui décident ensemble.|produit, design, management|Product trio|A product manager, a designer and an engineer who decide together.
+Équipe responsabilisée|Une équipe à qui l'on confie un problème, libre de trouver la solution.|produit, management|Empowered team|A team that is given a problem and is free to find the solution.
+Problème à résoudre|Comprendre le besoin avant de choisir la solution.|produit, méthode|Problem to solve|Understanding the need before choosing the solution.
+Jobs to be done|Ce qu'une personne cherche à accomplir avec un produit.|produit, méthode|Jobs to be done|What a person is trying to get done with a product.
+Proposition de valeur|La raison pour laquelle quelqu'un choisirait ce produit.|produit|Value proposition|The reason someone would choose this product.
+Product discovery|Vérifier qu'une idée vaut la peine d'être construite, avant de la construire.|produit, méthode, management, recherche|Product discovery|Checking that an idea is worth building, before building it.
+Working backwards|Écrire l'annonce du produit avant de le construire, une méthode d'Amazon.|produit, méthode|Working backwards|Writing the product's announcement before building it, a method from Amazon.
+Lean startup|Construire peu, mesurer, apprendre, puis recommencer.|produit, méthode|Lean startup|Building a little, measuring, learning, then starting again.
+MVP|La plus petite version qui apprend quelque chose d'utile.|produit, méthode|MVP|The smallest version that teaches you something useful.
+Pivot|Changer de direction en gardant ce que l'on a appris.|produit, management|Pivot|Changing direction while keeping what you have learned.
+Adéquation produit-marché|Le moment où un produit répond à une vraie demande.|produit|Product-market fit|The moment a product meets real demand.
+Feuille de route|Les priorités à venir et leurs raisons.|produit, méthode, management|Roadmap|The priorities ahead and the reasons for them.
+Backlog|La liste ordonnée de ce qu'une équipe pourrait faire ensuite.|produit, méthode|Backlog|The ordered list of what a team could do next.
+Priorisation|Choisir quoi faire d'abord, et quoi ne pas faire.|produit, méthode, management|Prioritization|Choosing what to do first, and what not to do.
+RICE|Un score pour classer des idées selon leur portée, leur effet, la confiance et l'effort.|produit, méthode|RICE|A score that ranks ideas by reach, impact, confidence and effort.
+Modèle de Kano|Classer les fonctionnalités : attendues, appréciées ou surprenantes.|produit, design|Kano model|Sorting features into expected, appreciated or delightful.
+PRD|Le document de cadrage, qui dit quoi construire et pourquoi.|produit, méthode|PRD|The text that says what to build and why.
+User story|Un besoin raconté du point de vue de la personne.|produit, méthode|User story|A need told from the person's point of view.
+Product delivery|Construire et livrer ce qui a été décidé.|produit, méthode, management|Product delivery|Building and shipping what was decided.
+Lancement|Préparer l'arrivée d'un produit devant son public.|produit, méthode|Launch|Preparing a product's arrival in front of its audience.
+Output|Ce qu'une équipe livre, comme une nouvelle fonctionnalité.|produit, management|Output|What a team ships, such as a new feature.
+Outcome|Le changement obtenu chez les utilisateurs ou pour l'entreprise.|produit, management|Outcome|The change achieved for users or for the business.
+OKR|Un objectif et les résultats qui le prouvent.|produit, méthode, management|OKR|An objective and the results that prove it.
+KPI|L'indicateur clé qui dit si l'on avance.|produit, données, management|KPI|The measure that says whether you are making progress.
+Métrique étoile du Nord|La mesure unique qui reflète la valeur donnée aux utilisateurs.|produit, données|North star metric|The single measure that reflects the value given to users.
+Analyse d'usage|Mesurer ce que les gens font dans le produit.|produit, données, outil, recherche|Usage analytics|Measuring what people do in the product.
+Entonnoir de conversion|Où les gens s'arrêtent avant d'atteindre le but.|produit, données|Conversion funnel|Where people stop before reaching the goal.
+Activation|Le moment où une personne comprend l'intérêt du produit.|produit, données|Activation|The moment a person sees the point of the product.
+Rétention|La part des personnes qui reviennent utiliser le produit.|produit, données|Retention|The share of people who come back to use the product.
+Management|Organiser le travail d'un groupe et aider chacun à bien le faire.|management|Management|Organizing a group's work and helping each person do it well.
+Mission|La raison d'être d'une organisation : ce qu'elle fait, et pour qui.|management|Mission|An organization's reason for being: what it does, and for whom.
+Vision|L'avenir qu'une équipe veut créer.|management, produit|Vision|The future a team wants to create.
+Stratégie|Les choix qui disent où concentrer ses efforts et à quoi renoncer.|management, produit|Strategy|The choices about where to focus and what to give up.
+Avantage concurrentiel|Ce qu'une entreprise fait mieux que les autres et qui est difficile à copier.|management, business|Competitive advantage|What a company does better than others and is hard to copy.
+Compétence clé|Un savoir-faire central qui sert à plusieurs produits.|management, business|Core competency|A central skill that serves several products.
+SWOT|Un tableau des forces, faiblesses, opportunités et menaces d'une organisation.|management, business|SWOT|A table of an organization's strengths, weaknesses, opportunities and threats.
+Cinq forces de Porter|Cinq pressions qui disent si un marché est rentable, comme les rivaux ou les clients.|management, business|Porter's five forces|Five pressures that show whether a market is profitable, such as rivals or customers.
+Chaîne de valeur|Les activités qui, l'une après l'autre, créent la valeur d'un produit.|management, business|Value chain|The activities that, one after another, create a product's value.
+Matrice BCG|Un tableau qui répartit l'argent entre activités selon leur croissance et leur part de marché.|management, business|BCG matrix|A grid for sharing money between activities by growth and market share.
+Océan bleu|Créer un marché nouveau au lieu de se battre sur un marché encombré.|management, business|Blue ocean|Creating a new market instead of fighting in a crowded one.
+Dilemme de l'innovateur|Une entreprise qui réussit néglige la nouveauté qui finira par la remplacer.|management, business, produit|Innovator's dilemma|A successful company neglects the new thing that will end up replacing it.
+Gouvernance|Les règles qui disent qui décide, qui contrôle et qui rend des comptes.|management|Governance|The rules that say who decides, who checks and who answers for it.
+Actionnaire|Une personne ou une société qui possède une part d'une entreprise.|management, business|Shareholder|A person or company that owns part of a business.
+Conseil d'administration|Le groupe qui nomme les dirigeants et contrôle les grandes décisions.|management|Board of directors|The group that appoints the leaders and oversees major decisions.
+Comité de direction|Les dirigeants qui traduisent ensemble la stratégie en décisions.|management|Executive committee|The leaders who together turn strategy into decisions.
+Partie prenante|Une personne qui influence un projet ou en subit les effets.|management, produit|Stakeholder|A person who influences a project or is affected by it.
+Théorie de l'agence|Le risque qu'une personne qui agit pour une autre suive son propre intérêt.|management, business|Agency theory|The risk that someone acting for another follows their own interest.
+Déclinaison stratégique|Traduire la stratégie en objectifs, du sommet jusqu'à chaque équipe.|management, produit|Strategy deployment|Turning strategy into goals, from the top down to each team.
+Direction par objectifs|Fixer un but avec chacun, puis juger le résultat et non chaque geste.|management|Management by objectives|Setting a goal with each person, then judging the result and not every move.
+Intention du chef|Donner le but et les limites, et laisser le terrain choisir les moyens.|management|Commander's intent|Giving the goal and the limits, and letting people on the ground choose the means.
+Alignement d'équipe|Un but et des priorités compris de la même façon par tous.|management|Team alignment|A goal and priorities that everyone understands the same way.
+Exécution|Transformer une décision en actions suivies jusqu'au résultat.|management|Execution|Turning a decision into actions followed through to the result.
+Division du travail|Partager une tâche entre des personnes spécialisées pour produire plus.|management, histoire|Division of labor|Splitting a task between specialized people to produce more.
+Taylorisme|Découper et chronométrer le travail pour trouver le geste le plus efficace.|management, histoire|Taylorism|Breaking down and timing work to find the most efficient movement.
+Bureaucratie|Une organisation fondée sur des règles écrites et des fonctions précises.|management, histoire|Bureaucracy|An organization based on written rules and precise roles.
+Hiérarchie|Des niveaux d'autorité, où chacun rend compte au niveau supérieur.|management|Hierarchy|Levels of authority, where each reports to the one above.
+Organigramme|Le dessin des équipes et des liens d'autorité d'une organisation.|management|Org chart|A drawing of an organization's teams and lines of authority.
+Structure fonctionnelle|Une organisation rangée par métier, comme design, vente et finance.|management|Functional structure|An organization arranged by craft, such as design, sales and finance.
+Structure divisionnelle|Une organisation rangée par produit, marché ou région.|management|Divisional structure|An organization arranged by product, market or region.
+Structure matricielle|Une organisation où une personne dépend de deux responsables, métier et projet.|management|Matrix structure|An organization where a person reports to two managers, for craft and project.
+Étendue de contrôle|Le nombre de personnes qu'un responsable dirige directement.|management|Span of control|The number of people a manager leads directly.
+Silo|Un groupe qui travaille sans partager avec les autres.|management|Silo|A group that works without sharing with the others.
+Délégation|Confier une décision ou une tâche, avec les moyens de la mener.|management|Delegation|Handing over a decision or task, with the means to carry it out.
+Subsidiarité|Laisser chaque décision au niveau le plus proche du terrain capable de la prendre.|management|Subsidiarity|Leaving each decision to the level closest to the ground that is able to make it.
+Rationalité limitée|On décide avec peu de temps et d'informations, donc on choisit une solution suffisante.|management, science|Bounded rationality|We decide with little time and information, so we choose a solution that is good enough.
+Pensée de groupe|Un groupe qui préfère l'accord à la critique, et décide mal.|management, science|Groupthink|A group that prefers agreement to criticism, and decides badly.
+Compromis|Accepter de perdre un avantage pour en gagner un autre.|management, produit, design|Trade-off|Accepting the loss of one advantage to gain another.
+Coût d'opportunité|La valeur de ce que l'on ne fait pas en choisissant autre chose.|management, produit, maths|Opportunity cost|The value of what you do not do when you choose something else.
+Coût irrécupérable|Une dépense passée qui ne devrait plus peser dans la décision.|management, science|Sunk cost|Past spending that should no longer weigh on the decision.
+Décision réversible|Un choix facile à annuler, que l'on peut donc prendre vite.|management, produit|Reversible decision|A choice that is easy to undo, and so can be made quickly.
+Disagree and commit|Dire son désaccord, puis soutenir la décision une fois prise.|management|Disagree and commit|Voicing your disagreement, then backing the decision once it is made.
+Principe de Pareto|Souvent, une petite part des causes produit la plupart des effets.|management, produit, maths|Pareto principle|Often, a small share of causes produces most of the effects.
+Loi de Parkinson|Le travail s'étend jusqu'à remplir le temps disponible.|management, méthode|Parkinson's law|Work expands to fill the time available.
+Loi de Goodhart|Quand une mesure devient un objectif, elle cesse d'être une bonne mesure.|management, données, produit|Goodhart's law|When a measure becomes a target, it stops being a good measure.
+Leadership|Donner une direction que les autres ont envie de suivre.|management|Leadership|Setting a direction that others want to follow.
+Leadership situationnel|Adapter sa façon de diriger à l'expérience de chaque personne.|management|Situational leadership|Adapting how you lead to each person's experience.
+Autorité|Le droit de décider, donné par une fonction.|management|Authority|The right to decide, granted by a role.
+Pouvoir|La capacité d'obtenir que d'autres agissent, par le poste, l'expertise ou les liens.|management|Power|The ability to get others to act, through position, expertise or relationships.
+Influence|Faire changer d'avis ou agir sans donner d'ordre.|management|Influence|Changing minds or prompting action without giving orders.
+Incitation|Une récompense ou une sanction qui oriente les comportements, parfois de travers.|management, business|Incentive|A reward or penalty that steers behavior, sometimes the wrong way.
+Pyramide de Maslow|Une théorie qui classe les besoins humains, de la survie à l'accomplissement.|management, science|Maslow's hierarchy|A theory that ranks human needs, from survival to self-fulfillment.
+Motivation intrinsèque|L'envie qui vient du travail lui-même, et non d'une récompense.|management, science|Intrinsic motivation|The drive that comes from the work itself, not from a reward.
+Sécurité psychologique|La confiance qui permet de poser une question ou d'admettre une erreur.|management, science|Psychological safety|The trust that lets people ask a question or admit a mistake.
+Feedback|Un retour précis sur un travail, pour aider à l'améliorer.|management, design|Feedback|A precise response to someone's work, to help improve it.
+Négociation|Chercher un accord entre des personnes aux intérêts différents.|management, business|Negotiation|Seeking an agreement between people with different interests.
+BATNA|Ce que l'on fera de mieux si une négociation échoue.|management, business|BATNA|The best thing you can do if a negotiation fails.
+Culture d'entreprise|Les habitudes et les valeurs qui guident une équipe au quotidien.|management|Company culture|The habits and values that guide a team day to day.
+Conduite du changement|Aider des personnes à adopter une nouvelle façon de travailler.|management|Change management|Helping people adopt a new way of working.
+Résistance au changement|Le frein de ceux qui craignent de perdre une habitude, un rôle ou un pouvoir.|management|Resistance to change|The pushback of people who fear losing a habit, a role or power.
+PDCA|Une boucle pour progresser : prévoir, faire, vérifier, corriger.|management, méthode|PDCA|A loop for improving: plan, do, check, adjust.
+OODA|Une boucle de décision rapide, née dans l'aviation militaire américaine.|management, méthode|OODA|A fast decision loop, born in American military aviation.
+Entreprise|Une organisation qui réunit des personnes et de l'argent pour produire et vendre.|business, management|Company|An organization that brings together people and money to produce and sell.
+Marché|Le lieu, réel ou non, où des acheteurs et des vendeurs se rencontrent.|business, marketing|Market|The place, physical or not, where buyers and sellers meet.
+Offre|La quantité que des vendeurs sont prêts à vendre à un prix donné.|business|Supply|The quantity sellers are ready to sell at a given price.
+Demande|La quantité que des acheteurs sont prêts à acheter à un prix donné.|business|Demand|The quantity buyers are ready to buy at a given price.
+Concurrent|Une entreprise qui cherche à convaincre les mêmes clients.|business, marketing|Competitor|A company trying to win the same customers.
+Monopole|Un marché tenu par un seul vendeur.|business|Monopoly|A market held by a single seller.
+Barrière à l'entrée|Ce qui rend difficile l'arrivée d'un nouveau concurrent.|business, management|Barrier to entry|What makes it hard for a new competitor to arrive.
+Modèle économique|Comment un produit gagne de l'argent.|business, produit|Business model|How a product makes money.
+Abonnement|Payer à intervalles réguliers pour garder l'accès.|business, produit|Subscription|Paying at regular intervals to keep access.
+Freemium|Un produit gratuit, avec des options payantes.|business, produit|Freemium|A free product with paid options.
+Place de marché|Un service qui met en relation vendeurs et acheteurs, et prend souvent une commission.|business, produit|Marketplace|A service that connects sellers and buyers, and often takes a commission.
+Effet de réseau|Un service qui vaut plus quand plus de gens l'utilisent.|business, produit, maths|Network effect|A service worth more as more people use it.
+Économie d'échelle|Un coût par unité qui baisse quand on produit davantage.|business, opérations, finance|Economy of scale|A cost per unit that falls as you produce more.
+Business plan|Le document qui décrit un projet d'entreprise et ses prévisions d'argent.|business, finance|Business plan|The document that describes a business project and its money forecasts.
+Startup|Une jeune entreprise qui cherche un modèle capable de grandir vite.|business, produit|Startup|A young company looking for a model that can grow fast.
+Chiffre d'affaires|Le total des ventes sur une période, avant toute dépense.|finance, business|Revenue|Total sales over a period, before any expense.
+Coût fixe|Une dépense qui reste la même quelle que soit la quantité vendue, comme un loyer.|finance|Fixed cost|An expense that stays the same however much is sold, such as rent.
+Coût variable|Une dépense qui augmente avec la quantité produite ou vendue.|finance|Variable cost|An expense that grows with the quantity produced or sold.
+Coût marginal|Ce que coûte une unité de plus, presque rien pour une copie de logiciel.|finance, produit|Marginal cost|What one more unit costs, almost nothing for a copy of software.
+Marge|Ce qui reste du prix de vente une fois les coûts retirés.|finance, business|Profit margin|What is left of the selling price once costs are taken out.
+Seuil de rentabilité|Le niveau de ventes où l'on ne perd ni ne gagne d'argent.|finance|Break-even point|The level of sales where you neither lose nor make money.
+Bénéfice|Ce qui reste des revenus une fois toutes les dépenses payées.|finance|Profit|What is left of income once all expenses are paid.
+Compte de résultat|Le document qui résume les revenus et les dépenses d'une période.|finance|Income statement|The document that sums up income and expenses over a period.
+Bilan|La photo, à une date, de ce qu'une entreprise possède et de ce qu'elle doit.|finance|Balance sheet|A snapshot, on one date, of what a company owns and what it owes.
+Actif|Ce qu'une entreprise possède et qui a de la valeur.|finance|Asset|Something a company owns that has value.
+Passif|Ce qui finance l'entreprise : ses dettes et l'argent de ses propriétaires.|finance|Liability|What a company owes to others, such as loans and unpaid bills.
+Amortissement|Répartir le coût d'un achat durable sur ses années d'usage.|finance|Depreciation|Spreading the cost of a lasting purchase over its years of use.
+EBITDA|Le résultat de l'activité, avant intérêts, impôts et amortissements.|finance|EBITDA|What the business earns before interest, taxes, depreciation and amortization.
+Trésorerie|L'argent disponible tout de suite.|finance|Cash|The money available right now.
+Flux de trésorerie|Les entrées et les sorties d'argent sur une période.|finance|Cash flow|The money coming in and going out over a period.
+BFR|L'argent bloqué entre le moment où l'on paie et celui où l'on est payé.|finance|Working capital|The money tied up between paying others and being paid.
+Budget|Les revenus et les dépenses prévus pour une période.|finance, management|Budget|The income and expenses planned for a period.
+CAC|Ce que coûte l'arrivée d'un nouveau client.|marketing, business, produit, données|CAC|What it costs to win a new customer.
+LTV|Ce qu'un client rapporte pendant tout le temps où il reste.|marketing, business, produit, données|LTV|What a customer brings in for as long as they stay.
+Churn|La part des clients qui partent sur une période.|marketing, business, produit, données|Churn|The share of customers who leave over a period.
+ROI|Le retour sur investissement : le gain obtenu comparé à la dépense.|finance, business, management, maths|ROI|The gain obtained compared with the money spent.
+Capital|L'argent mis dans une entreprise pour la faire fonctionner et grandir.|finance|Capital|The money put into a company to run it and make it grow.
+Action|Une part de propriété d'une entreprise.|finance|Stock share|A share of ownership in a company.
+Dividende|La part du bénéfice versée aux actionnaires.|finance|Dividend|The part of profit paid to shareholders.
+Obligation|Une part de prêt accordé à une entreprise ou à un État.|finance|Bond|A piece of a loan made to a company or a government.
+Taux d'intérêt|Le prix de l'argent emprunté.|finance, maths|Interest rate|The price of borrowed money.
+Intérêts composés|Des intérêts qui rapportent à leur tour des intérêts.|finance, maths|Compound interest|Interest that earns interest in turn.
+Valeur temps de l'argent|Une somme reçue aujourd'hui vaut plus que la même somme dans un an.|finance, maths|Time value of money|A sum received today is worth more than the same sum in a year.
+VAN|Ce que vaut un projet aujourd'hui, une fois ses gains futurs ramenés au présent.|finance, maths|NPV|What a project is worth today, once its future gains are brought back to the present.
+Inflation|La hausse générale des prix, qui réduit ce que l'argent permet d'acheter.|finance|Inflation|The general rise in prices, which reduces what money can buy.
+Levée de fonds|Faire entrer de l'argent en échange d'une part de l'entreprise.|finance, business|Fundraising|Bringing in money in exchange for a share of the company.
+Capital-risque|De l'argent investi dans de jeunes entreprises au succès très incertain.|finance, business|Venture capital|Money invested in young companies whose success is very uncertain.
+Dilution|La part de chaque propriétaire qui diminue quand de nouvelles actions sont créées.|finance|Dilution|Each owner's share shrinking when new shares are created.
+Valorisation|L'estimation de ce que vaut une entreprise.|finance|Valuation|The estimate of what a company is worth.
+IPO|L'introduction en bourse : la première vente d'actions au public.|finance, business|IPO|A company's first sale of shares to the public.
+Marketing|Comprendre un marché, puis y faire connaître et choisir un produit.|marketing, business|Marketing|Understanding a market, then getting a product known and chosen in it.
+Étude de marché|Une enquête sur les clients, leurs besoins et les concurrents.|marketing, produit, recherche|Market research|An inquiry into customers, their needs and competitors.
+Segmentation|Diviser un marché en groupes de clients qui se ressemblent.|marketing, données|Segmentation|Dividing a market into groups of similar customers.
+Ciblage|Choisir les groupes de clients à servir en priorité.|marketing|Targeting|Choosing which groups of customers to serve first.
+Positionnement|La place que l'on veut occuper dans l'esprit des clients face aux concurrents.|marketing, produit|Positioning|The place you want to hold in customers' minds compared with competitors.
+Marque|L'ensemble des signes et des idées associés à une entreprise ou à un produit.|marketing, design|Brand|All the signs and ideas associated with a company or product.
+Mix marketing|Quatre choix à accorder : produit, prix, distribution et communication.|marketing|Marketing mix|Four choices to align: product, price, place and promotion.
+Élasticité-prix|La façon dont les ventes réagissent quand le prix change.|marketing, finance, maths|Price elasticity|How sales react when the price changes.
+B2B|Vendre à d'autres entreprises.|marketing, business|B2B|Selling to other companies.
+B2C|Vendre directement aux particuliers.|marketing, business|B2C|Selling directly to individuals.
+Go-to-market|Le plan qui dit à qui vendre un nouveau produit, et par quel chemin.|marketing, produit|Go-to-market|The plan that says who to sell a new product to, and by which route.
+Cycle de vie d'un produit|Les étapes d'un produit sur son marché, du lancement au déclin.|marketing, produit|Product life cycle|A product's stages on its market, from launch to decline.
+Courbe d'adoption|L'ordre dans lequel les gens adoptent une nouveauté, des pionniers aux plus prudents.|marketing, produit|Adoption curve|The order in which people take up something new, from pioneers to the most cautious.
+Product-led growth|Une croissance portée par l'usage du produit plutôt que par des vendeurs.|marketing, produit|Product-led growth|Growth driven by using the product rather than by salespeople.
+Opérations|Tout ce qui fabrique et livre, jour après jour, ce que l'entreprise vend.|opérations, management|Operations|Everything that makes and delivers, day after day, what the company sells.
+Processus métier|Une suite d'étapes répétées qui mène à un résultat attendu.|opérations, management|Business process|A series of repeated steps that leads to an expected result.
+Chaîne logistique|Le trajet d'un produit, des matières premières jusqu'au client.|opérations|Supply chain|A product's journey, from raw materials to the customer.
+Stock|Ce qui est gardé en attendant d'être utilisé ou vendu.|opérations, finance|Inventory|What is kept until it is used or sold.
+Juste-à-temps|Produire ou recevoir au moment du besoin, pour garder peu de stock.|opérations, histoire|Just-in-time|Producing or receiving at the moment of need, to keep little inventory.
+Goulot d'étranglement|L'étape la plus lente, qui limite la vitesse de toutes les autres.|opérations, méthode|Bottleneck|The slowest step, which limits the speed of all the others.
+Productivité|Ce qui est produit, comparé au temps et aux moyens utilisés.|opérations, management|Productivity|What is produced, compared with the time and resources used.
+Standardisation|Faire une chose de la même façon partout, pour gagner en qualité et en vitesse.|opérations, méthode|Standardization|Doing something the same way everywhere, to gain quality and speed.
+Prévision de la demande|Estimer les ventes à venir pour préparer la production.|opérations, données|Demand forecasting|Estimating future sales to prepare production.
+Externalisation|Confier une activité à une autre entreprise.|opérations, management|Outsourcing|Handing an activity over to another company.
+Six Sigma|Une méthode qui réduit les défauts en mesurant les écarts d'un processus.|opérations, données, histoire|Six Sigma|A method that reduces defects by measuring how much a process varies.
+Agile|Avancer par petites étapes et s'adapter.|méthode, histoire|Agile|Moving in small steps and adapting.
+Cascade|Faire un projet étape après étape, sans revenir en arrière.|méthode, histoire|Waterfall|Running a project stage by stage, without going back.
+Cycle en V|Une cascade où chaque étape de conception a son étape de test.|méthode, histoire|V-model|A waterfall where each design stage has its own test stage.
+Scrum|Une organisation en cycles courts, avec des rôles et des rendez-vous.|méthode|Scrum|Working in short cycles, with set roles and meetings.
+Kanban|Visualiser le travail et limiter ce qui est en cours.|méthode, histoire|Kanban|Making work visible and limiting what is in progress.
+Lean|Une méthode issue de Toyota, qui réduit tout ce qui n'apporte pas de valeur.|méthode, histoire, management|Lean|A method that grew out of Toyota, which cuts whatever adds no value.
+Ticket|Une tâche décrite, suivie jusqu'à sa fin.|méthode, outil|Ticket|A described task, tracked until it is done.
+Estimation|Pourquoi il est si difficile de prévoir une durée.|méthode, management|Estimation|Why it is so hard to predict how long things take.
+Matrice d'Eisenhower|Un tableau qui sépare l'urgent de l'important.|méthode, management|Eisenhower matrix|A grid that separates the urgent from the important.
+Pre-mortem|Imaginer que le projet a échoué, puis chercher pourquoi.|méthode, management|Pre-mortem|Imagining that the project has failed, then working out why.
+Scope creep|Un projet qui grossit peu à peu sans que personne l'ait décidé.|méthode, management|Scope creep|A project that keeps growing without anyone deciding it should.
+Triangle du projet|Périmètre, délai et coût : en changer un touche les autres.|méthode, management|Project triangle|Scope, time and cost: changing one affects the others.
+RACI|Un tableau qui dit qui fait, qui répond du résultat, qui conseille et qui est informé.|méthode, management|RACI|A table showing who does the work, who answers for it, who advises and who is told.
+Dette technique|Ce que coûtera plus tard un raccourci pris aujourd'hui.|méthode, code|Technical debt|What a shortcut taken today will cost later.
+Documentation|Écrire pour que les autres comprennent sans toi.|méthode, code|Documentation|Writing so that others understand without you.
+Loi de Conway|Un logiciel finit par ressembler à l'équipe qui le fait.|méthode, architecture, management|Conway's law|Software ends up looking like the team that makes it.
+Loi de Brooks|Ajouter des gens à un projet en retard le retarde encore.|méthode, histoire, management|Brooks's law|Adding people to a late project makes it later.
+Design thinking|Une démarche qui part des personnes et passe par l'essai.|méthode, design|Design thinking|An approach that starts from people and works by trying.
+Double diamant|Explorer puis choisir, deux fois : le problème, puis la solution.|méthode, design|Double diamond|Explore then choose, twice: the problem, then the solution.
+Open source|Un code que chacun peut lire, utiliser et améliorer.|méthode, code, histoire|Open source|Code that anyone can read, use and improve.
+Licence|Ce que l'auteur d'un code te permet d'en faire.|méthode, code|License|What a code's author allows you to do with it.
+Méthode scientifique|Observer, supposer, tester, puis recommencer.|méthode, science, recherche|Scientific method|Observe, suppose, test, then start again.
+Product manager|Décide avec l'équipe quoi construire et pourquoi.|métier, produit, management|Product manager|Decides with the team what to build and why.
+Product owner|Tient et ordonne la liste de travail d'une équipe Scrum.|métier, produit, méthode|Product owner|Keeps and orders a Scrum team's list of work.
+Scrum master|Aide une équipe à bien utiliser Scrum et lève les obstacles.|métier, méthode, management|Scrum master|Helps a team use Scrum well and clears obstacles.
+Chef de projet|Organise les étapes, les délais et les moyens d'un projet.|métier, méthode, management|Project manager|Organizes the stages, deadlines and resources of a project.
+CPO|Porte la direction du produit dans une entreprise.|métier, produit, management|CPO|Leads the product direction of a company.
+Product builder|Conçoit et construit lui-même un produit, souvent aidé par l'IA.|métier, produit, IA|Product builder|Designs and builds a product themselves, often with AI.
+Product designer|Conçoit l'expérience et l'interface d'un produit.|métier, design|Product designer|Designs a product's experience and interface.
+Chercheur utilisateur|Étudie les besoins et les comportements des gens.|métier, design, recherche|User researcher|Studies people's needs and behavior.
+Design engineer|Fait le lien entre le design et le code de l'interface.|métier, design, code|Design engineer|Connects design and the code of the interface.
+Développeur front-end|Construit ce que l'utilisateur voit.|métier, web|Front-end developer|Builds what the user sees.
+Développeur back-end|Construit la logique, les données et les API.|métier, web|Back-end developer|Builds the logic, the data and the APIs.
+Développeur mobile|Construit des applications pour téléphone.|métier, code|Mobile developer|Builds applications for phones.
+Architecte logiciel|Décide comment les parties d'un système s'organisent.|métier, architecture|Software architect|Decides how the parts of a system are organized.
+Architecte cloud|Choisit les services et machines d'une infrastructure.|métier, infra|Cloud architect|Chooses the services and machines of an infrastructure.
+Tech lead|Guide les choix techniques d'une équipe.|métier, code, management|Tech lead|Guides a team's technical choices.
+Testeur|Cherche ce qui casse avant les utilisateurs, un travail appelé QA.|métier, code|Tester|Looks for what breaks before users do, work known as QA.
+Administrateur système|Installe et entretient les machines et les réseaux.|métier, infra|System administrator|Installs and maintains machines and networks.
+DevOps|Rapprocher ceux qui écrivent le logiciel et ceux qui le font tourner.|métier, infra, méthode|DevOps|Bringing together those who write software and those who run it.
+SRE|Garde un service fiable en traitant l'exploitation comme du code.|métier, infra|SRE|Keeps a service reliable by treating operations as code.
+Administrateur de bases de données|Veille sur les données, leur vitesse et leurs sauvegardes.|métier, données|Database administrator|Looks after data, its speed and its backups.
+Ingénieur sécurité|Protège les systèmes et prépare la réponse aux attaques.|métier, sécurité|Security engineer|Protects systems and prepares the response to attacks.
+Data analyst|Répond à des questions avec les données existantes.|métier, données, statistiques|Data analyst|Answers questions with existing data.
+Data scientist|Construit des modèles pour expliquer ou prévoir.|métier, données, statistiques|Data scientist|Builds models to explain or predict.
+Data engineer|Construit les chemins et réserves de données.|métier, données|Data engineer|Builds the paths and stores that data uses.
+Ingénieur machine learning|Entraîne des modèles et les met en service.|métier, IA|Machine learning engineer|Trains models and puts them into service.
+Ingénieur IA|Construit des produits avec des modèles existants.|métier, IA|AI engineer|Builds products with existing models.
+Engineering manager|S'occupe des personnes et de l'organisation d'une équipe technique.|métier, méthode, management|Engineering manager|Looks after the people and organization of a technical team.
+CEO|Porte la direction générale d'une entreprise et répond de ses résultats.|métier, management, business|CEO|Leads the whole company and answers for its results.
+CTO|Porte la direction technique d'une entreprise.|métier, management|CTO|Sets a company's technical direction.
+Métiers changés par l'IA|Ce qui se délègue, ce qui reste et ce qui apparaît.|métier, IA|Jobs changed by AI|What gets delegated, what stays and what appears.
+Game designer|Invente les règles et l'expérience d'un jeu.|métier, jeu|Game designer|Invents the rules and experience of a game.
+Roboticien|Réunit mécanique, électronique et logiciel dans une machine.|métier, robotique|Roboticist|Brings mechanics, electronics and software together in a machine.
+Écriture|Née en Mésopotamie il y a plus de 5 000 ans, d'abord pour tenir des comptes.|histoire, données|Writing|Born in Mesopotamia over 5,000 years ago, at first for keeping accounts.
+Boulier|Des perles ou des jetons qu'on déplace pour compter, une idée antique.|histoire, maths|Abacus|Beads or counters you move to do sums, an ancient idea.
+Euclide|Il rassemble la géométrie dans un livre étudié pendant deux mille ans.|histoire, personne, maths, géométrie|Euclid|He gathered geometry into a book studied for two thousand years.
+Machine d'Anticythère|Un mécanisme grec à engrenages, vieux de plus de 2 000 ans, qui prédisait la position des astres.|histoire, matériel, science|Antikythera mechanism|A Greek device with gears, over 2,000 years old, that predicted the positions of the stars and planets.
+Al-Khwârizmî|Ce savant de Bagdad, au IXᵉ siècle, a donné son nom à l'algorithme et un livre à l'algèbre.|histoire, personne, maths, code|Al-Khwarizmi|This 9th-century Baghdad scholar gave algorithms their name, and algebra a founding book.
+Al-Jazari|Cet ingénieur décrit en 1206 des horloges, des pompes et des automates.|histoire, personne, robotique|Al-Jazari|This engineer described clocks, pumps and automata in 1206.
+Imprimerie|Vers 1450, Gutenberg rend les livres bien plus rapides à reproduire en Europe.|histoire, design|Printing press|Around 1450, Gutenberg made books far faster to reproduce in Europe.
+Galilée|Il pointe une lunette vers le ciel et défend l'idée que la Terre tourne autour du Soleil.|histoire, personne, science|Galileo|He pointed a telescope at the sky and argued that the Earth moves around the Sun.
+Pascaline|La machine à additionner que Blaise Pascal commence en 1642.|histoire, matériel, maths|Pascaline|The adding machine Blaise Pascal began in 1642.
+Isaac Newton|Il décrit avec les mêmes lois la chute d'un objet et le mouvement des planètes.|histoire, personne, science, maths|Isaac Newton|He described a falling object and the motion of the planets with the same laws.
+Leibniz|Il décrit le calcul binaire plus de deux siècles avant l'ordinateur.|histoire, personne, maths|Leibniz|He described binary arithmetic more than two centuries before the computer.
+Révolution industrielle|Quand la vapeur et les machines transforment le travail, à partir du XVIIIᵉ siècle.|histoire, métier|Industrial Revolution|When steam and machines transformed work, from the 18th century on.
+Métier Jacquard|Un métier à tisser de 1804 commandé par des cartes perforées.|histoire, matériel|Jacquard loom|An 1804 weaving loom controlled by punched cards.
+Carte perforée|Des trous dans du carton pour noter données et programmes.|histoire, données|Punched card|Holes in cardboard for recording data and programs.
+Luddites|Des ouvriers anglais qui brisent des machines dès 1811 pour défendre leur métier.|histoire, métier|Luddites|English workers who broke machines from 1811 to defend their trade.
+Photographie|Fixer une image avec la lumière, une invention des années 1820 et 1830.|histoire, design|Photography|Capturing an image with light, an invention of the 1820s and 1830s.
+Charles Babbage|Il imagine au XIXᵉ siècle une machine à calculer programmable.|histoire, personne|Charles Babbage|In the 19th century, he imagines a programmable calculating machine.
+Télégraphe|Les premiers messages envoyés au loin par l'électricité, au XIXᵉ siècle.|histoire, réseau|Telegraph|The first messages sent far away by electricity, in the 19th century.
+Code Morse|Des signaux courts et longs pour écrire à distance.|histoire, réseau, données|Morse code|Short and long signals for writing at a distance.
+Ada Lovelace|Elle publie en 1843 un programme pour la machine de Babbage.|histoire, personne, code|Ada Lovelace|In 1843 she publishes a program for Babbage's machine.
+George Boole|Il transforme la logique en calcul.|histoire, personne, maths|George Boole|He turns logic into calculation.
+Téléphone|Breveté par Bell en 1876, il transporte la voix sur un fil.|histoire, réseau|Telephone|Patented by Bell in 1876, it carries the voice over a wire.
+Électrification|Quand l'électricité gagne les villes et les usines, à partir des années 1880.|histoire, science|Electrification|When electricity spread to cities and factories, from the 1880s on.
+Herman Hollerith|Ses machines à cartes perforées accélèrent le recensement américain de 1890.|histoire, personne, données|Herman Hollerith|His punched card machines sped up the American census of 1890.
+Radio|Des messages, puis des voix, transmis sans fil.|histoire, réseau|Radio|Messages, then voices, sent without wires.
+Marie Curie|Elle étudie la radioactivité et reçoit deux prix Nobel, en physique et en chimie.|histoire, personne, science|Marie Curie|She studied radioactivity and received two Nobel prizes, in physics and chemistry.
+Tube électronique|L'interrupteur d'avant le transistor : gros, chaud et fragile.|histoire, électronique|Vacuum tube|The switch before the transistor: big, hot and fragile.
+Albert Einstein|Il change notre idée du temps, de l'espace et de la gravité.|histoire, personne, science|Albert Einstein|He changed our idea of time, space and gravity.
+IBM|L'entreprise née en 1911 qui a longtemps dominé l'informatique.|histoire, matériel|IBM|The company born in 1911 that long dominated computing.
+Bauhaus|L'école allemande, ouverte en 1919, qui a rapproché art, artisanat et industrie.|histoire, design|Bauhaus|The German school, opened in 1919, that brought art, craft and industry together.
+Laboratoires Bell|Le centre de recherche d'où sortent le transistor, Unix et le langage C.|histoire, électronique, système|Bell Labs|The research center behind the transistor, Unix and the C language.
+Alan Turing|Il définit ce qu'une machine peut calculer.|histoire, personne, maths|Alan Turing|He defines what a machine can compute.
+Bletchley Park|Le lieu où les Britanniques déchiffraient les messages allemands.|histoire, sécurité, maths|Bletchley Park|The place where the British deciphered German messages.
+Konrad Zuse|Il termine en 1941 le Z3, un calculateur commandé par un programme.|histoire, personne, matériel|Konrad Zuse|In 1941 he completed the Z3, a calculator controlled by a program.
+Hedy Lamarr|Cette actrice coinvente en 1942 une transmission radio difficile à brouiller.|histoire, personne, réseau|Hedy Lamarr|In 1942 this actress co-invented a radio transmission that was hard to jam.
+Colossus|Le calculateur électronique britannique qui aidait à casser les codes allemands.|histoire, sécurité, matériel|Colossus|The British electronic computer that helped break German codes.
+ENIAC|Un calculateur géant de 1945, programmé en rebranchant des câbles.|histoire, matériel|ENIAC|A giant 1945 calculator, programmed by rewiring cables.
+Programmeuses de l'ENIAC|Six femmes longtemps oubliées qui l'ont programmé.|histoire, code|ENIAC programmers|The six long-forgotten women who programmed it.
+John von Neumann|Il décrit l'ordinateur qui garde son programme en mémoire.|histoire, personne, matériel|John von Neumann|He describes the computer that keeps its program in memory.
+Memex|Un bureau imaginé par Vannevar Bush en 1945 pour relier des documents entre eux.|histoire, web, design|Memex|A desk imagined by Vannevar Bush in 1945 to link documents together.
+Claude Shannon|Il fonde la théorie de l'information et mesure tout en bits.|histoire, personne, maths|Claude Shannon|He founds information theory and measures everything in bits.
+Grace Hopper|Elle ouvre la voie des compilateurs et inspire COBOL.|histoire, personne, langage|Grace Hopper|She paves the way for compilers and inspires COBOL.
+CERN|Le laboratoire européen de physique des particules, près de Genève, où le web est né.|histoire, science, web|CERN|The European particle physics laboratory near Geneva, where the web was born.
+Peter Drucker|Ce penseur a fait du management une discipline à part entière au XXᵉ siècle.|histoire, personne, management|Peter Drucker|This thinker made management a discipline of its own in the 20th century.
+Mainframe|L'ordinateur central que toute une entreprise partageait.|histoire, matériel|Mainframe|The central computer a whole company shared.
+Conférence de Dartmouth|L'été 1956 où l'intelligence artificielle devient un domaine de recherche.|histoire, IA|Dartmouth conference|The summer of 1956 when artificial intelligence became a field of research.
+Spoutnik|Le premier satellite artificiel, lancé par l'Union soviétique en 1957.|histoire, science|Sputnik|The first artificial satellite, launched by the Soviet Union in 1957.
+DARPA|L'agence de recherche militaire américaine qui a financé ARPANET.|histoire, réseau, robotique|DARPA|The American military research agency that funded ARPANET.
+Style suisse|Un graphisme des années 1950 fait de grilles, d'alignements et de lettres sans pattes.|histoire, graphisme, design|Swiss Style|A 1950s graphic style built on grids, alignment and letters without feet.
+Dieter Rams|Ses objets pour Braun et ses dix principes ont marqué le design.|histoire, personne, design|Dieter Rams|His objects for Braun and his ten principles left their mark on design.
+Katherine Johnson|Elle calcule des trajectoires pour les premiers vols habités américains.|histoire, personne, maths, science|Katherine Johnson|She calculated trajectories for the first American crewed spaceflights.
+ELIZA|Un des premiers programmes de conversation, créé par Joseph Weizenbaum vers 1966.|histoire, IA|ELIZA|One of the first conversation programs, created by Joseph Weizenbaum around 1966.
+Démo de 1968|Douglas Engelbart montre souris, liens et travail à distance.|histoire, design|1968 demo|Douglas Engelbart shows the mouse, links and remote work.
+Programme Apollo|Des humains sur la Lune en 1969, avec l'aide d'un ordinateur embarqué.|histoire, science, code|Apollo program|Humans on the Moon in 1969, with the help of an onboard computer.
+Margaret Hamilton|Elle dirige l'écriture du logiciel de vol d'Apollo.|histoire, personne, code|Margaret Hamilton|She leads the writing of Apollo's flight software.
+Xerox PARC|Le laboratoire où ont mûri fenêtres, icônes et réseau local.|histoire, design|Xerox PARC|The lab where windows, icons and local networks matured.
+Intel 4004|Le premier microprocesseur vendu seul, sorti en 1971.|histoire, électronique, matériel|Intel 4004|The first microprocessor sold on its own, released in 1971.
+Dennis Ritchie|Il crée le langage C et construit Unix avec Ken Thompson.|histoire, personne, langage, système|Dennis Ritchie|He created the C language and built Unix with Ken Thompson.
+Microsoft|L'entreprise fondée en 1975 qui a imposé le logiciel sur les ordinateurs de bureau.|histoire, système, produit|Microsoft|The company founded in 1975 whose software took over desktop computers.
+Apple|L'entreprise fondée en 1976 qui a fait du design un argument de vente.|histoire, design, produit|Apple|The company founded in 1976 that made design a reason to buy.
+Steve Jobs|Il cofonde Apple en 1976 et présente le Macintosh, puis l'iPhone.|histoire, personne, design, produit|Steve Jobs|He co-founded Apple in 1976 and introduced the Macintosh, then the iPhone.
+Ordinateur personnel|Quand la machine entre dans les maisons, dans les années 1970 et 1980.|histoire, matériel|Personal computer|When the machine enters homes, in the 1970s and 1980s.
+Minitel|Le terminal français qui a mis des services en ligne chez les gens dès les années 1980.|histoire, réseau|Minitel|The French terminal that brought online services into homes in the 1980s.
+Richard Stallman|Il lance en 1983 le projet GNU et défend le logiciel libre.|histoire, personne, code|Richard Stallman|He launched the GNU project in 1983 and champions free software.
+Macintosh|L'ordinateur d'Apple qui a popularisé la souris et les fenêtres en 1984.|histoire, design, matériel|Macintosh|The Apple computer that popularized the mouse and windows in 1984.
+Don Norman|Son livre de 1988 explique pourquoi certains objets sont si difficiles à utiliser.|histoire, personne, design|Don Norman|His 1988 book explains why some objects are so hard to use.
+Ver Morris|Un des premiers vers d'internet, qui a paralysé des milliers de machines en 1988.|histoire, sécurité|Morris worm|One of the first internet worms, which crippled thousands of machines in 1988.
+Tim Berners-Lee|Il invente le web et le laisse libre.|histoire, personne, web|Tim Berners-Lee|He invents the web and keeps it free.
+Linus Torvalds|Il crée Linux, puis Git.|histoire, personne, système|Linus Torvalds|He creates Linux, then Git.
+Mosaic|Le navigateur de 1993 qui a ouvert le web au grand public.|histoire, web|Mosaic|The 1993 browser that opened the web to the general public.
+Guerre des navigateurs|Netscape contre Internet Explorer, à la fin des années 1990.|histoire, web, produit|Browser wars|Netscape against Internet Explorer, in the late 1990s.
+Google|Le moteur de recherche fondé en 1998, qui classe les pages d'après leurs liens.|histoire, web, produit|Google|The search engine founded in 1998, which ranks pages by their links.
+Bug de l'an 2000|Des dates notées sur deux chiffres, et un monde à corriger.|histoire, code|Year 2000 bug|Dates written with two digits, and a world to fix.
+Bulle internet|L'emballement puis la chute des entreprises du web vers 2000.|histoire, produit|Dot-com bubble|The frenzy, then the fall, of web companies around 2000.
+Wikipédia|Une encyclopédie écrite par ses lecteurs depuis 2001.|histoire, web, données|Wikipedia|An encyclopedia written by its readers since 2001.
+Web 2.0|Quand les visiteurs se mettent à publier.|histoire, web|Web 2.0|When visitors start publishing.
+iPhone|Le téléphone de 2007 qui a installé l'écran tactile.|histoire, design, matériel|iPhone|The 2007 phone that established the touchscreen.
+Stuxnet|Un ver découvert en 2010, conçu pour saboter des machines industrielles en Iran.|histoire, sécurité|Stuxnet|A worm discovered in 2010, built to sabotage industrial machines in Iran.
+AlexNet|Le réseau de neurones de 2012 qui a relancé l'apprentissage profond.|histoire, IA|AlexNet|The 2012 neural network that revived deep learning.
+Edward Snowden|Il révèle en 2013 une surveillance de masse des communications.|histoire, personne, sécurité|Edward Snowden|In 2013 he revealed the mass surveillance of communications.
+ChatGPT|L'assistant de fin 2022 qui a fait connaître les LLM à tous.|histoire, IA|ChatGPT|The late-2022 assistant that introduced LLMs to everyone.
+Logique|Les règles d'un raisonnement juste.|maths, code|Logic|The rules of sound reasoning.
+Algèbre de Boole|Calculer avec vrai et faux.|maths, électronique|Boolean algebra|Calculating with true and false.
+Ensemble|Une collection d'objets, base du langage des maths.|maths, données|Set|A collection of objects, the basis of the language of math.
+Chiffres indo-arabes|Nos chiffres, nés en Inde et transmis à l'Europe par le monde arabe.|maths, histoire|Hindu-Arabic numerals|Our digits, born in India and passed on to Europe by the Arab world.
+Nombre négatif|Un nombre sous zéro, longtemps jugé absurde.|maths, histoire|Negative number|A number below zero, long thought absurd.
+Fraction|Une ou plusieurs parts égales d'un tout.|maths|Fraction|One or more equal parts of a whole.
+Nombre à virgule flottante|La façon dont un ordinateur note les nombres à virgule, avec une précision limitée.|maths, code|Floating-point number|How a computer writes numbers with decimals, with limited precision.
+Pourcentage|Une part ramenée à cent pour pouvoir comparer.|maths, données, produit, statistiques|Percentage|A share scaled to one hundred so it can be compared.
+Proportionnalité|Quand une quantité double, l'autre double aussi.|maths, design|Proportionality|When one quantity doubles, so does the other.
+Puissance|Un nombre multiplié plusieurs fois par lui-même.|maths, code|Exponentiation|A number multiplied by itself several times.
+Racine carrée|Le nombre qui, multiplié par lui-même, donne celui de départ.|maths|Square root|The number that, multiplied by itself, gives the one you started with.
+Nombre premier|Un nombre divisible seulement par 1 et lui-même.|maths, sécurité|Prime number|A number divisible only by 1 and itself.
+Zéro|Le nombre qui note l'absence de quantité.|maths, histoire|Zero|The number that stands for no quantity at all.
+Infini|Ce qui n'a pas de fin, comme la suite des nombres entiers.|maths|Infinity|What has no end, like the sequence of whole numbers.
+Fonction mathématique|Une règle qui associe un résultat à chaque entrée.|maths, code|Mathematical function|A rule that gives one result for each input.
+Exponentielle|Une croissance qui s'emballe parce qu'elle se multiplie.|maths, science|Exponential|Growth that takes off because it multiplies.
+Logarithme|Le nombre de fois qu'il faut multiplier pour atteindre une valeur.|maths, code|Logarithm|How many times you must multiply to reach a value.
+Équation|Une égalité où l'on cherche l'inconnue.|maths|Equation|An equality where you look for the unknown.
+Dérivée|La vitesse à laquelle une chose change.|maths, science, IA|Derivative|The speed at which something changes.
+Intégrale|La somme d'une infinité de petites parts.|maths, science|Integral|The sum of infinitely many small parts.
+Vecteur|Une liste de nombres qui indique une position ou une direction.|maths, IA, jeu, géométrie|Vector|A list of numbers that gives a position or a direction.
+Matrice|Un tableau de nombres qui transforme des vecteurs.|maths, IA, jeu, géométrie|Matrix|A table of numbers that transforms vectors.
+Combinatoire|Compter les possibilités sans les énumérer.|maths, sécurité, statistiques|Combinatorics|Counting the possibilities without listing them.
+Théorie des graphes|L'étude des points reliés, née des ponts de Königsberg.|maths, histoire|Graph theory|The study of linked points, born from the bridges of Königsberg.
+Théorie des jeux|Choisir quand le résultat dépend aussi des autres.|maths, science|Game theory|Choosing when the result also depends on others.
+Théorie de l'information|Mesurer l'information et la surprise.|maths, science|Information theory|Measuring information and surprise.
+Théorie du chaos|Un détail au départ peut tout changer à l'arrivée.|maths, science|Chaos theory|A detail at the start can change everything at the end.
+Suite de Fibonacci|Chaque nombre est la somme des deux précédents.|maths, code|Fibonacci sequence|Each number is the sum of the two before it.
+Optimisation|Chercher la meilleure solution sous contraintes.|maths, IA|Optimization|Looking for the best solution under constraints.
+P contre NP|Vérifier une solution est-il aussi dur que la trouver ?|maths, code|P versus NP|Is checking a solution as hard as finding it?
+Machine de Turing|Le modèle le plus simple d'un ordinateur.|maths, code, histoire|Turing machine|The simplest model of a computer.
+Problème de l'arrêt|Aucun programme ne peut toujours prédire si un autre s'arrête.|maths, code|Halting problem|No program can always predict whether another will stop.
+Démonstration|Prouver une fois pour toutes, et non sur des exemples.|maths|Proof|Proving once and for all, not from examples.
+Transformée de Fourier|Décomposer un signal en ondes simples.|maths, science, code|Fourier transform|Breaking a signal down into simple waves.
+Statistiques|L'art de recueillir des données et d'en tirer des conclusions prudentes.|statistiques, maths, données|Statistics|The art of collecting data and drawing careful conclusions from it.
+Population|L'ensemble complet des personnes ou des choses que l'on veut étudier.|statistiques, données|Population|The full set of people or things you want to study.
+Échantillon|Une partie étudiée pour parler du tout.|statistiques, maths, données, science|Sample|A part studied in order to speak about the whole.
+Sondage|Interroger une partie des gens pour estimer l'avis de tous.|statistiques, produit, recherche|Survey|Asking some of the people in order to estimate what everyone thinks.
+Variable statistique|Ce que l'on mesure et qui change d'un cas à l'autre, comme l'âge.|statistiques, données|Statistical variable|What you measure and that changes from one case to another, such as age.
+Moyenne|La somme des valeurs divisée par leur nombre.|statistiques, maths, données|Mean|The sum of the values divided by how many there are.
+Médiane|La valeur du milieu : la moitié est au-dessous, l'autre au-dessus.|statistiques, maths, données|Median|The middle value: half are below it, half above.
+Variance|La moyenne des écarts à la moyenne, mis au carré.|statistiques, données|Variance|The average of the squared distances from the mean.
+Écart type|La mesure de la dispersion autour de la moyenne.|statistiques, maths, données|Standard deviation|A measure of how spread out values are around the mean.
+Centile|La valeur sous laquelle se trouve un pourcentage donné des cas.|statistiques, données|Percentile|The value below which a given percentage of cases fall.
+Valeur aberrante|Une valeur très éloignée des autres, erreur ou découverte.|statistiques, données, maths|Outlier|A value far from the others: a mistake or a discovery.
+Distribution|La forme que prennent les valeurs quand on les compte.|statistiques, maths, données|Distribution|The shape values take when you count them.
+Histogramme|Des barres qui montrent combien de valeurs tombent dans chaque tranche.|statistiques, données, design|Histogram|Bars that show how many values fall in each range.
+Nuage de points|Un graphique où chaque point croise deux mesures d'un même cas.|statistiques, données, design|Scatter plot|A chart where each point crosses two measures of the same case.
+Loi normale|La courbe en cloche, fréquente dans la nature.|statistiques, maths, données, science|Normal distribution|The bell curve, common in nature.
+Loi de puissance|Quelques cas énormes et une foule de petits, comme les vues des vidéos.|statistiques, données, business|Power law|A few huge cases and a crowd of small ones, like video views.
+Corrélation|Deux choses qui varient ensemble, sans que l'une cause forcément l'autre.|statistiques, maths, données, science|Correlation|Two things that vary together, without one necessarily causing the other.
+Causalité|Le lien entre une cause et son effet.|statistiques, maths, données, science|Causation|The link between a cause and its effect.
+Facteur de confusion|Une cause cachée qui fait croire à un lien entre deux choses.|statistiques, science|Confounding factor|A hidden cause that makes two things look linked.
+Régression|Trouver la courbe qui suit le mieux des points.|statistiques, maths, données, IA|Regression|Finding the curve that best follows a set of points.
+Régression vers la moyenne|Après un résultat extrême, le suivant est souvent plus ordinaire.|statistiques, science|Regression toward the mean|After an extreme result, the next is often more ordinary.
+Probabilité|Mesurer ce qui peut arriver.|statistiques, maths, données, IA|Probability|Measuring what may happen.
+Probabilité conditionnelle|La chance d'un événement quand on en connaît déjà un autre.|statistiques, maths, IA|Conditional probability|The chance of an event when you already know another.
+Indépendance statistique|Deux événements dont l'un ne change pas les chances de l'autre.|statistiques, maths|Statistical independence|Two events where one does not change the chances of the other.
+Théorème de Bayes|Corriger une croyance avec une nouvelle information.|statistiques, maths, données, IA|Bayes' theorem|Correcting a belief with new information.
+Nombre aléatoire|Un nombre tiré au hasard, donc impossible à prévoir.|statistiques, maths, code, sécurité, jeu|Random number|A number drawn by chance, and so impossible to predict.
+Espérance|Le résultat moyen attendu si l'on répétait l'expérience très souvent.|statistiques, maths, jeu|Expected value|The average result you would expect after repeating the experiment many times.
+Loi des grands nombres|Plus on répète une expérience, plus la moyenne approche de la valeur attendue.|statistiques, maths|Law of large numbers|The more you repeat an experiment, the closer the average gets to the expected value.
+Théorème central limite|La moyenne de nombreux tirages indépendants suit à peu près une courbe en cloche.|statistiques, maths|Central limit theorem|The average of many independent draws roughly follows a bell curve.
+Méthode de Monte-Carlo|Estimer un résultat en simulant un très grand nombre de tirages au hasard.|statistiques, code, jeu|Monte Carlo method|Estimating a result by simulating a very large number of random draws.
+Chaîne de Markov|Une suite d'états où le prochain dépend seulement de l'état actuel.|statistiques, maths, IA|Markov chain|A sequence of states where the next depends only on the current one.
+Groupe témoin|Le groupe qui ne reçoit pas le changement, pour servir de comparaison.|statistiques, science, produit|Control group|The group that does not get the change, used for comparison.
+Hypothèse nulle|L'idée de départ d'un test : il n'y a aucun effet.|statistiques, science|Null hypothesis|The starting idea of a test: there is no effect.
+Valeur p|La chance d'observer un écart au moins aussi grand s'il n'y avait aucun effet.|statistiques, science|P-value|The chance of seeing a difference at least this large if there were no effect.
+Significativité statistique|Savoir si un écart peut venir du hasard.|statistiques, maths, données, science|Statistical significance|Knowing whether a difference could be due to chance.
+Taille d'effet|L'importance réelle d'un écart, et pas seulement son existence.|statistiques, produit|Effect size|How large a difference really is, and not only whether it exists.
+Intervalle de confiance|Une fourchette de valeurs plausibles autour d'une estimation.|statistiques, données|Confidence interval|A range of plausible values around an estimate.
+Faux positif|Une alerte alors qu'il n'y a rien.|statistiques, IA, sécurité|False positive|An alert when there is nothing there.
+Faux négatif|Un cas réel que le test a laissé passer.|statistiques, IA, sécurité|False negative|A real case that the test missed.
+Biais d'échantillonnage|Un groupe étudié qui ne ressemble pas à l'ensemble.|statistiques, données, IA|Sampling bias|A studied group that does not resemble the whole.
+Biais du survivant|Étudier seulement ceux qui ont réussi, en oubliant ceux qui ont disparu.|statistiques, business, histoire|Survivorship bias|Studying only those who made it, and forgetting those who disappeared.
+Paradoxe de Simpson|Une tendance vraie dans chaque groupe s'inverse quand on les réunit.|statistiques, données|Simpson's paradox|A trend true in each group reverses when the groups are combined.
+Géométrie|L'étude des formes et de l'espace.|géométrie, maths, design, jeu|Geometry|The study of shapes and space.
+Point|Une position dans l'espace, sans taille.|géométrie, graphisme|Point|A position in space, with no size.
+Droite|Une ligne parfaitement droite, sans début ni fin.|géométrie|Straight line|A perfectly straight line with no beginning or end.
+Plan|Une surface plate qui s'étend à l'infini.|géométrie|Plane|A flat surface that extends forever.
+Dimension|Le nombre de directions indépendantes : une ligne en a une, un volume trois.|géométrie, science|Dimension|The number of independent directions: a line has one, a volume three.
+Coordonnées|Des nombres qui donnent la place exacte d'un point.|géométrie, maths, design, jeu|Coordinates|Numbers that give the exact place of a point.
+Abscisse|La position d'un point sur l'axe horizontal, notée x.|géométrie, graphisme, jeu, données|x-coordinate|A point's position along the horizontal axis, written x.
+Ordonnée|La position d'un point sur l'axe vertical, notée y.|géométrie, graphisme, jeu, données|y-coordinate|A point's position along the vertical axis, written y.
+Angle|L'écart entre deux droites qui se croisent.|géométrie, graphisme|Angle|The opening between two lines that meet.
+Parallèle|Une droite qui garde toujours la même distance avec une autre.|géométrie, graphisme|Parallel|A line that always stays the same distance from another.
+Perpendiculaire|Une droite qui en croise une autre à angle droit.|géométrie, graphisme|Perpendicular|A line that meets another at a right angle.
+Triangle|Une forme à trois côtés, la plus simple des surfaces planes.|géométrie, jeu|Triangle|A shape with three sides, the simplest flat surface.
+Polygone|Une forme fermée faite de côtés droits.|géométrie, jeu|Polygon|A closed shape made of straight sides.
+Cercle|Tous les points situés à la même distance d'un centre.|géométrie, graphisme|Circle|All the points at the same distance from a center.
+Ellipse|Un cercle étiré, comme la trajectoire d'une planète.|géométrie, science|Ellipse|A stretched circle, like the path of a planet.
+Pi|Le rapport entre le tour et la largeur d'un cercle.|géométrie, maths|Pi|The ratio between a circle's circumference and its width.
+Périmètre|La longueur du tour d'une forme.|géométrie|Perimeter|The length around a shape.
+Aire|La mesure d'une surface.|géométrie|Area|The measure of a surface.
+Volume|La place qu'un objet occupe dans l'espace.|géométrie, science|Volume|The room an object takes up in space.
+Sphère|Une boule : tous les points à la même distance d'un centre, dans l'espace.|géométrie, jeu|Sphere|All the points in space at the same distance from a center.
+Polyèdre|Un volume dont toutes les faces sont plates, comme un cube.|géométrie, jeu|Polyhedron|A solid whose faces are all flat, like a cube.
+Théorème de Pythagore|Calculer une distance à partir d'un angle droit.|géométrie, maths, jeu, histoire|Pythagorean theorem|Working out a distance from a right angle.
+Théorème de Thalès|Calculer une longueur grâce à des droites parallèles et des proportions.|géométrie, histoire|Intercept theorem|Working out a length from parallel lines and proportions.
+Trigonométrie|Relier les angles et les longueurs.|géométrie, maths, jeu, robotique|Trigonometry|Relating angles and lengths.
+Sinus|Dans un triangle rectangle, le côté opposé à l'angle divisé par le plus long.|géométrie, jeu, science|Sine|In a right triangle, the side opposite the angle divided by the longest side.
+Cosinus|Dans un triangle rectangle, le côté qui touche l'angle divisé par le plus long.|géométrie, jeu, science|Cosine|In a right triangle, the side next to the angle divided by the longest side.
+Tangente|Une droite qui touche une courbe en un point et suit sa direction.|géométrie|Tangent|A line that touches a curve at one point and follows its direction.
+Translation|Déplacer une forme sans la tourner ni la déformer.|géométrie, graphisme, jeu|Translation|Moving a shape without turning or distorting it.
+Rotation|Faire tourner une forme autour d'un point ou d'un axe.|géométrie, graphisme, jeu|Rotation|Turning a shape around a point or an axis.
+Homothétie|Agrandir ou réduire une forme sans changer ses proportions.|géométrie, graphisme, jeu|Geometric scaling|Making a shape larger or smaller without changing its proportions.
+Projection|Représenter un volume sur une surface plate, comme une carte du monde.|géométrie, jeu, graphisme|Projection|Showing a solid on a flat surface, like a map of the world.
+Perspective|Dessiner la profondeur : ce qui est loin paraît plus petit.|géométrie, graphisme, histoire|Perspective|Drawing depth: what is far away looks smaller.
+Pavage|Couvrir une surface de formes répétées, sans trou ni chevauchement.|géométrie, graphisme|Tessellation|Covering a surface with repeated shapes, with no gaps or overlaps.
+Fractale|Une forme qui se répète à toutes les échelles.|géométrie, maths, design, science|Fractal|A shape that repeats at every scale.
+Topologie|L'étude de ce qui reste vrai quand on étire une forme sans la déchirer.|géométrie|Topology|The study of what stays true when you stretch a shape without tearing it.
+Géométrie non euclidienne|La géométrie des espaces courbes, où les règles d'Euclide ne tiennent plus toutes.|géométrie, science, histoire|Non-Euclidean geometry|The geometry of curved spaces, where not all of Euclid's rules still hold.
+Atome|La brique de la matière, faite d'un noyau et d'électrons.|science|Atom|The building block of matter, made of a nucleus and electrons.
+Électron|La particule dont le mouvement fait l'électricité.|science, électronique|Electron|The particle whose movement makes electricity.
+Molécule|Des atomes liés entre eux.|science|Molecule|Atoms bound together.
+Tableau périodique|Tous les éléments rangés selon leurs propriétés.|science, histoire|Periodic table|All the elements arranged by their properties.
+Énergie|Ce qui permet de chauffer, bouger ou éclairer, et qui se conserve.|science|Energy|What lets us heat, move or light things, and is conserved.
+Force|Une poussée ou une traction qui change le mouvement ou la forme d'un objet.|science, jeu, robotique|Force|A push or a pull that changes an object's motion or shape.
+Mouvement|Le changement de position d'un objet au fil du temps.|science, jeu, robotique|Motion|The change in an object's position over time.
+Gravité|L'attraction qui fait tomber les objets et tourner les planètes.|science, jeu|Gravity|The attraction that makes objects fall and planets orbit.
+Entropie|La mesure du désordre, qui ne diminue pas dans un système isolé.|science, maths|Entropy|A measure of disorder that never decreases in an isolated system.
+Onde|Une vibration qui voyage : son, lumière ou radio.|science, réseau|Wave|A vibration that travels: sound, light or radio.
+Lumière|Une onde et des particules à la fois.|science, design|Light|A wave and particles at the same time.
+Spectre électromagnétique|Des ondes radio aux rayons X, une même famille.|science, réseau|Electromagnetic spectrum|From radio waves to X-rays, one family.
+Son|Une vibration de l'air que l'oreille traduit.|science|Sound|A vibration of the air that the ear translates.
+Magnétisme|La force des aimants, liée à l'électricité.|science, électronique|Magnetism|The force of magnets, linked to electricity.
+Relativité|Le temps et l'espace dépendent du mouvement et de la gravité.|science, histoire|Relativity|Time and space depend on motion and gravity.
+Physique quantique|Les règles étranges du monde très petit.|science, électronique|Quantum physics|The strange rules of the very small.
+Accélérateur de particules|Faire se heurter des particules très rapides pour étudier la matière.|science|Particle accelerator|Smashing very fast particles together to study matter.
+Laser|Une lumière très ordonnée, de la fibre au lecteur optique.|science, réseau|Laser|Very orderly light, from fiber optics to disc players.
+GPS|Se situer en comparant l'heure de plusieurs satellites.|science, réseau, robotique|GPS|Finding your position by comparing the time from several satellites.
+Big Bang|Le début de l'expansion de l'univers.|science|Big Bang|The start of the expansion of the universe.
+Trou noir|Un objet si dense que la lumière n'en sort pas.|science|Black hole|An object so dense that light cannot leave it.
+Télescope|Un instrument qui capte la lumière d'objets très lointains.|science, histoire|Telescope|An instrument that collects the light of very distant objects.
+Énergie nucléaire|L'énergie contenue dans le noyau des atomes.|science|Nuclear energy|The energy held in the nucleus of atoms.
+Panneau solaire|Transformer la lumière en courant.|science, électronique|Solar panel|Turning light into current.
+Réseau électrique|Équilibrer à chaque instant production et consommation.|science, infra|Power grid|Balancing production and consumption at every moment.
+Climat|Le temps qu'il fait dans une région, en moyenne sur des dizaines d'années.|science|Climate|The weather of a region, averaged over decades.
+Effet de serre|La chaleur que certains gaz de l'atmosphère retiennent autour de la Terre.|science|Greenhouse effect|The heat that some gases in the atmosphere hold in around the Earth.
+Cellule|La plus petite unité vivante.|science|Cell|The smallest living unit.
+ADN|Le texte à quatre lettres que portent les cellules.|science, données|DNA|The four-letter text that cells carry.
+Gène|Un passage de l'ADN qui sert à fabriquer quelque chose.|science|Gene|A passage of DNA used to make something.
+Protéine|Une molécule dont la forme décide du rôle.|science, IA|Protein|A molecule whose shape decides its role.
+CRISPR|Un outil pour modifier l'ADN à un endroit précis.|science|CRISPR|A tool for editing DNA at a precise place.
+Évolution|Comment les espèces changent par sélection.|science, histoire|Evolution|How species change through selection.
+Virus|Un agent microscopique qui a besoin d'une cellule pour se multiplier.|science|Virus|A microscopic agent that needs a cell in order to multiply.
+Bactérie|Un être vivant fait d'une seule cellule, souvent inoffensif et parfois utile.|science|Bacterium|A living thing made of a single cell, often harmless and sometimes useful.
+Vaccin|Entraîner le système immunitaire à l'avance.|science, histoire|Vaccine|Training the immune system in advance.
+Cerveau|L'organe qui commande le corps, la pensée et la mémoire.|science|Brain|The organ that controls the body, thought and memory.
+Neurone|Une cellule du cerveau et des nerfs qui transmet des signaux à d'autres cellules.|science, IA|Neuron|A cell of the brain and nerves that passes signals to other cells.
+Perception|Comment le cerveau construit ce que l'on voit et entend.|science, design|Perception|How the brain builds what we see and hear.
+Mémoire humaine|Comment on retient, et pourquoi on oublie.|science, design|Human memory|How we remember, and why we forget.
+Répétition espacée|Revoir juste avant d'oublier pour mieux retenir.|science, méthode|Spaced repetition|Reviewing just before you forget, to remember better.
+Biais cognitif|Un raccourci de l'esprit qui fausse un jugement.|science, design|Cognitive bias|A mental shortcut that distorts judgment.
+Simulation|Faire vivre un modèle du monde dans une machine.|science, code, jeu|Simulation|Bringing a model of the world to life in a machine.
+Robot|Une machine qui perçoit, décide et agit.|robotique, histoire|Robot|A machine that senses, decides and acts.
+Automate|Une machine qui répète des gestes prévus, bien avant l'électronique.|robotique, histoire|Automaton|A machine that repeats planned movements, long before electronics.
+Moteur électrique|Transformer du courant en mouvement.|robotique, science|Electric motor|Turning current into movement.
+Actionneur|La pièce qui fait bouger un robot.|robotique|Actuator|The part that makes a robot move.
+Servomoteur|Un moteur qui atteint et tient une position précise.|robotique, électronique|Servomotor|A motor that reaches and holds a precise position.
+Microcontrôleur|Un petit ordinateur complet sur une puce.|robotique, électronique, matériel|Microcontroller|A small complete computer on a chip.
+Arduino|Une carte simple pour fabriquer ses premiers objets électroniques.|robotique, électronique, outil|Arduino|A simple board for making your first electronic objects.
+Raspberry Pi|Un ordinateur de la taille d'une carte de crédit.|robotique, matériel, outil|Raspberry Pi|A computer the size of a credit card.
+IoT|Les objets connectés : des objets du quotidien reliés au réseau.|robotique, réseau|IoT|Everyday objects connected to the network.
+Système embarqué|Un ordinateur caché dans un autre objet.|robotique, matériel|Embedded system|A computer hidden inside another object.
+Boucle de rétroaction|Mesurer le résultat pour corriger l'action.|robotique, science, produit|Feedback loop|Measuring the result to correct the action.
+Régulateur PID|La correction classique qui garde une valeur stable.|robotique, maths|PID controller|The classic correction that keeps a value steady.
+Accéléromètre|Un capteur qui mesure les accélérations, donc les secousses et l'inclinaison.|robotique, matériel, jeu|Accelerometer|A sensor that measures acceleration, and so shaking and tilt.
+Gyroscope|Un capteur qui mesure la rotation.|robotique, matériel, jeu|Gyroscope|A sensor that measures rotation.
+Lidar|Mesurer les distances avec un laser.|robotique, science|Lidar|Measuring distances with a laser.
+Bras robotique|Des articulations commandées ensemble, comme en usine.|robotique|Robotic arm|Joints controlled together, as in a factory.
+Cinématique inverse|Trouver les angles qui amènent la main au bon endroit.|robotique, maths, jeu|Inverse kinematics|Finding the angles that bring the hand to the right place.
+SLAM|Dessiner la carte d'un lieu tout en s'y repérant.|robotique, maths|SLAM|Drawing the map of a place while finding your way in it.
+Planification de trajectoire|Aller d'un point à un autre sans rien heurter.|robotique, code, jeu|Path planning|Going from one point to another without hitting anything.
+ROS|Des logiciels libres communs à beaucoup de robots.|robotique, outil|ROS|Open source software shared by many robots.
+Drone|Un robot volant qui corrige sans cesse son équilibre.|robotique|Drone|A flying robot that constantly corrects its balance.
+Voiture autonome|Percevoir la route, prévoir et décider en continu.|robotique, IA|Self-driving car|Sensing the road, predicting and deciding all the time.
+Robot humanoïde|Un robot qui a la forme d'un corps humain.|robotique, IA|Humanoid robot|A robot shaped like a human body.
+Lois de la robotique d'Asimov|Trois règles de fiction qui nourrissent encore le débat.|robotique, histoire, IA|Asimov's laws of robotics|Three fictional rules that still feed the debate.
+Impression 3D|Fabriquer un objet couche par couche.|robotique, matériel, design|3D printing|Making an object layer by layer.
+Jumeau numérique|Une copie virtuelle qui suit un objet réel.|robotique, données|Digital twin|A virtual copy that follows a real object.
+Jeu vidéo|Un monde de règles qui répond au joueur en temps réel.|jeu, histoire|Video game|A world of rules that responds to the player in real time.
+Arcade|Les bornes de jeu publiques, rendues populaires par Pong.|jeu, histoire|Arcade|Public game machines, made popular by Pong.
+Console|Un ordinateur conçu pour jouer.|jeu, matériel, histoire|Console|A computer designed for playing.
+Boucle de jeu|Lire les actions, calculer, dessiner, des dizaines de fois par seconde.|jeu, code|Game loop|Read the inputs, compute, draw, dozens of times per second.
+FPS|Le nombre d'images par seconde, qui rend un mouvement fluide.|jeu, design|FPS|The number of images per second, which makes movement smooth.
+Moteur de jeu|Le logiciel qui fournit image, son et physique, comme Unity, Unreal ou Godot.|jeu, outil|Game engine|The software that provides image, sound and physics, like Unity, Unreal or Godot.
+Sprite|Une petite image mobile, comme un personnage en 2D.|jeu, design|Sprite|A small moving image, like a 2D character.
+Pixel art|Dessiner point par point, d'abord par nécessité.|jeu, design, histoire|Pixel art|Drawing dot by dot, at first out of necessity.
+Tilemap|Un décor construit avec des tuiles répétées.|jeu, design|Tilemap|Building a setting from repeated squares.
+Vue isométrique|Montrer un volume sans point de fuite.|jeu, design, maths, géométrie|Isometric view|Showing volume without a vanishing point.
+Modèle 3D|Un objet fait de triangles.|jeu, design, maths, géométrie|3D model|An object made of triangles.
+Texture|L'image posée sur la surface d'un modèle 3D.|jeu, design|Texture|The image laid on the surface of a 3D model.
+Shader|Un petit programme qui calcule la couleur de chaque point.|jeu, code, matériel|Shader|A small program that computes the color of each dot.
+Rastérisation|Transformer des triangles en pixels, très vite.|jeu, maths|Rasterization|Turning triangles into pixels, very fast.
+Ray tracing|Le lancer de rayons : suivre la lumière pour des reflets et ombres réalistes.|jeu, maths, science|Ray tracing|Following light for realistic reflections and shadows.
+Détection de collision|Savoir quand deux objets se touchent.|jeu, maths|Collision detection|Knowing when two objects touch.
+Moteur physique|Imiter chutes, rebonds et frottements.|jeu, science|Physics engine|Imitating falls, bounces and friction.
+Animation par squelette|Faire bouger un personnage par ses os virtuels.|jeu, design|Skeletal animation|Moving a character by its virtual bones.
+IA de jeu|Donner aux personnages un comportement crédible.|jeu, IA|Game AI|Giving characters believable behavior.
+Minimax|Choisir le coup en supposant que l'adversaire joue au mieux.|jeu, maths, IA|Minimax|Choosing a move by assuming the opponent plays their best.
+Génération procédurale|Créer des mondes par des règles plutôt qu'à la main.|jeu, code, maths|Procedural generation|Creating worlds with rules rather than by hand.
+Jeu de la vie|Quatre règles simples dont naissent des formes complexes.|jeu, maths, code|Game of Life|Four simple rules that give rise to complex shapes.
+Jeu en réseau|Garder le même monde chez tous malgré la latence.|jeu, réseau|Online multiplayer|Keeping the same world for everyone despite latency.
+Game design|Des règles, un but et des choix intéressants.|jeu, design|Game design|Rules, a goal and interesting choices.
+Boucle de gameplay|Les actions répétées qui donnent envie de continuer.|jeu, design, produit|Gameplay loop|The repeated actions that make you want to go on.
+Courbe de difficulté|Rester entre l'ennui et la frustration.|jeu, design|Difficulty curve|Staying between boredom and frustration.
+Équilibrage|Régler les forces pour que chaque choix compte.|jeu, design, données|Balancing|Adjusting strengths so that every choice matters.
+Gamification|Emprunter des mécanismes de jeu pour un autre usage.|jeu, design, produit|Gamification|Borrowing game mechanics for another use.
+Réalité virtuelle|Remplacer ce que l'on voit par un monde simulé.|jeu, design, matériel|Virtual reality|Replacing what you see with a simulated world.
+Réalité augmentée|Ajouter des éléments virtuels au monde que l'on voit.|jeu, design, matériel|Augmented reality|Adding virtual elements to the world you see.
+Mod|Une modification d'un jeu faite par ses joueurs.|jeu, code|Mod|A change to a game made by its players.
+Logiciel|La partie d'un ordinateur qu'on ne touche pas : les programmes et leurs données.|système, code|Software|The part of a computer you cannot touch: programs and their data.
+Analogique|Un signal continu, comme le sillon d'un vinyle.|science, électronique, histoire|Analog|A continuous signal, like the groove of a vinyl record.
+Numérique|Un signal découpé et noté avec des nombres.|science, électronique, histoire|Digital|A signal cut up and written down as numbers.
+Mise à jour|Pourquoi un logiciel n'est jamais fini.|système, sécurité, produit|Update|Why software is never finished.
+Plugin|Une extension qui donne une nouvelle capacité à un logiciel.|outil, code|Plugin|An add-on that gives software a new ability.
+QR code|Un dessin qui contient un texte, lisible même abîmé.|données, design, maths|QR code|A drawing that holds text, readable even when damaged.
+NFC|Un échange à quelques centimètres, comme le paiement sans contact.|réseau, matériel, science|NFC|An exchange within a few centimeters, like contactless payment.
+Captcha|Une épreuve pour distinguer un humain d'un robot.|sécurité, web, IA|Captcha|A test to tell a human from a robot.
+SVG|Un format d'image vectorielle écrit sous forme de texte.|web, design, langage|SVG|A vector image format written as text.
+Flexbox|La façon CSS de disposer des éléments sur une ligne ou une colonne.|web, design|Flexbox|The CSS way to lay out elements in a row or a column.
+Grille CSS|La façon CSS de disposer une page en lignes et en colonnes.|web, design|CSS grid|The CSS way to lay out a page in rows and columns.
+HTML sémantique|Choisir la balise selon le sens, pas l'apparence.|web, design, langage|Semantic HTML|Choosing the tag for its meaning, not its look.
+Core Web Vitals|Trois mesures de l'expérience réelle d'une page.|web, produit|Core Web Vitals|Three measures of a page's real experience.
+Paiement en ligne|Ce qui se passe entre le bouton « Payer » et la banque.|web, sécurité, business|Online payment|What happens between the "Pay" button and the bank.
+Sprint|Une courte période de travail avec un but précis.|méthode, produit|Sprint|A short period of work with a clear goal.
+Daily|Un court point quotidien où l'équipe ajuste son plan.|méthode, management|Daily|A short daily meeting where the team adjusts its plan.
+Rétrospective|Regarder ensemble comment mieux travailler.|méthode, management|Retrospective|Looking together at how to work better.
+Analyse de cohorte|Suivre dans le temps des gens arrivés à la même période.|données, produit, statistiques|Cohort analysis|Following over time people who arrived in the same period.
+Test de charge|Simuler la foule avant qu'elle arrive.|infra, code|Load testing|Simulating the crowd before it arrives.
+MLOps|Mettre des modèles en service et surveiller leur qualité.|IA, infra, méthode|MLOps|Putting models into service and watching their quality.
+Deepfake|Une image, une voix ou une vidéo truquée par l'IA.|IA, sécurité|Deepfake|An image, voice or video faked by AI.
+Réaction chimique|Des atomes qui changent de partenaires et forment autre chose.|science|Chemical reaction|Atoms that change partners and form something else.

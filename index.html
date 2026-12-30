@@ -1,42 +1,63 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Comprendre le code et l'informatique en 52 étapes courtes, du binaire aux métiers du code.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191919">
+  <meta name="description" content="Plus de mille notions de tech, de design, d'entreprise et de science, une carte par notion.">
   <title>Code Cursus</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="apple-touch-icon" href="icons/app-512.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" as="font" type="font/woff2" href="polices/figtree-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="polices/jersey-10-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/carte.css">
   <script>
-    // Le thème est posé avant l'affichage, pour éviter un éclair blanc.
-    try { var t = localStorage.getItem("code-cursus-theme"); } catch (e) {}
-    document.documentElement.className = (t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    // Le thème est posé avant l'affichage, pour éviter un éclair.
+    { let m; try { m = localStorage.getItem("cartes-mode"); } catch {} document.documentElement.dataset.mode = ["clair", "sombre"].includes(m) ? m : "systeme"; }
   </script>
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <div id="app"></div>
+  <header id="barre">
+    <h1 data-t="titre">Les cartes</h1>
+    <nav id="nav" aria-label="Vues">
+      <button type="button" data-vue="ensemble" data-t="ensemble">Ensemble</button>
+      <button type="button" data-vue="cartes" data-t="liste">Cartes</button>
+    </nav>
+    <nav id="epingles" aria-labelledby="et">
+      <h2 id="et" data-t="epinglees">Épinglées</h2>
+      <p id="ev" class="doux" data-t="epinglevide">Épingle une carte pour la retrouver ici.</p>
+      <div id="el"></div>
+    </nav>
+    <div id="reglages">
+      <button type="button" class="btn nu" id="mode"></button>
+      <button type="button" class="btn nu" id="langue"></button>
+    </div>
+  </header>
+  <main>
+    <div id="filtres">
+      <div id="recherche">
+        <input id="cherche" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+        <div id="sugg" class="pop" role="listbox" hidden></div>
+      </div>
+      <button type="button" class="btn nu" id="efface" data-t="efface" hidden>Effacer</button>
+    </div>
+    <div id="resume"><span id="total"></span><span id="surtotal" class="doux"></span><p id="phraseviz" class="doux" aria-live="polite"></p></div>
+    <section id="ensemble"><div id="bloc" role="img"></div><div class="card"><div id="viz"></div></div></section>
+    <p id="rien" class="doux" data-t="rien" hidden></p>
+    <section id="detail" hidden></section>
+    <article id="lecture" hidden>
+      <button type="button" class="btn nu" id="retour" data-t="retour">Retour</button>
+      <button type="button" class="btn" id="epinglelue"></button>
+      <header><div id="lt"></div><h2 id="ln" tabindex="-1"></h2><div id="ls" class="sigles"></div><div id="lp"></div></header>
+      <div id="lc"></div>
+      <footer id="fin"></footer>
+    </article>
+  </main>
+  <div id="bulle" hidden><b></b><span></span></div>
+  <dialog id="fiche"></dialog>
   <noscript>Code Cursus a besoin de JavaScript pour fonctionner.</noscript>
-  <script src="js/outils.js"></script>
-  <script src="js/illustrations.js"></script>
-  <script src="js/fonds.js"></script>
-  <script src="js/legendes.js"></script>
-  <script src="js/images.js"></script>
-  <script src="js/moules.js"></script>
-  <script src="js/contenu/1-machine.js"></script>
-  <script src="js/contenu/2-code.js"></script>
-  <script src="js/contenu/3-langages.js"></script>
-  <script src="js/contenu/4-donnees.js"></script>
-  <script src="js/contenu/5-web.js"></script>
-  <script src="js/contenu/6-logiciel.js"></script>
-  <script src="js/contenu/7-ia.js"></script>
-  <script src="js/contenu/8-metiers.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>

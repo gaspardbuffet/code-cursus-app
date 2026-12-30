@@ -1,7 +1,0 @@
-// Quatre photos, de 3, 5, 2 et 8 mégaoctets. Le ruban du record passe de l'une à l'autre et reste sur la plus lourde.
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-const MO=[3,5,2,8],REC=[0,1,1,3];
-export default scene({u:[146,104],d:44,h:choix(74,62),n:4,suite:tenir([0,4],[1,4],[2,4],[3,12]),debut:14,ms:160},(k,e)=>{const S=choix([26,33,22,42],[19,23,16,31]);let y=choix(68,49);
- MO.forEach((m,i)=>{const w=S[i],Y=y-w/2,h=w*1.05;y-=w+choix(3.4,2.4);const on=i===REC[e],vu=i<=e;k.b(-4,Y-w/2,6,0,Y+w/2,6+h,['blanc',4.8],{mou:true,face(u,v){const b=w*.08;if(u<b||v<b||u>w-b||v>h-12)return mot(k,m+'MO',u,v,w/2,h-6,w*k.s>44?2:1)?['noir',0]:['blanc',5,JOUR];const c=[['mer',4,BLEU],['cable',2.6,0xffb050],['vert',2,0x3fae7e],['bal',3.4,0x5a86a8]][i];return hypot(u-w*.72,v-w*.24)<w*.09?['jaune',3.4,JAUNE]:v>h*.48+w*.08*sin(u/w*9+i*2)?['vert',1.2,0x1f6f55]:vu?c:['ardoise',3.4];}});
-  k.b(-10,Y-w/2-1,0,8,Y+w/2+1,6,['noyer',3]);
-  if(on){k.l([-2,Y,6+h],[-2,Y,6+h+20],.8,['acier',4]);k.b(-2.8,Y-15,6+h+9,-1.2,Y,6+h+20,['rouge',2.8,ROUGE],{face:(u,v)=>ic(k,'coche',u,v,8,5.4,8)?['blanc',5,0xffffff]:null});}});});

@@ -1,7 +1,7 @@
 {
   "name": "Code Cursus",
   "short_name": "Code Cursus",
-  "description": "Comprendre le code et l'informatique en 52 étapes courtes, du binaire aux métiers du code.",
+  "description": "Plus de mille notions de tech, de design, d'entreprise et de science, une carte par notion.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,8 +1,0 @@
-// Février 1982 : l'équipe signe une grande feuille, dont les noms seront gravés dans le Macintosh.
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-Object.assign(A.GENS,{ada:{...A.GENS.lea,haut:['mer',4],cheveux:['roc',1]}});const signe=(u,v,g)=>{const l=10+hash(g,1)*5;return u>0&&u<l&&abs(v-2*sin(u*(.5+hash(g)*.4)+g)*(1-u/l*.7))<.6;};
-export default scene({u:[142,100],d:[88,96],h:[84,80],n:5,suite:tenir([0,4],[1,4],[2,4],[3,4],[4,12]),debut:18,ms:170,ombres:(k)=>[[-34,choix(30,20),54*k.s],[choix(-34,-34),choix(-22,-24),54*k.s]].concat(PAVE?[[8,-64,54*k.s]]:[]),
- gens:(M,k,e)=>{personne(M,k,-34,choix(30,20),'paul','bras',0,{},PI*.12,54);personne(M,k,-34,choix(-22,-24),'noor','tasse',e===3?1:0,e===3?{tete:[.1,.2]}:{},PI*.1,54);if(PAVE)personne(M,k,8,-64,'ada','tablette',e%2,e%2?{md:[7.6,1.2,32]}:{},PI*.5,54);}},(k,e)=>{
- const w=choix(98,82),W=w/2;for(const [a,b] of [[-14,-W+4],[26,-W+4],[26,W-8],[-14,W-8]])k.b(a,b,0,a+4,b+4,25,['noyer',2.4]);k.b(-18,-W,25,34,W,28,['noyer',4]);
- papier(k,8,0,28,w-12,44,(u,v)=>{const L=w-12,c=floor((u-4)/17),r=floor((v-4)/7.4),N=floor((L-6)/17);if(c>=0&&c<N&&r>=0&&r<5&&r*N+c<(e+1)*N&&signe(u-5-c*17-hash(r,c)*2,v-7.4-r*7.4,r*7+c))return (r*7+c)%6===3?['rouge',2]:['bal',1];return ['blanc',5];},{n:0,mat:['blanc',5]});
- const y=W-20-e*8,x=-8+e*7.4;k.l([x,y,30],[x+3,y-6,40],1.3,['rouge',3]);k.l([x-.6,y+1.4,28.8],[x,y,30],.7,['roc',.6]);});

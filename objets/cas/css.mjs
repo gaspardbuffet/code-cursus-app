@@ -1,7 +1,0 @@
-// Une seule page, que l'on élargit : les recettes passent d'une colonne à deux, puis à trois.
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-const L=[34,62,92];
-export default scene({u:[104,100],d:50,h:74,n:5,suite:tenir([0,9],[1,1],[2,9],[3,1],[4,12]),debut:20,ms:130},(k,e)=>{const w=[34,48,64,80,94][e],n=[1,1,2,2,3][e],y1=47,h=68;
- k.b(-10,-47,0,8,47,2.4,['roc',2]);k.b(-4,y1-w,2.4,0,y1,2.4+h,['acier',3.6],{mou:true,face(u,v){if(v<6)return u<11&&u>1&&hypot(mod(u-1,3.4)-1.7,v-3)<1.1?['jaune',2.6]:['ardoise',2];if(u<1||u>w-1||v>h-1)return null;u-=1;v-=7;const W=w-2,a=W/n,i=floor(u/a),q=u-i*a,H=n===1?20:n===2?28:58,j=floor(v/H),r=v-j*H,id=j*n+i;if(id>2||q<2||q>a-1.4||r<1||r>H-1.6)return ['blanc',5,JOUR];const hh=H*(n===3?.46:.56),c=[['rouge',2.8,ROUGE],['jaune',2.6,JAUNE],['mer',4,BLEU]][id];if(r<hh)return hypot(u-i*a-a/2,r-hh/2)<min(hh*.38,a*.34)?c:['vert',1.8,0x3fae7e];return lignes(k,q,r,3,hh+2.6,a-7,n===3?5:2,n===3?4.6:3.4,id,1.3)?['ardoise',2.6]:['lin',3.4,JOUR];}});
- // la flèche qui tire le bord
- const y=y1-w;fleche(k,2.4,y+7,y-7,{z:32,mat:['rouge',3,ROUGE],t:4.6,l:1.6,e:2});});

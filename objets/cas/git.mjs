@@ -1,7 +1,0 @@
-// Quatre versions d'un même rapport, toutes presque pareilles : laquelle est la bonne ?
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-const NOMS=['RAPPORT','V2','FINAL','VRAI'];
-export default scene({u:[134,104],d:[54,64],h:66,n:5,suite:tenir([0,6],[1,3],[2,3],[3,3],[4,3]),ms:160},(k,e)=>{const w=choix(38,34),pas=choix(30,23);
- k.b(-20,choix(-62,-50),0,22,choix(62,50),5,['noyer',3.4]);
- NOMS.forEach((n,i)=>{const on=e===i+1,x=-14+i*choix(8,10),y=choix(45,34)-i*pas,z=on?10:5,h=46;k.b(x-1.6,y-w/2,z,x,y+w/2,z+h,['blanc',4.8],{mou:true,face(u,v){if(v<11)return mot(k,n,u,v,w/2,5.8,k.s*w>8*4*n.length?2:1)?['blanc',5,0xffffff]:[['mer',3,0x2279b8],['vert',2,0x3fae7e],['jaune',1.4,0xc9821f],['rouge',2.6,0xe04030]][i];if(v>32&&v<42&&u>5&&u<w*.6)return v>42-[7,5,8,6][i]*(u<w*.25?1:u<w*.42?.6:.85)&&mod(u-5,5.6)<4?['mer',4]:['blanc',5,JOUR];return lignes(k,u,v,5,15,w-10,4,4,i+2)?['ardoise',2.6]:['blanc',5,JOUR];}});});
- k.b(18,choix(-62,-50),5,22,choix(62,50),14,['noyer',3.8],{face:(u,v)=>{const W=choix(124,100);return abs(u-W/2)<10&&v>1.6&&v<7.4?(ic(k,'gens',u,v,W/2,4.5,5)?['noir',0]:['blanc',4.8]):null;}});});

@@ -1,0 +1,64 @@
+<div data-definition>
+<p>Un algorithme est une suite finie d'instructions précises, sans ambiguïté, qui permet de résoudre toute une classe de problèmes. Il part de données, les transforme étape par étape, et s'arrête en donnant un résultat.</p>
+<p>La méthode ne dépend pas de qui l'applique : une personne peut la suivre avec un papier et un crayon, et un ordinateur peut l'exécuter une fois qu'elle est traduite en <button data-carte="programme">programme</button>.</p>
+</div>
+<section>
+<h3>Des tablettes d'argile aux ordinateurs</h3>
+<p>Les algorithmes existaient bien avant leur nom. Une tablette d'argile sumérienne, vers 2500 av. J.-C., décrit déjà une méthode de division. Vers 300 av. J.-C., <button data-carte="euclide">Euclide</button> explique comment trouver le plus grand diviseur commun à deux nombres.</p>
+<p>Le mot « algorithme », lui, vient du nom d'un mathématicien de Bagdad, <button data-carte="al-khwarizmi">Al-Khwârizmî</button>. Au IXᵉ siècle, il écrit un traité sur les <button data-carte="chiffres-indo-arabes">chiffres indiens</button>, les ancêtres des chiffres actuels. Le livre est traduit en latin au XIIᵉ siècle, et son nom y devient <i lang="la">Algoritmi</i>. En français, « algorisme » désigne d'abord le calcul avec ces chiffres. Le « th » arrive plus tard, sous l'influence du grec <i lang="el-Latn">arithmos</i>, « nombre ».</p>
+<p>Au XIXᵉ siècle, l'algorithme rencontre la machine. En 1843, <button data-carte="ada-lovelace">Ada Lovelace</button> publie les étapes d'un calcul prévu pour la machine de <button data-carte="charles-babbage">Charles Babbage</button>, qui ne sera jamais construite. Ce texte est souvent considéré comme le premier programme informatique.</p>
+<p>En 1936, Alonzo Church et <button data-carte="alan-turing">Alan Turing</button> définissent, chacun de leur côté, ce qu'une méthode de calcul peut faire. Ils montrent aussi que certains problèmes n'ont aucun algorithme pour les résoudre.</p>
+</section>
+<section>
+<h3>Des actions simples, une réponse juste et rapide</h3>
+<p>Tout algorithme peut s'écrire avec trois types d'actions. Enchaîner, c'est suivre les étapes dans l'ordre. Choisir, c'est faire une étape seulement si une <button data-carte="condition">condition</button> est vraie. Répéter, c'est refaire une étape jusqu'à un arrêt prévu : c'est une <button data-carte="boucle">boucle</button>.</p>
+<p>Un bon algorithme est d'abord juste : il s'arrête avec la bonne réponse dans tous les cas prévus, même les plus rares.</p>
+<p>Il est aussi efficace : il demande peu de temps, et peu de mémoire pour garder ses données pendant le calcul. Deux algorithmes justes peuvent être très inégaux sur ce point, et l'écart se creuse quand les données grandissent. La <button data-carte="complexite">complexité</button> mesure cet écart.</p>
+<p>Pour certains problèmes, trouver la réponse exacte prendrait trop de temps. L'algorithme cherche alors une réponse assez bonne, obtenue vite.</p>
+</section>
+<section>
+<h3>Les algorithmes derrière les gestes de tous les jours</h3>
+<h4>Trouver le plus grand nombre d'une liste</h4>
+<p>L'algorithme reçoit une liste : 12, 45, 7 et 31. Il lit les nombres un par un en retenant le plus grand déjà vu. À la fin, il répond 45.</p>
+<div class="dessin"><div><p><b>En étapes</b></p><ol>
+<li>Retenir le premier nombre.</li>
+<li>Regarder le nombre suivant. S'il est plus grand que le nombre retenu, le retenir à sa place.</li>
+<li>Répéter l'étape 2 jusqu'à la fin de la liste.</li>
+<li>Donner le nombre retenu.</li>
+</ol></div><div><p><b>En <button data-carte="python">Python</button></b></p><pre><code>def find_largest(numbers):
+    largest = numbers[0]
+    for number in numbers[1:]:
+        if number &gt; largest:
+            largest = number
+    return largest
+
+find_largest([12, 45, 7, 31])  # 45</code></pre></div></div>
+<p>Dans le code, <code>largest</code> est le nombre retenu, <code>for</code> répète et <code>if</code> choisit. La liste peut contenir quatre nombres ou un million, les étapes restent les mêmes.</p>
+<h4>Trouver le trajet le plus rapide</h4>
+<p>Une application de cartes reçoit un départ, une arrivée et le temps de parcours de chaque route. L'algorithme compare les <button data-carte="plus-court-chemin">chemins</button> possibles. Il répond par celui qui prend le moins de temps au total.</p>
+<h4>Choisir l'ordre d'un fil d'actualité</h4>
+<p>Instagram reçoit des publications récentes, et ce que chaque personne a déjà aimé ou commenté. L'algorithme de <button data-carte="systeme-de-recommandation">recommandation</button> estime ce qui a le plus de chances de lui plaire. Il place ces publications en haut, au risque de montrer toujours la même chose.</p>
+</section>
+<section>
+<h3>À retenir</h3>
+<p>Un algorithme est une suite finie d'instructions précises, qui part de données et s'arrête avec un résultat. Les humains en utilisent depuis l'Antiquité, bien avant que le mot apparaisse, tiré du nom d'Al-Khwârizmî. Trois types d'actions suffisent : enchaîner, choisir et répéter. Un bon algorithme donne la bonne réponse, et vite. Il peut trouver un trajet comme choisir l'ordre d'un fil d'actualité.</p>
+</section>
+<section>
+<h3>Voir aussi</h3>
+<ul data-voir="programme tri recherche-dichotomique complexite"></ul>
+</section>
+<details class="sources"><summary>Sources</summary><ul>
+<li><a href="https://fr.wikipedia.org/wiki/Algorithme">Wikipédia, « Algorithme »</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Algorithm">Wikipédia en anglais, « Algorithm »</a></li>
+<li><a href="https://dictionnaire-academie.fr/article/A9A1163">Dictionnaire de l'Académie française, « Algorithme »</a></li>
+<li><a href="https://www.larousse.fr/dictionnaires/francais/algorithme/2238">Larousse, « Algorithme »</a></li>
+<li><a href="https://plato.stanford.edu/entries/church-turing/">Stanford Encyclopedia of Philosophy, « The Church-Turing Thesis » (en anglais)</a></li>
+<li><a href="https://www.cnrtl.fr/etymologie/algorithme">Trésor de la langue française, étymologie d'« algorithme »</a></li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/">MacTutor, « Al-Khwarizmi » (en anglais)</a></li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/">MacTutor, « Ada Lovelace » (en anglais)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Note_G">Wikipédia en anglais, « Note G »</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm">Wikipédia en anglais, « Dijkstra's algorithm »</a></li>
+<li><a href="https://about.instagram.com/blog/announcements/instagram-ranking-explained">Instagram, « Instagram Ranking Explained » (en anglais)</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/Bulle_de_filtres">Wikipédia, « Bulle de filtres »</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Filter_bubble">Wikipédia en anglais, « Filter bubble »</a></li>
+</ul></details>

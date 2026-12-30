@@ -1,9 +1,0 @@
-// Le cinéma et son affiche lumineuse : deux lettres sont inversées, et reprennent leur place.
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-export default scene({u:[126,96],d:62,h:[90,88],n:4,suite:tenir([0,14],[1,2],[2,2],[3,14]),debut:0,ms:140},(k,e)=>{const w=choix(108,86),W=w/2,H=74;
- k.b(-24,-W,0,0,W,H,['corail',1.2],{mou:true,face(u,v){if(v>46){const a=abs(u-W);if(a<16)return a<1||abs(a-15.4)<1||v<48?['jaune',2]:v>66&&0?null:abs(a-3.4)<.8&&v>56&&v<64?['jaune',3]:['mer',2.4,0xffd890];if(a>24&&a<38&&v>50&&v<70)return a<25.4||a>36.6||v<51.4||v>68.6?['jaune',2]:u<W?(hypot(a-31,v-58)<4?['jaune',3,JAUNE]:['mer',2,0x2279b8]):(v>62?['vert',2]:['rouge',2.6,0xe04030]);return ['corail',.4];}return mod(u,9)<1.2?['corail',.5]:['corail',1.3];}});
- k.b(-26,-W-2,H,2,W+2,H+4,['jaune',2]);
- // l'enseigne verticale et le fronton
- const mt=['SAENCES','SAENCES','SEANCES','SEANCES'][e];
- k.b(0,-W+4,39,20,W-4,59,['blanc',4.6],{mou:true,face(u,v){const L=w-8;if(v<2.6||v>17.4||u<2.6||u>L-2.6)return mod(u+v*1,4)<2?['jaune',3,JAUNE]:['rouge',2,0xc42f2a];const z=choix(2,k.s>1.4?2:2),t=mot(k,mt,u,v,L/2,10,z);if(!t)return ['blanc',5,JOUR];const i=floor(((u-L/2)*k.s+(4*7-1)*z/2)/z/4);return e<2&&(i===1||i===2)?['rouge',2.6,0xe04030]:['noir',0];},cote:(u,v)=>v<2.6||v>17.4?(mod(u,4)<2?['jaune',3,JAUNE]:['rouge',2]):null});
- k.b(-1,-15,H+4,3,15,H+15,['rouge',2.6],{face:(u,v)=>mot(k,'CINÉMA',u,v,15,6.4,1)?['blanc',5,0xffffff]:['rouge',2.4,0xe04030]});});

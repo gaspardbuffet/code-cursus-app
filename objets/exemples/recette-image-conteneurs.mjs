@@ -1,9 +1,0 @@
-// Une recette donne une image, comme un moule. De cette image sortent deux conteneurs identiques, en marche.
-import * as P from '../pieces-objets.mjs';const {A,Q,choix,PAVE,hash,mod,scene,en,personne,ic,mot,lignes,plat,fleche,flecheX,fil,pend,panneau,vitre,tel,portable,moniteur,serveur,colis,cube,feuille,papier,dossier,puce,barrette,disque,cadenas,sablier,velo,ampoule,pieces,billets,robot,theiere,tarte,marteau,maison,pancarte,arbre,enveloppe,socle,tenir,ROUGE,VERT,JAUNE,BLEU,JOUR}=P,{floor,abs,hypot,min,max,round,sin,cos,PI,atan2}=Math;
-const ct=(k,x,y,m,on,f)=>{const a=choix(38,30);k.b(x-11,y-a/2,0,x+11,y+a/2,22,m,{face:(u,v)=>{if(u>a-7&&u<a-3&&v>3&&v<6)return on?['vert',3,VERT]:['roc',1];if(f?.(u,v,a))return ['blanc',5,0xffffff];return u<1.4||u>a-1.4||v<1.4||v>20.6?[m[0],m[1]+.6]:mod(u,4)<1.4?[m[0],m[1]-.7]:null;},cote:(u,v)=>mod(u,4)<1.4?[m[0],m[1]-1]:null});};
-export default scene({u:[142,102],d:[70,82],h:50,n:4,suite:tenir([0,3],[1,3],[2,3],[3,9]),debut:12,ms:170},(k,e)=>{const a=choix(54,37),b=choix(8,5),c=choix(-42,-31);
- feuille(k,0,a,0,choix(28,22),40,(u,v)=>v<9?['rouge',2.8,ROUGE]:null,{n:5});k.b(-6,a-9,0,6,a+9,2,['noyer',3]);fleche(k,6,a-choix(16,12),b+choix(17,13),{l:2.2,t:5.4,mat:e===0?['rouge',3,ROUGE]:['ardoise',3]});
- // l'image : le même conteneur, en plan bleu
- const w=choix(32,24);k.b(-3,b-w/2,0,0,b+w/2,36,['mer',2,0x2279b8],{mou:true,face:(u,v)=>{const p=u-4,q=v-10,W=w-8,H=16;if(p>=0&&p<=W&&q>=0&&q<=H)return p<1||q<1||p>W-1||q>H-1||mod(p,4)<.8?['blanc',5,0xffffff]:null;return mod(u,4)<.4||mod(v,4)<.4?['mer',2.7,0x3388c0]:null;}});k.b(-8,b-9,-1,6,b+9,0,['noyer',3]);
- fleche(k,6,b-choix(18,14),c+choix(21,17),{l:2.2,t:5.4,mat:e===1?['rouge',3,ROUGE]:['ardoise',3]});
- if(e>=1)ct(k,-15,c,['cable',1.6,0xffa850],true);if(e>=2)ct(k,17,c,['cable',1.6,0xffa850],true);});
